@@ -17,5 +17,6 @@ A complete, scalable and customizable design system for the web (desktop, mobile
 - **Baroni Icons is read-only here.** It is a separate, parallel project: consume it, never modify it.
 - **Commercial use.** Every third-party asset (fonts, libraries) must be cleared for commercial use, because the system will be sold under a private license.
 - **Accessibility floor.** WCAG level A at minimum.
+- **Token discipline.** Components consume only semantic and component tokens, never primitives. Sizes use t-shirt names on a base-4 grid. Figma in px, code in rem.
 - **Figma and code stay linked.** Every component exists in both and is mapped between them.
 - **Planning phase.** No development until the plan in [plan.md](plan.md) is approved.

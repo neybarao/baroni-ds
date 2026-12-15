@@ -7,7 +7,7 @@ A complete, scalable and customizable design system for the **web only**: deskto
 ## Principles
 
 - **Framework-agnostic:** built with Web Components.
-- **Token-driven:** pure CSS custom properties, colors in OKLCH, primitive and semantic layers, light and dark modes.
+- **Token-driven:** pure CSS custom properties, colors in OKLCH, primitive, semantic and component tiers, light and dark modes, density modes, base-4 sizing.
 - **Customizable:** typography, spacing, radius, shadows, breakpoints, motion and z-index are all configurable.
 - **Atomic Design:** atoms, molecules, organisms, templates, pages.
 - **Agent-first:** machine-readable specs and docs so AI agents can use the system reliably.
