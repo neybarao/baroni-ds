@@ -206,7 +206,10 @@ export class BaroniRadioGroup extends BaroniElement {
 
   protected override updated(): void {
     this.#syncRadios();
-    const anchor = this.#radios[0];
+    // Anchor on the tab stop's native input: Firefox refuses a custom-element host as the
+    // anchor ("not focusable") and then leaves the group stuck.
+    const tabStop = this.#radios.find((r) => r.focusable) ?? this.#radios[0];
+    const anchor = tabStop?.shadowRoot?.querySelector('input') ?? tabStop;
     this.#internals.setFormValue(this.value && !this.disabled ? this.value : null);
     if (this.errorText) this.#internals.setValidity({ customError: true }, this.errorText, anchor);
     else if (this.required && !this.value) this.#internals.setValidity({ valueMissing: true }, 'Select one of these options.', anchor);

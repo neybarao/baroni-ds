@@ -2,6 +2,7 @@ name: Docs site
 
 # Builds the documentation site (site/) and publishes it to GitHub Pages.
 # One-time setup: repository Settings > Pages > Source: GitHub Actions.
+# Until Pages is enabled, the site is still built (so broken pages are caught) but not deployed.
 
 on:
   push:
@@ -20,6 +21,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      pages-enabled: ${{ steps.pages.outcome == 'success' }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -29,17 +32,21 @@ jobs:
       - run: npm ci
       - id: pages
         uses: actions/configure-pages@v6
+        continue-on-error: true
+      - if: steps.pages.outcome != 'success'
+        run: echo "::warning::GitHub Pages is not enabled (Settings > Pages > Source - GitHub Actions). Building without deploying."
       - name: Build the docs site
         run: npm run docs:build
         env:
-          SITE_BASE: ${{ steps.pages.outputs.base_path }}/
-          SITE_URL: ${{ steps.pages.outputs.origin }}
+          SITE_BASE: ${{ steps.pages.outcome == 'success' && steps.pages.outputs.base_path || '/baroni-ds' }}/
+          SITE_URL: ${{ steps.pages.outcome == 'success' && steps.pages.outputs.origin || 'https://neybarao.github.io' }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site/dist
 
   deploy:
     needs: build
+    if: needs.build.outputs.pages-enabled == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

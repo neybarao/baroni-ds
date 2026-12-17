@@ -20,7 +20,7 @@ async function open(page, id, args) {
   });
 }
 
-test('the ligature turns the name into a single 1em glyph in every variant', async ({ page }) => {
+test('every variant draws the icon as a single 1em glyph', async ({ page }) => {
   await open(page, 'overview');
   const widths = await page.$$eval('baroni-icon[name="folder-open"]', (els) =>
     els.map((el) => {
