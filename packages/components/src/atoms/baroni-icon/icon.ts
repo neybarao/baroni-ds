@@ -1,7 +1,16 @@
 import { css, html, nothing, type PropertyValues } from 'lit';
 import { BaroniElement, defineElement } from '../../shared/baroni-element.js';
 import { registerIconFonts } from './icon-fonts.js';
-import type { IconName } from './icon-names.js';
+import { ICON_NAMES, type IconName } from './icon-names.js';
+
+// Name -> private-use character. The fonts map ICON_NAMES[i] to U+E000 + i (checked by
+// scripts/icon-names.py). Rendering the character instead of relying on the ligature works in
+// every engine: WebKit does not form ligatures across the hyphen in names like "arrow-right".
+let codepoints: Map<string, string> | undefined;
+const glyphChar = (name: string): string | undefined => {
+  codepoints ??= new Map(ICON_NAMES.map((n, i) => [n, String.fromCodePoint(0xe000 + i)]));
+  return codepoints.get(name);
+};
 
 export type IconVariant = 'line' | 'filled' | 'duotone';
 export type IconSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'inherit';
@@ -52,8 +61,6 @@ export class BaroniIcon extends BaroniElement {
         font-size: var(--_size);
         font-style: normal;
         font-synthesis: none;
-        font-feature-settings: 'liga';
-        font-variant-ligatures: common-ligatures;
         letter-spacing: normal;
         text-transform: none;
         line-height: 1;
@@ -121,14 +128,15 @@ export class BaroniIcon extends BaroniElement {
   }
 
   protected override render() {
-    if (!this.name) return nothing;
+    const char = this.name ? glyphChar(this.name) : undefined;
+    if (!char) return nothing;
     const weight = Math.min(900, Math.max(100, Number(this.weight) || 400));
-    const stroke = html`<span class="stroke" style="font-weight:${weight}">${this.name}</span>`;
+    const stroke = html`<span class="stroke" style="font-weight:${weight}">${char}</span>`;
     switch (this.variant) {
       case 'filled':
-        return html`<span part="glyph" aria-hidden="true"><span class="filled">${this.name}</span></span>`;
+        return html`<span part="glyph" aria-hidden="true"><span class="filled">${char}</span></span>`;
       case 'duotone':
-        return html`<span part="glyph" aria-hidden="true"><span class="duotone-base">${this.name}</span>${stroke}</span>`;
+        return html`<span part="glyph" aria-hidden="true"><span class="duotone-base">${char}</span>${stroke}</span>`;
       default:
         return html`<span part="glyph" aria-hidden="true">${stroke}</span>`;
     }
