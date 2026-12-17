@@ -30,6 +30,10 @@
       "types": "./dist/atoms/baroni-text-field/index.d.ts",
       "default": "./dist/atoms/baroni-text-field/index.js"
     },
+    "./textarea": {
+      "types": "./dist/atoms/baroni-textarea/index.d.ts",
+      "default": "./dist/atoms/baroni-textarea/index.js"
+    },
     "./package.json": "./package.json"
   },
   "sideEffects": [

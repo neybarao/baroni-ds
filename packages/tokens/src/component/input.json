@@ -137,6 +137,11 @@
     "help-line-height": {
       "$type": "dimension",
       "$value": "{text.sm.line-height}"
+    },
+    "padding-block": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Top and bottom padding of multi-line fields."
     }
   }
 }
