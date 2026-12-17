@@ -42,6 +42,10 @@
       "types": "./dist/atoms/baroni-switch/index.d.ts",
       "default": "./dist/atoms/baroni-switch/index.js"
     },
+    "./select": {
+      "types": "./dist/atoms/baroni-select/index.d.ts",
+      "default": "./dist/atoms/baroni-select/index.js"
+    },
     "./radio": {
       "types": "./dist/atoms/baroni-radio/index.d.ts",
       "default": "./dist/atoms/baroni-radio/index.js"

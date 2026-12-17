@@ -1,0 +1,114 @@
+{
+  "name": "baroni-select",
+  "class": "BaroniSelect",
+  "level": "atom",
+  "status": "beta",
+  "summary": "Native dropdown with label, help text and error text. Form-associated.",
+  "import": "@neybarao/baroni-components/select",
+  "attributes": {
+    "label": {
+      "type": "string",
+      "description": "Visible label. Required: placeholder is never the label.",
+      "required": true
+    },
+    "value": {
+      "type": "string",
+      "description": "Value of the selected option."
+    },
+    "name": {
+      "type": "string",
+      "description": "Name used when the form is submitted."
+    },
+    "size": {
+      "type": "string",
+      "description": "`sm`, `md` (default) or `lg`. Heights follow the density mode.",
+      "enum": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md"
+    },
+    "placeholder": {
+      "type": "string",
+      "description": "Text shown while nothing is selected (an empty, unselectable first option). Not a replacement for the label."
+    },
+    "help-text": {
+      "type": "string",
+      "description": "Hint shown under the field and linked with aria-describedby."
+    },
+    "error-text": {
+      "type": "string",
+      "description": "Error message. When set, the field is invalid and the message is shown with an icon."
+    },
+    "required": {
+      "type": "boolean",
+      "description": "An option must be selected. Adds a marker to the label."
+    },
+    "disabled": {
+      "type": "boolean",
+      "description": "Not changeable, not focusable, not submitted."
+    },
+    "autocomplete": {
+      "type": "string",
+      "description": "Passed to the native select."
+    },
+    "required-label": {
+      "type": "string",
+      "description": "Text announced for the required marker. Default \"required\" (translate it).",
+      "default": "required"
+    }
+  },
+  "parts": {
+    "label": "<label>",
+    "field": "Box around the select",
+    "control": "Native <select>",
+    "chevron": "Chevron icon",
+    "help": "Help text",
+    "error": "Error text"
+  },
+  "events": {
+    "input": "Selection changed (native, composed)",
+    "change": "Selection changed (re-dispatched on the host)"
+  },
+  "tokens": [
+    "input.height.*",
+    "input.padding-inline.*",
+    "input.font-size.*",
+    "input.line-height.*",
+    "input.field-gap",
+    "input.gap",
+    "input.label-font-size",
+    "input.label-line-height",
+    "input.label-font-weight",
+    "input.help-font-size",
+    "input.help-line-height",
+    "input.radius",
+    "input.border-width",
+    "input.color.*",
+    "focus-ring.*",
+    "input.icon-size.*"
+  ],
+  "accessibility": [
+    "Native <select> inside the shadow root, so the option list, keyboard and screen reader behavior are the platform's own (also on mobile).",
+    "Visible <label> linked to the select; placeholder is an empty, unselectable option and never the label.",
+    "Help and error text are linked with aria-describedby; errors set aria-invalid and show an icon plus words.",
+    "Required with a placeholder: nothing selected blocks form submission (valueMissing).",
+    "Focus ring surrounds the whole field box on any focus."
+  ],
+  "figma": {
+    "component": "Select",
+    "page": "Select",
+    "properties": {
+      "State": "Default | Focus | Filled | Disabled | Error",
+      "Size": "sm | md | lg",
+      "Label": "text"
+    }
+  },
+  "examples": [
+    "<baroni-select label=\"Country\" name=\"country\" placeholder=\"Choose a country\" required><option value=\"br\">Brazil</option><option value=\"pt\">Portugal</option></baroni-select>"
+  ],
+  "slots": {
+    "": "<option> and <optgroup> elements, copied into the native select"
+  }
+}
