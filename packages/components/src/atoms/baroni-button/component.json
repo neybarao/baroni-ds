@@ -30,7 +30,7 @@
     "All text/background pairs are in contrast-pairs.json (WCAG AA 4.5:1).",
     "Directional icons: pass them through the start/end slot with flip-rtl."
   ],
-  "figma": { "component": "Button", "page": "Button", "properties": { "Variant": "Primary | Secondary | Tertiary | Ghost | Link", "State": "Default | Hover | Pressed | Focus | Disabled | Loading", "Size": "sm | md | lg", "Label": "text", "Icon start": "boolean + glyph swap", "Icon end": "boolean + glyph swap" } },
+  "figma": { "component": "Button", "page": "Button", "properties": { "Variant": "Primary | Secondary | Tertiary | Ghost | Link", "State": "Default | Hover | Pressed | Focus | Disabled | Loading", "Size": "sm | md | lg", "Label": "text", "Icon start": "boolean + glyph swap", "Icon end": "boolean + glyph swap", "Icon only": "False | True (not for Link)" } },
   "examples": [
     "<baroni-button>Save</baroni-button>",
     "<baroni-button variant=\"secondary\" icon-start=\"upload\" type=\"button\">Upload</baroni-button>",

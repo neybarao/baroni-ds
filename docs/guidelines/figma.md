@@ -10,7 +10,7 @@ Decisions: D16, D26, D27, D44, D48, D50. File: [Baroni DS](https://www.figma.com
 4. **Bind everything to variables.** Fills, strokes, text, padding, gap, height, radius, effects and typography use the Component, Semantic, Theme and Density variables, so theme and density modes switch the Figma component like the code. No raw values.
 5. **One page per component**, built by a script in `packages/components/scripts/figma/<name>.plugin.js`, so it can be rebuilt. Commit the script.
 6. **Link design and code.** Each component's description names its tag and links its `component.json`. Code Connect is not required (D27).
-7. **Icons:** Figma cannot render the icon font, so use the `Glyph/*` SVG components on the Icon page. Add glyphs with `icon-glyphs.plugin.js`; never modify the Baroni Icons project.
+7. **Icons:** Figma cannot render the icon font, so use the `Glyph/*` SVG components on the Icon page. Add glyphs with `icon-glyphs.plugin.js` (filled: `icon-glyphs-filled.plugin.js`); never modify the Baroni Icons project.
 
 ## Naming in Figma
 

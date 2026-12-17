@@ -31,5 +31,5 @@
     "With label: role=img and aria-label.",
     "Icon-only buttons put the label on the button, not on the icon."
   ],
-  "figma": { "component": "Icon", "page": "Icon", "properties": { "Size": "xs | sm | md | lg | xl", "Glyph": "instance swap: Glyph/line/* or Glyph/duotone/*" } }
+  "figma": { "component": "Icon", "page": "Icon", "properties": { "Size": "xs | sm | md | lg | xl", "Glyph": "instance swap: Glyph/line/*, Glyph/duotone/* or Glyph/filled/*" } }
 }

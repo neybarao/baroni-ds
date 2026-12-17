@@ -98,7 +98,7 @@
     "page": "Switch",
     "properties": {
       "State": "Off | On",
-      "Interaction": "Default | Hover | Focus | Disabled",
+      "Interaction": "Default | Hover | Focus | Disabled | Error",
       "Size": "sm | md | lg",
       "Label": "text",
       "Help text": "text",

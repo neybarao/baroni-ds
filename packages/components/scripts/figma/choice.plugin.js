@@ -7,7 +7,7 @@ const KIND = typeof CHOICE_KIND === 'string' ? CHOICE_KIND : 'Checkbox';
 const TAG = { Checkbox: 'baroni-checkbox', Switch: 'baroni-switch', Radio: 'baroni-radio' }[KIND];
 const AXES = {
   Checkbox: { State: ['Unchecked', 'Checked', 'Indeterminate'], Interaction: ['Default', 'Hover', 'Focus', 'Disabled', 'Error'] },
-  Switch: { State: ['Off', 'On'], Interaction: ['Default', 'Hover', 'Focus', 'Disabled'] },
+  Switch: { State: ['Off', 'On'], Interaction: ['Default', 'Hover', 'Focus', 'Disabled', 'Error'] },
   Radio: { State: ['Unselected', 'Selected'], Interaction: ['Default', 'Hover', 'Focus', 'Disabled', 'Error'] },
 }[KIND];
 const SIZES = { sm: 16, md: 20, lg: 24 };
@@ -96,7 +96,7 @@ function control(state, inter, size) {
     box.primaryAxisAlignItems = on ? 'MAX' : 'MIN';
     for (const p of ['paddingLeft', 'paddingRight']) box.setBoundVariable(p, V('choice/switch-thumb-inset'));
     box.fills = [paint(V(dis ? 'choice/color/background-disabled' : on ? (hover ? 'choice/color/background-checked-hover' : 'choice/color/background-checked') : 'choice/color/switch-track'))];
-    box.strokes = dis ? [paint(V('choice/color/border-disabled'))] : on ? [paint(V('choice/color/border-checked'))] : [];
+    box.strokes = dis ? [paint(V('choice/color/border-disabled'))] : inter === 'Error' ? [paint(V('choice/color/border-invalid'))] : on ? [paint(V('choice/color/border-checked'))] : [];
     const thumb = figma.createEllipse();
     thumb.name = 'Thumb';
     thumb.resize(px - 4, px - 4);
