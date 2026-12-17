@@ -4,9 +4,15 @@
     "size": {
       "$type": "dimension",
       "$description": "Size of the checkbox or radio box.",
-      "sm": { "$value": "{size.icon.xs}" },
-      "md": { "$value": "{size.icon.sm}" },
-      "lg": { "$value": "{size.icon.md}" }
+      "sm": {
+        "$value": "{size.icon.xs}"
+      },
+      "md": {
+        "$value": "{size.icon.sm}"
+      },
+      "lg": {
+        "$value": "{size.icon.md}"
+      }
     },
     "min-height": {
       "$type": "dimension",
@@ -15,15 +21,27 @@
     },
     "label-font-size": {
       "$type": "dimension",
-      "sm": { "$value": "{text.sm.size}" },
-      "md": { "$value": "{text.md.size}" },
-      "lg": { "$value": "{text.lg.size}" }
+      "sm": {
+        "$value": "{text.sm.size}"
+      },
+      "md": {
+        "$value": "{text.md.size}"
+      },
+      "lg": {
+        "$value": "{text.lg.size}"
+      }
     },
     "label-line-height": {
       "$type": "dimension",
-      "sm": { "$value": "{text.sm.line-height}" },
-      "md": { "$value": "{text.md.line-height}" },
-      "lg": { "$value": "{text.lg.line-height}" }
+      "sm": {
+        "$value": "{text.sm.line-height}"
+      },
+      "md": {
+        "$value": "{text.md.line-height}"
+      },
+      "lg": {
+        "$value": "{text.lg.line-height}"
+      }
     },
     "gap": {
       "$type": "dimension",
@@ -41,19 +59,75 @@
     },
     "color": {
       "$type": "color",
-      "background": { "$value": "{color.background.surface}" },
-      "background-hover": { "$value": "{color.background.hover}" },
-      "border": { "$value": "{color.border.strong}" },
-      "border-invalid": { "$value": "{color.feedback.danger.border}" },
-      "border-checked": { "$description": "Checked boxes keep a 3:1 edge in both themes; the brand fill alone is too dark on dark surfaces.", "$value": "{color.border.brand}" },
-      "background-checked": { "$value": "{color.brand.default}" },
-      "background-checked-hover": { "$value": "{color.brand.hover}" },
-      "mark": { "$value": "{color.text.on-brand}" },
-      "background-disabled": { "$value": "{color.background.disabled}" },
-      "border-disabled": { "$value": "{color.border.default}" },
-      "mark-disabled": { "$value": "{color.text.disabled}" },
-      "label": { "$value": "{color.text.primary}" },
-      "label-disabled": { "$value": "{color.text.disabled}" }
+      "background": {
+        "$value": "{color.background.surface}"
+      },
+      "background-hover": {
+        "$value": "{color.background.hover}"
+      },
+      "border": {
+        "$value": "{color.border.strong}"
+      },
+      "border-invalid": {
+        "$value": "{color.feedback.danger.border}"
+      },
+      "border-checked": {
+        "$description": "Checked boxes keep a 3:1 edge in both themes; the brand fill alone is too dark on dark surfaces.",
+        "$value": "{color.border.brand}"
+      },
+      "background-checked": {
+        "$value": "{color.brand.default}"
+      },
+      "background-checked-hover": {
+        "$value": "{color.brand.hover}"
+      },
+      "mark": {
+        "$value": "{color.text.on-brand}"
+      },
+      "background-disabled": {
+        "$value": "{color.background.disabled}"
+      },
+      "border-disabled": {
+        "$value": "{color.border.default}"
+      },
+      "mark-disabled": {
+        "$value": "{color.text.disabled}"
+      },
+      "label": {
+        "$value": "{color.text.primary}"
+      },
+      "label-disabled": {
+        "$value": "{color.text.disabled}"
+      },
+      "switch-track": {
+        "$description": "Off track. Same as the control border, so the off switch keeps 3:1 against the surface.",
+        "$value": "{color.border.strong}"
+      },
+      "switch-thumb": {
+        "$description": "Off thumb. Surface color, so it contrasts with the track in both themes.",
+        "$value": "{color.background.surface}"
+      },
+      "switch-thumb-checked": {
+        "$value": "{color.text.on-brand}"
+      }
+    },
+    "switch-track-width": {
+      "$type": "dimension",
+      "$description": "Switch track width: twice the box size.",
+      "sm": {
+        "$value": "{size.icon.lg}"
+      },
+      "md": {
+        "$value": "{size.icon.xl}"
+      },
+      "lg": {
+        "$value": "{space.2xl}"
+      }
+    },
+    "switch-thumb-inset": {
+      "$type": "dimension",
+      "$description": "Gap between the switch thumb and the track edge.",
+      "$value": "{space.3xs}"
     }
   }
 }

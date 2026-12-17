@@ -10,3 +10,4 @@ One folder per component: `baroni-<name>/` with the element, an `index.ts` and a
 | [`baroni-text-field`](baroni-text-field/component.json) | beta |
 | [`baroni-textarea`](baroni-textarea/component.json) | beta |
 | [`baroni-checkbox`](baroni-checkbox/component.json) | beta |
+| [`baroni-switch`](baroni-switch/component.json) | beta |

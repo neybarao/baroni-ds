@@ -38,6 +38,10 @@
       "types": "./dist/atoms/baroni-checkbox/index.d.ts",
       "default": "./dist/atoms/baroni-checkbox/index.js"
     },
+    "./switch": {
+      "types": "./dist/atoms/baroni-switch/index.d.ts",
+      "default": "./dist/atoms/baroni-switch/index.js"
+    },
     "./package.json": "./package.json"
   },
   "sideEffects": [

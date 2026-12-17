@@ -366,6 +366,12 @@
       "background": "color.brand.subtle-active",
       "min": 4.5,
       "use": "text"
+    },
+    {
+      "foreground": "color.background.surface",
+      "background": "color.border.strong",
+      "min": 3,
+      "use": "non-text"
     }
   ]
 }
