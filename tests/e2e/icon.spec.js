@@ -7,10 +7,16 @@ const story = (id, args = '') => `/iframe.html?id=components-icon--${id}&viewMod
 async function open(page, id, args) {
   await page.goto(story(id, args));
   await page.locator('baroni-icon').first().waitFor();
-  // Faces load on first use, so a page may load only some of the three.
+  // Faces load on first use, so wait for every face the rendered icons use (WebKit lists
+  // faces that have not started loading as "unloaded", so "nothing loading" is not enough).
   await page.waitForFunction(() => {
-    const faces = [...document.fonts].filter((f) => f.family.startsWith('Baroni'));
-    return faces.some((f) => f.status === 'loaded') && faces.every((f) => f.status !== 'loading');
+    const unquote = (f) => f.replace(/["']/g, '').split(',')[0].trim();
+    const used = new Set();
+    for (const el of document.querySelectorAll('baroni-icon')) {
+      for (const n of el.shadowRoot?.querySelectorAll('[part="glyph"] > span') ?? []) used.add(unquote(getComputedStyle(n).fontFamily));
+    }
+    const faces = [...document.fonts].filter((f) => used.has(unquote(f.family)));
+    return used.size > 0 && faces.length > 0 && faces.every((f) => f.status === 'loaded');
   });
 }
 
@@ -46,11 +52,11 @@ test('weight changes the stroke of line icons', async ({ page }) => {
 test('duotone draws a fill layer under the outline', async ({ page }) => {
   await open(page, 'overview');
   const layers = await page.$eval('baroni-icon[variant="duotone"]', (el) =>
-    [...el.shadowRoot.querySelector('[part="glyph"]').children].map((c) => [c.className, getComputedStyle(c).fontFamily, getComputedStyle(c).opacity]),
+    [...el.shadowRoot.querySelector('[part="glyph"]').children].map((c) => [c.className, getComputedStyle(c).fontFamily.replace(/["']/g, ''), getComputedStyle(c).opacity]),
   );
   expect(layers).toEqual([
-    ['duotone-base', '"Baroni Duotone Base"', '0.26'],
-    ['stroke', '"Baroni Stroke"', '1'],
+    ['duotone-base', 'Baroni Duotone Base', '0.26'],
+    ['stroke', 'Baroni Stroke', '1'],
   ]);
 });
 
