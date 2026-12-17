@@ -1,42 +1,50 @@
 # Plan
 
-Status: **draft, awaiting review.** No development starts until the plan is approved.
+Status: **draft, awaiting review.** No development starts until the plan is approved. Decision numbers refer to [decisions.md](decisions.md).
 
 ## Step 1. Foundation
 
 - Monorepo layout: a tokens package, a components package and docs.
-- Confirm technical decisions (see [decisions.md](decisions.md)).
+- Tooling, free and open-source only: Style Dictionary, Lit, Storybook, Vitest and Playwright (D33).
 - Naming conventions for tokens, components, attributes and events.
 - Agent-first conventions (for example `AGENTS.md` and a component manifest).
 - Atomic Design folder structure.
+- Versioning: SemVer, automated changelog, deprecation policy of at least one major version (D34).
+- Browser target: last 2 versions of modern browsers, no OKLCH fallback (D35).
 
 ## Step 2. Tokens
 
+- Source of truth: JSON files in this repository, W3C DTCG format (D26).
 - Primitive and semantic colors, light and dark modes, in OKLCH.
-- Typography, spacing, radius, shadows, breakpoints, motion and z-index.
+- Brand theming: editable primitives and an OKLCH generator that builds a 50 to 950 scale from one brand color (D32).
+- Typography (Geist, Geist Mono; D10, D30), spacing, radius, elevation `xs` to `xl` (D40), breakpoints (D38), motion (D39) and named z-index layers (D41).
 - Three tiers: primitive, semantic and component tokens; components use only semantic and component tokens (D19).
 - T-shirt size scales (`2xs` to `2xl`) on a base-4 grid; line-heights always multiples of 4 (D20 to D22).
-- Build step that converts px token values to rem for code (D23).
+- Build step (Style Dictionary) that converts px token values to rem for code (D23).
 - Density modes: compact, default, comfortable (D24).
-- Sync with Figma Variables (direction depends on the source-of-truth decision below).
+- Automatic sync from the repository to Figma Variables, through a Figma MCP script or plugin (D26).
 
 ## Step 3. Milestone 1 atoms
 
+- `<baroni-icon>`: Baroni Icons font from a pinned jsDelivr version (v38+), ligature names, accessibility handling, token-driven size, color and weight (D28, D29). Test in Chrome, Safari and Firefox.
 - Buttons: primary, secondary, tertiary, ghost and link, with all states.
-- All form elements.
-- Delivered in Figma and in code, linked to each other, using Baroni Icons.
+- All form elements, as form-associated custom elements (D36).
+- Shadow DOM; customization through tokens, then slots, then CSS parts (D36).
+- CSS logical properties, translatable strings with English default, mirrored directional icons in RTL (D42).
+- WCAG AA, with automated contrast checks (D37).
+- Delivered in Figma and in code. Each Figma component links to its docs and names its tag; Code Connect only if it proves available on the Professional plan (D27).
 
 ## Step 4. Docs and distribution
 
 - Documentation in this GitHub repository.
-- Private, versioned package.
+- Private, versioned package on GitHub Packages (D31).
 
 ## Open questions
 
-1. **Source of truth for tokens:** Figma Variables or files in this repository?
-2. **Figma plan tier:** which plan is in use, and does it include Code Connect?
-3. **Baroni Icons format:** how are the icons delivered (SVG files, sprite, package, other)?
-4. **Monospace font:** which one (Geist Mono is a candidate)?
-5. **Private registry:** which one (for example GitHub Packages)?
-6. **License type:** which commercial license will the system use?
-7. **Brand theming scope:** can themes edit primitives as well as semantic tokens (proposed in D25, not confirmed)?
+1. **Commercial license model:** which license the system will be sold under. Ney decides closer to launch.
+
+### To verify during development
+
+- Code Connect availability on the Figma Professional plan (D27).
+- Geist and Geist Mono licenses for commercial use (D10, D12, D30).
+- Baroni Icons font rendering in Safari and Firefox (D29).

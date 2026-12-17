@@ -16,12 +16,12 @@ Each entry records a decision, its date and its status. Items marked **to verify
 | D8 | Agent-first | The system ships machine-readable specs and docs for AI agents (for example `AGENTS.md` and a component manifest). Exact formats to be defined in the Foundation step. | Decided |
 | D9 | Language | All code, tokens and documentation in English. | Decided |
 | D10 | Typeface | Geist preferred, with Inter as the alternative. A custom typeface may replace it later. | Decided, license **to verify** |
-| D11 | Monospace typeface | A free monospace font (Geist Mono is a candidate). | Open |
+| D11 | Monospace typeface | A free monospace font. Resolved by D30 (Geist Mono). | Superseded by D30 |
 | D12 | Font licensing | Fonts must be cleared for commercial use. Believed to be SIL Open Font License; **to verify** at the official sources. | To verify |
-| D13 | Accessibility | Target WCAG level A to start. | Decided |
+| D13 | Accessibility | Target WCAG level A to start. Replaced by D37 (WCAG AA). | Superseded by D37 |
 | D14 | Documentation | Lives in this GitHub repository for now; a documentation website comes later. | Decided |
-| D15 | Distribution | Private, versioned and licensed (the system will be monetized). Registry and license type are open. | Decided, details open |
-| D16 | Figma integration | The Figma file must be linked to the codebase. Figma Code Connect is the likely approach; it depends on the Figma plan tier (believed to require Organization or Enterprise, **to verify**). | Decided, approach **to verify** |
+| D15 | Distribution | Private, versioned and licensed (the system will be monetized). Registry resolved by D31; commercial license model still open. | Decided, license open |
+| D16 | Figma integration | The Figma file must be linked to the codebase. Approach refined by D27 (no dependency on Code Connect). | Decided, see D27 |
 | D17 | Icons | Baroni Icons is a separate, parallel project. This repository consumes it and never modifies it. | Decided |
 | D18 | Milestone 1 scope | Tokens, buttons (primary, secondary, tertiary, ghost, link; all states) and all form elements, delivered in Figma, code and docs. | Decided |
 
@@ -35,4 +35,26 @@ Each entry records a decision, its date and its status. Items marked **to verify
 | D22 | Font sizes and line-heights | Font sizes may follow 12, 14, 16, 18, 20, 24 and up, but line-heights are always multiples of 4. | Decided |
 | D23 | Units | Figma uses px. Code uses rem (px / 16), converted at build time from the token source. | Decided |
 | D24 | Density modes | Compact, default and comfortable. Implemented as Figma variable modes and as a global code token that scales the primitives. | Decided |
-| D25 | Brand theming | Proposed: primitives are also editable for brand theming, so a theme can edit both the primitive and semantic tiers. | Proposed, **not confirmed** |
+| D25 | Brand theming | Proposed: primitives are also editable for brand theming. Confirmed by D32. | Superseded by D32 |
+
+## 2026-12-17: Open items resolved
+
+| # | Topic | Decision | Status |
+|---|-------|----------|--------|
+| D26 | Token source of truth | Token files in this repository are the source of truth, written as JSON in the W3C Design Tokens Community Group (DTCG) format. They sync automatically to Figma Variables through a script or plugin driven by the Figma MCP. Figma never edits tokens directly. | Decided |
+| D27 | Figma plan and Code Connect | The Figma plan is Professional. Whether Code Connect works on Professional is unclear (**to verify**), so the system must not depend on it. Fallback: every Figma component links to its documentation and names its code tag (for example `<baroni-button>`). Code Connect is added later if it turns out to be available. | Decided |
+| D28 | Icons delivery | Consume the Baroni Icons font (MIT license) from a pinned jsDelivr CDN version (v38 or later), wrapped in a `<baroni-icon>` component that uses ligature names, handles accessibility (decorative vs. labelled icons) and takes size, color and weight from tokens. | Decided |
+| D29 | Icon font styles | Web fonts: Line, Filled and Duotone (COLR v0; fill color set with `@font-palette-values`), plus variable Stroke (`wght` 100 to 900, follows `font-weight`) and Duotone Base, stacked under Stroke for variable-weight duotone. Tested only in Chrome so far: Safari and Firefox must be tested during development. Extends D17: the icons project is never modified from here. | Decided, cross-browser **to verify** |
+| D30 | Monospace typeface | Geist Mono. License believed to be SIL Open Font License 1.1; **to verify** in the LICENSE file of `vercel/geist-font`. Resolves D11. | Decided, license **to verify** |
+| D31 | Package registry | GitHub Packages (private). The commercial license model is still open and will be decided by Ney closer to launch. | Decided, license open |
+| D32 | Brand theming | Primitives are editable for brand theming. An OKLCH palette generator builds a full 50 to 950 scale from a single brand color. Confirms D25. | Decided |
+| D33 | Tooling | Free and open-source tools only: Style Dictionary (token build), Lit (components), Storybook (component workshop), Vitest and Playwright (tests). No paid services (for example, no Chromatic). | Decided |
+| D34 | Versioning | Semantic Versioning, automated changelog, and deprecations kept for at least one major version before removal. | Decided |
+| D35 | Browser support | Modern browsers only (last 2 versions). No fallback for OKLCH colors. | Decided |
+| D36 | Customization model | Components use Shadow DOM. Customization priority: tokens first, then slots, then CSS parts. Form fields are form-associated custom elements. | Decided |
+| D37 | Accessibility | Target WCAG AA for the whole system, with automated contrast checks in tests. Replaces D13. | Decided |
+| D38 | Breakpoint tokens | Mobile-first breakpoints: `sm` 640, `md` 768, `lg` 1024, `xl` 1280, `2xl` 1536 (px). Values adjustable later. | Decided |
+| D39 | Motion tokens | Duration and easing tokens. Components honor `prefers-reduced-motion`. Values adjustable later. | Decided |
+| D40 | Elevation tokens | Elevation scale `xs` to `xl`, dark-mode aware. Values adjustable later. | Decided |
+| D41 | Z-index tokens | Named layers: dropdown, sticky, overlay, modal, toast, tooltip. Values adjustable later. | Decided |
+| D42 | Internationalization and RTL | CSS logical properties from day one. Component strings are translatable, with English as the default. Directional icons mirror in right-to-left layouts. | Decided |
