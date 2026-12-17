@@ -1,0 +1,38 @@
+{
+  "name": "baroni-ds",
+  "private": true,
+  "description": "Baroni Design System monorepo",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "npm run build -w @neybarao/baroni-tokens && npm run build -w @neybarao/baroni-components",
+    "build:tokens": "npm run build -w @neybarao/baroni-tokens",
+    "palette": "npm run palette -w @neybarao/baroni-tokens",
+    "test": "npm run build:tokens && vitest run",
+    "test:e2e": "npm run build-storybook && playwright test",
+    "typecheck": "npm run typecheck -w @neybarao/baroni-components",
+    "storybook": "npm run build:tokens && storybook dev -p 6006",
+    "build-storybook": "npm run build:tokens && storybook build -o storybook-static",
+    "changeset": "changeset",
+    "version-packages": "changeset version"
+  },
+  "devDependencies": {
+    "@changesets/changelog-git": "^1.0.1",
+    "@changesets/cli": "^3.2.0",
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@playwright/test": "^1.66.0",
+    "@storybook/web-components-vite": "^11.0.7",
+    "culori": "^4.0.2",
+    "lit": "^3.3.3",
+    "storybook": "^11.0.7",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "font": {
+    "family": {
+      "sans": {
+        "$value": "{font.family.geist}",
+        "$type": "fontFamily"
+      },
+      "mono": {
+        "$value": "{font.family.geist-mono}",
+        "$type": "fontFamily"
+      }
+    }
+  },
+  "text": {
+    "$description": "Type scale. Each size pairs a font size with a line-height on the 4px grid.",
+    "weight": {
+      "$type": "fontWeight",
+      "regular": {
+        "$value": "{font.weight.400}"
+      },
+      "medium": {
+        "$value": "{font.weight.500}"
+      },
+      "semibold": {
+        "$value": "{font.weight.600}"
+      },
+      "bold": {
+        "$value": "{font.weight.700}"
+      }
+    },
+    "xs": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{font.size.12}"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{font.line-height.16}"
+      }
+    },
+    "sm": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{font.size.14}"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{font.line-height.20}"
+      }
+    },
+    "md": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{font.size.16}"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{font.line-height.24}"
+      }
+    },
+    "lg": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{font.size.18}"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{font.line-height.28}"
+      }
+    },
+    "xl": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{font.size.20}"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{font.line-height.28}"
+      }
+    },
+    "2xl": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{font.size.24}"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{font.line-height.32}"
+      }
+    },
+    "3xl": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{font.size.30}"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{font.line-height.36}"
+      }
+    },
+    "4xl": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{font.size.36}"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{font.line-height.44}"
+      }
+    },
+    "5xl": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{font.size.48}"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{font.line-height.56}"
+      }
+    },
+    "6xl": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{font.size.60}"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{font.line-height.68}"
+      }
+    }
+  },
+  "heading": {
+    "$description": "Heading aliases to the text scale.",
+    "h1": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{text.5xl.size}"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{text.5xl.line-height}"
+      }
+    },
+    "h2": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{text.4xl.size}"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{text.4xl.line-height}"
+      }
+    },
+    "h3": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{text.3xl.size}"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{text.3xl.line-height}"
+      }
+    },
+    "h4": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{text.2xl.size}"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{text.2xl.line-height}"
+      }
+    },
+    "h5": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{text.xl.size}"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{text.xl.line-height}"
+      }
+    },
+    "h6": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{text.lg.size}"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{text.lg.line-height}"
+      }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "$value": "{text.weight.semibold}"
+    },
+    "letter-spacing": {
+      "$type": "dimension",
+      "$value": "{font.letter-spacing.tight}"
+    }
+  }
+}

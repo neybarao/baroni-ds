@@ -22,4 +22,4 @@ A complete, scalable and customizable design system for the web (desktop, mobile
 - **Token discipline.** The repository's DTCG JSON files are the source of truth, synced to Figma Variables. Components consume only semantic and component tokens, never primitives. Sizes use t-shirt names on a base-4 grid. Figma in px, code in rem.
 - **RTL-ready.** CSS logical properties from day one.
 - **Figma and code stay linked.** Every component exists in both. Each Figma component links to its docs and names its code tag; the system does not depend on Code Connect.
-- **Planning phase.** No development until the plan in [plan.md](plan.md) is approved.
+- **Git workflow.** Push directly to `main`; no pull requests.

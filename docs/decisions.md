@@ -15,9 +15,9 @@ Each entry records a decision, its date and its status. Items marked **to verify
 | D7 | Structure | Atomic Design (atoms, molecules, organisms, templates, pages). | Decided |
 | D8 | Agent-first | The system ships machine-readable specs and docs for AI agents (for example `AGENTS.md` and a component manifest). Exact formats to be defined in the Foundation step. | Decided |
 | D9 | Language | All code, tokens and documentation in English. | Decided |
-| D10 | Typeface | Geist preferred, with Inter as the alternative. A custom typeface may replace it later. | Decided, license **to verify** |
+| D10 | Typeface | Geist preferred, with Inter as the alternative. A custom typeface may replace it later. | Decided, license verified (D43) |
 | D11 | Monospace typeface | A free monospace font. Resolved by D30 (Geist Mono). | Superseded by D30 |
-| D12 | Font licensing | Fonts must be cleared for commercial use. Believed to be SIL Open Font License; **to verify** at the official sources. | To verify |
+| D12 | Font licensing | Fonts must be cleared for commercial use. Verified as SIL Open Font License 1.1 (D43). | Verified |
 | D13 | Accessibility | Target WCAG level A to start. Replaced by D37 (WCAG AA). | Superseded by D37 |
 | D14 | Documentation | Lives in this GitHub repository for now; a documentation website comes later. | Decided |
 | D15 | Distribution | Private, versioned and licensed (the system will be monetized). Registry resolved by D31; commercial license model still open. | Decided, license open |
@@ -45,7 +45,7 @@ Each entry records a decision, its date and its status. Items marked **to verify
 | D27 | Figma plan and Code Connect | The Figma plan is Professional. Whether Code Connect works on Professional is unclear (**to verify**), so the system must not depend on it. Fallback: every Figma component links to its documentation and names its code tag (for example `<baroni-button>`). Code Connect is added later if it turns out to be available. | Decided |
 | D28 | Icons delivery | Consume the Baroni Icons font (MIT license) from a pinned jsDelivr CDN version (v38 or later), wrapped in a `<baroni-icon>` component that uses ligature names, handles accessibility (decorative vs. labelled icons) and takes size, color and weight from tokens. | Decided |
 | D29 | Icon font styles | Web fonts: Line, Filled and Duotone (COLR v0; fill color set with `@font-palette-values`), plus variable Stroke (`wght` 100 to 900, follows `font-weight`) and Duotone Base, stacked under Stroke for variable-weight duotone. Tested only in Chrome so far: Safari and Firefox must be tested during development. Extends D17: the icons project is never modified from here. | Decided, cross-browser **to verify** |
-| D30 | Monospace typeface | Geist Mono. License believed to be SIL Open Font License 1.1; **to verify** in the LICENSE file of `vercel/geist-font`. Resolves D11. | Decided, license **to verify** |
+| D30 | Monospace typeface | Geist Mono, SIL Open Font License 1.1 (verified, D43). Resolves D11. | Decided |
 | D31 | Package registry | GitHub Packages (private). The commercial license model is still open and will be decided by Ney closer to launch. | Decided, license open |
 | D32 | Brand theming | Primitives are editable for brand theming. An OKLCH palette generator builds a full 50 to 950 scale from a single brand color. Confirms D25. | Decided |
 | D33 | Tooling | Free and open-source tools only: Style Dictionary (token build), Lit (components), Storybook (component workshop), Vitest and Playwright (tests). No paid services (for example, no Chromatic). | Decided |
@@ -58,3 +58,12 @@ Each entry records a decision, its date and its status. Items marked **to verify
 | D40 | Elevation tokens | Elevation scale `xs` to `xl`, dark-mode aware. Values adjustable later. | Decided |
 | D41 | Z-index tokens | Named layers: dropdown, sticky, overlay, modal, toast, tooltip. Values adjustable later. | Decided |
 | D42 | Internationalization and RTL | CSS logical properties from day one. Component strings are translatable, with English as the default. Directional icons mirror in right-to-left layouts. | Decided |
+
+## 2026-12-17: Implementation notes (Milestone 1, foundation and tokens)
+
+| # | Topic | Decision | Status |
+|---|-------|----------|--------|
+| D43 | Font licenses | Geist and Geist Mono are licensed under the SIL Open Font License 1.1, which allows commercial use and embedding. Checked in the LICENSE files shipped in Vercel's `geist` npm package (1.10.0) and in `@fontsource-variable/geist` and `@fontsource-variable/geist-mono` (5.3.1). Storybook loads the fonts from the Fontsource packages. | Verified |
+| D44 | Density implementation | Density modes swap control heights, paddings and gaps to other steps of the base-4 scale (for example a medium control is 32, 40 or 48px) instead of multiplying sizes by a factor, so every value stays on the grid. Exposed as `data-density` in code and as variable modes in Figma. Refines D24. | Implemented, Ney to review |
+| D45 | Package names | `@neybarao/baroni-tokens` and `@neybarao/baroni-components`. GitHub Packages requires the npm scope to match the GitHub owner. | Decided |
+| D46 | Brand seed color | `#6855d7`, taken from the Baroni Icons site, is a placeholder seed for the brand palette until the final brand color is chosen. | Placeholder |

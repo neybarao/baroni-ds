@@ -1,0 +1,22 @@
+{
+  "motion": {
+    "duration": {
+      "$type": "duration",
+      "$description": "All durations become 0ms when the user prefers reduced motion.",
+      "instant": { "$value": "{duration.0}" },
+      "xs": { "$value": "{duration.50}" },
+      "sm": { "$value": "{duration.100}" },
+      "md": { "$value": "{duration.150}" },
+      "lg": { "$value": "{duration.200}" },
+      "xl": { "$value": "{duration.300}" },
+      "2xl": { "$value": "{duration.500}" }
+    },
+    "easing": {
+      "$type": "cubicBezier",
+      "standard": { "$value": "{easing.standard}", "$description": "Elements that move or change within the screen." },
+      "enter": { "$value": "{easing.decelerate}", "$description": "Elements entering the screen." },
+      "exit": { "$value": "{easing.accelerate}", "$description": "Elements leaving the screen." },
+      "linear": { "$value": "{easing.linear}", "$description": "Progress and opacity loops." }
+    }
+  }
+}

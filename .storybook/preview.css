@@ -1,0 +1,7 @@
+html,
+body {
+  margin: 0;
+  background: var(--baroni-color-background-canvas);
+  color: var(--baroni-color-text-primary);
+  font-family: var(--baroni-font-family-sans);
+}

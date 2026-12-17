@@ -1,0 +1,347 @@
+{
+  "$description": "Color pairs that must meet WCAG 2.x AA contrast in every theme. 4.5:1 for text (1.4.3), 3:1 for borders and focus indicators that identify controls (1.4.11). Checked automatically by test/contrast.test.js. Add a pair here whenever a new foreground/background combination is introduced.",
+  "pairs": [
+    {
+      "foreground": "color.text.primary",
+      "background": "color.background.canvas",
+      "min": 4.5,
+      "use": "text"
+    },
+    {
+      "foreground": "color.text.primary",
+      "background": "color.background.surface",
+      "min": 4.5,
+      "use": "text"
+    },
+    {
+      "foreground": "color.text.primary",
+      "background": "color.background.surface-raised",
+      "min": 4.5,
+      "use": "text"
+    },
+    {
+      "foreground": "color.text.primary",
+      "background": "color.background.surface-sunken",
+      "min": 4.5,
+      "use": "text"
+    },
+    {
+      "foreground": "color.text.secondary",
+      "background": "color.background.canvas",
+      "min": 4.5,
+      "use": "text"
+    },
+    {
+      "foreground": "color.text.secondary",
+      "background": "color.background.surface",
+      "min": 4.5,
+      "use": "text"
+    },
+    {
+      "foreground": "color.text.secondary",
+      "background": "color.background.surface-raised",
+      "min": 4.5,
+      "use": "text"
+    },
+    {
+      "foreground": "color.text.secondary",
+      "background": "color.background.surface-sunken",
+      "min": 4.5,
+      "use": "text"
+    },
+    {
+      "foreground": "color.text.tertiary",
+      "background": "color.background.canvas",
+      "min": 4.5,
+      "use": "text"
+    },
+    {
+      "foreground": "color.text.tertiary",
+      "background": "color.background.surface",
+      "min": 4.5,
+      "use": "text"
+    },
+    {
+      "foreground": "color.text.tertiary",
+      "background": "color.background.surface-raised",
+      "min": 4.5,
+      "use": "text"
+    },
+    {
+      "foreground": "color.text.tertiary",
+      "background": "color.background.surface-sunken",
+      "min": 4.5,
+      "use": "text"
+    },
+    {
+      "foreground": "color.text.brand",
+      "background": "color.background.canvas",
+      "min": 4.5,
+      "use": "text"
+    },
+    {
+      "foreground": "color.text.brand",
+      "background": "color.background.surface",
+      "min": 4.5,
+      "use": "text"
+    },
+    {
+      "foreground": "color.text.brand",
+      "background": "color.background.surface-raised",
+      "min": 4.5,
+      "use": "text"
+    },
+    {
+      "foreground": "color.text.brand",
+      "background": "color.background.surface-sunken",
+      "min": 4.5,
+      "use": "text"
+    },
+    {
+      "foreground": "color.text.link",
+      "background": "color.background.canvas",
+      "min": 4.5,
+      "use": "text"
+    },
+    {
+      "foreground": "color.text.link",
+      "background": "color.background.surface",
+      "min": 4.5,
+      "use": "text"
+    },
+    {
+      "foreground": "color.text.link",
+      "background": "color.background.surface-raised",
+      "min": 4.5,
+      "use": "text"
+    },
+    {
+      "foreground": "color.text.link",
+      "background": "color.background.surface-sunken",
+      "min": 4.5,
+      "use": "text"
+    },
+    {
+      "foreground": "color.text.link-hover",
+      "background": "color.background.canvas",
+      "min": 4.5,
+      "use": "text"
+    },
+    {
+      "foreground": "color.text.link-hover",
+      "background": "color.background.surface",
+      "min": 4.5,
+      "use": "text"
+    },
+    {
+      "foreground": "color.text.link-hover",
+      "background": "color.background.surface-raised",
+      "min": 4.5,
+      "use": "text"
+    },
+    {
+      "foreground": "color.text.link-hover",
+      "background": "color.background.surface-sunken",
+      "min": 4.5,
+      "use": "text"
+    },
+    {
+      "foreground": "color.text.inverse",
+      "background": "color.background.inverse",
+      "min": 4.5,
+      "use": "text"
+    },
+    {
+      "foreground": "color.text.on-brand",
+      "background": "color.brand.default",
+      "min": 4.5,
+      "use": "text"
+    },
+    {
+      "foreground": "color.text.on-brand",
+      "background": "color.brand.hover",
+      "min": 4.5,
+      "use": "text"
+    },
+    {
+      "foreground": "color.text.on-brand",
+      "background": "color.brand.active",
+      "min": 4.5,
+      "use": "text"
+    },
+    {
+      "foreground": "color.text.primary",
+      "background": "color.brand.subtle",
+      "min": 4.5,
+      "use": "text"
+    },
+    {
+      "foreground": "color.text.primary",
+      "background": "color.brand.subtle-hover",
+      "min": 4.5,
+      "use": "text"
+    },
+    {
+      "foreground": "color.text.brand",
+      "background": "color.brand.subtle",
+      "min": 4.5,
+      "use": "text"
+    },
+    {
+      "foreground": "color.text.brand",
+      "background": "color.brand.subtle-hover",
+      "min": 4.5,
+      "use": "text"
+    },
+    {
+      "foreground": "color.feedback.danger.on-solid",
+      "background": "color.feedback.danger.solid",
+      "min": 4.5,
+      "use": "text"
+    },
+    {
+      "foreground": "color.feedback.danger.text",
+      "background": "color.feedback.danger.subtle",
+      "min": 4.5,
+      "use": "text"
+    },
+    {
+      "foreground": "color.feedback.danger.text",
+      "background": "color.background.surface",
+      "min": 4.5,
+      "use": "text"
+    },
+    {
+      "foreground": "color.feedback.danger.border",
+      "background": "color.background.surface",
+      "min": 3,
+      "use": "non-text"
+    },
+    {
+      "foreground": "color.feedback.success.on-solid",
+      "background": "color.feedback.success.solid",
+      "min": 4.5,
+      "use": "text"
+    },
+    {
+      "foreground": "color.feedback.success.text",
+      "background": "color.feedback.success.subtle",
+      "min": 4.5,
+      "use": "text"
+    },
+    {
+      "foreground": "color.feedback.success.text",
+      "background": "color.background.surface",
+      "min": 4.5,
+      "use": "text"
+    },
+    {
+      "foreground": "color.feedback.success.border",
+      "background": "color.background.surface",
+      "min": 3,
+      "use": "non-text"
+    },
+    {
+      "foreground": "color.feedback.warning.on-solid",
+      "background": "color.feedback.warning.solid",
+      "min": 4.5,
+      "use": "text"
+    },
+    {
+      "foreground": "color.feedback.warning.text",
+      "background": "color.feedback.warning.subtle",
+      "min": 4.5,
+      "use": "text"
+    },
+    {
+      "foreground": "color.feedback.warning.text",
+      "background": "color.background.surface",
+      "min": 4.5,
+      "use": "text"
+    },
+    {
+      "foreground": "color.feedback.warning.border",
+      "background": "color.background.surface",
+      "min": 3,
+      "use": "non-text"
+    },
+    {
+      "foreground": "color.feedback.info.on-solid",
+      "background": "color.feedback.info.solid",
+      "min": 4.5,
+      "use": "text"
+    },
+    {
+      "foreground": "color.feedback.info.text",
+      "background": "color.feedback.info.subtle",
+      "min": 4.5,
+      "use": "text"
+    },
+    {
+      "foreground": "color.feedback.info.text",
+      "background": "color.background.surface",
+      "min": 4.5,
+      "use": "text"
+    },
+    {
+      "foreground": "color.feedback.info.border",
+      "background": "color.background.surface",
+      "min": 3,
+      "use": "non-text"
+    },
+    {
+      "foreground": "color.border.strong",
+      "background": "color.background.canvas",
+      "min": 3,
+      "use": "non-text"
+    },
+    {
+      "foreground": "color.border.strong",
+      "background": "color.background.surface",
+      "min": 3,
+      "use": "non-text"
+    },
+    {
+      "foreground": "color.border.strong",
+      "background": "color.background.surface-raised",
+      "min": 3,
+      "use": "non-text"
+    },
+    {
+      "foreground": "color.border.focus",
+      "background": "color.background.canvas",
+      "min": 3,
+      "use": "non-text"
+    },
+    {
+      "foreground": "color.border.focus",
+      "background": "color.background.surface",
+      "min": 3,
+      "use": "non-text"
+    },
+    {
+      "foreground": "color.border.focus",
+      "background": "color.background.surface-raised",
+      "min": 3,
+      "use": "non-text"
+    },
+    {
+      "foreground": "color.border.brand",
+      "background": "color.background.canvas",
+      "min": 3,
+      "use": "non-text"
+    },
+    {
+      "foreground": "color.border.brand",
+      "background": "color.background.surface",
+      "min": 3,
+      "use": "non-text"
+    },
+    {
+      "foreground": "color.border.brand",
+      "background": "color.background.surface-raised",
+      "min": 3,
+      "use": "non-text"
+    }
+  ]
+}

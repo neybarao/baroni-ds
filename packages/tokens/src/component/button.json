@@ -1,0 +1,69 @@
+{
+  "button": {
+    "$description": "Button component tokens. Variants (primary, secondary, tertiary, ghost, link) are added with the button component.",
+    "height": {
+      "$type": "dimension",
+      "sm": {
+        "$value": "{control.height.sm}"
+      },
+      "md": {
+        "$value": "{control.height.md}"
+      },
+      "lg": {
+        "$value": "{control.height.lg}"
+      }
+    },
+    "padding-inline": {
+      "$type": "dimension",
+      "sm": {
+        "$value": "{control.padding-inline.sm}"
+      },
+      "md": {
+        "$value": "{control.padding-inline.md}"
+      },
+      "lg": {
+        "$value": "{control.padding-inline.lg}"
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{control.gap}"
+    },
+    "font-size": {
+      "$type": "dimension",
+      "sm": {
+        "$value": "{text.sm.size}"
+      },
+      "md": {
+        "$value": "{text.sm.size}"
+      },
+      "lg": {
+        "$value": "{text.md.size}"
+      }
+    },
+    "line-height": {
+      "$type": "dimension",
+      "sm": {
+        "$value": "{text.sm.line-height}"
+      },
+      "md": {
+        "$value": "{text.sm.line-height}"
+      },
+      "lg": {
+        "$value": "{text.md.line-height}"
+      }
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{text.weight.medium}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.md}"
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.sm}"
+    }
+  }
+}

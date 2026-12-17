@@ -1,0 +1,70 @@
+{
+  "input": {
+    "$description": "Shared tokens for text fields and other form controls.",
+    "height": {
+      "$type": "dimension",
+      "sm": {
+        "$value": "{control.height.sm}"
+      },
+      "md": {
+        "$value": "{control.height.md}"
+      },
+      "lg": {
+        "$value": "{control.height.lg}"
+      }
+    },
+    "padding-inline": {
+      "$type": "dimension",
+      "sm": {
+        "$value": "{control.padding-inline.sm}"
+      },
+      "md": {
+        "$value": "{control.padding-inline.md}"
+      },
+      "lg": {
+        "$value": "{control.padding-inline.lg}"
+      }
+    },
+    "font-size": {
+      "$type": "dimension",
+      "sm": {
+        "$value": "{text.sm.size}"
+      },
+      "md": {
+        "$value": "{text.sm.size}"
+      },
+      "lg": {
+        "$value": "{text.md.size}"
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.md}"
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.sm}"
+    },
+    "color": {
+      "$type": "color",
+      "background": {
+        "$value": "{color.background.surface}"
+      },
+      "background-disabled": {
+        "$value": "{color.background.disabled}"
+      },
+      "text": {
+        "$value": "{color.text.primary}"
+      },
+      "placeholder": {
+        "$value": "{color.text.tertiary}"
+      },
+      "border": {
+        "$value": "{color.border.strong}"
+      },
+      "border-invalid": {
+        "$value": "{color.feedback.danger.border}"
+      }
+    }
+  }
+}

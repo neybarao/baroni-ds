@@ -1,0 +1,37 @@
+{
+  "control": {
+    "$type": "dimension",
+    "$description": "Interactive control sizing, compact density. Buttons, inputs and selects read these through their component tokens.",
+    "height": {
+      "xs": {
+        "$value": "{dimension.24}"
+      },
+      "sm": {
+        "$value": "{dimension.28}"
+      },
+      "md": {
+        "$value": "{dimension.32}"
+      },
+      "lg": {
+        "$value": "{dimension.40}"
+      }
+    },
+    "padding-inline": {
+      "xs": {
+        "$value": "{dimension.8}"
+      },
+      "sm": {
+        "$value": "{dimension.8}"
+      },
+      "md": {
+        "$value": "{dimension.12}"
+      },
+      "lg": {
+        "$value": "{dimension.16}"
+      }
+    },
+    "gap": {
+      "$value": "{dimension.4}"
+    }
+  }
+}

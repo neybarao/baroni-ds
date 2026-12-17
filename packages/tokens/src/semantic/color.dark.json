@@ -1,0 +1,164 @@
+{
+  "color": {
+    "$type": "color",
+    "background": {
+      "canvas": {
+        "$value": "{color.neutral.950}",
+        "$description": "Page background."
+      },
+      "surface": {
+        "$value": "{color.neutral.900}",
+        "$description": "Default container background (cards, inputs, panels)."
+      },
+      "surface-raised": {
+        "$value": "{color.neutral.800}"
+      },
+      "surface-sunken": {
+        "$value": "{color.neutral.950}"
+      },
+      "inverse": {
+        "$value": "{color.neutral.50}"
+      },
+      "disabled": {
+        "$value": "{color.neutral.800}"
+      }
+    },
+    "text": {
+      "primary": {
+        "$value": "{color.neutral.50}"
+      },
+      "secondary": {
+        "$value": "{color.neutral.200}"
+      },
+      "tertiary": {
+        "$value": "{color.neutral.300}",
+        "$description": "Placeholders and hints. Still meets AA (4.5:1)."
+      },
+      "disabled": {
+        "$value": "{color.neutral.600}",
+        "$description": "Disabled text. Exempt from contrast requirements (WCAG 1.4.3)."
+      },
+      "inverse": {
+        "$value": "{color.neutral.950}"
+      },
+      "on-brand": {
+        "$value": "{color.white}"
+      },
+      "brand": {
+        "$value": "{color.brand.300}"
+      },
+      "link": {
+        "$value": "{color.brand.300}"
+      },
+      "link-hover": {
+        "$value": "{color.brand.200}"
+      }
+    },
+    "border": {
+      "subtle": {
+        "$value": "{color.neutral.800}",
+        "$description": "Decorative dividers. Not used to identify controls."
+      },
+      "default": {
+        "$value": "{color.neutral.700}"
+      },
+      "strong": {
+        "$value": "{color.neutral.400}",
+        "$description": "Borders that identify controls such as inputs (3:1 minimum)."
+      },
+      "focus": {
+        "$value": "{color.brand.400}"
+      },
+      "brand": {
+        "$value": "{color.brand.400}"
+      }
+    },
+    "brand": {
+      "default": {
+        "$value": "{color.brand.600}"
+      },
+      "hover": {
+        "$value": "{color.brand.700}"
+      },
+      "active": {
+        "$value": "{color.brand.800}"
+      },
+      "subtle": {
+        "$value": "{color.brand.950}"
+      },
+      "subtle-hover": {
+        "$value": "{color.brand.900}"
+      }
+    },
+    "feedback": {
+      "danger": {
+        "solid": {
+          "$value": "{color.danger.600}"
+        },
+        "on-solid": {
+          "$value": "{color.white}"
+        },
+        "subtle": {
+          "$value": "{color.danger.950}"
+        },
+        "text": {
+          "$value": "{color.danger.300}"
+        },
+        "border": {
+          "$value": "{color.danger.400}"
+        }
+      },
+      "success": {
+        "solid": {
+          "$value": "{color.success.600}"
+        },
+        "on-solid": {
+          "$value": "{color.white}"
+        },
+        "subtle": {
+          "$value": "{color.success.950}"
+        },
+        "text": {
+          "$value": "{color.success.300}"
+        },
+        "border": {
+          "$value": "{color.success.400}"
+        }
+      },
+      "warning": {
+        "solid": {
+          "$value": "{color.warning.400}"
+        },
+        "on-solid": {
+          "$value": "{color.neutral.950}"
+        },
+        "subtle": {
+          "$value": "{color.warning.950}"
+        },
+        "text": {
+          "$value": "{color.warning.300}"
+        },
+        "border": {
+          "$value": "{color.warning.400}"
+        }
+      },
+      "info": {
+        "solid": {
+          "$value": "{color.info.600}"
+        },
+        "on-solid": {
+          "$value": "{color.white}"
+        },
+        "subtle": {
+          "$value": "{color.info.950}"
+        },
+        "text": {
+          "$value": "{color.info.300}"
+        },
+        "border": {
+          "$value": "{color.info.400}"
+        }
+      }
+    }
+  }
+}

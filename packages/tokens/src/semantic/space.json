@@ -1,0 +1,16 @@
+{
+  "space": {
+    "$type": "dimension",
+    "$description": "Gaps, margins and paddings between and inside elements. T-shirt sizes on the base-4 grid.",
+    "none": { "$value": "{dimension.0}" },
+    "3xs": { "$value": "{dimension.2}" },
+    "2xs": { "$value": "{dimension.4}" },
+    "xs": { "$value": "{dimension.8}" },
+    "sm": { "$value": "{dimension.12}" },
+    "md": { "$value": "{dimension.16}" },
+    "lg": { "$value": "{dimension.24}" },
+    "xl": { "$value": "{dimension.32}" },
+    "2xl": { "$value": "{dimension.48}" },
+    "3xl": { "$value": "{dimension.64}" }
+  }
+}

@@ -2,7 +2,7 @@
 
 A complete, scalable and customizable design system for the **web only**: desktop, mobile web and PWA. Native apps are out of scope, permanently.
 
-> **Status: planning.** No code yet. Development starts only after the plan is approved.
+> **Status: Milestone 1 in progress.** Foundation and tokens are in place; buttons and form elements come next.
 
 ## Principles
 
@@ -15,9 +15,28 @@ A complete, scalable and customizable design system for the **web only**: deskto
 - **Agent-first:** machine-readable specs and docs so AI agents can use the system reliably.
 - **English only:** all code, tokens and documentation are written in English.
 
+## Getting started
+
+```sh
+npm install
+npm run storybook     # foundations pages on http://localhost:6006
+npm test              # token build + unit tests (grid, tiers, WCAG AA contrast)
+```
+
+See [AGENTS.md](AGENTS.md) for conventions and every command.
+
+## Packages
+
+| Package | Contents |
+|---|---|
+| `@neybarao/baroni-tokens` | DTCG token source, `tokens.css`, machine-readable manifest |
+| `@neybarao/baroni-components` | Web Components (Lit) |
+
 ## Documentation
 
 - [Decision log](docs/decisions.md)
+- [Tokens](docs/tokens.md)
+- [Agent instructions](AGENTS.md)
 - [Plan and open questions](docs/plan.md)
 - [Project context, links and constraints](docs/project-context.md)
 

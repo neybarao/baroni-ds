@@ -1,8 +1,8 @@
 # Plan
 
-Status: **draft, awaiting review.** No development starts until the plan is approved. Decision numbers refer to [decisions.md](decisions.md).
+Status: **approved 2026-12-17, in development.** Steps 1 and 2 are done except the Figma sync. Decision numbers refer to [decisions.md](decisions.md).
 
-## Step 1. Foundation
+## Step 1. Foundation (done)
 
 - Monorepo layout: a tokens package, a components package and docs.
 - Tooling, free and open-source only: Style Dictionary, Lit, Storybook, Vitest and Playwright (D33).
@@ -12,7 +12,7 @@ Status: **draft, awaiting review.** No development starts until the plan is appr
 - Versioning: SemVer, automated changelog, deprecation policy of at least one major version (D34).
 - Browser target: last 2 versions of modern browsers, no OKLCH fallback (D35).
 
-## Step 2. Tokens
+## Step 2. Tokens (done, Figma sync pending)
 
 - Source of truth: JSON files in this repository, W3C DTCG format (D26).
 - Primitive and semantic colors, light and dark modes, in OKLCH.
@@ -42,9 +42,10 @@ Status: **draft, awaiting review.** No development starts until the plan is appr
 ## Open questions
 
 1. **Commercial license model:** which license the system will be sold under. Ney decides closer to launch.
+2. **Brand color:** the palettes use `#6855d7` (from the Baroni Icons site) as a placeholder seed until Ney picks the final brand color.
 
 ### To verify during development
 
 - Code Connect availability on the Figma Professional plan (D27).
-- Geist and Geist Mono licenses for commercial use (D10, D12, D30).
+- ~~Geist and Geist Mono licenses for commercial use (D10, D12, D30).~~ Verified: SIL Open Font License 1.1.
 - Baroni Icons font rendering in Safari and Firefox (D29).

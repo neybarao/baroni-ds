@@ -1,0 +1,35 @@
+{
+  "name": "@neybarao/baroni-components",
+  "version": "0.0.0",
+  "description": "Baroni Design System Web Components (Lit, Shadow DOM).",
+  "license": "UNLICENSED",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/neybarao/baroni-ds.git",
+    "directory": "packages/components"
+  },
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@neybarao/baroni-tokens": "0.0.0",
+    "lit": "^3.3.3"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "restricted"
+  }
+}

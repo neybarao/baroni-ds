@@ -1,0 +1,39 @@
+{
+  "radius": {
+    "$type": "dimension",
+    "none": { "$value": "{dimension.0}" },
+    "xs": { "$value": "{dimension.2}" },
+    "sm": { "$value": "{dimension.4}" },
+    "md": { "$value": "{dimension.8}" },
+    "lg": { "$value": "{dimension.12}" },
+    "xl": { "$value": "{dimension.16}" },
+    "2xl": { "$value": "{dimension.24}" },
+    "full": { "$value": "{dimension.9999}" }
+  },
+  "border-width": {
+    "$type": "dimension",
+    "$description": "Border widths. The 1px hairline stays in px in code so it stays crisp at any root font size.",
+    "sm": { "$value": "{dimension.1}" },
+    "md": { "$value": "{dimension.2}" }
+  },
+  "breakpoint": {
+    "$type": "dimension",
+    "$description": "Mobile-first min-width breakpoints. CSS variables cannot be used inside @media, so these are also exported as JSON/JS for build tools.",
+    "sm": { "$value": { "value": 640, "unit": "px" } },
+    "md": { "$value": { "value": 768, "unit": "px" } },
+    "lg": { "$value": { "value": 1024, "unit": "px" } },
+    "xl": { "$value": { "value": 1280, "unit": "px" } },
+    "2xl": { "$value": { "value": 1536, "unit": "px" } }
+  },
+  "z-index": {
+    "$type": "number",
+    "$description": "Named stacking layers, lowest to highest.",
+    "base": { "$value": 0 },
+    "dropdown": { "$value": 1000 },
+    "sticky": { "$value": 1100 },
+    "overlay": { "$value": 1200 },
+    "modal": { "$value": 1300 },
+    "toast": { "$value": 1400 },
+    "tooltip": { "$value": 1500 }
+  }
+}

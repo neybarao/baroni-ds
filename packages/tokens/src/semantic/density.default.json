@@ -1,0 +1,37 @@
+{
+  "control": {
+    "$type": "dimension",
+    "$description": "Interactive control sizing, default density. Buttons, inputs and selects read these through their component tokens.",
+    "height": {
+      "xs": {
+        "$value": "{dimension.28}"
+      },
+      "sm": {
+        "$value": "{dimension.32}"
+      },
+      "md": {
+        "$value": "{dimension.40}"
+      },
+      "lg": {
+        "$value": "{dimension.48}"
+      }
+    },
+    "padding-inline": {
+      "xs": {
+        "$value": "{dimension.8}"
+      },
+      "sm": {
+        "$value": "{dimension.12}"
+      },
+      "md": {
+        "$value": "{dimension.16}"
+      },
+      "lg": {
+        "$value": "{dimension.20}"
+      }
+    },
+    "gap": {
+      "$value": "{dimension.8}"
+    }
+  }
+}

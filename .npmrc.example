@@ -1,0 +1,4 @@
+# Copy to ~/.npmrc (or a consuming project's .npmrc) to install Baroni packages from GitHub Packages.
+# The token needs the read:packages scope.
+@neybarao:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
