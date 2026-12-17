@@ -206,15 +206,19 @@ export class BaroniRadioGroup extends BaroniElement {
 
   protected override updated(): void {
     this.#syncRadios();
-    // Anchor on the tab stop's native input: Firefox refuses a custom-element host as the
-    // anchor ("not focusable") and then leaves the group stuck.
-    const tabStop = this.#radios.find((r) => r.focusable) ?? this.#radios[0];
-    const anchor = tabStop?.shadowRoot?.querySelector('input') ?? tabStop;
+    // Anchor on the group label in our own shadow root (tabindex -1, forwards focus to the tab stop).
+    // Firefox treats an anchor inside another component's shadow root, or a delegatesFocus host,
+    // as "not focusable" and then blocks every click on the page until reload.
+    const anchor = this.renderRoot.querySelector<HTMLElement>('[part="label"]') ?? undefined;
     this.#internals.setFormValue(this.value && !this.disabled ? this.value : null);
     if (this.errorText) this.#internals.setValidity({ customError: true }, this.errorText, anchor);
     else if (this.required && !this.value) this.#internals.setValidity({ valueMissing: true }, 'Select one of these options.', anchor);
     else this.#internals.setValidity({});
   }
+
+  #onAnchorFocus = (): void => {
+    (this.#radios.find((r) => r.focusable) ?? this.#enabled[0])?.focus();
+  };
 
   protected override render() {
     const id = this.#id;
@@ -230,7 +234,7 @@ export class BaroniRadioGroup extends BaroniElement {
         aria-disabled=${this.disabled ? 'true' : nothing}
         class="group"
       >
-        <span part="label" id="${id}-label"
+        <span part="label" id="${id}-label" tabindex="-1" @focus=${this.#onAnchorFocus}
           >${this.label}${this.required
             ? html`<span class="marker" aria-hidden="true"> *</span><span class="sr-only"> (${this.requiredLabel})</span>`
             : nothing}</span
