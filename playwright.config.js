@@ -12,7 +12,16 @@ export default defineConfig({
     baseURL: 'http://localhost:6007',
     launchOptions: { executablePath },
   },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+  // Chromium always; Firefox and WebKit in CI (or with ALL_BROWSERS=1 where they are installed).
+  projects: [
+    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
+    ...(process.env.CI || process.env.ALL_BROWSERS
+      ? [
+          { name: 'firefox', use: { ...devices['Desktop Firefox'], launchOptions: {} } },
+          { name: 'webkit', use: { ...devices['Desktop Safari'], launchOptions: {} } },
+        ]
+      : []),
+  ],
   webServer: {
     command: 'node scripts/serve-static.js storybook-static 6007',
     url: 'http://localhost:6007',
