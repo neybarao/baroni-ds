@@ -1,6 +1,6 @@
 # Plan
 
-Status: **approved 2026-12-17, in development.** Steps 1 and 2 are done except the Figma sync. Decision numbers refer to [decisions.md](decisions.md).
+Status: **approved 2026-12-17, in development.** Steps 1 and 2 are done, including the first Figma Variables sync. Decision numbers refer to [decisions.md](decisions.md).
 
 ## Step 1. Foundation (done)
 
@@ -12,7 +12,7 @@ Status: **approved 2026-12-17, in development.** Steps 1 and 2 are done except t
 - Versioning: SemVer, automated changelog, deprecation policy of at least one major version (D34).
 - Browser target: last 2 versions of modern browsers, no OKLCH fallback (D35).
 
-## Step 2. Tokens (done, Figma sync pending)
+## Step 2. Tokens (done)
 
 - Source of truth: JSON files in this repository, W3C DTCG format (D26).
 - Primitive and semantic colors, light and dark modes, in OKLCH.
@@ -22,7 +22,7 @@ Status: **approved 2026-12-17, in development.** Steps 1 and 2 are done except t
 - T-shirt size scales (`2xs` to `2xl`) on a base-4 grid; line-heights always multiples of 4 (D20 to D22).
 - Build step (Style Dictionary) that converts px token values to rem for code (D23).
 - Density modes: compact, default, comfortable (D24).
-- Automatic sync from the repository to Figma Variables, through a Figma MCP script or plugin (D26).
+- Sync from the repository to Figma Variables and styles with `npm run figma:export` plus the Figma MCP (D26). First sync done 2026-12-17.
 
 ## Step 3. Milestone 1 atoms
 

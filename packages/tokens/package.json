@@ -26,6 +26,7 @@
   "scripts": {
     "palette": "node scripts/generate-palette.js",
     "build": "node scripts/build.js",
+    "figma:export": "node scripts/build.js && node scripts/figma/export.js",
     "test": "vitest run"
   },
   "publishConfig": {

@@ -11,6 +11,7 @@
   },
   "scripts": {
     "build": "npm run build -w @neybarao/baroni-tokens && npm run build -w @neybarao/baroni-components",
+    "figma:export": "npm run figma:export -w @neybarao/baroni-tokens",
     "build:tokens": "npm run build -w @neybarao/baroni-tokens",
     "palette": "npm run palette -w @neybarao/baroni-tokens",
     "test": "npm run build:tokens && vitest run",

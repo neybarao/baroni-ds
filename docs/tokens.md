@@ -47,4 +47,24 @@ Consumers can also override any primitive at runtime, for example `:root { --bar
 
 ## Figma
 
-Not synced yet. The manifest keeps every DTCG source value in px, ready for the Figma Variables sync planned in D26.
+The repository is the source of truth (D26). Figma is updated from here, never edited by hand.
+
+Figma file: [Baroni DS](https://www.figma.com/design/kVUJuRmBMUv9cCo6FH87Eo/Baroni-DS). First sync: 2026-12-17.
+
+| Collection | Modes | Content |
+| --- | --- | --- |
+| Primitives | Value | Raw scales (color, dimension, font weight). Hidden from property pickers (no scopes). |
+| Density | Default, Compact, Comfortable | Control heights, paddings and gaps that change per density. |
+| Theme | Light, Dark | Semantic colors and shadow layers that change per theme. Aliases Primitives. |
+| Semantic | Value | Mode-independent semantic tokens (space, radius, typography, motion, z-index, breakpoints). |
+| Component | Value | Component tokens (button, input, focus ring). Alias Semantic, Theme and Density. |
+
+Plus effect styles `elevation/xs..xl` (bound to the Theme shadow variables) and text styles for every `text.*` and `heading.*` token (bound to the typography variables).
+
+Every variable has explicit scopes and WEB code syntax `var(--baroni-…)`, so Dev Mode shows the CSS name. Colors are converted from OKLCH to sRGB, dimensions stay in px, durations in ms. Easing curves are STRING variables (Figma has no easing type).
+
+### How to re-sync
+
+1. `npm run figma:export` builds the tokens and writes `packages/tokens/dist/figma/run-1..6-*.js`.
+2. An agent with the Figma MCP runs those scripts in order with `use_figma` on the Baroni DS file.
+3. The scripts upsert by name: they create missing variables and styles and update values, aliases, scopes and code syntax. They never delete. Variables that exist in Figma but not in the repo are listed as `extra` in the result, for a person to review.

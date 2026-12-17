@@ -42,6 +42,7 @@ tests/e2e/                Playwright: CSS behavior in a real browser + Storybook
 |---|---|
 | `npm run palette` | Regenerates the color scales from `baroni.config.json` |
 | `npm run build:tokens` | Builds `packages/tokens/dist` (CSS + manifest) |
+| `npm run figma:export` | Writes the Figma sync scripts to `packages/tokens/dist/figma` (see docs/tokens.md) |
 | `npm test` | Builds tokens and runs the unit tests |
 | `npm run test:e2e` | Builds Storybook and runs the Playwright tests (set `CHROME_PATH` to use an installed Chrome) |
 | `npm run storybook` | Opens Storybook on http://localhost:6006 |
