@@ -1,5 +1,5 @@
 // Smoke test of the built Storybook: every foundations page renders without errors.
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 import { readFileSync, existsSync } from 'node:fs';
 
 const indexFile = new URL('../../storybook-static/index.json', import.meta.url);

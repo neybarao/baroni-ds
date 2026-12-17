@@ -26,7 +26,7 @@ Status: **approved 2026-12-17, in development.** Steps 1 and 2 are done, includi
 
 ## Step 3. Milestone 1 atoms
 
-- `<baroni-icon>`: Baroni Icons font from a pinned jsDelivr version (v38+), ligature names, accessibility handling, token-driven size, color and weight (D28, D29). Test in Chrome, Safari and Firefox.
+- `<baroni-icon>` (done 2026-12-17, D47, D48): Baroni Icons font from a pinned jsDelivr version (v38), ligature names, accessibility handling, token-driven size, color and weight (D28, D29). Tested in Chromium only; Safari and Firefox still to check.
 - Buttons: primary, secondary, tertiary, ghost and link, with all states.
 - All form elements, as form-associated custom elements (D36).
 - Shadow DOM; customization through tokens, then slots, then CSS parts (D36).

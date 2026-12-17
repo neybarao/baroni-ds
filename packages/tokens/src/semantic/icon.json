@@ -1,0 +1,20 @@
+{
+  "size": {
+    "icon": {
+      "$type": "dimension",
+      "$description": "Icon sizes. Baroni Icons are drawn on a 24px grid, so md (24px) is the native size.",
+      "xs": { "$value": "{dimension.16}" },
+      "sm": { "$value": "{dimension.20}" },
+      "md": { "$value": "{dimension.24}" },
+      "lg": { "$value": "{dimension.32}" },
+      "xl": { "$value": "{dimension.40}" }
+    }
+  },
+  "opacity": {
+    "duotone-fill": {
+      "$type": "number",
+      "$description": "Opacity of the fill layer in duotone icons (matches the Baroni Icons duotone style).",
+      "$value": 0.26
+    }
+  }
+}

@@ -1,4 +1,8 @@
 # Atoms
 
 Smallest building blocks: icon, button, text field, checkbox, radio, switch, select...
-One folder per component: `baroni-<name>/` with the element, its styles, stories, tests and a `component.json` spec.
+One folder per component: `baroni-<name>/` with the element, an `index.ts` and a `component.json` spec (machine-readable API for agents). Stories live in `stories/components/`, browser tests in `tests/e2e/`.
+
+| Component | Status |
+| --- | --- |
+| [`baroni-icon`](baroni-icon/component.json) | beta |

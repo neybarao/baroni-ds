@@ -1,0 +1,17 @@
+{
+  "icon": {
+    "$description": "baroni-icon component tokens.",
+    "size": {
+      "$type": "dimension",
+      "xs": { "$value": "{size.icon.xs}" },
+      "sm": { "$value": "{size.icon.sm}" },
+      "md": { "$value": "{size.icon.md}" },
+      "lg": { "$value": "{size.icon.lg}" },
+      "xl": { "$value": "{size.icon.xl}" }
+    },
+    "duotone-opacity": {
+      "$type": "number",
+      "$value": "{opacity.duotone-fill}"
+    }
+  }
+}

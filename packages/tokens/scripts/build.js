@@ -198,7 +198,7 @@ for (const b of builds) {
     source: [
       `${ROOT}src/primitive/**/*.json`,
       `${ROOT}src/component/**/*.json`,
-      ...['space', 'shape', 'typography', 'motion'].map((f) => `${ROOT}src/semantic/${f}.json`),
+      ...['space', 'shape', 'typography', 'motion', 'icon'].map((f) => `${ROOT}src/semantic/${f}.json`),
       ...modeGlobs,
     ],
     platforms: {

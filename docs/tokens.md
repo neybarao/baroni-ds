@@ -68,3 +68,7 @@ Every variable has explicit scopes and WEB code syntax `var(--baroni-…)`, so D
 1. `npm run figma:export` builds the tokens and writes `packages/tokens/dist/figma/run-1..6-*.js`.
 2. An agent with the Figma MCP runs those scripts in order with `use_figma` on the Baroni DS file.
 3. The scripts upsert by name: they create missing variables and styles and update values, aliases, scopes and code syntax. They never delete. Variables that exist in Figma but not in the repo are listed as `extra` in the result, for a person to review.
+
+### Icons in Figma
+
+The icon font cannot be drawn by Figma, so the **Icon** page holds SVG copies of the Baroni Icons as `Glyph/line/*` and `Glyph/duotone/*` components, plus the `Icon` component (Size xs to xl, bound to `icon/size/*`, with a `Glyph` instance swap). Outlines and fills are bound to `color/text/primary`, the duotone fill opacity to `icon/duotone-opacity`. To add icons, extend `packages/components/scripts/figma/icon-glyphs.plugin.js` and run it with the Figma MCP.

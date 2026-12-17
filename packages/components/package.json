@@ -10,16 +10,26 @@
     "directory": "packages/components"
   },
   "files": [
-    "dist"
+    "dist",
+    "scripts"
   ],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./icon": {
+      "types": "./dist/atoms/baroni-icon/index.d.ts",
+      "default": "./dist/atoms/baroni-icon/index.js"
+    },
     "./package.json": "./package.json"
   },
-  "sideEffects": false,
+  "sideEffects": [
+    "./dist/index.js",
+    "./dist/atoms/*/*.js",
+    "./src/index.ts",
+    "./src/atoms/*/*.ts"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit"

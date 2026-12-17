@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "baroni-icon",
+  "class": "BaroniIcon",
+  "level": "atom",
+  "status": "beta",
+  "summary": "One icon from the Baroni Icons font (line, filled or duotone).",
+  "import": "@neybarao/baroni-components/icon",
+  "attributes": {
+    "name": { "type": "string", "required": true, "description": "Exact icon name. Valid names: ICON_NAMES export (icon-names.ts). Unknown names render nothing. Never invent names." },
+    "variant": { "type": "string", "enum": ["line", "filled", "duotone"], "default": "line" },
+    "size": { "type": "string", "enum": ["xs", "sm", "md", "lg", "xl", "inherit"], "default": "md", "description": "xs 16, sm 20, md 24, lg 32, xl 40 (px, from icon.size tokens). inherit = 1em." },
+    "weight": { "type": "number", "minimum": 100, "maximum": 900, "default": 400, "description": "Stroke weight for line and duotone. 400 = 1.8px at 24px. Ignored by filled." },
+    "label": { "type": "string", "default": "", "description": "Accessible name. Empty = decorative (aria-hidden). Set only when the icon has meaning on its own." },
+    "flip-rtl": { "type": "boolean", "default": false, "description": "Mirror in right-to-left. Use for directional icons (arrows, chevrons)." }
+  },
+  "cssProperties": {
+    "--baroni-icon-color": "Icon color. Default currentColor.",
+    "--baroni-icon-duotone-color": "Duotone fill layer color. Default: icon color.",
+    "--baroni-icon-duotone-opacity": "Duotone fill layer opacity. Default 0.26."
+  },
+  "parts": { "glyph": "Element that draws the icon." },
+  "tokens": ["icon.size.xs", "icon.size.sm", "icon.size.md", "icon.size.lg", "icon.size.xl", "icon.duotone-opacity"],
+  "fonts": {
+    "release": "baroni-icons v38 (commit e52b9de866c8fc658594382edb5cbbc3a8dc5609)",
+    "files": ["stroke.woff2", "filled.woff2", "duotone-base.woff2"],
+    "loading": "Registered on the document on first use from the pinned jsDelivr URL. Self-host: call registerIconFonts(baseUrl) before the first icon renders."
+  },
+  "accessibility": [
+    "Decorative by default: aria-hidden on the host.",
+    "With label: role=img and aria-label.",
+    "Icon-only buttons put the label on the button, not on the icon."
+  ],
+  "figma": { "component": "Icon", "page": "Icon", "properties": { "Size": "xs | sm | md | lg | xl", "Glyph": "instance swap: Glyph/line/* or Glyph/duotone/*" } }
+}

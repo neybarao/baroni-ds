@@ -30,13 +30,13 @@ export function px(token, globals) {
 
 export const code = (s) => html`<code class="bf-code">${s}</code>`;
 
-export const page = (title, intro, body) => html`
+export const page = (title, intro, body, eyebrow = 'Foundations') => html`
   <style>
     ${styles}
   </style>
   <article class="bf-page">
     <header class="bf-header">
-      <p class="bf-eyebrow">Foundations</p>
+      <p class="bf-eyebrow">${eyebrow}</p>
       <h1 class="bf-title">${title}</h1>
       <p class="bf-intro">${intro}</p>
     </header>

@@ -48,10 +48,11 @@ function scopesFor(t, collection) {
     if (/(\.size$|font-size)/.test(n)) return ['FONT_SIZE'];
     if (/radius/.test(n)) return ['CORNER_RADIUS'];
     if (/border-width|focus-ring\.width/.test(n)) return ['STROKE_FLOAT'];
-    if (/height/.test(n)) return ['WIDTH_HEIGHT'];
+    if (/height|icon\.size|size\.icon/.test(n)) return ['WIDTH_HEIGHT'];
     if (/^space\.|padding|gap|offset/.test(n)) return ['GAP'];
     return []; // breakpoints, letter-spacing: reference only
   }
+  if (/opacity/.test(n)) return ['OPACITY'];
   return []; // motion, z-index: reference only
 }
 
@@ -77,6 +78,8 @@ function value(source, t) {
       return Array.isArray(source) ? source[0] : source;
     case 'cubicBezier':
       return `cubic-bezier(${source.join(', ')})`;
+    case 'number':
+      return /opacity/.test(t.name) ? Number((source * 100).toFixed(2)) : source; // Figma opacity variables are percent
     default:
       return source;
   }

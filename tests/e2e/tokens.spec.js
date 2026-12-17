@@ -1,5 +1,5 @@
 // Checks the built CSS in a real browser: themes, density, nesting, rem scaling and reduced motion.
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 import { readFileSync } from 'node:fs';
 
 const tokensCss = readFileSync(new URL('../../packages/tokens/dist/css/tokens.css', import.meta.url), 'utf8');
