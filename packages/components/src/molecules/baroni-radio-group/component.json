@@ -1,0 +1,103 @@
+{
+  "name": "baroni-radio-group",
+  "class": "BaroniRadioGroup",
+  "level": "molecule",
+  "status": "beta",
+  "summary": "Group of radio options with a label, help text and error text. Pick exactly one. Form-associated.",
+  "import": "@neybarao/baroni-components/radio-group",
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "description": "Visible group label. Required."
+    },
+    "value": {
+      "type": "string",
+      "description": "Value of the selected option."
+    },
+    "name": {
+      "type": "string",
+      "description": "Name used when the form is submitted."
+    },
+    "size": {
+      "type": "string",
+      "enum": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md",
+      "description": "`sm`, `md` (default) or `lg`, applied to every option."
+    },
+    "orientation": {
+      "type": "string",
+      "enum": [
+        "vertical",
+        "horizontal"
+      ],
+      "default": "vertical",
+      "description": "`vertical` (default) or `horizontal`."
+    },
+    "help-text": {
+      "type": "string",
+      "description": "Hint shown under the options and linked with aria-describedby."
+    },
+    "error-text": {
+      "type": "string",
+      "description": "Error message. When set, the group is invalid and the message is shown with an icon."
+    },
+    "required": {
+      "type": "boolean",
+      "description": "An option must be selected to submit the form. Adds a marker to the label."
+    },
+    "disabled": {
+      "type": "boolean",
+      "description": "No option can be selected; not submitted."
+    },
+    "required-label": {
+      "type": "string",
+      "default": "required",
+      "description": "Text announced for the required marker. Default \"required\" (translate it)."
+    }
+  },
+  "slots": {
+    "": "The <baroni-radio> options"
+  },
+  "parts": {
+    "label": "Group label",
+    "options": "Box that lays out the options",
+    "help": "Help text",
+    "error": "Error text"
+  },
+  "events": {
+    "change": "User selected an option (bubbles from the option)"
+  },
+  "tokens": [
+    "choice.options-gap",
+    "input.field-gap",
+    "input.gap",
+    "input.label-font-size",
+    "input.label-line-height",
+    "input.label-font-weight",
+    "input.help-font-size",
+    "input.help-line-height",
+    "input.color.*",
+    "space.lg"
+  ],
+  "accessibility": [
+    "role=radiogroup named by the visible label; help and error text linked with aria-describedby; aria-required and aria-invalid set.",
+    "One tab stop: the selected option (or the first enabled one). Arrow keys move and select, wrapping around and following RTL for left/right.",
+    "Required: an empty required group blocks form submission (valueMissing); error-text sets a custom error with an icon plus words."
+  ],
+  "figma": {
+    "component": "Radio group",
+    "page": "Radio",
+    "properties": {
+      "Orientation": "Vertical | Horizontal",
+      "Label": "text"
+    }
+  },
+  "examples": [
+    "<baroni-radio-group label=\"Shipping\" name=\"shipping\" value=\"standard\" required><baroni-radio value=\"standard\" label=\"Standard\"></baroni-radio><baroni-radio value=\"express\" label=\"Express\"></baroni-radio></baroni-radio-group>"
+  ]
+}

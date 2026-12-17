@@ -128,6 +128,11 @@
       "$type": "dimension",
       "$description": "Gap between the switch thumb and the track edge.",
       "$value": "{space.3xs}"
+    },
+    "options-gap": {
+      "$type": "dimension",
+      "$description": "Space between the options of a group (radio group, checkbox list).",
+      "$value": "{space.xs}"
     }
   }
 }

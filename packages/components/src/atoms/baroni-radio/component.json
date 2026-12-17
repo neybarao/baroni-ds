@@ -1,0 +1,73 @@
+{
+  "name": "baroni-radio",
+  "class": "BaroniRadio",
+  "level": "atom",
+  "status": "beta",
+  "summary": "One option of a radio group, with its label. Use only inside <baroni-radio-group>.",
+  "import": "@neybarao/baroni-components/radio",
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "description": "Visible label. Required."
+    },
+    "value": {
+      "type": "string",
+      "description": "Value the group takes when this option is selected."
+    },
+    "checked": {
+      "type": "boolean",
+      "description": "Whether this option is selected. Set by the group; set `value` on the group instead."
+    },
+    "disabled": {
+      "type": "boolean",
+      "description": "This option cannot be selected."
+    },
+    "size": {
+      "type": "string",
+      "enum": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "description": "`sm`, `md` or `lg`. Set by the group's `size`."
+    }
+  },
+  "parts": {
+    "control": "Native <input type=radio>, drawn as the circle",
+    "dot": "Dot shown when selected",
+    "label": "<label>"
+  },
+  "events": {
+    "change": "User selected this option (bubbles to the group)"
+  },
+  "tokens": [
+    "choice.size.*",
+    "choice.min-height",
+    "choice.label-font-size.*",
+    "choice.label-line-height.*",
+    "choice.gap",
+    "choice.border-width",
+    "choice.color.*",
+    "radius.full",
+    "focus-ring.*"
+  ],
+  "accessibility": [
+    "Native radio inside the shadow root, so role and checked state are announced; the group sets aria-posinset and aria-setsize because options live in separate shadow roots.",
+    "The visible <label> names it and is clickable; the row is at least 24px high.",
+    "The selected option shows a dot, not color alone; its edge keeps 3:1 in both themes.",
+    "Only the selected option (or the first) is in the tab order; arrow keys move the selection (handled by the group)."
+  ],
+  "figma": {
+    "component": "Radio",
+    "page": "Radio",
+    "properties": {
+      "State": "Unselected | Selected",
+      "Interaction": "Default | Hover | Focus | Disabled | Error",
+      "Label": "text"
+    }
+  },
+  "examples": [
+    "<baroni-radio-group label=\"Plan\" name=\"plan\"><baroni-radio value=\"free\" label=\"Free\"></baroni-radio><baroni-radio value=\"pro\" label=\"Pro\"></baroni-radio></baroni-radio-group>"
+  ]
+}

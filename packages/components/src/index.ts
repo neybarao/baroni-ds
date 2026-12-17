@@ -8,3 +8,7 @@ export * from './atoms/baroni-text-field/index.js';
 export * from './atoms/baroni-textarea/index.js';
 export * from './atoms/baroni-checkbox/index.js';
 export * from './atoms/baroni-switch/index.js';
+export * from './atoms/baroni-radio/index.js';
+
+// Molecules
+export * from './molecules/baroni-radio-group/index.js';

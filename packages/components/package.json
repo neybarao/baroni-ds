@@ -42,13 +42,23 @@
       "types": "./dist/atoms/baroni-switch/index.d.ts",
       "default": "./dist/atoms/baroni-switch/index.js"
     },
+    "./radio": {
+      "types": "./dist/atoms/baroni-radio/index.d.ts",
+      "default": "./dist/atoms/baroni-radio/index.js"
+    },
+    "./radio-group": {
+      "types": "./dist/molecules/baroni-radio-group/index.d.ts",
+      "default": "./dist/molecules/baroni-radio-group/index.js"
+    },
     "./package.json": "./package.json"
   },
   "sideEffects": [
     "./dist/index.js",
     "./dist/atoms/*/*.js",
+    "./dist/molecules/*/*.js",
     "./src/index.ts",
-    "./src/atoms/*/*.ts"
+    "./src/atoms/*/*.ts",
+    "./src/molecules/*/*.ts"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
