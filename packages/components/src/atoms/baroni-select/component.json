@@ -102,8 +102,13 @@
     "properties": {
       "State": "Default | Focus | Filled | Disabled | Error",
       "Size": "sm | md | lg",
-      "Label": "text"
-    }
+      "Label": "text",
+      "Placeholder": "text",
+      "Value": "text",
+      "Help text": "text",
+      "Show help": "boolean"
+    },
+    "script": "packages/components/scripts/figma/form-field.plugin.js"
   },
   "examples": [
     "<baroni-select label=\"Country\" name=\"country\" placeholder=\"Choose a country\" required><option value=\"br\">Brazil</option><option value=\"pt\">Portugal</option></baroni-select>"

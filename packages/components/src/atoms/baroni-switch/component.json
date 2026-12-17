@@ -99,8 +99,12 @@
     "properties": {
       "State": "Off | On",
       "Interaction": "Default | Hover | Focus | Disabled",
-      "Label": "text"
-    }
+      "Size": "sm | md | lg",
+      "Label": "text",
+      "Help text": "text",
+      "Show help": "boolean"
+    },
+    "script": "packages/components/scripts/figma/choice.plugin.js"
   },
   "examples": [
     "<baroni-switch label=\"Dark mode\"></baroni-switch>",

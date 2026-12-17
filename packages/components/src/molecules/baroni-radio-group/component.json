@@ -94,8 +94,11 @@
     "page": "Radio",
     "properties": {
       "Orientation": "Vertical | Horizontal",
-      "Label": "text"
-    }
+      "Label": "text",
+      "Help text": "text",
+      "Show help": "boolean"
+    },
+    "script": "packages/components/scripts/figma/choice.plugin.js"
   },
   "examples": [
     "<baroni-radio-group label=\"Shipping\" name=\"shipping\" value=\"standard\" required><baroni-radio value=\"standard\" label=\"Standard\"></baroni-radio><baroni-radio value=\"express\" label=\"Express\"></baroni-radio></baroni-radio-group>"

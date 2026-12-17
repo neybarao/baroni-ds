@@ -101,8 +101,12 @@
     "properties": {
       "State": "Unchecked | Checked | Indeterminate",
       "Interaction": "Default | Hover | Focus | Disabled | Error",
-      "Label": "text"
-    }
+      "Size": "sm | md | lg",
+      "Label": "text",
+      "Help text": "text",
+      "Show help": "boolean"
+    },
+    "script": "packages/components/scripts/figma/choice.plugin.js"
   },
   "examples": [
     "<baroni-checkbox label=\"I accept the terms\" name=\"terms\" required></baroni-checkbox>",

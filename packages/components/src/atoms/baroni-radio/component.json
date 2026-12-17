@@ -64,8 +64,10 @@
     "properties": {
       "State": "Unselected | Selected",
       "Interaction": "Default | Hover | Focus | Disabled | Error",
+      "Size": "sm | md | lg",
       "Label": "text"
-    }
+    },
+    "script": "packages/components/scripts/figma/choice.plugin.js"
   },
   "examples": [
     "<baroni-radio-group label=\"Plan\" name=\"plan\"><baroni-radio value=\"free\" label=\"Free\"></baroni-radio><baroni-radio value=\"pro\" label=\"Pro\"></baroni-radio></baroni-radio-group>"

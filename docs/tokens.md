@@ -78,3 +78,5 @@ The icon font cannot be drawn by Figma, so the **Icon** page holds SVG copies of
 ### Components in Figma
 
 Each component has its own page, built by a script in `packages/components/scripts/figma/` and bound to the component variables, so the Theme and Density modes switch it like the code. Button: `button.plugin.js` builds the 90 variants (Variant × State × Size); they are then combined into the `Button` set with Label, Icon start and Icon end properties.
+
+Form fields: `form-field.plugin.js` builds the **Text field**, **Textarea** and **Select** pages (define `FIELD_KIND` before running; State × Size, 15 variants each, bound to `input/*`). `choice.plugin.js` builds the **Checkbox** (45 variants), **Switch** (24) and **Radio** (30, plus the **Radio group** set with Vertical and Horizontal orientation) pages (define `CHOICE_KIND`; State × Interaction × Size, bound to `choice/*`). Each script rebuilds its page's component sets when run again. The check and dash marks are vectors drawn like the inline SVG in code.

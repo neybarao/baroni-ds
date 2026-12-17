@@ -126,8 +126,14 @@
     "page": "Textarea",
     "properties": {
       "State": "Default | Focus | Filled | Disabled | Error",
-      "Label": "text"
-    }
+      "Size": "sm | md | lg",
+      "Label": "text",
+      "Placeholder": "text",
+      "Value": "text",
+      "Help text": "text",
+      "Show help": "boolean"
+    },
+    "script": "packages/components/scripts/figma/form-field.plugin.js"
   },
   "examples": [
     "<baroni-textarea label=\"Message\" name=\"message\" rows=\"5\" required></baroni-textarea>",
