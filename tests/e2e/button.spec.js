@@ -74,6 +74,14 @@ test('loading buttons keep focus, ignore clicks and announce loading', async ({ 
   expect(await btn.evaluate((el) => !!el.shadowRoot.querySelector('[part="spinner"]'))).toBe(true);
 });
 
+test('the spinner uses motion tokens and keeps turning, slower, with reduced motion', async ({ page }) => {
+  const spin = (b) => b.evaluate((el) => getComputedStyle(el.shadowRoot.querySelector('[part="spinner"]')).animationDuration);
+  const btn = page.locator('[data-states] baroni-button[loading]').first();
+  expect(await spin(btn)).toBe('0.75s');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  expect(await spin(btn)).toBe('1.5s');
+});
+
 test('icon-only buttons are named by their label', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Settings' })).toBeVisible();
   const box = await page.locator('baroni-button[label="Settings"]').boundingBox();

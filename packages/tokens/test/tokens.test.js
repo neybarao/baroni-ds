@@ -54,6 +54,14 @@ describe('base-4 grid', () => {
     for (const [where, v] of values) expect(v === 2 || v % 4 === 0, `${where} = ${v}px`).toBe(true);
   });
 
+  it('keeps every control at least 24px high in every density (WCAG 2.5.8 target size)', () => {
+    const heights = m.tokens
+      .filter((t) => /^(control|button|input)\.height\./.test(t.name))
+      .flatMap((t) => (t.modes ? Object.entries(t.modes).map(([mode, x]) => [`${t.name} (${mode})`, x.value]) : [[t.name, t.value]]));
+    expect(heights.length).toBeGreaterThan(0);
+    for (const [where, v] of heights) expect(parseFloat(v) * 16, where).toBeGreaterThanOrEqual(24);
+  });
+
   it('keeps every line-height a multiple of 4', () => {
     const values = pxValues((n) => n.startsWith('font.line-height.'));
     for (const [where, v] of values) expect(v % 4, `${where} = ${v}px`).toBe(0);

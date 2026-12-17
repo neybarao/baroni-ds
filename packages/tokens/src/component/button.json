@@ -256,6 +256,21 @@
         "$type": "color",
         "$value": "{color.background.disabled}"
       }
+    },
+    "spinner": {
+      "$description": "Loading spinner.",
+      "width": {
+        "$type": "dimension",
+        "$value": "{border-width.md}"
+      },
+      "duration": {
+        "$type": "duration",
+        "$value": "{motion.loop.default}"
+      },
+      "duration-reduced": {
+        "$type": "duration",
+        "$value": "{motion.loop.reduced}"
+      }
     }
   }
 }

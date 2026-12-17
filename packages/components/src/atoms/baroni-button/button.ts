@@ -200,7 +200,7 @@ export class BaroniButton extends BaroniElement {
       }
       :host([variant='link']) [part='label'] { text-decoration: underline; text-underline-offset: 0.2em; }
       :host([variant='link']) [part='control']:hover { color: var(--baroni-button-link-text-hover); }
-      :host([variant='link']) [part='control']:hover [part='label'] { text-decoration-thickness: 2px; }
+      :host([variant='link']) [part='control']:hover [part='label'] { text-decoration-thickness: var(--baroni-border-width-md); }
       :host([variant='link']) [part='control']:active { color: var(--baroni-button-link-text-active); }
 
       :host([disabled]) [part='control'],
@@ -232,25 +232,16 @@ export class BaroniButton extends BaroniElement {
         margin: auto;
         inline-size: var(--_icon);
         block-size: var(--_icon);
-        border: 2px solid currentColor;
+        border: var(--baroni-button-spinner-width) solid currentColor;
         border-inline-end-color: transparent;
         border-radius: 50%;
         /* A progress indicator is essential motion, so it keeps turning with reduced motion, only slower. */
-        animation: spin 750ms linear infinite;
+        animation: spin var(--baroni-button-spinner-duration) linear infinite;
       }
       @media (prefers-reduced-motion: reduce) {
-        [part='spinner'] { animation-duration: 1500ms; }
+        [part='spinner'] { animation-duration: var(--baroni-button-spinner-duration-reduced); }
       }
       @keyframes spin { to { transform: rotate(360deg); } }
-
-      .sr-only {
-        position: absolute;
-        inline-size: 1px;
-        block-size: 1px;
-        overflow: hidden;
-        clip-path: inset(50%);
-        white-space: nowrap;
-      }
     `,
   ];
 

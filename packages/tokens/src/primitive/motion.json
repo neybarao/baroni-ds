@@ -7,7 +7,9 @@
     "150": { "$value": { "value": 150, "unit": "ms" } },
     "200": { "$value": { "value": 200, "unit": "ms" } },
     "300": { "$value": { "value": 300, "unit": "ms" } },
-    "500": { "$value": { "value": 500, "unit": "ms" } }
+    "500": { "$value": { "value": 500, "unit": "ms" } },
+    "750": { "$value": { "value": 750, "unit": "ms" } },
+    "1500": { "$value": { "value": 1500, "unit": "ms" } }
   },
   "easing": {
     "$type": "cubicBezier",

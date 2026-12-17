@@ -37,6 +37,7 @@ See [AGENTS.md](AGENTS.md) for conventions and every command.
 - [Decision log](docs/decisions.md)
 - [Tokens](docs/tokens.md)
 - [Agent instructions](AGENTS.md)
+- [Guidelines: tokens, components, accessibility, Figma, writing](docs/guidelines/README.md)
 - [Plan and open questions](docs/plan.md)
 - [Project context, links and constraints](docs/project-context.md)
 

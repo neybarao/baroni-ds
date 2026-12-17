@@ -1,6 +1,12 @@
 # AGENTS.md: working on the Baroni Design System
 
-Instructions for AI agents (and humans) changing or consuming this repository. Read `docs/decisions.md` first: it is the source of truth for every decision.
+Instructions for AI agents (and humans) changing or consuming this repository. These rules are mandatory, whichever agent or person does the work.
+
+**Before you change anything,** read:
+
+1. `docs/decisions.md`: every decision and its reason. It wins over everything else.
+2. `docs/guidelines/`: how to work on [tokens](docs/guidelines/tokens.md), [components](docs/guidelines/components.md), [accessibility](docs/guidelines/accessibility.md), [Figma](docs/guidelines/figma.md) and [writing](docs/guidelines/writing.md), with do/don't examples.
+3. The closest existing example: `packages/components/src/atoms/baroni-button/` is the reference component.
 
 ## Rules
 
@@ -14,6 +20,12 @@ Instructions for AI agents (and humans) changing or consuming this repository. R
 - **Web Components** with Lit and Shadow DOM, extending `BaroniElement`. Customization order: tokens, then slots, then CSS parts. Form fields are form-associated custom elements.
 - **CSS logical properties** (`margin-inline`, `padding-block`, `inset-inline-start`...) everywhere, for RTL.
 - **Baroni Icons is read-only.** Consume the pinned CDN font; never modify the icons project.
+- **No hardcoded values in components.** No hex/rgb/oklch colors, no px/rem/ms values, no primitive tokens, no `!important`. A test enforces this. The only escape hatch is `/* baroni-allow: <reason> */` at the end of the line, for values no token can express; never for colors.
+- **Every component** lives in `src/<level>/baroni-<name>/` with `<name>.ts`, `index.ts` and `component.json`, and has a story, a Playwright test, an export, a README row and a Figma page. Its JSDoc and `component.json` describe the same API. A test enforces this.
+- **Accessibility AA.** Native elements inside the shadow root, visible focus on `:focus-visible`, an accessible name for every control, nothing identified by color alone, controls at least 24px high.
+- **Figma follows code.** Never edit variables in Figma. After any token change, run `npm run figma:export` and the sync scripts (see `docs/guidelines/figma.md`).
+- **Do not invent decisions.** A new design choice (new variant, new token family, new dependency, a change to a rule) is proposed to Ney and recorded in `docs/decisions.md` before or with the code.
+- **Never weaken a test to make it pass.** Fix the code or the tokens. If a rule is wrong, change the decision first.
 - **Git:** push directly to `main`. Do not open pull requests.
 - **Versioning:** SemVer with Changesets. Add a changeset (`npm run changeset`) for every change to a package. Deprecate for at least one major before removing.
 
@@ -28,11 +40,15 @@ packages/
     src/component/        per-component decisions
     contrast-pairs.json   WCAG AA pairs checked in tests
     scripts/              palette generator and Style Dictionary build
-    test/                 Vitest: grid, tiers, modes, contrast, palette
+    test/                 Vitest: grid, tiers, modes, contrast, palette, target size
   components/             @neybarao/baroni-components (Lit)
-    src/shared/           BaroniElement base class
-    src/atoms|molecules|organisms/
+    src/shared/           BaroniElement base class (focus ring, .sr-only)
+    src/atoms|molecules|organisms/baroni-<name>/
+    test/                 Vitest: conventions (tokens only, logical CSS, component.json, contrast coverage)
+    scripts/figma/        scripts that build each component page in Figma
 stories/foundations/      Storybook foundations pages
+stories/components/       one story file per component
+docs/guidelines/          how-to guides and the list of automated checks
 tests/e2e/                Playwright: CSS behavior in a real browser + Storybook smoke test
 ```
 
@@ -54,3 +70,12 @@ tests/e2e/                Playwright: CSS behavior in a real browser + Storybook
 - Themes: `data-theme="light|dark"` on any element; without it, the OS setting decides.
 - Density: `data-density="compact|default|comfortable"` on any element.
 - Machine-readable list of every token (CSS variable, tier, type, value per mode, DTCG source): `@neybarao/baroni-tokens/manifest.json`.
+
+## Definition of done
+
+A change is done only when:
+
+- `npm test`, `npm run typecheck` and `npm run test:e2e` pass (CI runs them on every push to `main`);
+- docs, `component.json` and the decision log match the code;
+- Figma is synced if tokens or components changed;
+- a changeset exists if a package changed.

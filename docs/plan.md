@@ -8,6 +8,7 @@ Status: **approved 2026-12-17, in development.** Steps 1 and 2 are done, includi
 - Tooling, free and open-source only: Style Dictionary, Lit, Storybook, Vitest and Playwright (D33).
 - Naming conventions for tokens, components, attributes and events.
 - Agent-first conventions (for example `AGENTS.md` and a component manifest).
+- Consistency guidelines (`AGENTS.md`, `docs/guidelines/`) enforced by automated tests (D51, added 2026-12-17).
 - Atomic Design folder structure.
 - Versioning: SemVer, automated changelog, deprecation policy of at least one major version (D34).
 - Browser target: last 2 versions of modern browsers, no OKLCH fallback (D35).

@@ -10,6 +10,8 @@ Source: `packages/tokens/src/`, in the W3C Design Tokens Community Group (DTCG) 
 | Semantic | `color.text.primary`, `space.md`, `radius.lg`, `elevation.sm`, `control.height.md` | Components, apps |
 | Component | `button.height.md`, `input.color.border`, `focus-ring.color` | One component |
 
+How to add or change tokens: [guidelines/tokens.md](guidelines/tokens.md).
+
 CSS names follow the token path: `space.md` → `--baroni-space-md`.
 
 ## Families
@@ -24,7 +26,7 @@ CSS names follow the token path: `space.md` → `--baroni-space-md`.
 | Typography | `font.family.{sans,mono}`, `text.{xs..6xl}.{size,line-height}`, `text.weight.*`, `heading.{h1..h6}.*` | Geist, Geist Mono. Sizes 12 to 60px; line-heights multiples of 4. |
 | Control (density) | `control.height.{xs,sm,md,lg}`, `control.padding-inline.*`, `control.gap` | Compact, default, comfortable modes. |
 | Elevation | `elevation.{none,xs,sm,md,lg,xl}` | Stronger in dark mode. |
-| Motion | `motion.duration.{instant,xs..2xl}`, `motion.easing.{standard,enter,exit,linear}` | Durations become 0ms with `prefers-reduced-motion`. |
+| Motion | `motion.duration.{instant,xs..2xl}`, `motion.easing.{standard,enter,exit,linear}`, `motion.loop.{default,reduced}` | Durations become 0ms with `prefers-reduced-motion`. `motion.loop` (750 / 1500ms) is for essential progress loops such as spinners: it is not zeroed, components switch to `reduced` instead. |
 | Breakpoints | `breakpoint.{sm,md,lg,xl,2xl}` | 640, 768, 1024, 1280, 1536 px, mobile-first. |
 | Z-index | `z-index.{base,dropdown,sticky,overlay,modal,toast,tooltip}` | 0, 1000 to 1500. |
 

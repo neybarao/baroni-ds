@@ -17,6 +17,12 @@
       "enter": { "$value": "{easing.decelerate}", "$description": "Elements entering the screen." },
       "exit": { "$value": "{easing.accelerate}", "$description": "Elements leaving the screen." },
       "linear": { "$value": "{easing.linear}", "$description": "Progress and opacity loops." }
+    },
+    "loop": {
+      "$type": "duration",
+      "$description": "One turn of a looping progress indicator such as a spinner. Not set to 0ms with reduced motion, because progress feedback is essential: components switch to `reduced` (slower) instead.",
+      "default": { "$value": "{duration.750}" },
+      "reduced": { "$value": "{duration.1500}", "$description": "Use inside @media (prefers-reduced-motion: reduce)." }
     }
   }
 }

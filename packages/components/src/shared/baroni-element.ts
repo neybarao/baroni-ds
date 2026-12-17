@@ -26,6 +26,15 @@ export class BaroniElement extends LitElement {
       outline: var(--baroni-focus-ring-width) solid var(--baroni-focus-ring-color);
       outline-offset: var(--baroni-focus-ring-offset);
     }
+    /* Visually hidden, still read by screen readers. */
+    .sr-only {
+      position: absolute;
+      inline-size: 1px; /* baroni-allow: visually-hidden pattern needs a 1px box */
+      block-size: 1px; /* baroni-allow: visually-hidden pattern needs a 1px box */
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
   `;
 
   static styles: CSSResultGroup = BaroniElement.baseStyles;

@@ -22,7 +22,7 @@
   "slots": { "": "Button text", "start": "Before the text (overrides icon-start)", "end": "After the text (overrides icon-end)" },
   "parts": { "control": "Native <button> or <a>", "label": "Text wrapper", "spinner": "Loading indicator" },
   "events": { "click": "Native click. Not dispatched while disabled or loading." },
-  "tokens": ["button.height.*", "button.padding-inline.*", "button.gap", "button.icon-size.*", "button.font-size.*", "button.line-height.*", "button.font-weight", "button.radius", "button.border-width", "button.{primary|secondary|tertiary|ghost}.{background|text|border}.{default|hover|active}", "button.link.text.*", "button.disabled.*", "focus-ring.*"],
+  "tokens": ["button.height.*", "button.padding-inline.*", "button.gap", "button.icon-size.*", "button.font-size.*", "button.line-height.*", "button.font-weight", "button.radius", "button.border-width", "button.{primary|secondary|tertiary|ghost}.{background|text|border}.{default|hover|active}", "button.link.text.*", "button.disabled.*", "button.spinner.*", "border-width.md", "focus-ring.*"],
   "accessibility": [
     "Native <button>/<a> inside Shadow DOM with delegatesFocus, so focus and keyboard work like native.",
     "Focus ring on :focus-visible only.",
