@@ -1,6 +1,6 @@
 {
   "input": {
-    "$description": "Shared tokens for text fields and other form controls.",
+    "$description": "Shared tokens for form fields (text field, textarea, select) and their label, help and error text.",
     "height": {
       "$type": "dimension",
       "sm": {
@@ -64,7 +64,79 @@
       },
       "border-invalid": {
         "$value": "{color.feedback.danger.border}"
+      },
+      "border-focus": {
+        "$value": "{color.border.focus}"
+      },
+      "icon": {
+        "$value": "{color.text.secondary}"
+      },
+      "label": {
+        "$value": "{color.text.primary}"
+      },
+      "help": {
+        "$value": "{color.text.secondary}"
+      },
+      "error": {
+        "$value": "{color.feedback.danger.text}"
+      },
+      "text-disabled": {
+        "$value": "{color.text.disabled}"
       }
+    },
+    "line-height": {
+      "$type": "dimension",
+      "sm": {
+        "$value": "{text.sm.line-height}"
+      },
+      "md": {
+        "$value": "{text.sm.line-height}"
+      },
+      "lg": {
+        "$value": "{text.md.line-height}"
+      }
+    },
+    "icon-size": {
+      "$type": "dimension",
+      "sm": {
+        "$value": "{size.icon.xs}"
+      },
+      "md": {
+        "$value": "{size.icon.sm}"
+      },
+      "lg": {
+        "$value": "{size.icon.md}"
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Space between the control and the icons inside it."
+    },
+    "field-gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Space between label, control and help or error text."
+    },
+    "label-font-size": {
+      "$type": "dimension",
+      "$value": "{text.sm.size}"
+    },
+    "label-line-height": {
+      "$type": "dimension",
+      "$value": "{text.sm.line-height}"
+    },
+    "label-font-weight": {
+      "$type": "fontWeight",
+      "$value": "{text.weight.medium}"
+    },
+    "help-font-size": {
+      "$type": "dimension",
+      "$value": "{text.sm.size}"
+    },
+    "help-line-height": {
+      "$type": "dimension",
+      "$value": "{text.sm.line-height}"
     }
   }
 }

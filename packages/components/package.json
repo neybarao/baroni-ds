@@ -26,6 +26,10 @@
       "types": "./dist/atoms/baroni-button/index.d.ts",
       "default": "./dist/atoms/baroni-button/index.js"
     },
+    "./text-field": {
+      "types": "./dist/atoms/baroni-text-field/index.d.ts",
+      "default": "./dist/atoms/baroni-text-field/index.js"
+    },
     "./package.json": "./package.json"
   },
   "sideEffects": [

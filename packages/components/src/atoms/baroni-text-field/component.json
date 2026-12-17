@@ -1,0 +1,167 @@
+{
+  "name": "baroni-text-field",
+  "class": "BaroniTextField",
+  "level": "atom",
+  "status": "beta",
+  "summary": "Single-line text input with label, help text and error text. Form-associated.",
+  "import": "@neybarao/baroni-components/text-field",
+  "attributes": {
+    "label": {
+      "type": "string",
+      "description": "Visible label. Required: placeholder is never the label.",
+      "required": true
+    },
+    "value": {
+      "type": "string",
+      "description": "Current value."
+    },
+    "name": {
+      "type": "string",
+      "description": "Name used when the form is submitted."
+    },
+    "type": {
+      "type": "string",
+      "description": "`text` (default), `email`, `password`, `search`, `tel`, `url` or `number`.",
+      "enum": [
+        "text",
+        "email",
+        "password",
+        "search",
+        "tel",
+        "url",
+        "number"
+      ],
+      "default": "text"
+    },
+    "size": {
+      "type": "string",
+      "description": "`sm`, `md` (default) or `lg`. Heights follow the density mode.",
+      "enum": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md"
+    },
+    "placeholder": {
+      "type": "string",
+      "description": "Example of the expected input. Not a replacement for the label."
+    },
+    "help-text": {
+      "type": "string",
+      "description": "Hint shown under the field and linked with aria-describedby."
+    },
+    "error-text": {
+      "type": "string",
+      "description": "Error message. When set, the field is invalid and the message is shown with an icon."
+    },
+    "required": {
+      "type": "boolean",
+      "description": "The field must be filled. Adds a marker to the label."
+    },
+    "disabled": {
+      "type": "boolean",
+      "description": "Not editable, not focusable, not submitted."
+    },
+    "readonly": {
+      "type": "boolean",
+      "description": "Not editable, still focusable and submitted."
+    },
+    "icon-start": {
+      "type": "string",
+      "description": "Icon name shown inside the field, before the text."
+    },
+    "autocomplete": {
+      "type": "string",
+      "description": "Passed to the native input."
+    },
+    "inputmode": {
+      "type": "string",
+      "description": "Passed to the native input."
+    },
+    "minlength": {
+      "type": "number",
+      "description": "Minimum length (native validation)."
+    },
+    "maxlength": {
+      "type": "number",
+      "description": "Maximum length (native validation)."
+    },
+    "pattern": {
+      "type": "string",
+      "description": "Regular expression the value must match (native validation)."
+    },
+    "min": {
+      "type": "string",
+      "description": "Minimum value for type number."
+    },
+    "max": {
+      "type": "string",
+      "description": "Maximum value for type number."
+    },
+    "step": {
+      "type": "string",
+      "description": "Step for type number."
+    },
+    "required-label": {
+      "type": "string",
+      "description": "Text announced for the required marker. Default \"required\" (translate it).",
+      "default": "required"
+    }
+  },
+  "slots": {
+    "start": "Inside the field before the text (overrides icon-start)",
+    "end": "Inside the field after the text, e.g. a ghost icon-only button"
+  },
+  "parts": {
+    "label": "<label>",
+    "field": "Box around the input",
+    "control": "Native <input>",
+    "help": "Help text",
+    "error": "Error text"
+  },
+  "events": {
+    "input": "Every value change (native, composed)",
+    "change": "Value committed (re-dispatched on the host)"
+  },
+  "tokens": [
+    "input.height.*",
+    "input.padding-inline.*",
+    "input.font-size.*",
+    "input.line-height.*",
+    "input.icon-size.*",
+    "input.gap",
+    "input.field-gap",
+    "input.label-font-size",
+    "input.label-line-height",
+    "input.label-font-weight",
+    "input.help-font-size",
+    "input.help-line-height",
+    "input.radius",
+    "input.border-width",
+    "input.color.*",
+    "focus-ring.*"
+  ],
+  "accessibility": [
+    "Visible <label> linked to the native input; placeholder is never the label (console warning if label is missing).",
+    "Help and error text are linked with aria-describedby; errors set aria-invalid and show an icon plus words, not only red.",
+    "Required: native required plus a visual * and a translatable hidden text (required-label).",
+    "Validity is exposed to the form (checkValidity/reportValidity); error-text sets a custom error.",
+    "Focus ring surrounds the whole field box on keyboard and mouse focus (text inputs always show focus)."
+  ],
+  "figma": {
+    "component": "Text field",
+    "page": "Text field",
+    "properties": {
+      "Size": "sm | md | lg",
+      "State": "Default | Focus | Filled | Disabled | Error",
+      "Label": "text",
+      "Help text": "boolean"
+    }
+  },
+  "examples": [
+    "<baroni-text-field label=\"Email\" type=\"email\" name=\"email\" required></baroni-text-field>",
+    "<baroni-text-field label=\"Search\" type=\"search\" icon-start=\"search\" placeholder=\"Search projects\"></baroni-text-field>",
+    "<baroni-text-field label=\"Username\" error-text=\"This username is taken. Try another one.\"></baroni-text-field>"
+  ]
+}

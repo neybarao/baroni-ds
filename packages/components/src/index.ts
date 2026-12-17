@@ -4,3 +4,4 @@ export { BaroniElement, defineElement } from './shared/baroni-element.js';
 // Atoms
 export * from './atoms/baroni-icon/index.js';
 export * from './atoms/baroni-button/index.js';
+export * from './atoms/baroni-text-field/index.js';
