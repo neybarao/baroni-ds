@@ -1,0 +1,21 @@
+name: Diag (temporary)
+on:
+  push:
+    branches: [diag/browsers]
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: |
+          npx playwright install --with-deps firefox webkit
+          npm run build-storybook
+          CI=1 npx playwright test tests/e2e/zz-diag.spec.js --project=firefox --project=webkit --reporter=list
