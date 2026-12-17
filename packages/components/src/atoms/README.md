@@ -6,3 +6,4 @@ One folder per component: `baroni-<name>/` with the element, an `index.ts` and a
 | Component | Status |
 | --- | --- |
 | [`baroni-icon`](baroni-icon/component.json) | beta |
+| [`baroni-button`](baroni-button/component.json) | beta |

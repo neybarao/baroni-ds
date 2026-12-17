@@ -188,12 +188,6 @@
       "use": "text"
     },
     {
-      "foreground": "color.text.brand",
-      "background": "color.brand.subtle-hover",
-      "min": 4.5,
-      "use": "text"
-    },
-    {
       "foreground": "color.feedback.danger.on-solid",
       "background": "color.feedback.danger.solid",
       "min": 4.5,
@@ -342,6 +336,36 @@
       "background": "color.background.surface-raised",
       "min": 3,
       "use": "non-text"
+    },
+    {
+      "foreground": "color.text.primary",
+      "background": "color.background.hover",
+      "min": 4.5,
+      "use": "text"
+    },
+    {
+      "foreground": "color.text.primary",
+      "background": "color.background.active",
+      "min": 4.5,
+      "use": "text"
+    },
+    {
+      "foreground": "color.text.brand-strong",
+      "background": "color.brand.subtle",
+      "min": 4.5,
+      "use": "text"
+    },
+    {
+      "foreground": "color.text.brand-strong",
+      "background": "color.brand.subtle-hover",
+      "min": 4.5,
+      "use": "text"
+    },
+    {
+      "foreground": "color.text.brand-strong",
+      "background": "color.brand.subtle-active",
+      "min": 4.5,
+      "use": "text"
     }
   ]
 }

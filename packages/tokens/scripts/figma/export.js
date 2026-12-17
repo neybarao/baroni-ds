@@ -37,6 +37,7 @@ function scopesFor(t, collection) {
   const n = t.name;
   if (t.type === 'color') {
     if (/\.(text|placeholder|on-brand|on-solid)$|^color\.text\./.test(n) || /feedback\.\w+\.(text|on-solid)$/.test(n)) return ['TEXT_FILL'];
+    if (/\.text\.(default|hover|active)$|\.disabled\.text$/.test(n)) return ['TEXT_FILL', 'SHAPE_FILL']; // component text colors also color icons
     if (/border|focus-ring\.color/.test(n)) return ['STROKE_COLOR'];
     if (/^color\.brand\./.test(n)) return ['ALL_FILLS', 'STROKE_COLOR'];
     return ['FRAME_FILL', 'SHAPE_FILL'];
@@ -48,7 +49,7 @@ function scopesFor(t, collection) {
     if (/(\.size$|font-size)/.test(n)) return ['FONT_SIZE'];
     if (/radius/.test(n)) return ['CORNER_RADIUS'];
     if (/border-width|focus-ring\.width/.test(n)) return ['STROKE_FLOAT'];
-    if (/height|icon\.size|size\.icon/.test(n)) return ['WIDTH_HEIGHT'];
+    if (/height|icon\.size|size\.icon|icon-size/.test(n)) return ['WIDTH_HEIGHT'];
     if (/^space\.|padding|gap|offset/.test(n)) return ['GAP'];
     return []; // breakpoints, letter-spacing: reference only
   }

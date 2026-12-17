@@ -21,6 +21,18 @@
       },
       "disabled": {
         "$value": "{color.neutral.100}"
+      },
+      "hover": {
+        "$value": "{color.neutral.100}",
+        "$description": "Neutral hover fill for transparent and surface controls (ghost and secondary buttons, menu items)."
+      },
+      "active": {
+        "$value": "{color.neutral.200}",
+        "$description": "Neutral pressed fill for transparent and surface controls."
+      },
+      "none": {
+        "$value": "{color.transparent}",
+        "$description": "No fill. For controls that are transparent until hovered (ghost buttons)."
       }
     },
     "text": {
@@ -46,6 +58,10 @@
       },
       "brand": {
         "$value": "{color.brand.600}"
+      },
+      "brand-strong": {
+        "$value": "{color.brand.700}",
+        "$description": "Brand text on hovered or pressed brand-subtle fills."
       },
       "link": {
         "$value": "{color.brand.600}"
@@ -88,6 +104,9 @@
       },
       "subtle-hover": {
         "$value": "{color.brand.100}"
+      },
+      "subtle-active": {
+        "$value": "{color.brand.200}"
       }
     },
     "feedback": {

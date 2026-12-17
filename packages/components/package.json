@@ -22,6 +22,10 @@
       "types": "./dist/atoms/baroni-icon/index.d.ts",
       "default": "./dist/atoms/baroni-icon/index.js"
     },
+    "./button": {
+      "types": "./dist/atoms/baroni-button/index.d.ts",
+      "default": "./dist/atoms/baroni-button/index.js"
+    },
     "./package.json": "./package.json"
   },
   "sideEffects": [

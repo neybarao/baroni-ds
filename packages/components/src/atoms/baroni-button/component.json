@@ -1,0 +1,40 @@
+{
+  "name": "baroni-button",
+  "class": "BaroniButton",
+  "level": "atom",
+  "status": "beta",
+  "summary": "Button in five variants and three sizes. Renders a link when href is set. Form-associated.",
+  "import": "@neybarao/baroni-components/button",
+  "attributes": {
+    "variant": { "type": "string", "enum": ["primary", "secondary", "tertiary", "ghost", "link"], "default": "primary", "description": "primary: main action (one per view). secondary: other actions. tertiary: soft emphasis. ghost: toolbars, dense layouts. link: actions inside text." },
+    "size": { "type": "string", "enum": ["sm", "md", "lg"], "default": "md", "description": "Heights 32/40/48px in default density." },
+    "type": { "type": "string", "enum": ["submit", "reset", "button"], "default": "submit", "description": "Same as a native button. Use type=\"button\" for actions outside forms." },
+    "disabled": { "type": "boolean", "description": "Not focusable, ignores clicks. Also set by a parent <fieldset disabled>." },
+    "loading": { "type": "boolean", "description": "Spinner, keeps focus, ignores clicks, aria-busy, announces loading-label." },
+    "loading-label": { "type": "string", "default": "Loading", "description": "Translatable text announced while loading." },
+    "icon-start": { "type": "string", "description": "Icon name (see baroni-icon ICON_NAMES) before the text." },
+    "icon-end": { "type": "string", "description": "Icon name after the text." },
+    "icon-only": { "type": "boolean", "description": "Square button with only the icon. Requires label." },
+    "label": { "type": "string", "description": "Accessible name. Required with icon-only." },
+    "full-width": { "type": "boolean" },
+    "href": { "type": "string", "description": "Renders <a>. target, rel, download pass through; target=_blank adds rel=noopener noreferrer." }
+  },
+  "slots": { "": "Button text", "start": "Before the text (overrides icon-start)", "end": "After the text (overrides icon-end)" },
+  "parts": { "control": "Native <button> or <a>", "label": "Text wrapper", "spinner": "Loading indicator" },
+  "events": { "click": "Native click. Not dispatched while disabled or loading." },
+  "tokens": ["button.height.*", "button.padding-inline.*", "button.gap", "button.icon-size.*", "button.font-size.*", "button.line-height.*", "button.font-weight", "button.radius", "button.border-width", "button.{primary|secondary|tertiary|ghost}.{background|text|border}.{default|hover|active}", "button.link.text.*", "button.disabled.*", "focus-ring.*"],
+  "accessibility": [
+    "Native <button>/<a> inside Shadow DOM with delegatesFocus, so focus and keyboard work like native.",
+    "Focus ring on :focus-visible only.",
+    "Link variant is always underlined (not identified by color alone).",
+    "All text/background pairs are in contrast-pairs.json (WCAG AA 4.5:1).",
+    "Directional icons: pass them through the start/end slot with flip-rtl."
+  ],
+  "figma": { "component": "Button", "page": "Button", "properties": { "Variant": "Primary | Secondary | Tertiary | Ghost | Link", "State": "Default | Hover | Pressed | Focus | Disabled | Loading", "Size": "sm | md | lg", "Label": "text", "Icon start": "boolean + glyph swap", "Icon end": "boolean + glyph swap" } },
+  "examples": [
+    "<baroni-button>Save</baroni-button>",
+    "<baroni-button variant=\"secondary\" icon-start=\"upload\" type=\"button\">Upload</baroni-button>",
+    "<baroni-button variant=\"ghost\" icon-only icon-start=\"settings\" label=\"Settings\" type=\"button\"></baroni-button>",
+    "<baroni-button variant=\"link\" href=\"/docs\">Read the docs</baroni-button>"
+  ]
+}

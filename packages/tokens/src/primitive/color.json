@@ -17,6 +17,15 @@
         "hex": "#000000"
       }
     },
+    "transparent": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0, 0, 0],
+        "alpha": 0,
+        "hex": "#00000000"
+      }
+    },
     "brand": {
       "50": {
         "$value": {

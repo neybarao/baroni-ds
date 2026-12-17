@@ -1,6 +1,6 @@
 {
   "button": {
-    "$description": "Button component tokens. Variants (primary, secondary, tertiary, ghost, link) are added with the button component.",
+    "$description": "Button component tokens: sizes, shape and one color set per variant (primary, secondary, tertiary, ghost, link).",
     "height": {
       "$type": "dimension",
       "sm": {
@@ -28,6 +28,18 @@
     "gap": {
       "$type": "dimension",
       "$value": "{control.gap}"
+    },
+    "icon-size": {
+      "$type": "dimension",
+      "sm": {
+        "$value": "{size.icon.xs}"
+      },
+      "md": {
+        "$value": "{size.icon.sm}"
+      },
+      "lg": {
+        "$value": "{size.icon.md}"
+      }
     },
     "font-size": {
       "$type": "dimension",
@@ -64,6 +76,186 @@
     "border-width": {
       "$type": "dimension",
       "$value": "{border-width.sm}"
+    },
+    "primary": {
+      "background": {
+        "$type": "color",
+        "default": {
+          "$value": "{color.brand.default}"
+        },
+        "hover": {
+          "$value": "{color.brand.hover}"
+        },
+        "active": {
+          "$value": "{color.brand.active}"
+        }
+      },
+      "text": {
+        "$type": "color",
+        "default": {
+          "$value": "{color.text.on-brand}"
+        },
+        "hover": {
+          "$value": "{color.text.on-brand}"
+        },
+        "active": {
+          "$value": "{color.text.on-brand}"
+        }
+      },
+      "border": {
+        "$type": "color",
+        "default": {
+          "$value": "{color.brand.default}"
+        },
+        "hover": {
+          "$value": "{color.brand.hover}"
+        },
+        "active": {
+          "$value": "{color.brand.active}"
+        }
+      }
+    },
+    "secondary": {
+      "background": {
+        "$type": "color",
+        "default": {
+          "$value": "{color.background.surface}"
+        },
+        "hover": {
+          "$value": "{color.background.hover}"
+        },
+        "active": {
+          "$value": "{color.background.active}"
+        }
+      },
+      "text": {
+        "$type": "color",
+        "default": {
+          "$value": "{color.text.primary}"
+        },
+        "hover": {
+          "$value": "{color.text.primary}"
+        },
+        "active": {
+          "$value": "{color.text.primary}"
+        }
+      },
+      "border": {
+        "$type": "color",
+        "default": {
+          "$value": "{color.border.default}"
+        },
+        "hover": {
+          "$value": "{color.border.default}"
+        },
+        "active": {
+          "$value": "{color.border.default}"
+        }
+      }
+    },
+    "tertiary": {
+      "background": {
+        "$type": "color",
+        "default": {
+          "$value": "{color.brand.subtle}"
+        },
+        "hover": {
+          "$value": "{color.brand.subtle-hover}"
+        },
+        "active": {
+          "$value": "{color.brand.subtle-active}"
+        }
+      },
+      "text": {
+        "$type": "color",
+        "default": {
+          "$value": "{color.text.brand}"
+        },
+        "hover": {
+          "$value": "{color.text.brand-strong}"
+        },
+        "active": {
+          "$value": "{color.text.brand-strong}"
+        }
+      },
+      "border": {
+        "$type": "color",
+        "default": {
+          "$value": "{color.brand.subtle}"
+        },
+        "hover": {
+          "$value": "{color.brand.subtle-hover}"
+        },
+        "active": {
+          "$value": "{color.brand.subtle-active}"
+        }
+      }
+    },
+    "ghost": {
+      "background": {
+        "$type": "color",
+        "default": {
+          "$value": "{color.background.none}"
+        },
+        "hover": {
+          "$value": "{color.background.hover}"
+        },
+        "active": {
+          "$value": "{color.background.active}"
+        }
+      },
+      "text": {
+        "$type": "color",
+        "default": {
+          "$value": "{color.text.primary}"
+        },
+        "hover": {
+          "$value": "{color.text.primary}"
+        },
+        "active": {
+          "$value": "{color.text.primary}"
+        }
+      },
+      "border": {
+        "$type": "color",
+        "default": {
+          "$value": "{color.background.none}"
+        },
+        "hover": {
+          "$value": "{color.background.none}"
+        },
+        "active": {
+          "$value": "{color.background.none}"
+        }
+      }
+    },
+    "link": {
+      "text": {
+        "$type": "color",
+        "default": {
+          "$value": "{color.text.link}"
+        },
+        "hover": {
+          "$value": "{color.text.link-hover}"
+        },
+        "active": {
+          "$value": "{color.text.link-hover}"
+        }
+      }
+    },
+    "disabled": {
+      "background": {
+        "$type": "color",
+        "$value": "{color.background.disabled}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.text.disabled}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.background.disabled}"
+      }
     }
   }
 }
