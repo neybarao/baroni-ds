@@ -16,6 +16,6 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: |
-          npx playwright install --with-deps firefox webkit
+          npx playwright install --with-deps firefox
           npm run build-storybook
-          CI=1 npx playwright test tests/e2e/zz-diag.spec.js --project=firefox --project=webkit --reporter=list
+          CI=1 npx playwright test tests/e2e/zz-diag.spec.js --project=firefox --reporter=list

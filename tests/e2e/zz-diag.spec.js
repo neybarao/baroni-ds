@@ -1,42 +1,38 @@
-// Temporary diagnostics for Firefox/WebKit failures. Deleted after use.
+// Temporary diagnostics for the Firefox radio-group form failure. Deleted after use.
 import { test } from './fixtures.js';
 
-test('icon diag', async ({ page }) => {
-  await page.goto('/iframe.html?id=components-icon--overview&viewMode=story&globals=theme:light');
-  await page.locator('baroni-icon').first().waitFor();
-  await page.waitForTimeout(3000);
-  const info = await page.evaluate(async () => {
-    await document.fonts.ready;
-    const faces = [...document.fonts].filter((f) => f.family.includes('Baroni')).map((f) => [f.family, f.status, f.weight, f.style, f.featureSettings]);
-    const rows = [...document.querySelectorAll('baroni-icon')].slice(0, 40).map((el) => {
-      const g = el.shadowRoot.querySelector('[part="glyph"]');
-      const s = g?.firstElementChild;
-      const cs = s ? getComputedStyle(s) : null;
-      return [el.getAttribute('name'), el.variant, el.getAttribute('weight'), Math.round(g?.getBoundingClientRect().width), Math.round(el.getBoundingClientRect().width), cs?.fontFamily, cs?.fontWeight, cs?.fontFeatureSettings, cs?.fontVariantLigatures];
-    });
-    return { faces, check: [document.fonts.check('24px "Baroni Stroke"'), document.fonts.check('24px "Baroni Filled"')], rows };
-  });
-  console.log('ICONDIAG ' + JSON.stringify(info));
-});
-
-test('radio diag', async ({ page }) => {
-  page.on('console', (m) => console.log('PAGE ' + m.text()));
-  await page.goto('/iframe.html?id=components-radio-group--overview&viewMode=story&globals=theme:light');
+const url = '/iframe.html?id=components-radio-group--overview&viewMode=story&globals=theme:light';
+async function setup(page, tag) {
+  page.on('console', (m) => console.log(`${tag} PAGE ${m.text()}`));
+  await page.goto(url);
   await page.locator('baroni-radio').first().waitFor();
   const form = page.locator('form[data-demo]');
+  await form.evaluate((f) => {
+    f.addEventListener('submit', () => console.log('submit fired'));
+    f.addEventListener('change', (e) => console.log('change on ' + e.target.tagName));
+    document.addEventListener('click', (e) => console.log('click target ' + e.composedPath().slice(0, 4).map((n) => n.tagName || n.nodeName).join('<')), true);
+  });
   const state = () => form.evaluate((f) => {
     const g = f.querySelector('baroni-radio-group');
     const r = f.querySelector('baroni-radio[value="pickup"]');
-    return { value: g.value, valid: f.checkValidity(), rChecked: r.checked, inputChecked: r.shadowRoot.querySelector('input').checked, active: document.activeElement?.tagName, fd: JSON.stringify(Object.fromEntries(new FormData(f))) };
+    const a = document.activeElement;
+    return { value: g.value, rChecked: r.checked, inputChecked: r.shadowRoot.querySelector('input').checked, active: a?.tagName + '/' + a?.shadowRoot?.activeElement?.tagName + ':' + a?.getAttribute?.('value') };
   });
-  await form.evaluate((f) => { f.addEventListener('submit', () => console.log('submit fired')); f.addEventListener('change', (e) => console.log('change on ' + e.target.tagName)); f.addEventListener('invalid', (e) => console.log('invalid on ' + e.target.tagName), true); });
-  console.log('S0 ' + JSON.stringify(await state()));
-  await form.getByRole('button', { name: 'Submit' }).click();
-  console.log('S1 ' + JSON.stringify(await state()));
-  await form.locator('baroni-radio[value="pickup"] label').click();
-  await page.waitForTimeout(300);
-  console.log('S2 ' + JSON.stringify(await state()));
-  await form.getByRole('button', { name: 'Submit' }).click();
-  await page.waitForTimeout(300);
-  console.log('S3 ' + JSON.stringify(await state()) + ' output=' + (await form.locator('output').textContent()));
-});
+  return { form, state };
+}
+
+for (const variant of ['noSubmitFirst', 'twoClicks', 'clickInput', 'escapeFirst']) {
+  test(`radio ${variant}`, async ({ page }) => {
+    const { form, state } = await setup(page, variant);
+    if (variant !== 'noSubmitFirst') await form.getByRole('button', { name: 'Submit' }).click();
+    console.log(`${variant} S1 ${JSON.stringify(await state())}`);
+    if (variant === 'escapeFirst') await page.keyboard.press('Escape');
+    if (variant === 'clickInput') await form.locator('baroni-radio[value="pickup"]').locator('input').click({ force: true });
+    else await form.locator('baroni-radio[value="pickup"] label').click();
+    console.log(`${variant} S2 ${JSON.stringify(await state())}`);
+    if (variant === 'twoClicks') {
+      await form.locator('baroni-radio[value="pickup"] label').click();
+      console.log(`${variant} S2b ${JSON.stringify(await state())}`);
+    }
+  });
+}
