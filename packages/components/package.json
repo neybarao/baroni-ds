@@ -34,6 +34,10 @@
       "types": "./dist/atoms/baroni-textarea/index.d.ts",
       "default": "./dist/atoms/baroni-textarea/index.js"
     },
+    "./checkbox": {
+      "types": "./dist/atoms/baroni-checkbox/index.d.ts",
+      "default": "./dist/atoms/baroni-checkbox/index.js"
+    },
     "./package.json": "./package.json"
   },
   "sideEffects": [

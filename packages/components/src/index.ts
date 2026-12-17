@@ -6,3 +6,4 @@ export * from './atoms/baroni-icon/index.js';
 export * from './atoms/baroni-button/index.js';
 export * from './atoms/baroni-text-field/index.js';
 export * from './atoms/baroni-textarea/index.js';
+export * from './atoms/baroni-checkbox/index.js';

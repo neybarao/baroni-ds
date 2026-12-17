@@ -1,0 +1,111 @@
+{
+  "name": "baroni-checkbox",
+  "class": "BaroniCheckbox",
+  "level": "atom",
+  "status": "beta",
+  "summary": "Checkbox with label, help text and error text, and an indeterminate state. Form-associated.",
+  "import": "@neybarao/baroni-components/checkbox",
+  "attributes": {
+    "label": {
+      "type": "string",
+      "description": "Visible label. Required.",
+      "required": true
+    },
+    "checked": {
+      "type": "boolean",
+      "description": "Whether the box is checked."
+    },
+    "indeterminate": {
+      "type": "boolean",
+      "description": "Mixed state (for example \"select all\" when only some items are selected). Cleared when the user clicks."
+    },
+    "value": {
+      "type": "string",
+      "default": "on",
+      "description": "Value submitted with the form when checked. Default \"on\"."
+    },
+    "name": {
+      "type": "string",
+      "description": "Name used when the form is submitted."
+    },
+    "size": {
+      "type": "string",
+      "enum": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md",
+      "description": "`sm`, `md` (default) or `lg`."
+    },
+    "help-text": {
+      "type": "string",
+      "description": "Hint shown under the label and linked with aria-describedby."
+    },
+    "error-text": {
+      "type": "string",
+      "description": "Error message. When set, the checkbox is invalid and the message is shown with an icon."
+    },
+    "required": {
+      "type": "boolean",
+      "description": "Must be checked to submit the form. Adds a marker to the label."
+    },
+    "disabled": {
+      "type": "boolean",
+      "description": "Not changeable, not focusable, not submitted."
+    },
+    "required-label": {
+      "type": "string",
+      "default": "required",
+      "description": "Text announced for the required marker. Default \"required\" (translate it)."
+    }
+  },
+  "parts": {
+    "control": "Native <input type=checkbox>, drawn as the box",
+    "mark": "Check or dash over the box",
+    "label": "<label>",
+    "help": "Help text",
+    "error": "Error text"
+  },
+  "events": {
+    "input": "User toggled the box (native, composed)",
+    "change": "User toggled the box (re-dispatched on the host)"
+  },
+  "tokens": [
+    "choice.size.*",
+    "choice.min-height",
+    "choice.label-font-size.*",
+    "choice.label-line-height.*",
+    "choice.gap",
+    "choice.radius",
+    "choice.border-width",
+    "choice.color.*",
+    "input.field-gap",
+    "input.gap",
+    "input.help-font-size",
+    "input.help-line-height",
+    "input.color.*",
+    "focus-ring.*"
+  ],
+  "accessibility": [
+    "Native checkbox inside the shadow root, so role, checked and mixed states are announced; the visible <label> names it and is clickable.",
+    "The clickable row is at least 24px high (choice.min-height).",
+    "Checked boxes keep a 3:1 edge in both themes (choice.color.border-checked), and the check mark shows the state, not color alone.",
+    "Help and error text are linked with aria-describedby; errors set aria-invalid and show an icon plus words.",
+    "Required: a visual * and a translatable hidden text; an unchecked required box blocks form submission (valueMissing).",
+    "Focus ring on the box for keyboard focus only (:focus-visible)."
+  ],
+  "figma": {
+    "component": "Checkbox",
+    "page": "Checkbox",
+    "properties": {
+      "State": "Unchecked | Checked | Indeterminate",
+      "Interaction": "Default | Hover | Focus | Disabled | Error",
+      "Label": "text"
+    }
+  },
+  "examples": [
+    "<baroni-checkbox label=\"I accept the terms\" name=\"terms\" required></baroni-checkbox>",
+    "<baroni-checkbox label=\"Select all\" indeterminate></baroni-checkbox>"
+  ]
+}
