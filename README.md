@@ -34,6 +34,7 @@ See [AGENTS.md](AGENTS.md) for conventions and every command.
 
 ## Documentation
 
+- **Website:** https://neybarao.github.io/baroni-ds/ (source in [`site/`](site/README.md))
 - [Decision log](docs/decisions.md)
 - [Tokens](docs/tokens.md)
 - [Agent instructions](AGENTS.md)

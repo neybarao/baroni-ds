@@ -33,6 +33,7 @@ Status: **approved 2026-12-17, in development.** Steps 1 and 2 are done, includi
 - Shadow DOM; customization through tokens, then slots, then CSS parts (D36).
 - CSS logical properties, translatable strings with English default, mirrored directional icons in RTL (D42).
 - WCAG AA, with automated contrast checks (D37).
+- Documentation website in `site/`, published to GitHub Pages (D57, 2026-12-17).
 - Delivered in Figma and in code. Each Figma component links to its docs and names its tag; Code Connect only if it proves available on the Professional plan (D27).
 
 ## Step 4. Docs and distribution

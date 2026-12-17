@@ -20,7 +20,9 @@
     "storybook": "npm run build:tokens && storybook dev -p 6006",
     "build-storybook": "npm run build:tokens && storybook build -o storybook-static",
     "changeset": "changeset",
-    "version-packages": "changeset version"
+    "version-packages": "changeset version",
+    "docs:build": "npm run build:tokens && node site/build.js",
+    "docs:preview": "vite preview --outDir site/dist --port 4173"
   },
   "devDependencies": {
     "@changesets/changelog-git": "^1.0.1",
