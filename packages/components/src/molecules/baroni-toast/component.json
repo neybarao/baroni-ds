@@ -1,0 +1,40 @@
+{
+  "name": "baroni-toast",
+  "class": "BaroniToast",
+  "level": "molecule",
+  "status": "beta",
+  "summary": "Temporary notification with a status icon, optional heading and action, and a close button. Disappears after a few seconds.",
+  "import": "@neybarao/baroni-components/toast",
+  "attributes": {
+    "variant": { "type": "string", "enum": ["neutral", "info", "success", "warning", "danger"], "default": "neutral", "description": "Sets the icon. danger is announced at once (assertive)." },
+    "heading": { "type": "string", "default": "", "description": "Short title shown in bold above the message." },
+    "icon": { "type": "string", "default": "", "description": "Icon name that replaces the variant's default icon." },
+    "duration": { "type": "number", "default": 5000, "description": "Milliseconds before it closes by itself. 0 keeps it until the user closes it. Toasts with an action never close by themselves. The timer pauses on hover and focus." },
+    "close-label": { "type": "string", "default": "Dismiss", "description": "Accessible name of the close button (translate it)." }
+  },
+  "slots": { "": "The message", "heading": "Rich heading (replaces heading)", "action": "One button for a quick action, such as Undo" },
+  "parts": { "base": "The toast box", "icon": "Icon wrapper", "content": "Heading, message and action", "heading": "The heading", "message": "Wrapper of the default slot", "action": "Wrapper of the action slot", "close": "The close button" },
+  "events": {
+    "baroni-close": "Before the toast closes, from the close button, the timer or close(). detail: { reason: 'button' | 'timeout' | 'method' }. Cancelable.",
+    "baroni-hide": "After the toast closed and was removed from the page"
+  },
+  "methods": { "close(reason?)": "Closes with the exit transition and removes the element. Returns false when canceled", "focusClose()": "Moves focus to the close button" },
+  "tokens": ["toast.text.default", "toast.text.message", "toast.background.default", "toast.border.default", "toast.icon.neutral", "toast.icon.info", "toast.icon.success", "toast.icon.warning", "toast.icon.danger", "toast.padding", "toast.gap", "toast.content-gap", "toast.radius", "toast.border-width", "toast.icon-size", "toast.font-size", "toast.line-height", "toast.heading-font-weight", "elevation.lg", "motion.duration.lg", "motion.easing.enter", "motion.easing.exit"],
+  "accessibility": [
+    "Announced by its baroni-toast-region through a polite live region (role=status), or an assertive one (role=alert) for danger. The toast itself is not a live region, so nothing is announced twice.",
+    "The timer pauses while the pointer is over the toast or focus is inside it (WCAG 2.2.1). Toasts with an action stay until closed, so keyboard and screen reader users can reach the action.",
+    "Never put the only way to do something in a toast: the action must also be available elsewhere. Use baroni-alert for messages that must stay on the page.",
+    "The close button is a ghost icon-only baroni-button named by close-label."
+  ],
+  "figma": {
+    "component": "Toast",
+    "page": "Toast",
+    "properties": { "Variant": "neutral, info, success, warning, danger", "Heading": "text", "Show heading": "boolean", "Message": "text", "Show action": "boolean" },
+    "notes": "Timing, stacking and placement happen in code (baroni-toast-region). The page shows a stack in the bottom-end corner as an example.",
+    "script": "packages/components/scripts/figma/toast.plugin.js"
+  },
+  "examples": [
+    "<baroni-toast-region><baroni-toast variant=\"success\">Changes saved</baroni-toast></baroni-toast-region>",
+    "<baroni-toast heading=\"Message archived\" duration=\"0\">You can find it in Archive.<baroni-button slot=\"action\" variant=\"secondary\" size=\"sm\" type=\"button\">Undo</baroni-button></baroni-toast>"
+  ]
+}

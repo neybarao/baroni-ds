@@ -2,8 +2,11 @@
 import '@fontsource-variable/geist';
 import '@fontsource-variable/geist-mono';
 import '@neybarao/baroni-tokens/tokens.css';
-import '../../../packages/components/src/index.ts';
+import { toast } from '../../../packages/components/src/index.ts';
 import './site.css';
+
+// The toast page's examples call toast() from inline handlers. Apps import it from the package instead.
+window.toast = toast;
 
 const root = document.documentElement;
 const store = {

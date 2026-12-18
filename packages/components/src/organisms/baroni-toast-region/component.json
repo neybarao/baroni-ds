@@ -1,0 +1,34 @@
+{
+  "name": "baroni-toast-region",
+  "class": "BaroniToastRegion",
+  "level": "organism",
+  "status": "beta",
+  "summary": "Screen corner that stacks toasts in the top layer and announces them to screen readers. The toast() function creates it when missing.",
+  "import": "@neybarao/baroni-components/toast-region",
+  "attributes": {
+    "placement": { "type": "string", "enum": ["bottom-end", "bottom", "bottom-start", "top-end", "top", "top-start"], "default": "bottom-end", "description": "Corner or edge of the screen. start/end follow the text direction." },
+    "label": { "type": "string", "default": "Notifications", "description": "Accessible name of the region (translate it)." }
+  },
+  "slots": { "": "baroni-toast elements. New toasts go nearest to the screen edge." },
+  "parts": { "region": "The fixed container (popover=manual, role=region)" },
+  "events": {},
+  "methods": {},
+  "functions": { "toast(message, options?)": "Shows a toast and returns it. options: heading, variant, duration, icon, closeLabel, action { label, onClick }, region. Creates a region at the end of body when the page has none." },
+  "tokens": ["toast.stack-gap", "toast.viewport-margin"],
+  "accessibility": [
+    "Each new toast's heading and message are written into a visually hidden live region: role=status (polite), or role=alert (assertive) for danger toasts.",
+    "The region is a landmark (role=region) named by label, so screen reader users can find past toasts while they are visible.",
+    "It sits in the top layer and moves back on top when a baroni-modal opens, so toasts appear above dialogs. A modal makes the rest of the page inert, so a toast shown while a modal is open can be read but not clicked; prefer messages inside the modal then."
+  ],
+  "figma": {
+    "component": "Toast",
+    "page": "Toast",
+    "properties": {},
+    "notes": "The region has no Figma component; the Toast page shows a stack as an example.",
+    "script": "packages/components/scripts/figma/toast.plugin.js"
+  },
+  "examples": [
+    "<baroni-toast-region placement=\"top\"></baroni-toast-region>",
+    "import { toast } from '@neybarao/baroni-components/toast-region'; toast('Changes saved', { variant: 'success' });"
+  ]
+}

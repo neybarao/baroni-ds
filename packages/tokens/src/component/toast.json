@@ -1,0 +1,93 @@
+{
+  "toast": {
+    "$description": "baroni-toast and baroni-toast-region component tokens. A raised surface with a colored status icon, so toasts read on any page.",
+    "text": {
+      "$type": "color",
+      "default": {
+        "$value": "{color.text.primary}"
+      },
+      "message": {
+        "$value": "{color.text.secondary}",
+        "$description": "Message under a heading."
+      }
+    },
+    "background": {
+      "$type": "color",
+      "default": {
+        "$value": "{color.background.surface-raised}"
+      }
+    },
+    "border": {
+      "$type": "color",
+      "default": {
+        "$value": "{color.border.subtle}"
+      }
+    },
+    "icon": {
+      "$type": "color",
+      "neutral": {
+        "$value": "{color.text.secondary}"
+      },
+      "info": {
+        "$value": "{color.feedback.info.text}"
+      },
+      "success": {
+        "$value": "{color.feedback.success.text}"
+      },
+      "warning": {
+        "$value": "{color.feedback.warning.text}"
+      },
+      "danger": {
+        "$value": "{color.feedback.danger.text}"
+      }
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.md}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Between the icon, the content and the close button."
+    },
+    "content-gap": {
+      "$type": "dimension",
+      "$value": "{space.2xs}",
+      "$description": "Between the heading, the message and the action."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.lg}"
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.sm}"
+    },
+    "icon-size": {
+      "$type": "dimension",
+      "$value": "{size.icon.sm}"
+    },
+    "font-size": {
+      "$type": "dimension",
+      "$value": "{text.sm.size}"
+    },
+    "line-height": {
+      "$type": "dimension",
+      "$value": "{text.sm.line-height}"
+    },
+    "heading-font-weight": {
+      "$type": "fontWeight",
+      "$value": "{text.weight.semibold}"
+    },
+    "stack-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Between stacked toasts in a region."
+    },
+    "viewport-margin": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Space between the region and the edges of the screen."
+    }
+  }
+}

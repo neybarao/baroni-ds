@@ -82,6 +82,14 @@
       "types": "./dist/organisms/baroni-modal/index.d.ts",
       "default": "./dist/organisms/baroni-modal/index.js"
     },
+    "./toast": {
+      "types": "./dist/molecules/baroni-toast/index.d.ts",
+      "default": "./dist/molecules/baroni-toast/index.js"
+    },
+    "./toast-region": {
+      "types": "./dist/organisms/baroni-toast-region/index.d.ts",
+      "default": "./dist/organisms/baroni-toast-region/index.js"
+    },
     "./package.json": "./package.json"
   },
   "sideEffects": [
