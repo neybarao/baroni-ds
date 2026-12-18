@@ -66,6 +66,10 @@
       "types": "./dist/atoms/baroni-tooltip/index.d.ts",
       "default": "./dist/atoms/baroni-tooltip/index.js"
     },
+    "./popover": {
+      "types": "./dist/atoms/baroni-popover/index.d.ts",
+      "default": "./dist/atoms/baroni-popover/index.js"
+    },
     "./package.json": "./package.json"
   },
   "sideEffects": [

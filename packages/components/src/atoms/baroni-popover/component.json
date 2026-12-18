@@ -1,0 +1,36 @@
+{
+  "name": "baroni-popover",
+  "class": "BaroniPopover",
+  "level": "atom",
+  "status": "beta",
+  "summary": "Floating panel anchored to a trigger, opened by click. Closes on Escape and on a click outside. Top layer, CSS anchor positioning.",
+  "import": "@neybarao/baroni-components/popover",
+  "attributes": {
+    "open": { "type": "boolean", "default": false, "description": "Whether the panel is open. Reflects; set it to open or close from code." },
+    "placement": { "type": "string", "enum": ["bottom-start", "bottom", "bottom-end", "top-start", "top", "top-end"], "default": "bottom-start", "description": "Preferred position. start/end follow the text direction. Flips to the other side when there is no room." },
+    "label": { "type": "string", "default": "", "description": "Accessible name of the panel (role=dialog, non-modal). Always set it." },
+    "disabled": { "type": "boolean", "default": false, "description": "Clicking the trigger does nothing." }
+  },
+  "slots": { "trigger": "One button that opens the panel (baroni-button or native button)", "": "Panel content" },
+  "parts": { "anchor": "Wrapper around the trigger", "panel": "The floating panel (popover=auto, role=dialog)" },
+  "events": { "baroni-show": "After the panel opens", "baroni-hide": "After the panel closes, also by Escape or a click outside" },
+  "methods": { "show()": "Opens", "hide()": "Closes", "toggle()": "Opens or closes" },
+  "tokens": ["popover.text.default", "popover.background.default", "popover.border.default", "popover.border-width", "popover.radius", "popover.padding", "popover.offset", "popover.viewport-margin", "popover.font-size", "popover.line-height", "elevation.md", "motion.duration.md", "motion.easing.enter", "focus-ring.width"],
+  "accessibility": [
+    "The trigger's focusable element (also inside baroni-button) gets aria-haspopup=dialog and aria-expanded, kept in sync.",
+    "The panel is a non-modal dialog named by label. On open, focus moves to the first [autofocus] element in the content, or to the panel.",
+    "Escape and a click outside close it (native popover light dismiss). If focus was inside, it returns to the trigger.",
+    "It sits in the top layer, so it is never cut off by a parent's overflow. Use baroni-dropdown-menu for a list of actions and a modal for blocking tasks."
+  ],
+  "figma": {
+    "component": "Popover",
+    "page": "Popover",
+    "properties": { "Content": "text placeholder in the Content frame; replace the frame contents for real layouts" },
+    "notes": "Figma has the panel only, plus an example under a button; placement and flipping happen in code.",
+    "script": "packages/components/scripts/figma/popover.plugin.js"
+  },
+  "examples": [
+    "<baroni-popover label=\"Filters\"><baroni-button slot=\"trigger\" variant=\"secondary\" icon-start=\"filter\" type=\"button\">Filters</baroni-button><baroni-checkbox label=\"Only open issues\"></baroni-checkbox></baroni-popover>",
+    "<baroni-popover label=\"Share\" placement=\"bottom-end\"><baroni-button slot=\"trigger\" type=\"button\">Share</baroni-button><baroni-text-field label=\"Email\" autofocus></baroni-text-field></baroni-popover>"
+  ]
+}

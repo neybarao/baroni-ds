@@ -35,6 +35,7 @@ export const nav = [
       { slug: 'components/badge', title: 'Badge' },
       { slug: 'components/alert', title: 'Alert' },
       { slug: 'components/tooltip', title: 'Tooltip' },
+      { slug: 'components/popover', title: 'Popover' },
     ],
   },
 ];

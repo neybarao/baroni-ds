@@ -1,0 +1,53 @@
+{
+  "popover": {
+    "$description": "baroni-popover component tokens. A raised surface anchored to its trigger.",
+    "text": {
+      "$type": "color",
+      "default": {
+        "$value": "{color.text.primary}"
+      }
+    },
+    "background": {
+      "$type": "color",
+      "default": {
+        "$value": "{color.background.surface-raised}"
+      }
+    },
+    "border": {
+      "$type": "color",
+      "default": {
+        "$value": "{color.border.subtle}"
+      }
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.sm}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.lg}"
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.md}"
+    },
+    "offset": {
+      "$type": "dimension",
+      "$value": "{space.2xs}",
+      "$description": "Gap between the trigger and the panel."
+    },
+    "viewport-margin": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Space kept between the panel and the edges of the screen."
+    },
+    "font-size": {
+      "$type": "dimension",
+      "$value": "{text.sm.size}"
+    },
+    "line-height": {
+      "$type": "dimension",
+      "$value": "{text.sm.line-height}"
+    }
+  }
+}

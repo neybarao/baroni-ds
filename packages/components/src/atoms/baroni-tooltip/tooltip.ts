@@ -1,18 +1,10 @@
 import { css, html, type PropertyValues } from 'lit';
 import { BaroniElement, defineElement } from '../../shared/baroni-element.js';
+import { durationMs as ms, focusTarget, settled, slotted } from '../../shared/overlay.js';
 
 export type TooltipPlacement = 'top' | 'bottom' | 'start' | 'end';
 
-const FOCUSABLE = 'button, a[href], input, select, textarea, summary, [tabindex]:not([tabindex="-1"])';
 let count = 0;
-
-/** Reads a duration custom property ("500ms", "0.5s", "0s") as milliseconds. */
-function ms(el: Element, name: string): number {
-  const v = getComputedStyle(el).getPropertyValue(name).trim();
-  const n = parseFloat(v);
-  if (Number.isNaN(n)) return 0;
-  return v.endsWith('ms') ? n : n * 1000;
-}
 
 /**
  * `<baroni-tooltip>` shows a short text hint when its trigger is hovered or focused.
@@ -169,23 +161,10 @@ export class BaroniTooltip extends BaroniElement {
     if (el.dataset.generated !== undefined) el.textContent = this.content;
   }
 
-  /** The focusable element of the trigger, also inside an open shadow root (for example baroni-button's native button). */
-  #findTarget(): HTMLElement | null {
-    const slot = this.renderRoot.querySelector<HTMLSlotElement>('slot:not([name])');
-    const el = slot?.assignedElements({ flatten: true })[0] as HTMLElement | undefined;
-    if (!el) return null;
-    if (el.matches(FOCUSABLE)) return el;
-    return (el.shadowRoot?.querySelector<HTMLElement>(FOCUSABLE) ?? el.querySelector<HTMLElement>(FOCUSABLE) ?? el) || null;
-  }
-
   #describe = async () => {
-    // A trigger rendered by another component (baroni-button) creates its native control on its first update.
-    await Promise.resolve();
-    const host = this.renderRoot.querySelector<HTMLSlotElement>('slot:not([name])')?.assignedElements({ flatten: true })[0] as
-      | (HTMLElement & { updateComplete?: Promise<unknown> })
-      | undefined;
-    if (host?.updateComplete) await host.updateComplete;
-    const target = this.#findTarget();
+    const host = slotted(this.renderRoot);
+    await settled(host);
+    const target = focusTarget(host);
     const content = this.#contentEl;
     if (this.#target && this.#target !== target) this.#target.ariaDescribedByElements = null;
     this.#target = target;
