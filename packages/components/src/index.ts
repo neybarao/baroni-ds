@@ -16,6 +16,7 @@ export * from './atoms/baroni-popover/index.js';
 export * from './atoms/baroni-menu-item/index.js';
 export * from './atoms/baroni-tab/index.js';
 export * from './atoms/baroni-tab-panel/index.js';
+export * from './atoms/baroni-breadcrumb-item/index.js';
 
 // Molecules
 export * from './molecules/baroni-radio-group/index.js';
@@ -23,6 +24,7 @@ export * from './molecules/baroni-alert/index.js';
 export * from './molecules/baroni-dropdown-menu/index.js';
 export * from './molecules/baroni-toast/index.js';
 export * from './molecules/baroni-tabs/index.js';
+export * from './molecules/baroni-breadcrumb/index.js';
 
 // Organisms
 export * from './organisms/baroni-modal/index.js';

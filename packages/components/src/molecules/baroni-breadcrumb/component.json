@@ -1,0 +1,31 @@
+{
+  "name": "baroni-breadcrumb",
+  "class": "BaroniBreadcrumb",
+  "level": "molecule",
+  "status": "beta",
+  "summary": "Navigation trail (nav > ordered list) of baroni-breadcrumb-item links; the last item is the current page.",
+  "import": "@neybarao/baroni-components/breadcrumb",
+  "attributes": {
+    "label": { "type": "string", "default": "Breadcrumb", "description": "Accessible name of the navigation landmark (translate it)." }
+  },
+  "slots": { "": "baroni-breadcrumb-item elements, from the top level to the current page" },
+  "parts": { "nav": "The <nav> landmark", "list": "The ordered list" },
+  "events": {},
+  "methods": {},
+  "tokens": ["breadcrumb.gap"],
+  "accessibility": [
+    "A nav landmark named by label (\"Breadcrumb\") around an ordered list, following the WAI-ARIA breadcrumb pattern.",
+    "The last item is marked as the current page (aria-current=page) unless another item has current.",
+    "Items wrap onto more lines on narrow screens instead of scrolling."
+  ],
+  "figma": {
+    "component": "Breadcrumb",
+    "page": "Breadcrumb",
+    "properties": {},
+    "notes": "A row of Breadcrumb item instances; the first has Separator off and the last uses State=Current.",
+    "script": "packages/components/scripts/figma/breadcrumb.plugin.js"
+  },
+  "examples": [
+    "<baroni-breadcrumb><baroni-breadcrumb-item href=\"/\" icon=\"home\">Home</baroni-breadcrumb-item><baroni-breadcrumb-item href=\"/projects\">Projects</baroni-breadcrumb-item><baroni-breadcrumb-item>Baroni</baroni-breadcrumb-item></baroni-breadcrumb>"
+  ]
+}

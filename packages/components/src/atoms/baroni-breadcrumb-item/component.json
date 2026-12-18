@@ -1,0 +1,34 @@
+{
+  "name": "baroni-breadcrumb-item",
+  "class": "BaroniBreadcrumbItem",
+  "level": "atom",
+  "status": "beta",
+  "summary": "One breadcrumb step: a link, or the current page (aria-current=page). Draws the separator before itself.",
+  "import": "@neybarao/baroni-components/breadcrumb-item",
+  "attributes": {
+    "href": { "type": "string", "default": "", "description": "Link to the page. Without it the item is plain text." },
+    "current": { "type": "boolean", "default": false, "description": "Marks the current page (aria-current=page). baroni-breadcrumb sets it on the last item when no item has it." },
+    "icon": { "type": "string", "default": "", "description": "Icon name shown before the label, such as home." },
+    "target": { "type": "string", "default": "", "description": "Passed to the link." },
+    "rel": { "type": "string", "default": "", "description": "Passed to the link." }
+  },
+  "slots": { "": "The label" },
+  "parts": { "separator": "The chevron before the item (hidden on the first item)", "link": "The link, or the text span of the current page" },
+  "events": {},
+  "methods": {},
+  "tokens": ["breadcrumb.text.default", "breadcrumb.text.hover", "breadcrumb.text.current", "breadcrumb.separator.default", "breadcrumb.gap", "breadcrumb.icon-gap", "breadcrumb.icon-size", "breadcrumb.separator-size", "breadcrumb.radius", "breadcrumb.font-size", "breadcrumb.line-height", "breadcrumb.current-font-weight"],
+  "accessibility": [
+    "role=listitem inside the breadcrumb's ordered list.",
+    "The separator is decorative (aria-hidden) and mirrors in right-to-left pages.",
+    "The current page gets aria-current=page and is shown in the primary text color and a heavier weight, not by color alone.",
+    "Long labels are cut with an ellipsis; keep the full name in the label so screen readers read it."
+  ],
+  "figma": {
+    "component": "Breadcrumb item",
+    "page": "Breadcrumb",
+    "properties": { "State": "Default, Hover, Current", "Label": "text", "Separator": "boolean, off on the first item", "Icon": "boolean" },
+    "notes": "The Breadcrumb trail is built from Breadcrumb item instances on the same page.",
+    "script": "packages/components/scripts/figma/breadcrumb.plugin.js"
+  },
+  "examples": ["<baroni-breadcrumb-item href=\"/\" icon=\"home\">Home</baroni-breadcrumb-item>"]
+}

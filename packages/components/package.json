@@ -102,6 +102,14 @@
       "types": "./dist/molecules/baroni-tabs/index.d.ts",
       "default": "./dist/molecules/baroni-tabs/index.js"
     },
+    "./breadcrumb-item": {
+      "types": "./dist/atoms/baroni-breadcrumb-item/index.d.ts",
+      "default": "./dist/atoms/baroni-breadcrumb-item/index.js"
+    },
+    "./breadcrumb": {
+      "types": "./dist/molecules/baroni-breadcrumb/index.d.ts",
+      "default": "./dist/molecules/baroni-breadcrumb/index.js"
+    },
     "./package.json": "./package.json"
   },
   "sideEffects": [

@@ -19,3 +19,4 @@ One folder per component: `baroni-<name>/` with the element, an `index.ts` and a
 | [`baroni-menu-item`](baroni-menu-item/component.json) | beta |
 | [`baroni-tab`](baroni-tab/component.json) | beta |
 | [`baroni-tab-panel`](baroni-tab-panel/component.json) | beta |
+| [`baroni-breadcrumb-item`](baroni-breadcrumb-item/component.json) | beta |
