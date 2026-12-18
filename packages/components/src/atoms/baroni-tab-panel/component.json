@@ -1,0 +1,30 @@
+{
+  "name": "baroni-tab-panel",
+  "class": "BaroniTabPanel",
+  "level": "atom",
+  "status": "beta",
+  "summary": "Content of one tab (role=tabpanel), shown when its tab is selected.",
+  "import": "@neybarao/baroni-components/tab-panel",
+  "attributes": {
+    "name": { "type": "string", "default": "", "description": "Matches the panel attribute of its baroni-tab." },
+    "active": { "type": "boolean", "default": false, "description": "Set by baroni-tabs when its tab is selected. Reflects." }
+  },
+  "slots": { "": "Panel content" },
+  "parts": { "base": "Wrapper of the content" },
+  "events": {},
+  "methods": {},
+  "tokens": ["tabs.panel-padding", "focus-ring.width", "focus-ring.color", "focus-ring.offset"],
+  "accessibility": [
+    "role=tabpanel, named by its tab (aria-labelledby).",
+    "tabindex 0 so keyboard users can reach the panel with Tab even when it has no focusable content.",
+    "Hidden panels use display: none, so their content is out of the accessibility tree and the Tab order."
+  ],
+  "figma": {
+    "component": "Tabs",
+    "page": "Tabs",
+    "properties": {},
+    "notes": "Panels have no Figma component; the Tabs example shows content under the list.",
+    "script": "packages/components/scripts/figma/tabs.plugin.js"
+  },
+  "examples": ["<baroni-tab-panel name=\"general\"><p>General settings</p></baroni-tab-panel>"]
+}

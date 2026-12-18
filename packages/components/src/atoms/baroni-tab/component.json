@@ -1,0 +1,32 @@
+{
+  "name": "baroni-tab",
+  "class": "BaroniTab",
+  "level": "atom",
+  "status": "beta",
+  "summary": "One tab of a tab list (role=tab). Selection, focus and keyboard are handled by baroni-tabs.",
+  "import": "@neybarao/baroni-components/tab",
+  "attributes": {
+    "panel": { "type": "string", "default": "", "description": "Name of the baroni-tab-panel this tab shows." },
+    "icon": { "type": "string", "default": "", "description": "Icon name shown before the label." },
+    "disabled": { "type": "boolean", "default": false, "description": "The tab can't be selected and is skipped by the arrow keys." },
+    "selected": { "type": "boolean", "default": false, "description": "Set by baroni-tabs. Reflects." }
+  },
+  "slots": { "": "The label" },
+  "parts": { "base": "Wrapper of the icon and label", "indicator": "The line under the selected tab" },
+  "events": {},
+  "methods": {},
+  "tokens": ["tabs.tab.text.default", "tabs.tab.text.hover", "tabs.tab.text.selected", "tabs.tab.text.disabled", "tabs.tab.indicator.selected", "tabs.tab.indicator-width", "tabs.tab.height", "tabs.tab.padding-inline", "tabs.tab.icon-gap", "tabs.tab.icon-size", "tabs.tab.radius", "tabs.tab.font-size", "tabs.tab.line-height", "tabs.tab.font-weight", "focus-ring.width", "focus-ring.color", "motion.duration.sm", "motion.duration.md", "motion.easing.standard"],
+  "accessibility": [
+    "role=tab with aria-selected, aria-controls pointing to its panel, and aria-disabled when disabled.",
+    "Only the selected tab is in the Tab order (tabindex 0); the others are reached with the arrow keys (roving tabindex).",
+    "The selected state is shown by text color and an indicator line, so it does not rely on color alone."
+  ],
+  "figma": {
+    "component": "Tab",
+    "page": "Tabs",
+    "properties": { "State": "Default, Hover, Selected, Disabled, Focus", "Label": "text", "Icon": "boolean", "Glyph": "instance swap" },
+    "notes": "Tabs (the list) is built from Tab instances on the same page.",
+    "script": "packages/components/scripts/figma/tabs.plugin.js"
+  },
+  "examples": ["<baroni-tabs><baroni-tab panel=\"general\" icon=\"settings\">General</baroni-tab><baroni-tab-panel name=\"general\">…</baroni-tab-panel></baroni-tabs>"]
+}

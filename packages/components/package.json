@@ -90,6 +90,18 @@
       "types": "./dist/organisms/baroni-toast-region/index.d.ts",
       "default": "./dist/organisms/baroni-toast-region/index.js"
     },
+    "./tab": {
+      "types": "./dist/atoms/baroni-tab/index.d.ts",
+      "default": "./dist/atoms/baroni-tab/index.js"
+    },
+    "./tab-panel": {
+      "types": "./dist/atoms/baroni-tab-panel/index.d.ts",
+      "default": "./dist/atoms/baroni-tab-panel/index.js"
+    },
+    "./tabs": {
+      "types": "./dist/molecules/baroni-tabs/index.d.ts",
+      "default": "./dist/molecules/baroni-tabs/index.js"
+    },
     "./package.json": "./package.json"
   },
   "sideEffects": [

@@ -1,0 +1,88 @@
+{
+  "tabs": {
+    "$description": "baroni-tabs, baroni-tab and baroni-tab-panel component tokens. Underline style: a divider under the list and a brand indicator under the selected tab.",
+    "border": {
+      "$type": "color",
+      "default": {
+        "$value": "{color.border.subtle}",
+        "$description": "Divider under the tab list."
+      }
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.sm}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.2xs}",
+      "$description": "Between tabs."
+    },
+    "panel-padding": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Space above the panel content."
+    },
+    "tab": {
+      "text": {
+        "$type": "color",
+        "default": {
+          "$value": "{color.text.secondary}"
+        },
+        "hover": {
+          "$value": "{color.text.primary}"
+        },
+        "selected": {
+          "$value": "{color.text.primary}"
+        },
+        "disabled": {
+          "$value": "{color.text.disabled}"
+        }
+      },
+      "indicator": {
+        "$type": "color",
+        "selected": {
+          "$value": "{color.border.brand}",
+          "$description": "Line under the selected tab."
+        }
+      },
+      "indicator-width": {
+        "$type": "dimension",
+        "$value": "{border-width.md}"
+      },
+      "height": {
+        "$type": "dimension",
+        "$value": "{control.height.md}",
+        "$description": "Follows density."
+      },
+      "padding-inline": {
+        "$type": "dimension",
+        "$value": "{space.sm}"
+      },
+      "icon-gap": {
+        "$type": "dimension",
+        "$value": "{space.xs}"
+      },
+      "icon-size": {
+        "$type": "dimension",
+        "$value": "{size.icon.sm}"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.sm}",
+        "$description": "Corners of the focus ring area."
+      },
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{text.sm.size}"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{text.sm.line-height}"
+      },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": "{text.weight.medium}"
+      }
+    }
+  }
+}

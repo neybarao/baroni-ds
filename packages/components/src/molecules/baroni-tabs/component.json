@@ -1,0 +1,34 @@
+{
+  "name": "baroni-tabs",
+  "class": "BaroniTabs",
+  "level": "molecule",
+  "status": "beta",
+  "summary": "Tab list with keyboard support (arrows, Home, End) that shows one baroni-tab-panel at a time.",
+  "import": "@neybarao/baroni-components/tabs",
+  "attributes": {
+    "value": { "type": "string", "default": "", "description": "Name of the selected panel. Reflects. Default: the first tab that is not disabled." },
+    "label": { "type": "string", "default": "", "description": "Accessible name of the tab list. Set it when the page has more than one tab list." },
+    "activation": { "type": "string", "enum": ["auto", "manual"], "default": "auto", "description": "auto: arrow keys select the tab they move to. manual: arrows only move focus; Enter or Space selects (use it when showing a panel is slow)." }
+  },
+  "slots": { "": "baroni-tab and baroni-tab-panel elements. Tabs move to the list on their own", "nav": "The tabs (set automatically on each baroni-tab)" },
+  "parts": { "tablist": "The tab list (role=tablist), scrolls sideways when the tabs don't fit", "panels": "Wrapper of the panels" },
+  "events": { "baroni-change": "After the user selects another tab. detail: { value }" },
+  "methods": {},
+  "tokens": ["tabs.border.default", "tabs.border-width", "tabs.gap"],
+  "accessibility": [
+    "Follows the WAI-ARIA tabs pattern: role=tablist (named by label), role=tab on each baroni-tab, role=tabpanel on each panel, linked with aria-controls and aria-labelledby.",
+    "ArrowLeft/ArrowRight move between tabs (mirrored in right-to-left pages) and wrap, Home and End go to the first and last tab, disabled tabs are skipped.",
+    "With activation=auto the focused tab is selected at once; with manual, Enter or Space selects it.",
+    "Tab moves from the selected tab into its panel."
+  ],
+  "figma": {
+    "component": "Tabs",
+    "page": "Tabs",
+    "properties": {},
+    "notes": "The Tabs component is a row of Tab instances over the divider; swap labels and states per tab.",
+    "script": "packages/components/scripts/figma/tabs.plugin.js"
+  },
+  "examples": [
+    "<baroni-tabs label=\"Settings\"><baroni-tab panel=\"general\">General</baroni-tab><baroni-tab panel=\"billing\">Billing</baroni-tab><baroni-tab-panel name=\"general\">General settings</baroni-tab-panel><baroni-tab-panel name=\"billing\">Billing settings</baroni-tab-panel></baroni-tabs>"
+  ]
+}

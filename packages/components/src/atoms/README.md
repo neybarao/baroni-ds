@@ -17,3 +17,5 @@ One folder per component: `baroni-<name>/` with the element, an `index.ts` and a
 | [`baroni-tooltip`](baroni-tooltip/component.json) | beta |
 | [`baroni-popover`](baroni-popover/component.json) | beta |
 | [`baroni-menu-item`](baroni-menu-item/component.json) | beta |
+| [`baroni-tab`](baroni-tab/component.json) | beta |
+| [`baroni-tab-panel`](baroni-tab-panel/component.json) | beta |
