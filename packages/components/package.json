@@ -58,6 +58,10 @@
       "types": "./dist/atoms/baroni-badge/index.d.ts",
       "default": "./dist/atoms/baroni-badge/index.js"
     },
+    "./alert": {
+      "types": "./dist/molecules/baroni-alert/index.d.ts",
+      "default": "./dist/molecules/baroni-alert/index.js"
+    },
     "./package.json": "./package.json"
   },
   "sideEffects": [

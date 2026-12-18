@@ -14,3 +14,4 @@ export * from './atoms/baroni-badge/index.js';
 
 // Molecules
 export * from './molecules/baroni-radio-group/index.js';
+export * from './molecules/baroni-alert/index.js';

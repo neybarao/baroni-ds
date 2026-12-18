@@ -372,6 +372,30 @@
       "background": "color.border.strong",
       "min": 3,
       "use": "non-text"
+    },
+    {
+      "foreground": "color.text.primary",
+      "background": "color.feedback.info.subtle",
+      "min": 4.5,
+      "use": "text"
+    },
+    {
+      "foreground": "color.text.primary",
+      "background": "color.feedback.success.subtle",
+      "min": 4.5,
+      "use": "text"
+    },
+    {
+      "foreground": "color.text.primary",
+      "background": "color.feedback.warning.subtle",
+      "min": 4.5,
+      "use": "text"
+    },
+    {
+      "foreground": "color.text.primary",
+      "background": "color.feedback.danger.subtle",
+      "min": 4.5,
+      "use": "text"
     }
   ]
 }

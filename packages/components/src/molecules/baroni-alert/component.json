@@ -1,0 +1,40 @@
+{
+  "name": "baroni-alert",
+  "class": "BaroniAlert",
+  "level": "molecule",
+  "status": "beta",
+  "summary": "Inline message inside the page with a status icon, optional heading, actions and close button.",
+  "import": "@neybarao/baroni-components/alert",
+  "attributes": {
+    "variant": { "type": "string", "enum": ["neutral", "info", "success", "warning", "danger"], "default": "info", "description": "Meaning of the message. Sets the colors and the default icon (info, check-circle, warning, error)." },
+    "heading": { "type": "string", "default": "", "description": "Short bold title above the message." },
+    "icon": { "type": "string", "default": "", "description": "Icon name that replaces the variant's default icon." },
+    "hide-icon": { "type": "boolean", "default": false, "description": "Hides the icon." },
+    "dismissible": { "type": "boolean", "default": false, "description": "Shows a close button. Closing fires baroni-close (cancelable) and sets hidden." },
+    "close-label": { "type": "string", "default": "Dismiss", "description": "Translatable accessible name of the close button." },
+    "live": { "type": "string", "enum": ["off", "polite", "assertive"], "default": "off", "description": "off: present when the page loads. polite (role=status): added later, not urgent. assertive (role=alert): added later and urgent, such as a failed save." }
+  },
+  "slots": { "": "The message", "heading": "Rich heading (overrides heading)", "icon": "Custom icon", "actions": "Buttons or links below the message" },
+  "parts": { "base": "The alert box", "icon": "Icon wrapper", "content": "Heading, message and actions", "heading": "The heading", "message": "Default slot wrapper", "actions": "Actions slot wrapper", "close": "The close baroni-button" },
+  "events": { "baroni-close": "Fired when the close button is pressed or close() is called, before hiding. Cancelable, bubbles, composed." },
+  "methods": { "close()": "Fires baroni-close and hides the alert unless the event is canceled. Returns false if canceled." },
+  "tokens": ["alert.padding", "alert.gap", "alert.content-gap", "alert.radius", "alert.border-width", "alert.icon-size", "alert.font-size", "alert.line-height", "alert.title-font-weight", "alert.{neutral|info|success|warning|danger}.{text|background|border|icon}.default"],
+  "accessibility": [
+    "The message is plain text in the page, read in reading order. Use live=polite or live=assertive only for alerts added after the page loads, so screen readers announce them.",
+    "The icon is decorative; the heading and the message carry the meaning, never the color alone.",
+    "Text colors on every tone background are in contrast-pairs.json (WCAG AA 4.5:1) in both themes.",
+    "The close button is a real button with a translatable accessible name (close-label). Move focus somewhere sensible after closing if the alert had focus."
+  ],
+  "figma": {
+    "component": "Alert",
+    "page": "Alert",
+    "properties": { "Variant": "Neutral | Info | Success | Warning | Danger", "Heading": "text", "Show heading": "boolean", "Message": "text", "Dismissible": "boolean", "Show actions": "boolean" },
+    "script": "packages/components/scripts/figma/alert.plugin.js"
+  },
+  "examples": [
+    "<baroni-alert heading=\"New version available\">Reload the page to update.</baroni-alert>",
+    "<baroni-alert variant=\"danger\" heading=\"Payment failed\" live=\"assertive\">Your card was declined. Try another card.</baroni-alert>",
+    "<baroni-alert variant=\"success\" dismissible>Changes saved.</baroni-alert>",
+    "<baroni-alert variant=\"warning\" heading=\"Trial ends in 3 days\">Add a payment method to keep your projects.<baroni-button slot=\"actions\" size=\"sm\" variant=\"secondary\" type=\"button\">Add payment method</baroni-button></baroni-alert>"
+  ]
+}

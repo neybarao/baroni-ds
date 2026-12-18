@@ -1,0 +1,158 @@
+{
+  "alert": {
+    "$description": "baroni-alert component tokens. Title and description use the tone's text color on its subtle background.",
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.md}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Between the icon, the content and the close button."
+    },
+    "content-gap": {
+      "$type": "dimension",
+      "$value": "{space.2xs}",
+      "$description": "Between the title, the description and the actions."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.lg}"
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.sm}"
+    },
+    "icon-size": {
+      "$type": "dimension",
+      "$value": "{size.icon.sm}"
+    },
+    "font-size": {
+      "$type": "dimension",
+      "$value": "{text.sm.size}"
+    },
+    "line-height": {
+      "$type": "dimension",
+      "$value": "{text.sm.line-height}"
+    },
+    "title-font-weight": {
+      "$type": "fontWeight",
+      "$value": "{text.weight.semibold}"
+    },
+    "neutral": {
+      "$type": "color",
+      "text": {
+        "default": {
+          "$value": "{color.text.primary}"
+        }
+      },
+      "background": {
+        "default": {
+          "$value": "{color.background.surface-sunken}"
+        }
+      },
+      "border": {
+        "default": {
+          "$value": "{color.border.subtle}"
+        }
+      },
+      "icon": {
+        "default": {
+          "$value": "{color.text.secondary}"
+        }
+      }
+    },
+    "info": {
+      "$type": "color",
+      "text": {
+        "default": {
+          "$value": "{color.feedback.info.text}"
+        }
+      },
+      "background": {
+        "default": {
+          "$value": "{color.feedback.info.subtle}"
+        }
+      },
+      "border": {
+        "default": {
+          "$value": "{color.feedback.info.border}"
+        }
+      },
+      "icon": {
+        "default": {
+          "$value": "{color.feedback.info.text}"
+        }
+      }
+    },
+    "success": {
+      "$type": "color",
+      "text": {
+        "default": {
+          "$value": "{color.feedback.success.text}"
+        }
+      },
+      "background": {
+        "default": {
+          "$value": "{color.feedback.success.subtle}"
+        }
+      },
+      "border": {
+        "default": {
+          "$value": "{color.feedback.success.border}"
+        }
+      },
+      "icon": {
+        "default": {
+          "$value": "{color.feedback.success.text}"
+        }
+      }
+    },
+    "warning": {
+      "$type": "color",
+      "text": {
+        "default": {
+          "$value": "{color.feedback.warning.text}"
+        }
+      },
+      "background": {
+        "default": {
+          "$value": "{color.feedback.warning.subtle}"
+        }
+      },
+      "border": {
+        "default": {
+          "$value": "{color.feedback.warning.border}"
+        }
+      },
+      "icon": {
+        "default": {
+          "$value": "{color.feedback.warning.text}"
+        }
+      }
+    },
+    "danger": {
+      "$type": "color",
+      "text": {
+        "default": {
+          "$value": "{color.feedback.danger.text}"
+        }
+      },
+      "background": {
+        "default": {
+          "$value": "{color.feedback.danger.subtle}"
+        }
+      },
+      "border": {
+        "default": {
+          "$value": "{color.feedback.danger.border}"
+        }
+      },
+      "icon": {
+        "default": {
+          "$value": "{color.feedback.danger.text}"
+        }
+      }
+    }
+  }
+}

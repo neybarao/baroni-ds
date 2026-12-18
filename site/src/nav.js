@@ -33,6 +33,7 @@ export const nav = [
       { slug: 'components/switch', title: 'Switch' },
       { slug: 'components/icon', title: 'Icon' },
       { slug: 'components/badge', title: 'Badge' },
+      { slug: 'components/alert', title: 'Alert' },
     ],
   },
 ];

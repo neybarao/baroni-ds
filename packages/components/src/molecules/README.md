@@ -5,3 +5,4 @@ Small groups of atoms that work together, for example a form field with label, h
 | Component | Status |
 | --- | --- |
 | [`baroni-radio-group`](baroni-radio-group/component.json) | beta |
+| [`baroni-alert`](baroni-alert/component.json) | beta |
