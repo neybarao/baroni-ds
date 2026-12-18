@@ -1,3 +1,7 @@
 # Organisms
 
 Larger sections built from molecules and atoms, for example a header or a form.
+
+| Component | Status |
+| --- | --- |
+| [`baroni-modal`](baroni-modal/component.json) | beta |

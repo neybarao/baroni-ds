@@ -1,0 +1,44 @@
+{
+  "name": "baroni-modal",
+  "class": "BaroniModal",
+  "level": "organism",
+  "status": "beta",
+  "summary": "Modal dialog on the native <dialog>: focus stays inside, the page behind is inert, Escape and the backdrop close it.",
+  "import": "@neybarao/baroni-components/modal",
+  "attributes": {
+    "open": { "type": "boolean", "default": false, "description": "Whether the dialog is open. Reflects; set it to open or close the dialog from code." },
+    "heading": { "type": "string", "default": "", "description": "Title of the dialog. It also names the dialog for screen readers." },
+    "label": { "type": "string", "default": "", "description": "Accessible name when there is no visible heading." },
+    "size": { "type": "string", "enum": ["sm", "md", "lg"], "default": "md", "description": "Maximum width: 25, 35 or 45em. Always fits the screen minus a margin." },
+    "hide-close": { "type": "boolean", "default": false, "description": "Hides the close button in the header. Escape still closes the dialog." },
+    "close-label": { "type": "string", "default": "Close", "description": "Accessible name of the close button (translate it)." },
+    "static-backdrop": { "type": "boolean", "default": false, "description": "A click on the backdrop does not close the dialog (for forms that would lose input)." }
+  },
+  "slots": { "": "Body content", "heading": "Rich heading (replaces heading)", "footer": "Actions, usually buttons, aligned to the end. Put the primary action last." },
+  "parts": { "dialog": "The native <dialog>", "header": "Heading and close button", "heading": "The heading (h2)", "close": "The close button", "body": "Wrapper of the default slot, scrolls when the content is tall", "footer": "Wrapper of the footer slot" },
+  "events": {
+    "baroni-request-close": "Before the dialog closes from Escape, the backdrop, the close button or hide(). detail: { source: 'escape' | 'backdrop' | 'close-button' | 'method' }. Cancelable: preventDefault() keeps it open.",
+    "baroni-show": "After the dialog opens",
+    "baroni-hide": "After the dialog closes"
+  },
+  "methods": { "show()": "Opens", "hide()": "Asks to close (fires baroni-request-close with source method)" },
+  "tokens": ["modal.text.default", "modal.text.body", "modal.background.default", "modal.border.default", "modal.backdrop", "modal.border-width", "modal.radius", "modal.padding", "modal.gap", "modal.footer-gap", "modal.viewport-margin", "modal.heading-font-size", "modal.heading-line-height", "modal.heading-font-weight", "modal.font-size", "modal.line-height", "elevation.xl", "motion.duration.lg", "motion.easing.enter", "focus-ring.width"],
+  "accessibility": [
+    "Built on <dialog> with showModal(): the rest of the page is inert, focus is trapped inside and the dialog is in the top layer.",
+    "Named by the heading (aria-labelledby) or by label when there is no heading.",
+    "On open, focus goes to the first [autofocus] element in the content, otherwise the browser picks the first focusable element. On close, focus returns to the element that opened it (native dialog behavior).",
+    "Escape closes it unless baroni-request-close is canceled. Page scroll is locked while it is open.",
+    "Use it for tasks that must be finished or dismissed before going on. For light, non-blocking content use baroni-popover."
+  ],
+  "figma": {
+    "component": "Modal",
+    "page": "Modal",
+    "properties": { "Size": "sm, md, lg", "Heading": "text", "Close": "boolean, shows the close button", "Footer": "boolean, shows the footer actions" },
+    "notes": "The body is a placeholder frame; replace its contents in a detached copy. The example frame shows the dialog over the backdrop.",
+    "script": "packages/components/scripts/figma/modal.plugin.js"
+  },
+  "examples": [
+    "<baroni-modal heading=\"Delete project?\" size=\"sm\"><p>This removes the project and its files. You can't undo this.</p><baroni-button slot=\"footer\" variant=\"secondary\" type=\"button\">Cancel</baroni-button><baroni-button slot=\"footer\" type=\"button\">Delete</baroni-button></baroni-modal>",
+    "<baroni-modal heading=\"Invite people\" static-backdrop><baroni-text-field label=\"Email\" autofocus></baroni-text-field><baroni-button slot=\"footer\" type=\"button\">Send invite</baroni-button></baroni-modal>"
+  ]
+}

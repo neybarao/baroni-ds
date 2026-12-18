@@ -1,0 +1,78 @@
+{
+  "modal": {
+    "$description": "baroni-modal component tokens.",
+    "text": {
+      "$type": "color",
+      "default": {
+        "$value": "{color.text.primary}"
+      },
+      "body": {
+        "$value": "{color.text.secondary}",
+        "$description": "Body copy, a step quieter than the heading."
+      }
+    },
+    "background": {
+      "$type": "color",
+      "default": {
+        "$value": "{color.background.surface-raised}"
+      }
+    },
+    "border": {
+      "$type": "color",
+      "default": {
+        "$value": "{color.border.subtle}"
+      }
+    },
+    "backdrop": {
+      "$type": "color",
+      "$value": "{color.background.backdrop}"
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.sm}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.xl}"
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.lg}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Between the header, the body and the footer."
+    },
+    "footer-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Between the footer buttons."
+    },
+    "viewport-margin": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Space kept between the dialog and the edges of the screen."
+    },
+    "heading-font-size": {
+      "$type": "dimension",
+      "$value": "{text.lg.size}"
+    },
+    "heading-line-height": {
+      "$type": "dimension",
+      "$value": "{text.lg.line-height}"
+    },
+    "heading-font-weight": {
+      "$type": "fontWeight",
+      "$value": "{text.weight.semibold}"
+    },
+    "font-size": {
+      "$type": "dimension",
+      "$value": "{text.sm.size}"
+    },
+    "line-height": {
+      "$type": "dimension",
+      "$value": "{text.sm.line-height}"
+    }
+  }
+}

@@ -11,6 +11,9 @@ const color = {
   white: { $type: 'color', $value: { colorSpace: 'oklch', components: [1, 0, 0], hex: '#ffffff' } },
   black: { $type: 'color', $value: { colorSpace: 'oklch', components: [0, 0, 0], hex: '#000000' } },
   transparent: { $type: 'color', $value: { colorSpace: 'oklch', components: [0, 0, 0], alpha: 0, hex: '#00000000' } },
+  // Translucent black for the backdrop behind modal dialogs.
+  scrim: { $type: 'color', $value: { colorSpace: 'oklch', components: [0, 0, 0], alpha: 0.5, hex: '#00000080' } },
+  'scrim-strong': { $type: 'color', $value: { colorSpace: 'oklch', components: [0, 0, 0], alpha: 0.7, hex: '#000000b3' } },
 };
 
 for (const [name, { seed, chroma, pin }] of Object.entries(config.palettes)) {

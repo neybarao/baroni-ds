@@ -37,6 +37,7 @@ export const nav = [
       { slug: 'components/tooltip', title: 'Tooltip' },
       { slug: 'components/popover', title: 'Popover' },
       { slug: 'components/dropdown-menu', title: 'Dropdown menu' },
+      { slug: 'components/modal', title: 'Modal' },
     ],
   },
 ];

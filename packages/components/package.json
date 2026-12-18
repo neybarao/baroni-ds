@@ -78,15 +78,21 @@
       "types": "./dist/molecules/baroni-dropdown-menu/index.d.ts",
       "default": "./dist/molecules/baroni-dropdown-menu/index.js"
     },
+    "./modal": {
+      "types": "./dist/organisms/baroni-modal/index.d.ts",
+      "default": "./dist/organisms/baroni-modal/index.js"
+    },
     "./package.json": "./package.json"
   },
   "sideEffects": [
     "./dist/index.js",
     "./dist/atoms/*/*.js",
     "./dist/molecules/*/*.js",
+    "./dist/organisms/*/*.js",
     "./src/index.ts",
     "./src/atoms/*/*.ts",
-    "./src/molecules/*/*.ts"
+    "./src/molecules/*/*.ts",
+    "./src/organisms/*/*.ts"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",

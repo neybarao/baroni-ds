@@ -33,6 +33,10 @@
       "none": {
         "$value": "{color.transparent}",
         "$description": "No fill. For controls that are transparent until hovered (ghost buttons)."
+      },
+      "backdrop": {
+        "$value": "{color.scrim}",
+        "$description": "Translucent layer behind modal dialogs that dims the page."
       }
     },
     "text": {

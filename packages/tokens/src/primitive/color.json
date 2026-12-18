@@ -26,6 +26,24 @@
         "hex": "#00000000"
       }
     },
+    "scrim": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0, 0, 0],
+        "alpha": 0.5,
+        "hex": "#00000080"
+      }
+    },
+    "scrim-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0, 0, 0],
+        "alpha": 0.7,
+        "hex": "#000000b3"
+      }
+    },
     "brand": {
       "50": {
         "$value": {
