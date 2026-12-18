@@ -1,4 +1,4 @@
-import { section, example } from '../../lib/html.js';
+import { section, example, doDont } from '../../lib/html.js';
 import { specMeta, importSnippet, referenceSections, spec } from '../../lib/component.js';
 
 const tag = 'baroni-icon';
@@ -48,6 +48,10 @@ ${section(
 </div>`,
   }),
   'Add <code>flip-rtl</code> to directional icons (arrows, chevrons) so they mirror in right-to-left layouts.',
+)}
+${section(
+  'Best practices',
+  doDont('Label an icon when it conveys meaning on its own.', 'Label a decorative icon. For an icon-only button, label the button.'),
 )}
 ${referenceSections(tag)}
 `;

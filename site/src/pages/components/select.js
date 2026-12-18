@@ -1,4 +1,4 @@
-import { section, example } from '../../lib/html.js';
+import { section, example, doDont } from '../../lib/html.js';
 import { specMeta, importSnippet, referenceSections, spec } from '../../lib/component.js';
 
 const tag = 'baroni-select';
@@ -50,6 +50,10 @@ ${section(
 </baroni-select>`,
   }),
   'With <code>required</code> and a <code>placeholder</code>, the form cannot be submitted until something is chosen.',
+)}
+${section(
+  'Best practices',
+  doDont('Give the select a visible label, such as "Country".', 'Use a placeholder like "Choose a country" as the only label.'),
 )}
 ${referenceSections(tag)}
 `;
