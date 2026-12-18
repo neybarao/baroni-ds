@@ -1,0 +1,38 @@
+{
+  "name": "baroni-tooltip",
+  "class": "BaroniTooltip",
+  "level": "atom",
+  "status": "beta",
+  "summary": "Short hint shown on hover and keyboard focus. Wraps its trigger; positioned with CSS anchor positioning in the top layer.",
+  "import": "@neybarao/baroni-components/tooltip",
+  "attributes": {
+    "content": { "type": "string", "default": "", "description": "Tooltip text. Copied into a light-DOM <span slot=\"content\"> so the trigger can reference it as its description." },
+    "placement": { "type": "string", "enum": ["top", "bottom", "start", "end"], "default": "top", "description": "Preferred side. Flips to the opposite side when there is no room. start/end follow the text direction." },
+    "disabled": { "type": "boolean", "default": false, "description": "Never shows the tooltip." }
+  },
+  "properties": { "open": "Read-only boolean, true while visible." },
+  "slots": { "": "The trigger: one focusable element (baroni-button, button, a, input...)", "content": "Rich tooltip text (overrides content). No interactive content." },
+  "parts": { "anchor": "Wrapper around the trigger", "tooltip": "The bubble (popover=manual, role=tooltip)" },
+  "events": { "baroni-show": "After the tooltip opens", "baroni-hide": "After the tooltip closes" },
+  "methods": { "show()": "Shows the tooltip now", "hide()": "Hides the tooltip now" },
+  "tokens": ["tooltip.text.default", "tooltip.background.default", "tooltip.padding-block", "tooltip.padding-inline", "tooltip.radius", "tooltip.font-size", "tooltip.line-height", "tooltip.font-weight", "tooltip.offset", "tooltip.show-delay", "tooltip.hide-delay", "elevation.sm", "motion.duration.sm", "motion.easing.enter"],
+  "accessibility": [
+    "The tooltip text describes the trigger: the trigger's focusable element (also inside baroni-button's shadow root) gets ariaDescribedByElements pointing at the light-DOM content span.",
+    "Opens on keyboard focus at once and on hover after tooltip.show-delay; Escape closes it without moving focus (WCAG 1.4.13 dismissible).",
+    "Stays open while the pointer is over the tooltip itself, with a short hide delay to move onto it (WCAG 1.4.13 hoverable and persistent).",
+    "Use it for extra hints only. Never put essential information or interactive content in a tooltip; touch screens have no hover.",
+    "An icon-only button still needs its own label; the tooltip adds a description, it does not name the button.",
+    "Inverse text on inverse background is in contrast-pairs.json (WCAG AA 4.5:1) in both themes."
+  ],
+  "figma": {
+    "component": "Tooltip",
+    "page": "Tooltip",
+    "properties": { "Text": "text" },
+    "notes": "Figma has only the bubble; placement and flipping happen in code.",
+    "script": "packages/components/scripts/figma/tooltip.plugin.js"
+  },
+  "examples": [
+    "<baroni-tooltip content=\"Copy link\"><baroni-button variant=\"ghost\" icon-only icon-start=\"link\" label=\"Copy link\" type=\"button\"></baroni-button></baroni-tooltip>",
+    "<baroni-tooltip content=\"Visible to everyone in the workspace\" placement=\"bottom\"><button type=\"button\">Public</button></baroni-tooltip>"
+  ]
+}

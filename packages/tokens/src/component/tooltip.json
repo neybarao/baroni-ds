@@ -1,0 +1,56 @@
+{
+  "tooltip": {
+    "$description": "baroni-tooltip component tokens. Inverse colors so the tooltip stands out on any surface.",
+    "text": {
+      "$type": "color",
+      "default": {
+        "$value": "{color.text.inverse}"
+      }
+    },
+    "background": {
+      "$type": "color",
+      "default": {
+        "$value": "{color.background.inverse}"
+      }
+    },
+    "padding-block": {
+      "$type": "dimension",
+      "$value": "{space.2xs}"
+    },
+    "padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.xs}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.md}"
+    },
+    "font-size": {
+      "$type": "dimension",
+      "$value": "{text.xs.size}"
+    },
+    "line-height": {
+      "$type": "dimension",
+      "$value": "{text.xs.line-height}"
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{text.weight.medium}"
+    },
+    "offset": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Gap between the trigger and the tooltip."
+    },
+    "show-delay": {
+      "$type": "duration",
+      "$value": "{motion.duration.2xl}",
+      "$description": "Wait before showing on hover. Focus shows at once. 0ms with reduced motion."
+    },
+    "hide-delay": {
+      "$type": "duration",
+      "$value": "{motion.duration.sm}",
+      "$description": "Grace time so the pointer can move onto the tooltip (WCAG 1.4.13)."
+    }
+  }
+}

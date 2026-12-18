@@ -11,6 +11,7 @@ export * from './atoms/baroni-switch/index.js';
 export * from './atoms/baroni-radio/index.js';
 export * from './atoms/baroni-select/index.js';
 export * from './atoms/baroni-badge/index.js';
+export * from './atoms/baroni-tooltip/index.js';
 
 // Molecules
 export * from './molecules/baroni-radio-group/index.js';

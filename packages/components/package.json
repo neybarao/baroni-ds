@@ -62,6 +62,10 @@
       "types": "./dist/molecules/baroni-alert/index.d.ts",
       "default": "./dist/molecules/baroni-alert/index.js"
     },
+    "./tooltip": {
+      "types": "./dist/atoms/baroni-tooltip/index.d.ts",
+      "default": "./dist/atoms/baroni-tooltip/index.js"
+    },
     "./package.json": "./package.json"
   },
   "sideEffects": [
