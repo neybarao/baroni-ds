@@ -1,0 +1,162 @@
+{
+  "badge": {
+    "$description": "baroni-badge component tokens. Badges are static labels, not controls, so their height comes from the line-height plus padding and does not follow density.",
+    "font-size": {
+      "$type": "dimension",
+      "sm": {
+        "$value": "{text.xs.size}"
+      },
+      "md": {
+        "$value": "{text.sm.size}"
+      }
+    },
+    "line-height": {
+      "$type": "dimension",
+      "sm": {
+        "$value": "{text.xs.line-height}"
+      },
+      "md": {
+        "$value": "{text.sm.line-height}"
+      }
+    },
+    "padding-block": {
+      "$type": "dimension",
+      "$value": "{space.3xs}",
+      "$description": "Height = line-height + 2 \u00d7 padding-block: sm 20px, md 24px."
+    },
+    "padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.xs}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.2xs}"
+    },
+    "icon-size": {
+      "$type": "dimension",
+      "$value": "{size.icon.xs}"
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{text.weight.medium}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.full}"
+    },
+    "neutral": {
+      "$type": "color",
+      "text": {
+        "subtle": {
+          "$value": "{color.text.secondary}"
+        },
+        "solid": {
+          "$value": "{color.text.inverse}"
+        }
+      },
+      "background": {
+        "subtle": {
+          "$value": "{color.background.surface-sunken}"
+        },
+        "solid": {
+          "$value": "{color.background.inverse}"
+        }
+      }
+    },
+    "brand": {
+      "$type": "color",
+      "text": {
+        "subtle": {
+          "$value": "{color.text.brand-strong}"
+        },
+        "solid": {
+          "$value": "{color.text.on-brand}"
+        }
+      },
+      "background": {
+        "subtle": {
+          "$value": "{color.brand.subtle}"
+        },
+        "solid": {
+          "$value": "{color.brand.default}"
+        }
+      }
+    },
+    "info": {
+      "$type": "color",
+      "text": {
+        "subtle": {
+          "$value": "{color.feedback.info.text}"
+        },
+        "solid": {
+          "$value": "{color.feedback.info.on-solid}"
+        }
+      },
+      "background": {
+        "subtle": {
+          "$value": "{color.feedback.info.subtle}"
+        },
+        "solid": {
+          "$value": "{color.feedback.info.solid}"
+        }
+      }
+    },
+    "success": {
+      "$type": "color",
+      "text": {
+        "subtle": {
+          "$value": "{color.feedback.success.text}"
+        },
+        "solid": {
+          "$value": "{color.feedback.success.on-solid}"
+        }
+      },
+      "background": {
+        "subtle": {
+          "$value": "{color.feedback.success.subtle}"
+        },
+        "solid": {
+          "$value": "{color.feedback.success.solid}"
+        }
+      }
+    },
+    "warning": {
+      "$type": "color",
+      "text": {
+        "subtle": {
+          "$value": "{color.feedback.warning.text}"
+        },
+        "solid": {
+          "$value": "{color.feedback.warning.on-solid}"
+        }
+      },
+      "background": {
+        "subtle": {
+          "$value": "{color.feedback.warning.subtle}"
+        },
+        "solid": {
+          "$value": "{color.feedback.warning.solid}"
+        }
+      }
+    },
+    "danger": {
+      "$type": "color",
+      "text": {
+        "subtle": {
+          "$value": "{color.feedback.danger.text}"
+        },
+        "solid": {
+          "$value": "{color.feedback.danger.on-solid}"
+        }
+      },
+      "background": {
+        "subtle": {
+          "$value": "{color.feedback.danger.subtle}"
+        },
+        "solid": {
+          "$value": "{color.feedback.danger.solid}"
+        }
+      }
+    }
+  }
+}

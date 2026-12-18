@@ -36,7 +36,11 @@ Status: **approved 2026-12-17, in development.** Steps 1 and 2 are done, includi
 - Documentation website in `site/`, published to GitHub Pages (D57, 2026-12-17).
 - Delivered in Figma and in code. Each Figma component links to its docs and names its tag; Code Connect only if it proves available on the Professional plan (D27).
 
-## Step 4. Docs and distribution
+## Step 4. Milestone 2 components (in progress, D58)
+
+Order: badge (done 2026-12-18, D59), alert, tooltip, popover, dropdown menu, modal, toast, tabs, breadcrumb. Each one is delivered in code, tests, Figma and the docs website. Overlays use the Popover API, CSS anchor positioning and `<dialog>`, with no new dependency.
+
+## Step 5. Docs and distribution
 
 - Documentation in this GitHub repository.
 - Private, versioned package on GitHub Packages (D31).

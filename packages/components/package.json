@@ -54,6 +54,10 @@
       "types": "./dist/molecules/baroni-radio-group/index.d.ts",
       "default": "./dist/molecules/baroni-radio-group/index.js"
     },
+    "./badge": {
+      "types": "./dist/atoms/baroni-badge/index.d.ts",
+      "default": "./dist/atoms/baroni-badge/index.js"
+    },
     "./package.json": "./package.json"
   },
   "sideEffects": [

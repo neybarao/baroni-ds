@@ -1,0 +1,35 @@
+{
+  "name": "baroni-badge",
+  "class": "BaroniBadge",
+  "level": "atom",
+  "status": "beta",
+  "summary": "Short, static label for a status, a category or a count. Six color variants, subtle or solid, two sizes.",
+  "import": "@neybarao/baroni-components/badge",
+  "attributes": {
+    "variant": { "type": "string", "enum": ["neutral", "brand", "info", "success", "warning", "danger"], "default": "neutral", "description": "Meaning of the badge. The text must say the same thing; color only reinforces it." },
+    "appearance": { "type": "string", "enum": ["subtle", "solid"], "default": "subtle", "description": "subtle: tinted background, for most cases. solid: strong fill, for the one status that must stand out." },
+    "size": { "type": "string", "enum": ["sm", "md"], "default": "md", "description": "Heights 20/24px. Does not follow density (a badge is not a control)." },
+    "icon": { "type": "string", "description": "Icon name (see baroni-icon ICON_NAMES) before the text. Decorative." }
+  },
+  "slots": { "": "Badge text, one or two words", "start": "Content before the text (overrides icon)" },
+  "parts": { "base": "The badge box" },
+  "tokens": ["badge.font-size.*", "badge.line-height.*", "badge.padding-block", "badge.padding-inline", "badge.gap", "badge.icon-size", "badge.font-weight", "badge.radius", "badge.{neutral|brand|info|success|warning|danger}.{text|background}.{subtle|solid}"],
+  "accessibility": [
+    "Static text, not focusable and not interactive. Screen readers read its text in place.",
+    "The text carries the meaning (for example \"Failed\"), so the status never depends on color alone.",
+    "Every text/background pair, subtle and solid, is in contrast-pairs.json (WCAG AA 4.5:1) in both themes.",
+    "A count with no words needs context: write \"3 new\" or put the meaning in nearby text."
+  ],
+  "figma": {
+    "component": "Badge",
+    "page": "Badge",
+    "properties": { "Variant": "Neutral | Brand | Info | Success | Warning | Danger", "Appearance": "Subtle | Solid", "Size": "sm | md", "Label": "text", "Icon": "boolean + glyph swap" },
+    "script": "packages/components/scripts/figma/badge.plugin.js"
+  },
+  "examples": [
+    "<baroni-badge>Draft</baroni-badge>",
+    "<baroni-badge variant=\"success\" icon=\"check-circle\">Paid</baroni-badge>",
+    "<baroni-badge variant=\"danger\" appearance=\"solid\">Failed</baroni-badge>",
+    "<baroni-badge variant=\"brand\" size=\"sm\">New</baroni-badge>"
+  ]
+}
