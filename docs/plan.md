@@ -38,7 +38,7 @@ Status: **approved 2026-12-17, in development.** Steps 1 and 2 are done, includi
 
 ## Step 4. Milestone 2 components (in progress, D58)
 
-Order: badge (done 2026-12-18, D59), alert (done 2026-12-18, D60), tooltip (done 2026-12-18, D61), popover (done 2026-12-18, D62), dropdown menu, modal, toast, tabs, breadcrumb. Each one is delivered in code, tests, Figma and the docs website. Overlays use the Popover API, CSS anchor positioning and `<dialog>`, with no new dependency.
+Order: badge (done 2026-12-18, D59), alert (done 2026-12-18, D60), tooltip (done 2026-12-18, D61), popover (done 2026-12-18, D62), dropdown menu (done 2026-12-18, D63), modal, toast, tabs, breadcrumb. Each one is delivered in code, tests, Figma and the docs website. Overlays use the Popover API, CSS anchor positioning and `<dialog>`, with no new dependency.
 
 ## Step 5. Docs and distribution
 

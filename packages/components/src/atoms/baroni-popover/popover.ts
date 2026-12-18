@@ -36,7 +36,7 @@ export class BaroniPopover extends BaroniElement {
   declare label: string;
   declare disabled: boolean;
 
-  #closedAt = 0;
+  #closedAt = -Infinity;
   #target: HTMLElement | null = null;
 
   static override styles = [
@@ -164,7 +164,9 @@ export class BaroniPopover extends BaroniElement {
   #onToggle = (e: Event) => {
     const { newState } = e as ToggleEvent;
     if (newState !== 'closed') return;
-    this.#closedAt = performance.now();
+    // Closed by the browser (click outside, Escape) while still open in our state: remember when, so the
+    // click on the trigger that caused it does not reopen the panel.
+    if (this.open) this.#closedAt = performance.now();
     const panel = this.#panel!;
     const hadFocus = this.matches(':focus-within') && (panel.matches(':focus-within') || this.shadowRoot?.activeElement === panel);
     if (this.open) this.open = false;

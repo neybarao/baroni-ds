@@ -1,0 +1,122 @@
+{
+  "menu": {
+    "$description": "baroni-dropdown-menu and baroni-menu-item tokens. Items follow the density mode through control.height.",
+    "background": {
+      "$type": "color",
+      "default": {
+        "$value": "{color.background.surface-raised}"
+      }
+    },
+    "border": {
+      "$type": "color",
+      "default": {
+        "$value": "{color.border.subtle}"
+      }
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.sm}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.lg}"
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.2xs}"
+    },
+    "offset": {
+      "$type": "dimension",
+      "$value": "{space.2xs}",
+      "$description": "Gap between the trigger and the menu."
+    },
+    "viewport-margin": {
+      "$type": "dimension",
+      "$value": "{space.md}"
+    },
+    "separator": {
+      "$type": "color",
+      "default": {
+        "$value": "{color.border.subtle}"
+      }
+    },
+    "item": {
+      "height": {
+        "$type": "dimension",
+        "$value": "{control.height.sm}",
+        "$description": "Follows density: 28/32/40px."
+      },
+      "padding-inline": {
+        "$type": "dimension",
+        "$value": "{space.sm}"
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{space.xs}"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.md}"
+      },
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{text.sm.size}"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{text.sm.line-height}"
+      },
+      "icon-size": {
+        "$type": "dimension",
+        "$value": "{size.icon.xs}"
+      },
+      "text": {
+        "$type": "color",
+        "default": {
+          "$value": "{color.text.primary}"
+        },
+        "hover": {
+          "$value": "{color.text.primary}"
+        },
+        "disabled": {
+          "$value": "{color.text.disabled}"
+        }
+      },
+      "background": {
+        "$type": "color",
+        "default": {
+          "$value": "{color.background.none}"
+        },
+        "hover": {
+          "$value": "{color.background.hover}"
+        }
+      },
+      "icon": {
+        "$type": "color",
+        "default": {
+          "$value": "{color.text.secondary}"
+        }
+      },
+      "danger": {
+        "text": {
+          "$type": "color",
+          "default": {
+            "$value": "{color.feedback.danger.text}"
+          },
+          "hover": {
+            "$value": "{color.feedback.danger.text}"
+          }
+        },
+        "background": {
+          "$type": "color",
+          "default": {
+            "$value": "{color.background.none}"
+          },
+          "hover": {
+            "$value": "{color.feedback.danger.subtle}"
+          }
+        }
+      }
+    }
+  }
+}

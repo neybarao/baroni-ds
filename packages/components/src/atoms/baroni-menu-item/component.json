@@ -1,0 +1,33 @@
+{
+  "name": "baroni-menu-item",
+  "class": "BaroniMenuItem",
+  "level": "atom",
+  "status": "beta",
+  "summary": "One action inside a baroni-dropdown-menu, with an optional icon, end content and a danger variant.",
+  "import": "@neybarao/baroni-components/menu-item",
+  "attributes": {
+    "value": { "type": "string", "default": "", "description": "Sent in the menu's baroni-select detail. Defaults to the item's text." },
+    "variant": { "type": "string", "enum": ["default", "danger"], "default": "default", "description": "danger: destructive actions such as Delete." },
+    "icon": { "type": "string", "default": "", "description": "Icon name before the text (decorative)." },
+    "disabled": { "type": "boolean", "default": false, "description": "Dimmed, skipped by arrow keys, cannot be chosen (aria-disabled)." }
+  },
+  "slots": { "": "Item text", "start": "Before the text (overrides icon)", "end": "After the text, such as a shortcut hint" },
+  "parts": { "base": "The item row", "label": "Text wrapper" },
+  "tokens": ["menu.item.height", "menu.item.padding-inline", "menu.item.gap", "menu.item.radius", "menu.item.font-size", "menu.item.line-height", "menu.item.icon-size", "menu.item.text.*", "menu.item.background.*", "menu.item.icon.default", "menu.item.danger.*", "color.text.tertiary", "motion.duration.xs", "focus-ring.width"],
+  "accessibility": [
+    "The host has role=menuitem and tabindex=-1; the menu moves focus between items (roving focus), so screen readers announce each item.",
+    "The focused item gets the hover background; in forced-colors mode it also gets an outline.",
+    "Danger items say what they do in words (\"Delete\"); red only reinforces it.",
+    "Disabled items set aria-disabled and are skipped by the arrow keys."
+  ],
+  "figma": {
+    "component": "Menu item",
+    "page": "Dropdown menu",
+    "properties": { "Variant": "Default | Danger", "State": "Default | Hover | Disabled", "Label": "text", "Icon": "boolean + glyph swap" },
+    "script": "packages/components/scripts/figma/dropdown-menu.plugin.js"
+  },
+  "examples": [
+    "<baroni-menu-item icon=\"edit\">Edit</baroni-menu-item>",
+    "<baroni-menu-item variant=\"danger\" icon=\"delete\" value=\"delete\">Delete</baroni-menu-item>"
+  ]
+}

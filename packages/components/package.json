@@ -70,6 +70,14 @@
       "types": "./dist/atoms/baroni-popover/index.d.ts",
       "default": "./dist/atoms/baroni-popover/index.js"
     },
+    "./menu-item": {
+      "types": "./dist/atoms/baroni-menu-item/index.d.ts",
+      "default": "./dist/atoms/baroni-menu-item/index.js"
+    },
+    "./dropdown-menu": {
+      "types": "./dist/molecules/baroni-dropdown-menu/index.d.ts",
+      "default": "./dist/molecules/baroni-dropdown-menu/index.js"
+    },
     "./package.json": "./package.json"
   },
   "sideEffects": [

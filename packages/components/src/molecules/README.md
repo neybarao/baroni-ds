@@ -6,3 +6,4 @@ Small groups of atoms that work together, for example a form field with label, h
 | --- | --- |
 | [`baroni-radio-group`](baroni-radio-group/component.json) | beta |
 | [`baroni-alert`](baroni-alert/component.json) | beta |
+| [`baroni-dropdown-menu`](baroni-dropdown-menu/component.json) | beta |

@@ -1,0 +1,37 @@
+{
+  "name": "baroni-dropdown-menu",
+  "class": "BaroniDropdownMenu",
+  "level": "molecule",
+  "status": "beta",
+  "summary": "Menu of actions opened from a trigger button, with full keyboard support. Top layer, CSS anchor positioning.",
+  "import": "@neybarao/baroni-components/dropdown-menu",
+  "attributes": {
+    "open": { "type": "boolean", "default": false, "description": "Whether the menu is open. Reflects; set it to open or close from code." },
+    "placement": { "type": "string", "enum": ["bottom-start", "bottom", "bottom-end", "top-start", "top", "top-end"], "default": "bottom-start", "description": "Preferred position. start/end follow the text direction. Flips when there is no room." },
+    "label": { "type": "string", "default": "", "description": "Accessible name of the menu. Defaults to the trigger's aria-label or text." },
+    "disabled": { "type": "boolean", "default": false, "description": "The trigger does not open the menu." }
+  },
+  "slots": { "trigger": "The button that opens the menu (baroni-button or native button)", "": "baroni-menu-item elements, with <hr> between groups" },
+  "parts": { "anchor": "Wrapper around the trigger", "menu": "The floating list (popover=auto, role=menu)" },
+  "events": { "baroni-select": "An item was chosen. detail: { item, value }. Cancelable (keeps the menu open).", "baroni-show": "After the menu opens", "baroni-hide": "After the menu closes" },
+  "methods": { "show()": "Opens and focuses the first item", "hide()": "Closes" },
+  "tokens": ["menu.background.default", "menu.border.default", "menu.border-width", "menu.radius", "menu.padding", "menu.offset", "menu.viewport-margin", "menu.separator.default", "elevation.md", "motion.duration.sm", "motion.easing.enter"],
+  "accessibility": [
+    "Follows the WAI-ARIA menu button pattern: the trigger's focusable element gets aria-haspopup=menu and aria-expanded; the list has role=menu and items role=menuitem.",
+    "Click, Enter or Space on the trigger opens the menu and focuses the first item; ArrowDown opens on the first item, ArrowUp on the last.",
+    "ArrowDown/ArrowUp move between items (wrapping), Home/End jump, typing letters jumps to a matching item, Enter or Space chooses, Escape closes and returns focus to the trigger, Tab closes and moves on.",
+    "A click outside closes it. Choosing an item closes the menu and returns focus to the trigger.",
+    "Every item is at least 28px high (control.height.sm in compact density)."
+  ],
+  "figma": {
+    "component": "Dropdown menu",
+    "page": "Dropdown menu",
+    "properties": { "Items": "Menu item instances inside the panel" },
+    "notes": "Figma has the open panel with Menu item instances, plus an example under a button; opening and placement happen in code.",
+    "script": "packages/components/scripts/figma/dropdown-menu.plugin.js"
+  },
+  "examples": [
+    "<baroni-dropdown-menu><baroni-button slot=\"trigger\" variant=\"secondary\" icon-end=\"chevron-down\" type=\"button\">Actions</baroni-button><baroni-menu-item icon=\"edit\">Edit</baroni-menu-item><baroni-menu-item icon=\"share\">Share</baroni-menu-item><hr><baroni-menu-item variant=\"danger\" icon=\"delete\">Delete</baroni-menu-item></baroni-dropdown-menu>",
+    "<baroni-dropdown-menu placement=\"bottom-end\" label=\"More actions\"><baroni-button slot=\"trigger\" variant=\"ghost\" icon-only icon-start=\"more-horizontal\" label=\"More actions\" type=\"button\"></baroni-button><baroni-menu-item>Rename</baroni-menu-item></baroni-dropdown-menu>"
+  ]
+}

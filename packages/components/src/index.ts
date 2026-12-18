@@ -13,7 +13,9 @@ export * from './atoms/baroni-select/index.js';
 export * from './atoms/baroni-badge/index.js';
 export * from './atoms/baroni-tooltip/index.js';
 export * from './atoms/baroni-popover/index.js';
+export * from './atoms/baroni-menu-item/index.js';
 
 // Molecules
 export * from './molecules/baroni-radio-group/index.js';
 export * from './molecules/baroni-alert/index.js';
+export * from './molecules/baroni-dropdown-menu/index.js';
