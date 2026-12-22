@@ -106,3 +106,20 @@ test('clicking the chevron toggles without selecting', async ({ page }) => {
   await expect(docs).toHaveAttribute('aria-expanded', 'true');
   await expect(docs).toHaveAttribute('aria-selected', 'false');
 });
+
+test('Left expands and moves to the first child; Right collapses and moves to the parent in RTL', async ({ page }) => {
+  await tree(page, 'default').evaluate((el) => (el.dir = 'rtl'));
+  const comp = item(page, 'default', 'components');
+  await comp.evaluate((el) => el.focus());
+  await page.keyboard.press('ArrowLeft');
+  await expect(comp).toHaveAttribute('aria-expanded', 'true');
+  await expect(comp).toBeFocused();
+  await page.keyboard.press('ArrowLeft');
+  await expect(item(page, 'default', 'button.ts')).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await expect(comp).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await expect(comp).toHaveAttribute('aria-expanded', 'false');
+  await page.keyboard.press('ArrowRight');
+  await expect(item(page, 'default', 'src')).toBeFocused();
+});

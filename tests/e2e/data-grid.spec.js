@@ -284,3 +284,32 @@ test('virtual: Ctrl+End and Page Down reach rows that were not rendered; select 
   await page.keyboard.press('Control+a');
   expect(await g.evaluate((el) => el.selectedKeys.length)).toBe(5000);
 });
+
+test('horizontal keyboard navigation follows the visual direction in RTL', async ({ page }) => {
+  await grid(page, 'single').evaluate((el) => (el.dir = 'rtl'));
+  const first = at(page, 'single', 1, 0);
+  const second = at(page, 'single', 1, 1);
+  expect((await first.boundingBox()).x).toBeGreaterThan((await second.boundingBox()).x);
+  await first.click();
+  await page.keyboard.press('ArrowLeft');
+  await expect(second).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await expect(first).toBeFocused();
+});
+
+test('Alt+Left grows and Alt+Right shrinks a column in RTL', async ({ page }) => {
+  const h = grid(page, 'resize');
+  await h.evaluate((el) => (el.dir = 'rtl'));
+  const client = at(page, 'resize', 0, 2);
+  await at(page, 'resize', 1, 2).click();
+  await page.keyboard.press('ArrowUp');
+  await expect(client.getByRole('button', { name: 'Client' })).toBeFocused();
+  const before = (await client.boundingBox()).width;
+  await page.keyboard.press('Alt+ArrowLeft');
+  await page.keyboard.press('Alt+ArrowLeft');
+  expect(Math.round((await client.boundingBox()).width - before)).toBe(32);
+  const width = await h.evaluate((el) => el.columnWidths.client);
+  await expect(h.locator('[role="status"]')).toHaveText(`Client: ${width} px`);
+  await page.keyboard.press('Alt+ArrowRight');
+  expect(Math.round((await client.boundingBox()).width - before)).toBe(16);
+});

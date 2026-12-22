@@ -118,3 +118,19 @@ test('the popup shows two months by default, starting on the start month', async
   await cell(h, '2027-01-08').click();
   expect(await range(h)).toEqual(['2027-01-03', '2027-01-08']);
 });
+
+test('the first of two months sits on the right and horizontal arrow keys mirror in RTL', async ({ page }) => {
+  await page.setViewportSize({ width: 1200, height: 800 });
+  await page.evaluate(() => (document.documentElement.dir = 'rtl'));
+  const h = host(page, 'stay');
+  await h.getByRole('button', { name: /Choose dates/ }).click();
+  const dialog = h.getByRole('dialog');
+  const december = await dialog.getByRole('grid', { name: 'December 2026' }).boundingBox();
+  const january = await dialog.getByRole('grid', { name: 'January 2027' }).boundingBox();
+  expect(december.x).toBeGreaterThanOrEqual(january.x + january.width);
+  await expect(cell(h, '2026-12-22')).toBeFocused();
+  await page.keyboard.press('ArrowLeft');
+  await expect(cell(h, '2026-12-23')).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await expect(cell(h, '2026-12-22')).toBeFocused();
+});

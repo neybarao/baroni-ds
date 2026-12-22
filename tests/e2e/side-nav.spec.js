@@ -61,3 +61,20 @@ test('top-level links line up with group buttons and headings', async ({ page })
   expect(link).toBeGreaterThan(0);
   expect(await start(n.getByRole('button', { name: 'Projects' }))).toBe(link);
 });
+
+test('the current-page bar and group chevron sit on their logical edges in RTL', async ({ page }) => {
+  const n = nav(page, 'default');
+  await n.evaluate((el) => (el.dir = 'rtl'));
+  const indicator = await n.getByRole('link', { name: /Inbox/ }).evaluate((el) => {
+    const s = getComputedStyle(el, '::before');
+    return { left: s.left, right: s.right, width: parseFloat(s.width), content: s.content };
+  });
+  expect(indicator.content).not.toBe('none');
+  expect(indicator.width).toBeGreaterThan(0);
+  expect(indicator.right).toBe('0px');
+  expect(indicator.left).not.toBe('0px');
+  const projects = n.getByRole('button', { name: 'Projects' });
+  const chevron = await projects.locator('.chevron').boundingBox();
+  const label = await projects.locator('.text').boundingBox();
+  expect(chevron.x + chevron.width).toBeLessThanOrEqual(label.x);
+});

@@ -100,3 +100,18 @@ test('toasts appear above an open modal', async ({ page }) => {
   const onTop = Math.abs(pixel.r - expected.r) + Math.abs(pixel.g - expected.g) + Math.abs(pixel.b - expected.b) < 12;
   expect(onTop).toBe(true);
 });
+
+test('bottom-end sits on the left and bottom-start on the right in RTL', async ({ page }) => {
+  await page.setViewportSize({ width: 1200, height: 800 });
+  for (const placement of ['bottom-end', 'bottom-start']) {
+    await page.goto(story(placement));
+    await page.evaluate(() => (document.documentElement.dir = 'rtl'));
+    await page.getByRole('button', { name: 'Persistent' }).click();
+    const toast = page.locator('baroni-toast-region[data-demo] baroni-toast');
+    await expect(toast).toBeVisible();
+    const { x, y, width, height } = await toast.boundingBox();
+    expect(800 - y - height).toBeLessThan(40);
+    if (placement === 'bottom-end') expect(x).toBeLessThan(40);
+    else expect(1200 - x - width).toBeLessThan(40);
+  }
+});

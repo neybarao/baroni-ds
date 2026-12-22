@@ -149,3 +149,12 @@ test('fits small screens', async ({ page }) => {
   expect(r.left).toBeGreaterThan(0);
   expect(r.right).toBeLessThan(360);
 });
+
+test('the close button sits at the inline end of the header, on the left in RTL', async ({ page }) => {
+  await page.evaluate(() => (document.documentElement.dir = 'rtl'));
+  const modal = page.locator('baroni-modal[data-confirm]');
+  await page.getByRole('button', { name: 'Delete project' }).click();
+  const close = await modal.locator('[part="close"]').boundingBox();
+  const heading = await modal.locator('[part="heading"]').boundingBox();
+  expect(close.x + close.width).toBeLessThanOrEqual(heading.x);
+});

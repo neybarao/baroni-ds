@@ -65,3 +65,13 @@ test('horizontal: steps sit in one row and the last step has no connector', asyn
   const lastLine = await s.nth(3).evaluate((el) => getComputedStyle(el.shadowRoot.querySelector('[part="connector"]')).display);
   expect(lastLine).toBe('none');
 });
+
+test('horizontal steps run from right to left in RTL', async ({ page }) => {
+  await stepper(page, 'default').evaluate((el) => (el.dir = 'rtl'));
+  const boxes = await steps(page, 'default').evaluateAll((els) => els.map((el) => el.getBoundingClientRect().toJSON()));
+  expect(boxes).toHaveLength(4);
+  for (let i = 1; i < boxes.length; i++) {
+    expect(boxes[i].x).toBeLessThan(boxes[i - 1].x);
+    expect(Math.round(boxes[i].y)).toBe(Math.round(boxes[i - 1].y));
+  }
+});
