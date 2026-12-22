@@ -222,6 +222,10 @@
     "./stepper": {
       "types": "./dist/molecules/baroni-stepper/index.d.ts",
       "default": "./dist/molecules/baroni-stepper/index.js"
+    },
+    "./time-field": {
+      "types": "./dist/atoms/baroni-time-field/index.d.ts",
+      "default": "./dist/atoms/baroni-time-field/index.js"
     }
   },
   "sideEffects": [

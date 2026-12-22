@@ -224,7 +224,23 @@ for (const b of builds) {
 const header = `/**\n * Baroni Design System tokens. GENERATED, do not edit.\n * Source: packages/tokens/src (W3C DTCG JSON).\n * Themes: [data-theme="light|dark"] (defaults to the OS setting).\n * Density: [data-density="compact|default|comfortable"].\n */\n`;
 const order = ['base', 'components', 'theme-light', 'theme-dark', 'density-default', 'density-compact', 'density-comfortable'];
 const parts = await Promise.all(order.map((n) => readFile(`${DIST}css/parts/${n}.css`, 'utf8')));
-await writeFile(`${DIST}css/tokens.css`, header + parts.join('\n'));
+// Native controls (scrollbars, time and date inputs, their pickers) follow the theme too (D112).
+const colorScheme = `
+/* Native controls follow the theme */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+  }
+}
+`;
+await writeFile(`${DIST}css/tokens.css`, header + parts.join('\n') + colorScheme);
 
 // Manifest: one entry per token, with a value per mode where it varies.
 const load = async (n) => JSON.parse(await readFile(`${DIST}json/parts/${n}.json`, 'utf8'));

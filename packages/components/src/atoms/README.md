@@ -33,3 +33,4 @@ One folder per component: `baroni-<name>/` with the element, an `index.ts` and a
 | [`baroni-number-field`](baroni-number-field/component.json) | beta |
 | [`baroni-range-slider`](baroni-range-slider/component.json) | beta |
 | [`baroni-step`](baroni-step/component.json) | beta |
+| [`baroni-time-field`](baroni-time-field/component.json) | beta |

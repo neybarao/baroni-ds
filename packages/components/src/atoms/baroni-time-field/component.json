@@ -1,0 +1,138 @@
+{
+  "name": "baroni-time-field",
+  "class": "BaroniTimeField",
+  "level": "atom",
+  "status": "beta",
+  "summary": "Time of day input (native time input) with label, help and error text, range and step. Form-associated.",
+  "import": "@neybarao/baroni-components/time-field",
+  "attributes": {
+    "label": {
+      "type": "string",
+      "description": "Visible label. Required.",
+      "required": true
+    },
+    "value": {
+      "type": "string",
+      "description": "Current value, \"HH:MM\" or \"HH:MM:SS\" in 24-hour time. Empty means no value."
+    },
+    "name": {
+      "type": "string",
+      "description": "Name used when the form is submitted (the same \"HH:MM\" text)."
+    },
+    "min": {
+      "type": "string",
+      "description": "Earliest time, \"HH:MM\". Earlier values are invalid (rangeUnderflow)."
+    },
+    "max": {
+      "type": "string",
+      "description": "Latest time, \"HH:MM\". Later values are invalid (rangeOverflow)."
+    },
+    "step": {
+      "type": "number",
+      "description": "Step in seconds. Default 60 (minutes); 1 shows seconds, 900 suggests quarter hours.",
+      "default": 60
+    },
+    "size": {
+      "type": "string",
+      "description": "`sm`, `md` (default) or `lg`. Heights follow the density mode.",
+      "enum": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md"
+    },
+    "help-text": {
+      "type": "string",
+      "description": "Hint shown under the field and linked with aria-describedby."
+    },
+    "error-text": {
+      "type": "string",
+      "description": "Error message. When set, the field is invalid and the message is shown with an icon."
+    },
+    "required": {
+      "type": "boolean",
+      "description": "A value is needed. Adds a marker to the label."
+    },
+    "disabled": {
+      "type": "boolean",
+      "description": "Not editable, not focusable, not submitted."
+    },
+    "readonly": {
+      "type": "boolean",
+      "description": "Not editable, still focusable and submitted."
+    },
+    "autocomplete": {
+      "type": "string",
+      "description": "Passed to the native input."
+    },
+    "required-label": {
+      "type": "string",
+      "description": "Text announced for the required marker (translate it).",
+      "default": "required"
+    }
+  },
+  "slots": {
+    "start": "Inside the field before the time",
+    "end": "Inside the field after the time"
+  },
+  "parts": {
+    "label": "<label>",
+    "field": "Box around the input",
+    "control": "Native <input type=\"time\">",
+    "help": "Help text",
+    "error": "Error text"
+  },
+  "events": {
+    "input": "While the time changes (native, composed)",
+    "change": "New time committed (re-dispatched on the host)"
+  },
+  "methods": {
+    "valueAsMinutes": "Property (JS, read-only): the value as minutes since midnight (seconds as a fraction), or null when empty.",
+    "checkValidity()": "Native form validation (valueMissing, rangeUnderflow, rangeOverflow, stepMismatch, badInput).",
+    "reportValidity()": "Same, and shows the browser's message."
+  },
+  "tokens": [
+    "input.height.*",
+    "input.padding-inline.*",
+    "input.font-size.*",
+    "input.line-height.*",
+    "input.icon-size.*",
+    "input.gap",
+    "input.field-gap",
+    "input.label-font-size",
+    "input.label-line-height",
+    "input.label-font-weight",
+    "input.help-font-size",
+    "input.help-line-height",
+    "input.radius",
+    "input.border-width",
+    "input.color.*",
+    "focus-ring.*"
+  ],
+  "accessibility": [
+    "Built on the native time input: each part (hours, minutes, AM/PM) is a separate spin field that screen readers announce, with arrow keys to change it and the browser's picker button.",
+    "Visible <label> linked to the input; help and error text are linked with aria-describedby; errors set aria-invalid and show an icon plus words.",
+    "The 12- or 24-hour display follows the person's language and device; the value is always 24-hour, so forms and servers get one format.",
+    "min, max, step and required use native validation, exposed to the form (checkValidity/reportValidity).",
+    "Firefox has no picker button; typing and the arrow keys work in every browser."
+  ],
+  "figma": {
+    "component": "Time field",
+    "page": "Time field",
+    "properties": {
+      "State": "Default | Focus | Filled | Disabled | Error",
+      "Size": "sm | md | lg",
+      "Label": "text",
+      "Placeholder": "text",
+      "Value": "text",
+      "Help text": "text",
+      "Show help": "boolean"
+    },
+    "notes": "Same build as Text field, with a clock icon at the end (the browser's picker button).",
+    "script": "packages/components/scripts/figma/form-field.plugin.js (FIELD_KIND = 'Time field')"
+  },
+  "examples": [
+    "<baroni-time-field label=\"Start time\" name=\"start\" min=\"08:00\" max=\"18:00\" step=\"900\"></baroni-time-field>"
+  ]
+}

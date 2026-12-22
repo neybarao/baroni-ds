@@ -2,11 +2,12 @@
 // Builds the "Text field", "Textarea" or "Select" page: one component set with State x Size variants,
 // every visual property bound to the input/* variables. Set KIND below before running (one page per run).
 // Re-running rebuilds the page's component set from scratch. Requires the Icon page and synced variables.
-const KIND = typeof FIELD_KIND === 'string' ? FIELD_KIND : 'Text field'; // 'Text field' | 'Textarea' | 'Select'
-const TAG = { 'Text field': 'baroni-text-field', Textarea: 'baroni-textarea', Select: 'baroni-select' }[KIND];
+const KIND = typeof FIELD_KIND === 'string' ? FIELD_KIND : 'Text field'; // 'Text field' | 'Textarea' | 'Select' | 'Time field'
+const TAG = { 'Text field': 'baroni-text-field', Textarea: 'baroni-textarea', Select: 'baroni-select', 'Time field': 'baroni-time-field' }[KIND];
 const STATES = ['Default', 'Focus', 'Filled', 'Disabled', 'Error'];
 const SIZES = { sm: { icon: 16, lh: 20 }, md: { icon: 20, lh: 20 }, lg: { icon: 24, lh: 24 } };
 const WIDTH = 280;
+const SAMPLE = KIND === 'Time field' ? { value: '09:30 AM', placeholder: '--:-- --' } : { value: 'Value', placeholder: 'Placeholder' };
 
 const cols = await figma.variables.getLocalVariableCollectionsAsync();
 const colName = Object.fromEntries(cols.map((c) => [c.id, c.name]));
@@ -98,7 +99,7 @@ for (const [size, { icon: iconPx, lh }] of Object.entries(SIZES)) {
       field.appendChild(ic);
     }
     const filled = state === 'Filled' || disabled;
-    const value = text(filled ? 'Value' : 'Placeholder', filled ? 'Value' : 'Placeholder', {
+    const value = text(filled ? 'Value' : 'Placeholder', filled ? SAMPLE.value : SAMPLE.placeholder, {
       size: V(`input/font-size/${size}`),
       lh: V(`input/line-height/${size}`),
       color: V(disabled ? 'input/color/text-disabled' : filled ? 'input/color/text' : 'input/color/placeholder'),
@@ -107,6 +108,7 @@ for (const [size, { icon: iconPx, lh }] of Object.entries(SIZES)) {
     value.layoutSizingHorizontal = 'FILL';
     if (multi) { value.textAutoResize = 'NONE'; value.resize(value.width, lh * 3); }
     if (KIND === 'Select') field.appendChild(icon('chevron-down', iconPx, V(disabled ? 'input/color/text-disabled' : 'input/color/icon'), 'Chevron'));
+    if (KIND === 'Time field') field.appendChild(icon('clock', iconPx, V(disabled ? 'input/color/text-disabled' : 'input/color/icon'), 'Picker'));
 
     if (state === 'Focus') {
       // Focus ring: focus-ring width, 2px outside the field box (outline-offset).
@@ -144,8 +146,8 @@ set.name = KIND;
 set.description = `<${TAG}>. Spec: packages/components/src/atoms/${TAG}/component.json. Every property is bound to input/* variables; theme and density modes apply.`;
 const P = {
   label: set.addComponentProperty('Label', 'TEXT', 'Label'),
-  placeholder: set.addComponentProperty('Placeholder', 'TEXT', 'Placeholder'),
-  value: set.addComponentProperty('Value', 'TEXT', 'Value'),
+  placeholder: set.addComponentProperty('Placeholder', 'TEXT', SAMPLE.placeholder),
+  value: set.addComponentProperty('Value', 'TEXT', SAMPLE.value),
   help: set.addComponentProperty('Help text', 'TEXT', 'Help text'),
   showHelp: set.addComponentProperty('Show help', 'BOOLEAN', true),
 };
