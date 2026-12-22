@@ -69,7 +69,7 @@ export function codeBlock(src, lang = 'html') {
   const body = lang === 'html' ? highlightHtml(src) : lang === 'shell' ? esc(src) : highlightCode(src);
   return `<div class="code-block" data-lang="${lang}">
   <div class="code-block-bar"><span class="code-block-lang">${lang}</span><button class="copy-button" type="button" aria-label="Copy code">Copy</button></div>
-  <pre><code>${body}</code></pre>
+  <pre tabindex="0"><code>${body}</code></pre>
 </div>`;
 }
 

@@ -59,7 +59,7 @@ Each component's machine-readable spec ships in the package (`dist/<level>/baron
 
 ## Documentation
 
-- **Website:** https://neybarao.github.io/baroni-ds/ (source in [`site/`](site/README.md))
+- **Website:** https://www.neybarao.com/baroni-ds/ (landing page and docs; source in [`site/`](site/README.md))
 - [Decision log](docs/decisions.md)
 - [Tokens](docs/tokens.md)
 - [Agent instructions](AGENTS.md)

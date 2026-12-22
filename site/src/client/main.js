@@ -27,7 +27,8 @@ const store = {
 };
 
 // Theme: light, dark or follow the OS (no data-theme).
-function applyTheme(choice) {
+export const currentTheme = () => store.get('baroni-docs-theme') ?? root.dataset.theme ?? 'system';
+export function applyTheme(choice) {
   if (choice === 'system') delete root.dataset.theme;
   else root.dataset.theme = choice;
   store.set('baroni-docs-theme', choice);
@@ -47,7 +48,8 @@ function applyDensity(choice) {
   document.querySelectorAll('[data-density-choice]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.densityChoice === choice)));
 }
 applyTheme(store.get('baroni-docs-theme') ?? 'system');
-applyDensity(store.get('baroni-docs-density') ?? 'default');
+// The landing page has its own density control, which does not change the reader's choice for the docs.
+if (!document.body.classList.contains('landing')) applyDensity(store.get('baroni-docs-density') ?? 'default');
 document.addEventListener('click', (e) => {
   const t = e.target.closest('[data-theme-choice]');
   if (t) applyTheme(t.dataset.themeChoice);

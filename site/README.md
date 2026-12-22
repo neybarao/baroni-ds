@@ -1,12 +1,21 @@
-# Docs site
+# Website
 
-The public documentation website of the Baroni Design System, published to GitHub Pages by `.github/workflows/docs.yml` on every push to `main`.
+The public website of the Baroni Design System: a landing page at the root and the documentation, published to GitHub Pages by `.github/workflows/docs.yml` on every push to `main`.
 
 - No framework: page modules in `src/pages/` return HTML strings; `build.js` wraps them in the layout (`src/lib/layout.js`) and writes static files to `site/dist`.
 - Vite bundles one client script (`src/client/main.js`): fonts, `tokens.css`, the real components from `packages/components/src` and the page behaviors (theme, density, search, copy buttons).
 - Live examples use the real components, so they always match the code. API tables, token tables, color scales and the icon list are generated from `component.json`, the token manifest and `icon-names.ts`.
 - The site is styled only with Baroni semantic tokens.
 - Agent files: `llms.txt`, `api/tokens.manifest.json` and `api/components/<tag>.json`.
+
+## Landing page
+
+The root of the site presents the system and lets visitors restyle it live.
+
+- `src/landing/page.js` is the HTML. Counts, the token chain and the spec excerpt come from the system's own files.
+- `src/landing/theme.js` turns a brand color and a corner style into CSS, with the same palette generator as `npm run palette`. When the exact color would break AA text contrast, only its hue and chroma are used.
+- `src/client/landing.js` and `landing.css` are its own bundle entry; the docs do not load them.
+- `public/og.png` (1200 x 630) is the social preview, a screenshot of the hero. Redo it when the headline changes.
 
 ## Commands
 

@@ -263,6 +263,14 @@ test('virtual: renders only the rows in view and reports the full row count', as
   expect(await g.locator('tbody tr[part="row"]').count()).toBeLessThan(100);
 });
 
+test('virtual: the rows outside the view do not stretch the page', async ({ page }) => {
+  const g = grid(page, 'long');
+  await expect(g.locator('tbody tr[part="row"]').nth(3)).toBeAttached();
+  const rows = await g.evaluate((el) => el.shadowRoot.querySelector('[part="scroller"]').scrollHeight);
+  expect(rows).toBeGreaterThan(50000);
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThan(rows / 2);
+});
+
 test('virtual: Ctrl+End and Page Down reach rows that were not rendered; select all covers every row', async ({ page }) => {
   const g = grid(page, 'long');
   await g.scrollIntoViewIfNeeded();

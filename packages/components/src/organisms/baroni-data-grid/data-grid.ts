@@ -184,7 +184,9 @@ export class BaroniDataGrid extends BaroniTable {
       [part='checkbox']:indeterminate + .mark {
         visibility: visible;
       }
-:host([virtual]) [part='scroller'] {
+/* Positioned, so the visually hidden status after the table scrolls with it instead of stretching the page. */
+      :host([virtual]) [part='scroller'] {
+        position: relative;
         max-block-size: 70vh;
         overflow: auto;
         overscroll-behavior: contain;

@@ -1,7 +1,8 @@
 // Builds the documentation site into site/dist.
 // 1. Vite bundles the client (fonts, tokens.css, the real Baroni components, site.css, page behaviors).
 // 2. Every page module in src/pages renders to static HTML that loads that bundle.
-// 3. Machine-readable files for agents: llms.txt, component specs and the token manifest.
+// 3. The landing page (src/landing/page.js) goes to the root.
+// 4. Machine-readable files for agents: llms.txt, component specs and the token manifest.
 // Usage: node site/build.js            (base path "/")
 //        SITE_BASE=/baroni-ds/ node site/build.js   (GitHub Pages project site)
 import { build } from 'vite';
@@ -10,6 +11,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pages } from './src/nav.js';
 import { layout } from './src/lib/layout.js';
+import { render as renderLanding } from './src/landing/page.js';
 import { components, repoRoot } from './src/lib/data.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -28,22 +30,33 @@ await build({
     outDir,
     emptyOutDir: false,
     manifest: true,
-    rolldownOptions: { input: join(here, 'src/client/main.js') },
+    rolldownOptions: { input: [join(here, 'src/client/main.js'), join(here, 'src/client/landing.js')] },
   },
 });
 
 const viteManifest = JSON.parse(await readFile(join(outDir, '.vite/manifest.json'), 'utf8'));
-const entry = viteManifest['src/client/main.js'];
-const assets = { js: entry.file, css: entry.css ?? [] };
+/** An entry's script and every stylesheet it needs, including those of the chunks it shares (dependencies first). */
+const assetsOf = (key) => {
+  const cssOf = (k, seen = new Set()) => {
+    if (seen.has(k)) return [];
+    seen.add(k);
+    const chunk = viteManifest[k];
+    return [...(chunk.imports ?? []).flatMap((i) => cssOf(i, seen)), ...(chunk.css ?? [])];
+  };
+  return { js: viteManifest[key].file, css: [...new Set(cssOf(key))] };
+};
+const assets = assetsOf('src/client/main.js');
 
 /** Collects h2 headings for the "On this page" list. */
 const tocOf = (html) => [...html.matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>/g)].map((m) => ({ id: m[1], text: m[2] }));
 
 const rendered = [];
+const docPages = {}; // component tag -> slug of the page with its API reference
 for (const entryPage of pages) {
   const mod = await import(`./src/pages/${entryPage.slug}.js`);
   const page = { ...entryPage, description: mod.description, meta: mod.meta };
   const body = mod.body();
+  for (const [, tag] of body.matchAll(/id="(baroni-[a-z-]+)-attributes"/g)) docPages[tag] ??= entryPage.slug;
   const html = layout({ page, body, toc: tocOf(body), assets, base });
   const file = join(outDir, entryPage.slug, 'index.html');
   await mkdir(dirname(file), { recursive: true });
@@ -51,17 +64,15 @@ for (const entryPage of pages) {
   rendered.push({ ...page });
 }
 
-// Root: send visitors to the introduction.
+// Root: the landing page.
 const first = `${base}${pages[0].slug}/`;
-await writeFile(
-  join(outDir, 'index.html'),
-  `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Baroni Design System</title><meta http-equiv="refresh" content="0; url=${first}"><link rel="canonical" href="${first}"></head><body><a href="${first}">Baroni Design System documentation</a></body></html>\n`,
-);
+await writeFile(join(outDir, 'index.html'), renderLanding({ base, siteUrl, docPages, assets: assetsOf('src/client/landing.js') }));
 await writeFile(
   join(outDir, '404.html'),
   `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Page not found | Baroni Design System</title><meta name="viewport" content="width=device-width, initial-scale=1"></head><body style="font-family:system-ui;padding:3rem"><h1>Page not found</h1><p><a href="${first}">Go to the documentation</a></p></body></html>\n`,
 );
 await copyFile(join(here, 'public/favicon.svg'), join(outDir, 'favicon.svg'));
+await copyFile(join(here, 'public/og.png'), join(outDir, 'og.png'));
 await copyFile(join(here, 'public/avatar-sample.svg'), join(outDir, 'avatar-sample.svg'));
 // The interactive explainer made with Archify (source: src/explainer/). Its agent and feedback buttons are hidden here.
 const explainer = await readFile(join(here, 'src/explainer/how-it-works.html'), 'utf8');
