@@ -46,6 +46,18 @@ ${setup('g-resize', `
   'With <code>resizable</code>, drag the edge of a header to change a column, or press Alt+Right / Alt+Left on a header cell. Only that column changes; once a column is resized the grid uses fixed widths and scrolls sideways when it gets wider than its container. <code>baroni-column-resize</code> fires with the key and width, and <code>columnWidths</code> holds every width, so you can save it and set it back later. Use <code>resizable: false</code> on a column to keep it fixed and <code>minWidth</code> (pixels, default 48) to set its narrowest width.',
 )}
 ${section(
+  'Editable cells',
+  example({
+    layout: 'column',
+    html: `<baroni-data-grid id="g-edit" caption="Invoices" row-key="number" bordered></baroni-data-grid>
+${setup('g-edit', `
+    grid.columns = grid.columns.map((c) =>
+      c.key === 'client' ? { ...c, editable: true } : c.key === 'amount' ? { ...c, editable: true, editor: 'number' } : c);
+    grid.addEventListener('baroni-cell-edit', (e) => console.log(e.detail.key, e.detail.oldValue, '→', e.detail.value));`)}`,
+  }),
+  'Set <code>editable: true</code> on a column to let people change its cells. On an editable cell, Enter, F2 or a double-click opens an input with the value selected, and typing a character starts over with that character. Enter or Tab saves, Escape cancels and puts focus back on the cell; while editing, the arrow keys move inside the text. <code>editor: \'number\'</code> uses a number input. Each saved change fires <code>baroni-cell-edit</code> with <code>{ row, key, value, oldValue }</code> and then updates the row; call <code>preventDefault()</code> to keep the old value (for example when your server refuses it). Cells of other columns get <code>aria-readonly</code>, so screen readers can tell which ones can be edited. The input is named by <code>edit-label</code>, "{column}, {row}" by default.',
+)}
+${section(
   'Single selection',
   example({
     layout: 'column',

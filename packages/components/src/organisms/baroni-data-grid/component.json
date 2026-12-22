@@ -95,6 +95,11 @@
       "default": false,
       "description": "Columns can be resized: drag the inline-end edge of a header, or press Alt+Left/Right on a header cell (16 px per step). A column with resizable: false keeps its width."
     },
+    "edit-label": {
+      "type": "string",
+      "default": "{column}, {row}",
+      "description": "Name of the cell editor input; {column} and {row} (the row header text) are replaced (translate it)."
+    },
     "resize-label": {
       "type": "string",
       "default": "{column}: {width} px",
@@ -113,15 +118,17 @@
     "row": "Each body row",
     "cell": "Each body cell",
     "checkbox": "The selection checkboxes",
-    "resize-handle": "The drag handle on the inline-end edge of a resizable header (aria-hidden; the keyboard path is Alt+Left/Right)"
+    "resize-handle": "The drag handle on the inline-end edge of a resizable header (aria-hidden; the keyboard path is Alt+Left/Right)",
+    "editor": "The input that edits a cell of an editable column"
   },
   "events": {
     "baroni-sort": "The person sorted a column. detail = { key, direction }. Cancelable.",
     "baroni-selection-change": "The selected rows changed. detail = { selectedKeys }.",
-    "baroni-column-resize": "A column was resized (end of a drag, or each keyboard step). detail = { key, width } in pixels."
+    "baroni-column-resize": "A column was resized (end of a drag, or each keyboard step). detail = { key, width } in pixels.",
+    "baroni-cell-edit": "A cell edit was saved. detail = { row, key, value, oldValue }. Cancelable: preventDefault keeps the old value; otherwise the grid writes value into the row."
   },
   "methods": {
-    "columns": "Property (JS): array of { key, label, sortable?, align?, rowHeader?, width?, render?(row), sortValue?(row) }, as in baroni-table",
+    "columns": "Property (JS): array of { key, label, sortable?, align?, rowHeader?, width?, render?(row), sortValue?(row), resizable?, minWidth?, editable?, editor? ('text' | 'number') }, as in baroni-table",
     "rows": "Property (JS): array of row objects",
     "selectedKeys": "Property (JS): keys (row[row-key]) of the selected rows",
     "selectedRows": "Read-only getter: selected rows in display order",
@@ -153,7 +160,8 @@
     "Rows carry aria-selected when selection is on; the grid has aria-multiselectable with multiple. Space on a cell selects its row; Ctrl+A selects all rows (multiple). With multiple selection, Shift+click on a row checkbox, Shift+Up/Down and Shift+Space add every row from the last selected row to the target row.",
     "Checkboxes are named 'Select {row}' from the row header column; the header checkbox is mixed when some rows are selected.",
     "Selected rows show a brand bar at the inline start (3:1), not only a tint.",
-    "Resizing works from the keyboard: Alt+Left/Right on a header cell (mirrored in RTL); the new width is announced in a status region. The drag handle itself is aria-hidden."
+    "Resizing works from the keyboard: Alt+Left/Right on a header cell (mirrored in RTL); the new width is announced in a status region. The drag handle itself is aria-hidden.",
+    "Editable cells: Enter or F2 edits, typing replaces the value, Enter or Tab saves, Escape cancels and returns focus to the cell. The editor input is named by edit-label; when any column is editable, cells of the other columns have aria-readonly=\"true\"."
   ],
   "figma": {
     "component": "Data grid row",

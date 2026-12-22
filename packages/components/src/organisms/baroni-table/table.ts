@@ -23,6 +23,10 @@ export interface TableColumn {
   resizable?: boolean;
   /** baroni-data-grid with `resizable`: narrowest width in pixels when resizing. Default 48. */
   minWidth?: number;
+  /** baroni-data-grid: people can edit this column's cells (Enter, F2, typing or double-click). */
+  editable?: boolean;
+  /** baroni-data-grid: `text` (default) or `number` input when editing. */
+  editor?: 'text' | 'number';
   /** Custom cell content. Default: the value as text. */
   render?: (row: TableRow) => TemplateResult | string | number;
   /** Custom sort value. Default: the value itself. */

@@ -36,6 +36,7 @@ const MIN_WIDTH = 48;
  * @attr select-all-label - Name of the header checkbox. Default "Select all rows".
  * @attr resizable - Columns can be resized: drag the edge of a header, or press Alt+Left/Right on a header cell. A column with `resizable: false` keeps its width.
  * @attr resize-label - Announced after a keyboard resize; `{column}` and `{width}` (pixels) are replaced. Default "{column}: {width} px" (translate it).
+ * @attr edit-label - Name of the cell editor; `{column}` and `{row}` are replaced. Default "{column}, {row}" (translate it).
  * @attr select-row-label - Name of each row checkbox; `{row}` is replaced by the row header text. Default "Select {row}".
  *
  * @slot empty - Content shown when there are no rows (replaces empty-label), for example a baroni-empty-state.
@@ -48,10 +49,12 @@ const MIN_WIDTH = 48;
  * @csspart row - Each body row.
  * @csspart cell - Each body cell.
  * @csspart checkbox - The selection checkboxes.
+ * @csspart editor - The input that edits a cell (columns with `editable`).
  * @csspart resize-handle - The drag handle on the inline-end edge of a resizable header.
  *
  * @event baroni-sort - The person sorted a column. `detail` = { key, direction }. Cancel it to keep the old order.
  * @event baroni-selection-change - The selected rows changed. `detail` = { selectedKeys }.
+ * @event baroni-cell-edit - A cell edit was confirmed. `detail` = { row, key, value, oldValue }. The grid then writes `value` into the row; cancel the event (preventDefault) to keep the old value, for example when a server refuses it.
  * @event baroni-column-resize - A column was resized (end of a drag, or each keyboard step). `detail` = { key, width } (pixels).
  */
 export class BaroniDataGrid extends BaroniTable {
@@ -64,6 +67,8 @@ export class BaroniDataGrid extends BaroniTable {
     selectRowLabel: { attribute: 'select-row-label' },
     resizable: { type: Boolean, reflect: true },
     resizeLabel: { attribute: 'resize-label' },
+    editLabel: { attribute: 'edit-label' },
+    _editing: { state: true },
     columnWidths: { attribute: false },
     _active: { state: true },
     _status: { state: true },
@@ -76,6 +81,9 @@ export class BaroniDataGrid extends BaroniTable {
   declare selectRowLabel: string;
   declare resizable: boolean;
   declare resizeLabel: string;
+  declare editLabel: string;
+  /** Cell being edited (row and column indexes, as data-r/data-c), with its draft text. */
+  declare _editing: { r: number; c: number; draft: string } | null;
   /**
    * Column widths in pixels by column key, set by resizing (or by you, to restore saved widths).
    * Empty until the first resize; then every column has a width and the grid uses a fixed layout.
@@ -162,6 +170,27 @@ export class BaroniDataGrid extends BaroniTable {
       [part='checkbox']:indeterminate + .mark {
         visibility: visible;
       }
+      td.editable {
+        cursor: text;
+      }
+      [part='editor'] {
+        box-sizing: border-box;
+        inline-size: 100%;
+        margin: 0;
+        padding-block: 0;
+        padding-inline: var(--baroni-input-padding-inline-sm);
+        border: var(--baroni-input-border-width) solid var(--baroni-input-color-border-focus);
+        border-radius: var(--baroni-input-radius);
+        background: var(--baroni-input-color-background);
+        color: var(--baroni-input-color-text);
+        font: inherit;
+        text-align: inherit;
+        outline: none;
+      }
+      [part='editor']:focus-visible {
+        outline: var(--baroni-focus-ring-width) solid var(--baroni-focus-ring-color);
+        outline-offset: var(--baroni-focus-ring-offset);
+      }
       th.resizable {
         position: relative;
       }
@@ -220,6 +249,8 @@ export class BaroniDataGrid extends BaroniTable {
     this.selectRowLabel = 'Select {row}';
     this.resizable = false;
     this.resizeLabel = '{column}: {width} px';
+    this.editLabel = '{column}, {row}';
+    this._editing = null;
     this.columnWidths = {};
     this._status = '';
     this._active = { r: 0, c: 0 };
@@ -343,6 +374,21 @@ export class BaroniDataGrid extends BaroniTable {
     const rtl = this.matches(':dir(rtl)');
     const ctrl = e.ctrlKey || e.metaKey;
     const last = this.sortedRows.length;
+    // Editable cells: Enter or F2 edits the value, typing a character replaces it.
+    const editCol = r > 0 && t === cell ? this.#colAt(c) : undefined;
+    if (editCol?.editable) {
+      const row = this.sortedRows[r - 1];
+      if (e.key === 'Enter' || e.key === 'F2') {
+        e.preventDefault();
+        this.#startEdit(r, c, String(row[editCol.key] ?? ''), true);
+        return;
+      }
+      if (e.key.length === 1 && e.key !== ' ' && !ctrl && !e.altKey) {
+        e.preventDefault();
+        this.#startEdit(r, c, e.key, false);
+        return;
+      }
+    }
     if (e.altKey && r === 0 && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
       const col = (this.columns ?? [])[c - (this.#multi ? 1 : 0)];
       if (!this.#canResize(col)) return;
@@ -435,6 +481,59 @@ export class BaroniDataGrid extends BaroniTable {
     >`;
   }
 
+  #colAt(c: number): TableColumn | undefined {
+    return (this.columns ?? [])[c - (this.#multi ? 1 : 0)];
+  }
+
+  /** Starts editing cell (r, c) with `draft` as its text; `select` selects it all (Enter, F2, double-click). */
+  #startEdit(r: number, c: number, draft: string, select: boolean) {
+    this._editing = { r, c, draft };
+    this.updateComplete.then(() => {
+      const input = this.#cell(r, c)?.querySelector<HTMLInputElement>('[part="editor"]');
+      if (!input) return;
+      input.focus();
+      if (select) input.select();
+      else input.setSelectionRange(input.value.length, input.value.length);
+    });
+  }
+
+  /** Ends editing. With `save`, confirms the draft (baroni-cell-edit, cancelable). `refocus` puts focus back on the cell. */
+  #endEdit(save: boolean, refocus: boolean) {
+    const edit = this._editing;
+    if (!edit) return;
+    this._editing = null;
+    const col = this.#colAt(edit.c);
+    const row = this.sortedRows[edit.r - 1];
+    if (save && col && row) {
+      const oldValue = row[col.key];
+      const value = col.editor === 'number' ? (edit.draft.trim() === '' ? null : Number(edit.draft)) : edit.draft;
+      const changed = !(value === oldValue || (typeof value === 'number' && Number.isNaN(value)));
+      if (changed) {
+        const ok = this.dispatchEvent(
+          new CustomEvent('baroni-cell-edit', { bubbles: true, composed: true, cancelable: true, detail: { row, key: col.key, value, oldValue } }),
+        );
+        if (ok) {
+          row[col.key] = value;
+          this.requestUpdate();
+        }
+      }
+    }
+    if (refocus) this.updateComplete.then(() => this.#focusCell(edit.r, edit.c));
+  }
+
+  #onEditorKeyDown = (e: KeyboardEvent) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      this.#endEdit(true, true);
+    } else if (e.key === 'Escape') {
+      e.preventDefault();
+      e.stopPropagation(); // do not close a dialog around the grid
+      this.#endEdit(false, true);
+    } else if (e.key === 'Tab') {
+      this.#endEdit(true, false);
+    }
+  };
+
   #canResize(col: TableColumn | undefined): col is TableColumn {
     return !!col && this.resizable && col.resizable !== false;
   }
@@ -514,11 +613,48 @@ export class BaroniDataGrid extends BaroniTable {
   }
 
   #bodyCell(col: TableColumn, row: TableRow, r: number, c: number) {
-    const value = col.render ? col.render(row) : (row[col.key] ?? '');
     const align = col.align && col.align !== 'start' ? `align-${col.align}` : '';
+    const edit = this._editing;
+    if (edit && edit.r === r && edit.c === c) {
+      const label = this.editLabel.replace('{column}', col.label).replace('{row}', this.#rowTitle(row));
+      const editor = html`<input
+        part="editor"
+        type=${col.editor === 'number' ? 'number' : 'text'}
+        .value=${edit.draft}
+        aria-label=${label}
+        @input=${(e: Event) => (this._editing = { ...edit, draft: (e.target as HTMLInputElement).value })}
+        @keydown=${this.#onEditorKeyDown}
+        @blur=${() => this.#endEdit(true, false)}
+      />`;
+      return col.rowHeader
+        ? html`<th part="cell" scope="row" class=${align} data-r=${r} data-c=${c}>${editor}</th>`
+        : html`<td part="cell" role="gridcell" class=${align} data-r=${r} data-c=${c}>${editor}</td>`;
+    }
+    const value = col.render ? col.render(row) : (row[col.key] ?? '');
+    const editable = !!col.editable;
+    const cls = `${align}${editable ? ' editable' : ''}`;
+    const readonly = this.#anyEditable && !editable ? 'true' : nothing;
     return col.rowHeader
-      ? html`<th part="cell" scope="row" class=${align} data-r=${r} data-c=${c}>${value}</th>`
-      : html`<td part="cell" role="gridcell" class=${align} data-r=${r} data-c=${c}>${value}</td>`;
+      ? html`<th part="cell" scope="row" class=${cls} data-r=${r} data-c=${c} @dblclick=${editable ? () => this.#startEdit(r, c, String(row[col.key] ?? ''), true) : nothing}>${value}</th>`
+      : html`<td
+          part="cell"
+          role="gridcell"
+          class=${cls}
+          data-r=${r}
+          data-c=${c}
+          aria-readonly=${readonly}
+          @dblclick=${editable ? () => this.#startEdit(r, c, String(row[col.key] ?? ''), true) : nothing}
+        >${value}</td>`;
+  }
+
+  get #anyEditable() {
+    return (this.columns ?? []).some((c) => c.editable);
+  }
+
+  /** Text of the row header cell (or the first column), used to name the editor. */
+  #rowTitle(row: TableRow) {
+    const col = this.columns.find((c) => c.rowHeader) ?? this.columns[0];
+    return col ? String(row[col.key] ?? '') : '';
   }
 
   override render() {

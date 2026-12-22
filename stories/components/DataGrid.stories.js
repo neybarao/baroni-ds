@@ -13,6 +13,12 @@ const ACTION_COLUMNS = [
   { key: 'actions', label: 'Actions', render: (r) => html`<baroni-button variant="secondary" size="sm" data-open=${r.number}>Open ${r.number}</baroni-button>` },
 ];
 
+// Client and amount can be edited; the rows are copies so other examples keep their data.
+const EDIT_COLUMNS = COLUMNS.map((c) =>
+  c.key === 'client' ? { ...c, editable: true } : c.key === 'amount' ? { ...c, editable: true, editor: 'number' } : c,
+);
+const EDIT_ROWS = INVOICES.slice(0, 3).map((r) => ({ ...r }));
+
 export default { title: 'Components/Data grid', parameters: { layout: 'fullscreen' } };
 
 export const Playground = {
@@ -53,6 +59,11 @@ export const Overview = {
           'Resizable columns',
           html`With ${code('resizable')}, drag the edge of a header, or press Alt+Left/Right on a header cell (16 pixels per step). ${code('columnWidths')} holds the widths, to save and restore them; ${code('resizable: false')} keeps a column fixed.`,
           html`<baroni-data-grid data-g="resize" caption="Resizable invoices" row-key="number" resizable selection="multiple" bordered .columns=${COLUMNS} .rows=${INVOICES.slice(0, 3)}></baroni-data-grid>`,
+        )}
+        ${section(
+          'Editable cells',
+          html`Columns with ${code('editable')} can be changed: Enter, F2 or a double-click edits the value, typing replaces it. Enter or Tab saves, Escape cancels. ${code('baroni-cell-edit')} reports each change and can be canceled.`,
+          html`<baroni-data-grid data-g="edit" caption="Editable invoices" row-key="number" bordered .columns=${EDIT_COLUMNS} .rows=${EDIT_ROWS}></baroni-data-grid>`,
         )}
         ${section(
           'Widgets in cells',

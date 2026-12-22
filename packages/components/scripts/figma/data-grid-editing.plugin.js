@@ -1,0 +1,41 @@
+// Figma: "Example: editing a cell" on the Data grid page (D108).
+// Clones the multiple-selection example, detaches one row and puts an editor input in its Client cell,
+// bound to the input.* variables (no new tokens). Run with use_figma; re-running replaces the example.
+const page = figma.root.children.find((p) => p.name === 'Data grid');
+await figma.setCurrentPageAsync(page);
+const src = page.findOne((n) => n.name === 'Example: multiple selection');
+const old = page.findOne((n) => n.name === 'Example: editing a cell');
+if (old) old.remove();
+const ex = src.clone();
+page.appendChild(ex);
+ex.name = 'Example: editing a cell';
+ex.x = src.x + src.width + 80;
+ex.y = src.y;
+for (const t of ex.findAll((n) => n.type === 'TEXT')) for (const s of t.getStyledTextSegments(['fontName'])) await figma.loadFontAsync(s.fontName);
+ex.findOne((n) => n.name === 'Caption').characters = 'Editing the Client cell of a row';
+const grid = ex.findOne((n) => n.name === 'Grid');
+for (const r of grid.children) if (r.type === 'INSTANCE' && r.componentProperties.State?.value === 'Focused') r.setProperties({ State: 'Default' });
+const row = grid.children[2].detachInstance();
+row.name = 'Data grid row (editing)';
+const cell = row.findChild((n) => n.name === 'Cell 2');
+const c = cell.type === 'INSTANCE' ? cell.detachInstance() : cell;
+const label = c.findOne((n) => n.type === 'TEXT');
+const vars = await figma.variables.getLocalVariablesAsync();
+const V = (n) => vars.find((v) => v.name === n);
+const paint = (n) => figma.variables.setBoundVariableForPaint({ type: 'SOLID', color: { r: 0, g: 0, b: 0 } }, 'color', V(n));
+const input = figma.createAutoLayout('HORIZONTAL', { name: 'Editor' });
+c.appendChild(input);
+input.layoutSizingHorizontal = 'FILL';
+input.counterAxisAlignItems = 'CENTER';
+input.fills = [paint('input/color/background')];
+input.strokes = [paint('input/color/border-focus')];
+input.setBoundVariable('strokeWeight', V('input/border-width'));
+for (const k of ['topLeftRadius', 'topRightRadius', 'bottomLeftRadius', 'bottomRightRadius']) input.setBoundVariable(k, V('input/radius'));
+input.setBoundVariable('paddingLeft', V('input/padding-inline/sm'));
+input.setBoundVariable('paddingRight', V('input/padding-inline/sm'));
+const t = label.clone();
+input.appendChild(t);
+t.characters = 'Acme Inc|';
+t.fills = [paint('input/color/text')];
+label.remove();
+return { example: ex.id };

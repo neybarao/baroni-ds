@@ -189,3 +189,61 @@ test('resizable: Alt+Left/Right on a header cell resizes the column and announce
   await page.keyboard.press('ArrowRight');
   await expect(at(page, 'resize', 0, 3).getByRole('button', { name: 'Status' })).toBeFocused();
 });
+
+test('editable cells: Enter edits, Enter saves and fires baroni-cell-edit, Escape cancels', async ({ page }) => {
+  const g = grid(page, 'edit');
+  const client = at(page, 'edit', 1, 1);
+  const events = [];
+  await page.exposeFunction('logEdit', (d) => events.push(d));
+  await g.evaluate((el) => el.addEventListener('baroni-cell-edit', (e) => window.logEdit({ key: e.detail.key, value: e.detail.value, oldValue: e.detail.oldValue })));
+  // Only editable cells are announced as editable.
+  await expect(client).not.toHaveAttribute('aria-readonly', /.*/);
+  await expect(at(page, 'edit', 1, 3)).toHaveAttribute('aria-readonly', 'true');
+  await client.click();
+  await page.keyboard.press('Enter');
+  const editor = client.locator('[part="editor"]');
+  await expect(editor).toBeFocused();
+  await expect(editor).toHaveAccessibleName('Client, INV-1042');
+  await expect(editor).toHaveValue('Acme Corp');
+  await page.keyboard.type('Acme Inc');
+  // Arrows move inside the text while editing.
+  await page.keyboard.press('ArrowLeft');
+  await expect(editor).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(editor).toHaveCount(0);
+  await expect(client).toHaveText('Acme Inc');
+  await expect(client).toBeFocused();
+  expect(events).toEqual([{ key: 'client', value: 'Acme Inc', oldValue: 'Acme Corp' }]);
+  // Escape throws the draft away.
+  await page.keyboard.press('F2');
+  await page.keyboard.type('Nope');
+  await page.keyboard.press('Escape');
+  await expect(client).toHaveText('Acme Inc');
+  await expect(client).toBeFocused();
+  expect(events).toHaveLength(1);
+});
+
+test('editable cells: typing replaces a number, double-click edits, a canceled event keeps the value', async ({ page }) => {
+  const g = grid(page, 'edit');
+  const amount = at(page, 'edit', 2, 4);
+  await amount.click();
+  await page.keyboard.type('42');
+  const editor = amount.locator('[part="editor"]');
+  await expect(editor).toHaveAttribute('type', 'number');
+  await expect(editor).toHaveValue('42');
+  await page.keyboard.press('Enter');
+  await expect(amount).toHaveText('$42.00');
+  expect(await g.evaluate((el) => el.rows[1].amount)).toBe(42);
+  // A listener can refuse the change.
+  await g.evaluate((el) => el.addEventListener('baroni-cell-edit', (e) => e.preventDefault(), { once: true }));
+  const client = at(page, 'edit', 2, 1);
+  await client.dblclick();
+  await expect(client.locator('[part="editor"]')).toBeFocused();
+  await page.keyboard.type('Refused');
+  await page.keyboard.press('Tab');
+  await expect(client).toHaveText('Globex');
+  // A cell that is not editable ignores typing.
+  await at(page, 'edit', 2, 3).click();
+  await page.keyboard.type('x');
+  await expect(grid(page, 'edit').locator('[part="editor"]')).toHaveCount(0);
+});
