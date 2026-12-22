@@ -158,3 +158,20 @@ test('the close button sits at the inline end of the header, on the left in RTL'
   const heading = await modal.locator('[part="heading"]').boundingBox();
   expect(close.x + close.width).toBeLessThanOrEqual(heading.x);
 });
+
+test('reopening right after closing keeps it open (the late close event is ignored)', async ({ page }) => {
+  const modal = page.locator('baroni-modal[data-confirm]');
+  await modal.evaluate(async (el) => {
+    el.open = true;
+    await el.updateComplete;
+    el.open = false;
+    await el.updateComplete;
+    // Reopen before the close event (queued a task after close()) fires.
+    el.open = true;
+    await el.updateComplete;
+    await new Promise((r) => setTimeout(r, 50));
+  });
+  await expect(modal).toHaveAttribute('open', '');
+  expect(await isOpen(modal)).toBe(true);
+  expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe('hidden');
+});

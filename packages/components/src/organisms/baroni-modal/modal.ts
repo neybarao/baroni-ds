@@ -256,6 +256,8 @@ export class BaroniModal extends BaroniElement {
   };
 
   #onClose = () => {
+    // The close event comes a task after close(): if the dialog was opened again meanwhile, it is stale.
+    if (this.#dialog?.open) return;
     this.#unlock();
     if (this.open) this.open = false;
     this.dispatchEvent(new CustomEvent('baroni-hide', { bubbles: true, composed: true }));
