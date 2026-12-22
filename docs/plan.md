@@ -48,9 +48,9 @@ Order: card (done 2026-12-22, D69), avatar (done 2026-12-22, D70), progress (don
 
 Order: divider (done 2026-12-22, D82), tag (done 2026-12-22, D83), segmented control (done 2026-12-22, D84), slider (done 2026-12-22, D85), combobox (done 2026-12-22, D86), file upload (done 2026-12-22, D87). Each one is delivered in code, tests, Figma and the docs website.
 
-## Step 7. Milestone 5 components (in progress, D88)
+## Step 7. Milestone 5 components (done, D88)
 
-Order: number field (done 2026-12-22, D89), nested submenus (done 2026-12-22, D90), date picker and calendar (done 2026-12-22, D91), data grid. Each one is delivered in code, tests, Figma and the docs website.
+Order: number field (done 2026-12-22, D89), nested submenus (done 2026-12-22, D90), date picker and calendar (done 2026-12-22, D91), data grid (done 2026-12-22, D92). Each one is delivered in code, tests, Figma and the docs website.
 
 ## Step 8. Docs and distribution
 

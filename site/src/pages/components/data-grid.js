@@ -1,0 +1,68 @@
+import { section, example, doDont } from '../../lib/html.js';
+import { specMeta, importSnippet, referenceSections, spec } from '../../lib/component.js';
+
+const tag = 'baroni-data-grid';
+export const description = spec(tag).summary;
+export const meta = specMeta(tag);
+
+const setup = (id, extra = '') => `<script>
+  customElements.whenDefined('baroni-data-grid').then(() => {
+    const grid = document.getElementById('${id}');
+    grid.columns = [
+      { key: 'number', label: 'Invoice', rowHeader: true },
+      { key: 'client', label: 'Client', sortable: true },
+      { key: 'date', label: 'Date', sortable: true },
+      { key: 'amount', label: 'Amount', sortable: true, align: 'end',
+        render: (row) => row.amount.toLocaleString('en', { style: 'currency', currency: 'USD' }) },
+    ];
+    grid.rows = [
+      { number: 'INV-1042', client: 'Acme Corp', date: '2026-12-01', amount: 1200 },
+      { number: 'INV-1043', client: 'Globex', date: '2026-12-04', amount: 860.5 },
+      { number: 'INV-1044', client: 'Initech', date: '2026-11-18', amount: 3150 },
+      { number: 'INV-1045', client: 'Umbrella', date: '2026-12-09', amount: 95 },
+    ];${extra}
+  });
+</script>`;
+
+export const body = () => `
+${section('Import', importSnippet(tag))}
+${section(
+  'Multiple selection',
+  example({
+    layout: 'column',
+    html: `<baroni-data-grid id="g-multi" caption="Invoices" selection="multiple" row-key="number" bordered></baroni-data-grid>
+${setup('g-multi', "\n    grid.addEventListener('baroni-selection-change', (e) => console.log(e.detail.selectedKeys));")}`,
+  }),
+  'The grid takes the same <code>columns</code> and <code>rows</code> as <a href="../table/">table</a>. <code>selection="multiple"</code> adds a checkbox column with select all; <code>row-key</code> names the property that identifies each row in <code>selectedKeys</code>. Tab into the grid, move with the arrow keys and press Space to select a row.',
+)}
+${section(
+  'Single selection',
+  example({
+    layout: 'column',
+    html: `<baroni-data-grid id="g-single" caption="Pick an invoice" selection="single" row-key="number" bordered></baroni-data-grid>
+${setup('g-single')}`,
+  }),
+  'With <code>selection="single"</code> a click or Space selects one row. Selected rows get a tint and a brand bar at the start, so the state does not depend on color.',
+)}
+${section(
+  'Keyboard',
+  `<table><thead><tr><th>Key</th><th>Action</th></tr></thead><tbody>
+<tr><td>Arrow keys</td><td>Move one cell (left and right are mirrored in right-to-left pages)</td></tr>
+<tr><td>Home / End</td><td>First or last cell of the row</td></tr>
+<tr><td>Ctrl+Home / Ctrl+End</td><td>First or last cell of the grid</td></tr>
+<tr><td>Page Up / Page Down</td><td>Move 10 rows</td></tr>
+<tr><td>Enter or Space on a header</td><td>Sort by that column</td></tr>
+<tr><td>Space on a cell</td><td>Select the row</td></tr>
+<tr><td>Ctrl+A</td><td>Select all rows (multiple selection)</td></tr>
+</tbody></table>`,
+  'The grid is one tab stop: Tab moves past it and returns to the last focused cell. A cell with a button or link focuses it directly; keep one widget per cell.',
+)}
+${section(
+  'Best practices',
+  doDont(
+    'Use a data grid when people act on rows: select several to delete or export, or move through many cells by keyboard.',
+    'Use it to only show data: a plain table is simpler to read with a screen reader and has no extra keys to learn.',
+  ),
+)}
+${referenceSections([tag])}
+`;

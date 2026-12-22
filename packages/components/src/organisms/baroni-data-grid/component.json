@@ -1,0 +1,56 @@
+{
+  "name": "baroni-data-grid",
+  "class": "BaroniDataGrid",
+  "level": "organism",
+  "status": "beta",
+  "summary": "Interactive table with cell keyboard navigation (one tab stop, arrow keys), sortable columns and single or multiple row selection. Built on baroni-table.",
+  "import": "@neybarao/baroni-components/data-grid",
+  "attributes": {
+    "caption": { "type": "string", "default": "", "description": "Title of the grid. It names the grid; give it even when hidden." },
+    "hide-caption": { "type": "boolean", "default": false, "description": "Keeps the caption for screen readers but hides it." },
+    "size": { "type": "string", "enum": ["sm", "md", "lg"], "default": "md", "description": "Row height through the cell padding." },
+    "striped": { "type": "boolean", "default": false, "description": "Tints every other row." },
+    "bordered": { "type": "boolean", "default": false, "description": "Frame with rounded corners around the grid." },
+    "sticky-header": { "type": "boolean", "default": false, "description": "Keeps the header visible while the page scrolls." },
+    "sort-key": { "type": "string", "default": "", "description": "Key of the sorted column." },
+    "sort-direction": { "type": "string", "enum": ["ascending", "descending"], "default": "ascending", "description": "Direction of the sort." },
+    "manual-sort": { "type": "boolean", "default": false, "description": "Does not reorder rows; only fires baroni-sort." },
+    "empty-label": { "type": "string", "default": "No data", "description": "Text shown when there are no rows. Translate it." },
+    "selection": { "type": "string", "enum": ["none", "single", "multiple"], "default": "none", "description": "Row selection. multiple adds a checkbox column with select all." },
+    "row-key": { "type": "string", "default": "id", "description": "Property that identifies each row in selectedKeys." },
+    "select-all-label": { "type": "string", "default": "Select all rows", "description": "Name of the header checkbox. Translate it." },
+    "select-row-label": { "type": "string", "default": "Select {row}", "description": "Name of each row checkbox; {row} is replaced by the row header text. Translate it." }
+  },
+  "slots": { "empty": "Content shown when there are no rows (replaces empty-label)" },
+  "parts": { "scroller": "The horizontal scroll container", "table": "The grid (table with role grid)", "caption": "The caption", "header": "Each column header cell", "sort-button": "The button in a sortable header", "row": "Each body row", "cell": "Each body cell", "checkbox": "The selection checkboxes" },
+  "events": {
+    "baroni-sort": "The person sorted a column. detail = { key, direction }. Cancelable.",
+    "baroni-selection-change": "The selected rows changed. detail = { selectedKeys }."
+  },
+  "methods": {
+    "columns": "Property (JS): array of { key, label, sortable?, align?, rowHeader?, width?, render?(row), sortValue?(row) }, as in baroni-table",
+    "rows": "Property (JS): array of row objects",
+    "selectedKeys": "Property (JS): keys (row[row-key]) of the selected rows",
+    "selectedRows": "Read-only getter: selected rows in display order",
+    "sortedRows": "Read-only getter: rows in display order"
+  },
+  "tokens": ["table.*", "data-grid.text.selected", "data-grid.background.{selected|selected-hover}", "data-grid.border.selected", "data-grid.selected-indicator-width", "data-grid.checkbox-gap", "choice.size.sm", "choice.border-width", "choice.radius", "choice.color.{border|background|background-hover|border-checked|background-checked|mark}", "focus-ring.width", "focus-ring.color", "focus-ring.offset"],
+  "accessibility": [
+    "WAI-ARIA grid pattern on a native table: role grid named by the caption, th column and row headers, td gridcells.",
+    "One tab stop. Arrow keys move between cells (mirrored in RTL), Home and End go to the start and end of the row, Ctrl+Home and Ctrl+End to the first and last cell, Page Up and Page Down move 10 rows.",
+    "A cell with a widget (sort button, checkbox, button, link, baroni-button) puts focus on its first widget instead of the cell; keep one widget per cell. Text inputs, selects and comboboxes keep their own arrow keys.",
+    "Rows carry aria-selected when selection is on; the grid has aria-multiselectable with multiple. Space on a cell selects its row; Ctrl+A selects all rows (multiple).",
+    "Checkboxes are named 'Select {row}' from the row header column; the header checkbox is mixed when some rows are selected.",
+    "Selected rows show a brand bar at the inline start (3:1), not only a tint."
+  ],
+  "figma": {
+    "component": "Data grid row",
+    "page": "Data grid",
+    "properties": { "State": "Default | Hover | Selected", "Focus": "boolean (focused cell ring)" },
+    "notes": "Rows built from Table cell instances plus a checkbox column; an example grid with header and select all. Detach to change columns.",
+    "script": "packages/components/scripts/figma/data-grid.plugin.js"
+  },
+  "examples": [
+    "<baroni-data-grid caption=\"Invoices\" selection=\"multiple\" row-key=\"number\"></baroni-data-grid>\n<script type=\"module\">\n  const grid = document.querySelector('baroni-data-grid');\n  grid.columns = [\n    { key: 'number', label: 'Invoice', rowHeader: true },\n    { key: 'client', label: 'Client', sortable: true },\n  ];\n  grid.rows = [{ number: 'INV-001', client: 'Acme' }];\n  grid.addEventListener('baroni-selection-change', (e) => console.log(e.detail.selectedKeys));\n</script>"
+  ]
+}

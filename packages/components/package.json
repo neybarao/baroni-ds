@@ -198,6 +198,10 @@
       "types": "./dist/molecules/baroni-date-picker/index.d.ts",
       "default": "./dist/molecules/baroni-date-picker/index.js"
     },
+    "./data-grid": {
+      "types": "./dist/organisms/baroni-data-grid/index.d.ts",
+      "default": "./dist/organisms/baroni-data-grid/index.js"
+    },
     "./package.json": "./package.json"
   },
   "sideEffects": [

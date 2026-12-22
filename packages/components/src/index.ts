@@ -51,3 +51,4 @@ export * from './organisms/baroni-modal/index.js';
 export * from './organisms/baroni-toast-region/index.js';
 export * from './organisms/baroni-table/index.js';
 export * from './organisms/baroni-drawer/index.js';
+export * from './organisms/baroni-data-grid/index.js';

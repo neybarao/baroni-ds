@@ -58,6 +58,7 @@ export const nav = [
       { slug: 'components/file-upload', title: 'File upload' },
       { slug: 'components/number-field', title: 'Number field' },
       { slug: 'components/date-picker', title: 'Date picker' },
+      { slug: 'components/data-grid', title: 'Data grid' },
     ],
   },
 ];

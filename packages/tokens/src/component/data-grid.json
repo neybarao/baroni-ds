@@ -1,0 +1,20 @@
+{
+  "data-grid": {
+    "$description": "baroni-data-grid component tokens, on top of table.*. Selected rows are tinted and marked with a brand bar at the inline start, so the state does not rely on color alone.",
+    "text": {
+      "$type": "color",
+      "selected": { "$value": "{color.text.primary}", "$description": "Cells of a selected row." }
+    },
+    "background": {
+      "$type": "color",
+      "selected": { "$value": "{color.brand.subtle-hover}", "$description": "Selected row (brand.subtle is too close to the light canvas to show)." },
+      "selected-hover": { "$value": "{color.brand.subtle-active}", "$description": "Selected row under the pointer." }
+    },
+    "border": {
+      "$type": "color",
+      "selected": { "$value": "{color.border.brand}", "$description": "Bar at the inline start of a selected row, 3:1." }
+    },
+    "selected-indicator-width": { "$type": "dimension", "$value": "{border-width.md}" },
+    "checkbox-gap": { "$type": "dimension", "$value": "{space.xs}", "$description": "Inline padding of the selection column." }
+  }
+}

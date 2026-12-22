@@ -290,7 +290,7 @@ export class BaroniTable extends BaroniElement {
       .map((x) => x.r);
   }
 
-  private _sort(col: TableColumn) {
+  protected _sort(col: TableColumn) {
     const oldKey = this.sortKey;
     const oldDir = this.sortDirection;
     const direction: SortDirection = this.sortKey === col.key && this.sortDirection === 'ascending' ? 'descending' : 'ascending';
