@@ -62,7 +62,7 @@ Order: slider tick marks (done 2026-12-22, D99), combobox option groups (done 20
 
 ## Step 10. Milestone 8 (in progress, D105)
 
-Order: file upload thumbnails (done 2026-12-22, D106), combobox options loaded from a server, data grid cell editing, data grid virtualization for long lists. Each one is delivered in code, tests, Figma (where it changes the look) and the docs website.
+Order: file upload thumbnails (done 2026-12-22, D106), combobox options loaded from a server (done 2026-12-22, D107), data grid cell editing, data grid virtualization for long lists. Each one is delivered in code, tests, Figma (where it changes the look) and the docs website.
 
 ## Step 11. Docs and distribution
 

@@ -40,6 +40,22 @@ ${section(
   'Wrap options in <code>&lt;optgroup label&gt;</code>, as in a select. Each group shows its label and is a <code>role="group"</code> named by it, so screen readers say the group when the active option enters it. Typing filters options, not group names; a group with no match disappears. A disabled <code>optgroup</code> disables its options. The same works in <code>baroni-multi-select</code>.',
 )}
 ${section(
+  'Options from a server',
+  example({
+    html: `
+<baroni-combobox id="city" label="City" placeholder="Search cities"></baroni-combobox>
+<script type="module">
+  await customElements.whenDefined('baroni-combobox');
+  document.getElementById('city').loadOptions = async (query, signal) => {
+    const res = await fetch('/api/cities?q=' + encodeURIComponent(query), { signal });
+    const cities = await res.json(); // [{ id, name }]
+    return cities.map((c) => ({ value: c.id, label: c.name }));
+  };
+</script>`,
+  }),
+  'For long or remote lists, set <code>loadOptions</code> instead of writing <code>&lt;option&gt;</code> children. It is called with an empty query when the list opens and with the typed text after a short pause (<code>load-delay</code>, 250 ms); a newer query aborts the older one through the signal. While it runs the list shows <code>loading-label</code> with a spinner; a failure shows <code>load-error-label</code>. Both, and the number of results, are announced. The options are shown as returned, so filter them on the server. The chosen option keeps its label even when later results no longer include it. (The example calls an endpoint of your own.)',
+)}
+${section(
   'Free text with suggestions',
   example({
     html: `

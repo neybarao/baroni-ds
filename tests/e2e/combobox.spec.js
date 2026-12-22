@@ -165,3 +165,35 @@ test('optgroup options are listed in named groups; filtering hides empty groups;
   await expect(lb.getByRole('group')).toHaveCount(1);
   await expect.poll(async () => (await lb.getByRole('group', { name: 'Europe' }).getByRole('option').allTextContents()).map((t) => t.trim())).toEqual(['Paris']);
 });
+
+test('loadOptions: loads options for the typed text, shows a loading row, keeps the chosen label, reports failures', async ({ page }) => {
+  const h = host(page, 'async');
+  const input = box(page, 'City');
+  const lb = listbox(page, 'async');
+  await h.evaluate((el) => {
+    const original = el.loadOptions;
+    window.__calls = [];
+    el.loadOptions = (q, s) => (window.__calls.push(q), original(q, s));
+  });
+  await input.click();
+  await expect(lb.locator('[part="loading"]')).toHaveText('Loading…');
+  await expect(lb).toHaveAttribute('aria-busy', 'true');
+  await expect(lb.getByRole('option')).toHaveCount(8);
+  await expect(lb).not.toHaveAttribute('aria-busy', /.*/);
+  await input.pressSequentially('por', { delay: 20 });
+  await expect(lb.getByRole('option')).toHaveCount(1);
+  await expect(h.locator('[role="status"]')).toHaveText('1 results');
+  // Typing quickly loads once for the final text (earlier queries are debounced or aborted).
+  expect(await page.evaluate(() => window.__calls)).toEqual(['', 'por']);
+  await page.keyboard.press('Enter');
+  await expect(h).toHaveJSProperty('value', 'porto');
+  await expect(input).toHaveValue('Porto');
+  // A new search that does not include Porto still shows its label in the field afterwards.
+  await input.fill('tok');
+  await expect.poll(async () => (await lb.getByRole('option').allTextContents()).map((t) => t.trim())).toEqual(['Tokyo']);
+  await page.keyboard.press('Escape'); // closes the list and puts the chosen label back
+  await expect(input).toHaveValue('Porto');
+  await input.fill('error');
+  await expect(lb.locator('[part="empty"]')).toHaveText('Could not load options.');
+  await expect(h.locator('[role="status"]')).toHaveText('Could not load options.');
+});

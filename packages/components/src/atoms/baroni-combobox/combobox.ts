@@ -2,8 +2,21 @@ import { css, html, nothing, type PropertyValues } from 'lit';
 import { BaroniElement, defineElement } from '../../shared/baroni-element.js';
 import { optionDisabled, optionGroup, renderGrouped, optionGroupStyles } from '../../shared/option-groups.js';
 import '../baroni-icon/icon.js';
+import '../baroni-spinner/spinner.js';
 
 export type ComboboxSize = 'sm' | 'md' | 'lg';
+
+/** One option returned by `loadOptions`. */
+export interface ComboboxLoadedOption {
+  value: string;
+  label?: string;
+  disabled?: boolean;
+  /** Group label, like an <optgroup>. */
+  group?: string;
+}
+
+/** Loads the options for the typed text. Abort work when `signal` fires: a newer query replaced this one. */
+export type ComboboxLoader = (query: string, signal: AbortSignal) => Promise<ComboboxLoadedOption[]>;
 
 interface Option {
   value: string;
@@ -37,6 +50,9 @@ const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCas
  * @attr empty-label - Message shown when nothing matches. Default "No results" (translate it).
  * @attr toggle-label - Accessible name of the button that opens the list. Default "Show options" (translate it).
  * @attr required-label - Text announced for the required marker. Default "required" (translate it).
+ * @attr load-delay - With loadOptions: pause after typing before loading, in milliseconds. Default 250.
+ * @attr loading-label - Shown and announced while options load. Default "Loading…" (translate it).
+ * @attr load-error-label - Shown and announced when loading fails. Default "Could not load options." (translate it).
  * @attr results-label - Template announced after typing; `{count}` is replaced. Default "{count} results" (translate it).
  *
  * @slot - `<option>` elements (value, text, disabled), optionally inside `<optgroup label>`. They are read, not rendered.
@@ -49,6 +65,7 @@ const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCas
  * @csspart option - Each option.
  * @csspart group - A group of options (role=group), from an `<optgroup>`.
  * @csspart group-label - The visible label of a group.
+ * @csspart loading - The loading row (spinner and loading-label), with loadOptions.
  * @csspart empty - The no-results message.
  * @csspart help - Help text.
  * @csspart error - Error text.
@@ -75,6 +92,12 @@ export class BaroniCombobox extends BaroniElement {
     toggleLabel: { attribute: 'toggle-label' },
     requiredLabel: { attribute: 'required-label' },
     resultsLabel: { attribute: 'results-label' },
+    loadOptions: { attribute: false },
+    loadDelay: { type: Number, attribute: 'load-delay' },
+    loadingLabel: { attribute: 'loading-label' },
+    loadErrorLabel: { attribute: 'load-error-label' },
+    _loading: { state: true },
+    _loadError: { state: true },
     formDisabled: { state: true },
     _options: { state: true },
     _open: { state: true },
@@ -98,6 +121,17 @@ export class BaroniCombobox extends BaroniElement {
   declare toggleLabel: string;
   declare requiredLabel: string;
   declare resultsLabel: string;
+  /**
+   * Loads options from your code (for example a server search) instead of reading `<option>` children.
+   * Called with the typed text ('' when the list opens) and an AbortSignal; return the matching options.
+   * The returned options are shown as they are, without filtering.
+   */
+  declare loadOptions: ComboboxLoader | null;
+  declare loadDelay: number;
+  declare loadingLabel: string;
+  declare loadErrorLabel: string;
+  declare _loading: boolean;
+  declare _loadError: boolean;
   declare formDisabled: boolean;
   declare _options: Option[];
   declare _open: boolean;
@@ -277,6 +311,16 @@ export class BaroniCombobox extends BaroniElement {
       [part='option'][aria-selected='true'] baroni-icon {
         visibility: visible;
       }
+      [part='loading'] {
+        display: flex;
+        align-items: center;
+        gap: var(--baroni-menu-item-gap);
+        padding-block: var(--baroni-space-xs);
+        padding-inline: var(--baroni-menu-item-padding-inline);
+        color: var(--baroni-combobox-text-empty);
+        font-size: var(--baroni-menu-item-font-size);
+        line-height: var(--baroni-menu-item-line-height);
+      }
       [part='empty'] {
         padding-block: var(--baroni-space-xs);
         padding-inline: var(--baroni-menu-item-padding-inline);
@@ -326,6 +370,12 @@ export class BaroniCombobox extends BaroniElement {
     this.toggleLabel = 'Show options';
     this.requiredLabel = 'required';
     this.resultsLabel = '{count} results';
+    this.loadOptions = null;
+    this.loadDelay = 250;
+    this.loadingLabel = 'Loading…';
+    this.loadErrorLabel = 'Could not load options.';
+    this._loading = false;
+    this._loadError = false;
     this.formDisabled = false;
     this._options = [];
     this._open = false;
@@ -347,6 +397,8 @@ export class BaroniCombobox extends BaroniElement {
   override disconnectedCallback(): void {
     super.disconnectedCallback();
     this.#observer?.disconnect();
+    clearTimeout(this.#loadTimer);
+    this.#loadAbort?.abort();
   }
 
   get form(): HTMLFormElement | null {
@@ -375,7 +427,54 @@ export class BaroniCombobox extends BaroniElement {
     if (typeof state === 'string') this.value = state;
   }
 
+  /** Labels of every option seen, so the chosen value keeps its label when the loaded options change. */
+  readonly #labels = new Map<string, string>();
+  #loadTimer: ReturnType<typeof setTimeout> | undefined;
+  #loadAbort: AbortController | null = null;
+  /** Query of the last load that finished, or null before the first one. */
+  #loadedQuery: string | null = null;
+
+  /** Loads options for `query` after `delay` ms, cancelling any load still running. */
+  #load(query: string, delay = this.loadDelay): void {
+    const loader = this.loadOptions;
+    if (!loader) return;
+    clearTimeout(this.#loadTimer);
+    this.#loadAbort?.abort();
+    this._loading = true;
+    this._loadError = false;
+    this._status = this.loadingLabel;
+    this.#loadTimer = setTimeout(async () => {
+      const abort = new AbortController();
+      this.#loadAbort = abort;
+      try {
+        const found = await loader(query, abort.signal);
+        if (abort.signal.aborted) return;
+        const opts: Option[] = (found ?? []).map((o) => ({
+          value: String(o.value),
+          label: String(o.label ?? o.value),
+          disabled: !!o.disabled,
+          group: o.group ?? '',
+        }));
+        for (const o of opts) this.#labels.set(o.value, o.label);
+        this._options = opts;
+        this.#loadedQuery = query;
+        this._loading = false;
+        const i = query ? opts.findIndex((o) => !o.disabled) : opts.findIndex((o) => o.value === this.value && !o.disabled);
+        this._active = this._open ? i : -1;
+        this._status = opts.length ? this.resultsLabel.replace('{count}', String(opts.length)) : this.emptyLabel;
+      } catch (err) {
+        if (abort.signal.aborted) return;
+        this._loading = false;
+        this._loadError = true;
+        this._options = [];
+        this._active = -1;
+        this._status = this.loadErrorLabel;
+      }
+    }, Math.max(0, delay || 0));
+  }
+
   #readOptions(): void {
+    if (this.loadOptions && this.#loadedQuery !== null) return; // loaded options win over <option> children
     this._options = [...this.querySelectorAll('option')].map((o) => ({
       value: o.value,
       label: (o.textContent ?? '').replace(/\s+/g, ' ').trim(),
@@ -387,11 +486,11 @@ export class BaroniCombobox extends BaroniElement {
   /** The label of the selected option, or the value itself (custom text). */
   #labelFor(value: string): string {
     if (!value) return '';
-    return this._options.find((o) => o.value === value)?.label ?? (this.allowCustom ? value : '');
+    return this._options.find((o) => o.value === value)?.label ?? this.#labels.get(value) ?? (this.allowCustom ? value : '');
   }
 
   get #filtered(): Option[] {
-    if (this._query === null || this._query === '') return this._options;
+    if (this.loadOptions || this._query === null || this._query === '') return this._options;
     const q = fold(this._query);
     return this._options.filter((o) => fold(o.label).includes(q));
   }
@@ -411,6 +510,7 @@ export class BaroniCombobox extends BaroniElement {
   #openList(active: 'selected' | 'first' | 'last' | 'keep' = 'selected'): void {
     if (this.#off) return;
     this._open = true;
+    if (this.loadOptions && (this.#loadedQuery === null || this.#loadedQuery !== (this._query ?? ''))) this.#load(this._query ?? '', 0);
     const list = this.#filtered;
     const enabled = (i: number) => i >= 0 && !list[i]?.disabled;
     if (active === 'selected') {
@@ -453,6 +553,10 @@ export class BaroniCombobox extends BaroniElement {
     this._text = (e.target as HTMLInputElement).value;
     this._query = this._text;
     this._open = true;
+    if (this.loadOptions) {
+      this.#load(this._text);
+      return;
+    }
     const list = this.#filtered;
     this._active = this._text ? list.findIndex((o) => !o.disabled) : -1;
     const count = list.length;
@@ -621,6 +725,7 @@ export class BaroniCombobox extends BaroniElement {
           id="${id}-listbox"
           role="listbox"
           aria-label=${this.label}
+          aria-busy=${this._loading ? 'true' : nothing}
           popover="manual"
           tabindex="-1"
           @pointerdown=${this.#onOptionDown}
@@ -642,7 +747,13 @@ export class BaroniCombobox extends BaroniElement {
               <span class="text">${this.#highlight(o.label)}</span><baroni-icon name="check-circle" size="inherit"></baroni-icon>
             </div>`,
           )}
-          ${list.length ? nothing : html`<div part="empty">${this.emptyLabel}</div>`}
+          ${this._loading
+            ? html`<div part="loading"><baroni-spinner size="xs" aria-hidden="true"></baroni-spinner>${this.loadingLabel}</div>`
+            : this._loadError
+              ? html`<div part="empty">${this.loadErrorLabel}</div>`
+              : list.length
+                ? nothing
+                : html`<div part="empty">${this.emptyLabel}</div>`}
         </div>
       </div>
       <div class="sr-only" role="status">${this._status}</div>

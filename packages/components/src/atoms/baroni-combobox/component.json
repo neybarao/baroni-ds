@@ -75,6 +75,21 @@
       "type": "string",
       "default": "{count} results",
       "description": "Announced in a polite live region after typing; {count} is replaced. Translate it."
+    },
+    "load-delay": {
+      "type": "number",
+      "default": 250,
+      "description": "With loadOptions: pause after typing before loading, in milliseconds."
+    },
+    "loading-label": {
+      "type": "string",
+      "default": "Loading…",
+      "description": "Shown and announced while options load (translate it)."
+    },
+    "load-error-label": {
+      "type": "string",
+      "default": "Could not load options.",
+      "description": "Shown and announced when loading fails (translate it)."
     }
   },
   "slots": {
@@ -89,6 +104,7 @@
     "option": "Each option",
     "group": "A group of options (role=group named by its label), from an <optgroup>",
     "group-label": "The visible label of a group",
+    "loading": "The loading row (spinner and loading-label), with loadOptions",
     "empty": "No-results message",
     "help": "Help text",
     "error": "Error text"
@@ -97,7 +113,9 @@
     "input": "While typing (native, composed)",
     "change": "When the value changes: an option is chosen, the field is cleared (Escape or emptied), or custom text is committed"
   },
-  "methods": {},
+  "methods": {
+    "loadOptions": "Property (JS): (query: string, signal: AbortSignal) => Promise<{ value, label?, disabled?, group? }[]>. Loads options from your code (for example a server search) instead of <option> children: called with '' when the list opens and with the typed text after load-delay; outdated calls get an aborted signal. Results are shown as returned, without filtering."
+  },
   "tokens": [
     "input.height.*",
     "input.padding-inline.*",
@@ -148,7 +166,8 @@
     "The result count (or the no-results message) is announced in a polite live region after typing.",
     "The chevron button is out of the tab order (tabindex=-1), as the pattern recommends; the input is the only stop. The list panel is in the top layer and positioned with CSS anchor positioning, flipping above the field near the bottom of the screen.",
     "Leaving the field keeps a valid state: an exact text match selects that option, an emptied field clears the value, and other text is reverted (or kept with allow-custom).",
-    "Options inside <optgroup> are rendered in role=group named by the visible group label (APG listbox with grouped options); typing filters options, and a group with no matching option disappears."
+    "Options inside <optgroup> are rendered in role=group named by the visible group label (APG listbox with grouped options); typing filters options, and a group with no matching option disappears.",
+    "With loadOptions the listbox has aria-busy while loading, and the loading text, the result count or the failure message is announced in the status region."
   ],
   "figma": {
     "component": "Combobox",

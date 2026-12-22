@@ -6,6 +6,18 @@ import { COUNTRIES } from './_countries.js';
 const intro = 'A text field with a list of options that filters as you type.';
 const options = (disabled = []) => COUNTRIES.map(([v, l]) => html`<option value=${v} ?disabled=${disabled.includes(v)}>${l}</option>`);
 
+const CITIES = ['Amsterdam', 'Barcelona', 'Berlin', 'Bogotá', 'Buenos Aires', 'Lisbon', 'London', 'Madrid', 'Mexico City', 'Paris', 'Porto', 'Rio de Janeiro', 'Rome', 'São Paulo', 'Tokyo'];
+const fold = (t) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+/** Fake server search: answers after a short wait, at most 8 matches; "error" fails. */
+const searchCities = (query, signal) =>
+  new Promise((resolve, reject) => {
+    const timer = setTimeout(() => {
+      if (query === 'error') return reject(new Error('Server error'));
+      resolve(CITIES.filter((c) => fold(c).includes(fold(query))).slice(0, 8).map((c) => ({ value: c.toLowerCase().replace(/\s+/g, '-'), label: c })));
+    }, 400);
+    signal.addEventListener('abort', () => clearTimeout(timer));
+  });
+
 export default { title: 'Components/Combobox', parameters: { layout: 'fullscreen' } };
 
 export const Playground = {
@@ -46,6 +58,13 @@ export const Overview = {
               <optgroup label="Europe"><option value="Europe/Lisbon">Lisbon</option><option value="Europe/Paris">Paris</option></optgroup>
               <optgroup label="Asia (not available)" disabled><option value="Asia/Tokyo">Tokyo</option></optgroup>
             </baroni-combobox>
+          </div>`,
+        )}
+        ${section(
+          'Options from a server',
+          html`Set ${code('loadOptions')} to a function that returns the options for the typed text (it gets an ${code('AbortSignal')} for outdated queries). The list shows a loading row and announces the result.`,
+          html`<div style="max-inline-size:24rem">
+            <baroni-combobox data-case="async" label="City" placeholder="Search cities" load-delay="100" .loadOptions=${searchCities}></baroni-combobox>
           </div>`,
         )}
         ${section(
