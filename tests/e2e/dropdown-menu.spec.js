@@ -93,3 +93,52 @@ test('an icon-only trigger names the menu and bottom-end aligns the end edges', 
   }));
   expect(Math.abs(g.m - g.a)).toBeLessThan(2);
 });
+
+test('checkbox items toggle aria-checked and keep the menu open', async ({ page }) => {
+  const menu = page.locator('baroni-dropdown-menu[data-check]');
+  const events = [];
+  await page.exposeFunction('logSelect', (d) => events.push(d));
+  await menu.evaluate((el) => el.addEventListener('baroni-select', (e) => window.logSelect({ value: e.detail.value, checked: e.detail.checked })));
+  await menu.getByRole('button', { name: 'View' }).click();
+  const grid = page.getByRole('menuitemcheckbox', { name: 'Show grid' });
+  await expect(grid).toHaveAttribute('aria-checked', 'true');
+  await grid.click();
+  await expect(grid).toHaveAttribute('aria-checked', 'false');
+  await expect(page.getByRole('menu')).toBeVisible();
+  await page.keyboard.press('ArrowDown');
+  await expect(page.getByRole('menuitemcheckbox', { name: 'Show rulers' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('menuitemcheckbox', { name: 'Show rulers' })).toHaveAttribute('aria-checked', 'true');
+  expect(events).toEqual([
+    { value: 'grid', checked: false },
+    { value: 'rulers', checked: true },
+  ]);
+});
+
+test('radio items check one per name and close the menu', async ({ page }) => {
+  const menu = page.locator('baroni-dropdown-menu[data-check]');
+  await menu.getByRole('button', { name: 'View' }).click();
+  await page.getByRole('menuitemradio', { name: 'Sort by date' }).click();
+  await expect(page.getByRole('menu')).toBeHidden();
+  await menu.getByRole('button', { name: 'View' }).click();
+  await expect(page.getByRole('menuitemradio', { name: 'Sort by date' })).toHaveAttribute('aria-checked', 'true');
+  await expect(page.getByRole('menuitemradio', { name: 'Sort by name' })).toHaveAttribute('aria-checked', 'false');
+  // Checkbox items are a separate group.
+  await expect(page.getByRole('menuitemcheckbox', { name: 'Show grid' })).toHaveAttribute('aria-checked', 'true');
+});
+
+test('a canceled baroni-select undoes the change', async ({ page }) => {
+  const menu = page.locator('baroni-dropdown-menu[data-check]');
+  await menu.evaluate((el) => el.addEventListener('baroni-select', (e) => e.preventDefault()));
+  await menu.getByRole('button', { name: 'View' }).click();
+  await page.getByRole('menuitemradio', { name: 'Sort by size' }).click();
+  await expect(page.getByRole('menuitemradio', { name: 'Sort by size' })).toHaveAttribute('aria-checked', 'false');
+  await expect(page.getByRole('menuitemradio', { name: 'Sort by name' })).toHaveAttribute('aria-checked', 'true');
+});
+
+test('link items navigate after choosing', async ({ page }) => {
+  const menu = page.locator('baroni-dropdown-menu[data-links]');
+  await menu.getByRole('button', { name: 'Help' }).click();
+  await page.getByRole('menuitem', { name: 'Keyboard shortcuts' }).click();
+  await expect(page).toHaveURL(/#shortcuts$/);
+});

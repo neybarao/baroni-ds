@@ -21,7 +21,7 @@ export type DropdownMenuPlacement = 'bottom-start' | 'bottom' | 'bottom-end' | '
  * @csspart anchor - Wrapper around the trigger; the menu is anchored to it.
  * @csspart menu - The floating list (a `popover` with `role="menu"`).
  *
- * @fires baroni-select - When an item is chosen. `detail: { item, value }`. Cancelable: call `preventDefault()` to keep the menu open.
+ * @fires baroni-select - When an item is chosen. `detail: { item, value, checked }` (`checked` only for checkbox and radio items, already updated). Cancelable: `preventDefault()` keeps the menu open and undoes the change. Checkbox items keep the menu open; link items navigate afterwards.
  * @fires baroni-show - After the menu opens.
  * @fires baroni-hide - After the menu closes.
  */
@@ -210,12 +210,35 @@ export class BaroniDropdownMenu extends BaroniElement {
 
   #choose(item: BaroniMenuItem) {
     if (item.disabled) return;
+    // Checkable items change state first, so baroni-select reports the new state; a canceled event undoes it.
+    const before = new Map<BaroniMenuItem, boolean>();
+    if (item.type === 'checkbox') {
+      before.set(item, item.checked);
+      item.checked = !item.checked;
+    } else if (item.type === 'radio') {
+      const group = [...this.querySelectorAll<BaroniMenuItem>(':scope > baroni-menu-item[type="radio"]')].filter((i) => i.name === item.name);
+      for (const i of group) before.set(i, i.checked);
+      for (const i of group) i.checked = i === item;
+    }
     const ok = this.dispatchEvent(
-      new CustomEvent('baroni-select', { bubbles: true, composed: true, cancelable: true, detail: { item, value: item.selectedValue } }),
+      new CustomEvent('baroni-select', {
+        bubbles: true,
+        composed: true,
+        cancelable: true,
+        detail: { item, value: item.selectedValue, checked: item.type === 'normal' ? undefined : item.checked },
+      }),
     );
-    if (ok) {
-      this.open = false;
-      this.#target?.focus();
+    if (!ok) {
+      for (const [i, c] of before) i.checked = c;
+      return;
+    }
+    // Checkbox items keep the menu open so people can turn several options on or off.
+    if (item.type === 'checkbox') return;
+    this.open = false;
+    this.#target?.focus();
+    if (item.href) {
+      if (item.target === '_blank') window.open(item.href, '_blank', 'noopener');
+      else window.location.assign(item.href);
     }
   }
 

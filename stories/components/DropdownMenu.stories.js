@@ -73,6 +73,28 @@ export const Overview = {
             <baroni-menu-item>Redo<span slot="end">Ctrl+Y</span></baroni-menu-item>
           </baroni-dropdown-menu>`),
         )}
+        ${section(
+          'Checkable items',
+          html`${code('type="checkbox"')} items turn an option on or off and keep the menu open. ${code('type="radio"')} items with the same ${code('name')} pick one choice and close the menu. Separate groups with ${code('<hr>')}.`,
+          row(html`<baroni-dropdown-menu data-check>
+            <baroni-button slot="trigger" variant="secondary" type="button">View</baroni-button>
+            <baroni-menu-item type="checkbox" checked value="grid">Show grid</baroni-menu-item>
+            <baroni-menu-item type="checkbox" value="rulers">Show rulers</baroni-menu-item>
+            <hr />
+            <baroni-menu-item type="radio" name="sort" checked value="name">Sort by name</baroni-menu-item>
+            <baroni-menu-item type="radio" name="sort" value="date">Sort by date</baroni-menu-item>
+            <baroni-menu-item type="radio" name="sort" value="size">Sort by size</baroni-menu-item>
+          </baroni-dropdown-menu>`),
+        )}
+        ${section(
+          'Links',
+          html`Items with ${code('href')} open the address when chosen.`,
+          row(html`<baroni-dropdown-menu data-links>
+            <baroni-button slot="trigger" variant="secondary" type="button">Help</baroni-button>
+            <baroni-menu-item href="#docs" icon="info">Documentation</baroni-menu-item>
+            <baroni-menu-item href="#shortcuts">Keyboard shortcuts</baroni-menu-item>
+          </baroni-dropdown-menu>`),
+        )}
       `,
       'Components',
     ),

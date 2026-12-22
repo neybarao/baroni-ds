@@ -46,6 +46,33 @@ ${section(
   }),
 )}
 ${section(
+  'Checkable items',
+  example({
+    html: `
+<baroni-dropdown-menu>
+  <baroni-button slot="trigger" variant="secondary" type="button">View</baroni-button>
+  <baroni-menu-item type="checkbox" checked value="grid">Show grid</baroni-menu-item>
+  <baroni-menu-item type="checkbox" value="rulers">Show rulers</baroni-menu-item>
+  <hr />
+  <baroni-menu-item type="radio" name="sort" checked value="name">Sort by name</baroni-menu-item>
+  <baroni-menu-item type="radio" name="sort" value="date">Sort by date</baroni-menu-item>
+</baroni-dropdown-menu>`,
+  }),
+  '<code>type="checkbox"</code> items turn an option on or off and keep the menu open, so people can change several. <code>type="radio"</code> items with the same <code>name</code> pick one choice and close the menu. <code>baroni-select</code> reports the new <code>detail.checked</code>; cancel it to undo the change. Separate groups with <code>&lt;hr&gt;</code>.',
+)}
+${section(
+  'Links',
+  example({
+    html: `
+<baroni-dropdown-menu>
+  <baroni-button slot="trigger" variant="secondary" type="button">Help</baroni-button>
+  <baroni-menu-item href="#keyboard" icon="info">Keyboard shortcuts</baroni-menu-item>
+  <baroni-menu-item href="https://github.com/neybarao/baroni-ds" target="_blank">Source code</baroni-menu-item>
+</baroni-dropdown-menu>`,
+  }),
+  'An item with <code>href</code> opens the address after <code>baroni-select</code>; <code>target="_blank"</code> opens a new tab.',
+)}
+${section(
   'Keyboard',
   `<table><thead><tr><th>Key</th><th>Action</th></tr></thead><tbody>
 <tr><td>Enter, Space, ArrowDown</td><td>On the button: open the menu on the first item</td></tr>

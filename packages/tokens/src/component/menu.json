@@ -116,6 +116,13 @@
             "$value": "{color.feedback.danger.subtle}"
           }
         }
+      },
+      "indicator": {
+        "$type": "color",
+        "checked": {
+          "$value": "{color.border.brand}",
+          "$description": "Checkbox or radio mark of a checked item (3:1 against the menu)."
+        }
       }
     }
   }

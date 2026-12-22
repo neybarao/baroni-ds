@@ -1,6 +1,7 @@
 // Figma Plugin API script (run with the Figma MCP `use_figma` tool on the Baroni DS file).
-// Builds the "Dropdown menu" page: the Menu item set (Variant x State = 6 variants) and the
-// Dropdown menu panel built from Menu item instances, all bound to the menu/* variables, so theme
+// Builds the "Dropdown menu" page: the Menu item set (Variant x State x Type: Normal for both variants, and
+// Checkbox off/on, Radio off/on for Default = 18 variants) and two Dropdown menu panels (actions, checkable
+// options) built from Menu item instances, all bound to the menu/* variables, so theme
 // and density modes apply. Plus an example under a button. Re-running rebuilds the page.
 // Requires the Icon and Button pages and the synced variables.
 const cols = await figma.variables.getLocalVariableCollectionsAsync();
@@ -32,13 +33,18 @@ for (const n of [...page.children]) n.remove();
 
 // Menu item variants.
 const items = [];
-for (const variant of ['Default', 'Danger']) for (const state of ['Default', 'Hover', 'Disabled']) {
+const MARK = { 'Checkbox off': 'checkbox-blank', 'Checkbox on': 'checkbox', 'Radio off': 'radio', 'Radio on': 'radio-checked' };
+const combos = [];
+for (const variant of ['Default', 'Danger']) for (const state of ['Default', 'Hover', 'Disabled']) combos.push([variant, state, 'Normal']);
+for (const type of Object.keys(MARK)) for (const state of ['Default', 'Hover', 'Disabled']) combos.push(['Default', state, type]);
+for (const [variant, state, type] of combos) {
   const d = variant === 'Danger' ? 'menu/item/danger/' : 'menu/item/';
   const fg = state === 'Disabled' ? V('menu/item/text/disabled') : V(`${d}text/${state === 'Hover' ? 'hover' : 'default'}`);
   const bg = state === 'Hover' ? V(`${d}background/hover`) : V('menu/item/background/default');
-  const ic = state === 'Disabled' ? V('menu/item/text/disabled') : variant === 'Danger' ? V('menu/item/danger/text/default') : V('menu/item/icon/default');
+  const on = type.endsWith(' on');
+  const ic = state === 'Disabled' ? V('menu/item/text/disabled') : variant === 'Danger' ? V('menu/item/danger/text/default') : on ? V('menu/item/indicator/checked') : V('menu/item/icon/default');
   const c = figma.createComponent();
-  c.name = `Variant=${variant}, State=${state}`;
+  c.name = `Variant=${variant}, State=${state}, Type=${type}`;
   c.layoutMode = 'HORIZONTAL';
   c.primaryAxisSizingMode = 'FIXED';
   c.counterAxisSizingMode = 'AUTO';
@@ -49,15 +55,15 @@ for (const variant of ['Default', 'Danger']) for (const state of ['Default', 'Ho
   for (const p of ['paddingLeft', 'paddingRight']) c.setBoundVariable(p, V('menu/item/padding-inline'));
   radius(c, V('menu/item/radius'));
   c.fills = [paint(bg)];
-  const icon = glyph(variant === 'Danger' ? 'delete' : 'edit').createInstance();
-  icon.name = 'Icon';
+  const icon = glyph(type === 'Normal' ? (variant === 'Danger' ? 'delete' : 'edit') : MARK[type]).createInstance();
+  icon.name = type === 'Normal' ? 'Icon' : 'Indicator';
   icon.rescale(16 / 24);
   tint(icon, ic);
   c.appendChild(icon);
   const t = figma.createText();
   t.name = 'Label';
   t.fontName = { family: 'Geist', style: 'Regular' };
-  t.characters = variant === 'Danger' ? 'Delete' : 'Edit';
+  t.characters = type === 'Normal' ? (variant === 'Danger' ? 'Delete' : 'Edit') : 'Option';
   t.setBoundVariable('fontSize', V('menu/item/font-size'));
   t.setBoundVariable('lineHeight', V('menu/item/line-height'));
   t.fills = [paint(fg)];
@@ -68,22 +74,23 @@ for (const variant of ['Default', 'Danger']) for (const state of ['Default', 'Ho
 }
 const itemSet = figma.combineAsVariants(items, page);
 itemSet.name = 'Menu item';
-itemSet.description = '<baroni-menu-item>. Spec: packages/components/src/atoms/baroni-menu-item/component.json. Bound to menu/item/* variables; theme and density modes apply. Hover = focused item.';
+itemSet.description = '<baroni-menu-item>. Spec: packages/components/src/atoms/baroni-menu-item/component.json. Bound to menu/item/* variables; theme and density modes apply. Hover = focused item. Type = type + checked attributes (checkbox and radio items show a mark, brand when on).';
 const pLabel = itemSet.addComponentProperty('Label', 'TEXT', 'Edit');
 const pIcon = itemSet.addComponentProperty('Icon', 'BOOLEAN', true);
 const pGlyph = itemSet.addComponentProperty('Glyph', 'INSTANCE_SWAP', glyph('edit').id);
 for (const v of itemSet.children) {
   v.findOne((n) => n.name === 'Label').componentPropertyReferences = { characters: pLabel };
-  v.findOne((n) => n.name === 'Icon').componentPropertyReferences = { visible: pIcon, mainComponent: pGlyph };
+  const icon = v.findOne((n) => n.name === 'Icon');
+  if (icon) icon.componentPropertyReferences = { visible: pIcon, mainComponent: pGlyph };
 }
 itemSet.children.forEach((v, i) => { v.x = 32 + (i % 3) * 232; v.y = 32 + Math.floor(i / 3) * 64; });
-itemSet.resize(32 + 3 * 232, 32 + 2 * 64);
+itemSet.resize(32 + 3 * 232, 32 + Math.ceil(itemSet.children.length / 3) * 64);
 itemSet.x = 0; itemSet.y = 120;
 itemSet.fills = [paint(V('menu/background/default'))];
 itemSet.cornerRadius = 16;
 
 // Dropdown menu panel.
-const pick = (variant, state = 'Default') => itemSet.children.find((n) => n.name === `Variant=${variant}, State=${state}`);
+const pick = (variant, state = 'Default', type = 'Normal') => itemSet.children.find((n) => n.name === `Variant=${variant}, State=${state}, Type=${type}`);
 const menu = figma.createComponent();
 menu.name = 'Dropdown menu';
 menu.layoutMode = 'VERTICAL';
@@ -139,10 +146,31 @@ ex.appendChild(menu.createInstance());
 page.appendChild(ex);
 ex.x = 280; ex.y = menu.y;
 
+// Checkable options: checkbox items, a separator, radio items.
+const opts = menu.clone();
+opts.name = 'Dropdown menu (checkable)';
+for (const n of [...opts.children]) n.remove();
+const optRows = [['Checkbox on', 'Hover', 'Show grid'], ['Checkbox off', 'Default', 'Show rulers'], 'separator', ['Radio on', 'Default', 'Sort by name'], ['Radio off', 'Default', 'Sort by date'], ['Radio off', 'Default', 'Sort by size']];
+for (const r of optRows) {
+  if (r === 'separator') {
+    opts.appendChild(menu.findOne((n) => n.name === 'Separator').clone());
+    opts.children.at(-1).layoutSizingHorizontal = 'FILL';
+    continue;
+  }
+  const [type, state, label] = r;
+  const i = pick('Default', state, type).createInstance();
+  i.setProperties({ [pLabel]: label });
+  opts.appendChild(i);
+  i.layoutSizingHorizontal = 'FILL';
+}
+opts.description = '<baroni-dropdown-menu> with type="checkbox" and type="radio" items. Checkbox items keep the menu open; radio items with the same name pick one and close it.';
+page.appendChild(opts);
+opts.x = ex.x + ex.width + 64; opts.y = menu.y;
+
 const title = figma.createText();
 title.name = 'Dropdown menu';
 title.fontName = { family: 'Geist', style: 'Regular' };
 title.characters = 'Dropdown menu';
 title.fontSize = 40;
 page.appendChild(title);
-return { page: page.id, itemSet: itemSet.id, menu: menu.id, example: ex.id };
+return { page: page.id, itemSet: itemSet.id, menu: menu.id, checkable: opts.id, example: ex.id, variants: itemSet.children.length };

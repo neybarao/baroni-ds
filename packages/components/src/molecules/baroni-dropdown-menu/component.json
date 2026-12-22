@@ -6,16 +6,65 @@
   "summary": "Menu of actions opened from a trigger button, with full keyboard support. Top layer, CSS anchor positioning.",
   "import": "@neybarao/baroni-components/dropdown-menu",
   "attributes": {
-    "open": { "type": "boolean", "default": false, "description": "Whether the menu is open. Reflects; set it to open or close from code." },
-    "placement": { "type": "string", "enum": ["bottom-start", "bottom", "bottom-end", "top-start", "top", "top-end"], "default": "bottom-start", "description": "Preferred position. start/end follow the text direction. Flips when there is no room." },
-    "label": { "type": "string", "default": "", "description": "Accessible name of the menu. Defaults to the trigger's aria-label or text." },
-    "disabled": { "type": "boolean", "default": false, "description": "The trigger does not open the menu." }
+    "open": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the menu is open. Reflects; set it to open or close from code."
+    },
+    "placement": {
+      "type": "string",
+      "enum": [
+        "bottom-start",
+        "bottom",
+        "bottom-end",
+        "top-start",
+        "top",
+        "top-end"
+      ],
+      "default": "bottom-start",
+      "description": "Preferred position. start/end follow the text direction. Flips when there is no room."
+    },
+    "label": {
+      "type": "string",
+      "default": "",
+      "description": "Accessible name of the menu. Defaults to the trigger's aria-label or text."
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "The trigger does not open the menu."
+    }
   },
-  "slots": { "trigger": "The button that opens the menu (baroni-button or native button)", "": "baroni-menu-item elements, with <hr> between groups" },
-  "parts": { "anchor": "Wrapper around the trigger", "menu": "The floating list (popover=auto, role=menu)" },
-  "events": { "baroni-select": "An item was chosen. detail: { item, value }. Cancelable (keeps the menu open).", "baroni-show": "After the menu opens", "baroni-hide": "After the menu closes" },
-  "methods": { "show()": "Opens and focuses the first item", "hide()": "Closes" },
-  "tokens": ["menu.background.default", "menu.border.default", "menu.border-width", "menu.radius", "menu.padding", "menu.offset", "menu.viewport-margin", "menu.separator.default", "elevation.md", "motion.duration.sm", "motion.easing.enter"],
+  "slots": {
+    "trigger": "The button that opens the menu (baroni-button or native button)",
+    "": "baroni-menu-item elements, with <hr> between groups"
+  },
+  "parts": {
+    "anchor": "Wrapper around the trigger",
+    "menu": "The floating list (popover=auto, role=menu)"
+  },
+  "events": {
+    "baroni-select": "When an item is chosen. detail: { item, value, checked } (checked only for checkbox and radio items, already updated). Cancelable: preventDefault() keeps the menu open and undoes the change. Checkbox items keep the menu open; link items (href) navigate afterwards.",
+    "baroni-show": "After the menu opens",
+    "baroni-hide": "After the menu closes"
+  },
+  "methods": {
+    "show()": "Opens and focuses the first item",
+    "hide()": "Closes"
+  },
+  "tokens": [
+    "menu.background.default",
+    "menu.border.default",
+    "menu.border-width",
+    "menu.radius",
+    "menu.padding",
+    "menu.offset",
+    "menu.viewport-margin",
+    "menu.separator.default",
+    "elevation.md",
+    "motion.duration.sm",
+    "motion.easing.enter"
+  ],
   "accessibility": [
     "Follows the WAI-ARIA menu button pattern: the trigger's focusable element gets aria-haspopup=menu and aria-expanded; the list has role=menu and items role=menuitem.",
     "Click, Enter or Space on the trigger opens the menu and focuses the first item; ArrowDown opens on the first item, ArrowUp on the last.",
@@ -26,7 +75,9 @@
   "figma": {
     "component": "Dropdown menu",
     "page": "Dropdown menu",
-    "properties": { "Items": "Menu item instances inside the panel" },
+    "properties": {
+      "Items": "Menu item instances inside the panel"
+    },
     "notes": "Figma has the open panel with Menu item instances, plus an example under a button; opening and placement happen in code.",
     "script": "packages/components/scripts/figma/dropdown-menu.plugin.js"
   },
