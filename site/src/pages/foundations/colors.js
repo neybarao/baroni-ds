@@ -45,7 +45,7 @@ ${section(
   'Palette',
   `<p>Each scale has 11 steps from 50 (lightest) to 950 (darkest), generated from one seed color with even lightness steps. Hover a step to see its value.</p>
 ${scales.map(scale).join('')}
-${note('The brand seed <code>#6855d7</code> is a placeholder. See <a href="../../theming/">Theming</a> to change it.', 'warning')}`,
+${note('The brand seed is <code>#6855d7</code>, the Baroni brand color (shared with Baroni Icons). See <a href="../../theming/">Theming</a> to use your own.')}`,
 )}
 ${section('Brand', semanticGroup('brand'), 'The main accent: primary buttons, selected controls, links.')}
 ${section('Background', semanticGroup('background'), '<code>canvas</code> is the page, <code>surface</code> holds content, <code>raised</code> floats above it and <code>sunken</code> sits below it.')}

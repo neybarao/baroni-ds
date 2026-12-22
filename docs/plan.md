@@ -68,7 +68,7 @@ Order: slider tick marks (done 2026-12-22, D99), combobox option groups (done 20
 ## Open questions
 
 1. **Commercial license model:** which license the system will be sold under. Ney decides closer to launch.
-2. **Brand color:** the palettes use `#6855d7` (from the Baroni Icons site) as a placeholder seed until Ney picks the final brand color.
+2. ~~**Brand color**~~: closed 2026-12-22 (D104). The brand color is `#6855d7`, the Baroni Icons accent color.
 
 ### To verify during development
 

@@ -54,7 +54,7 @@ code, kbd, pre { font-family: var(--baroni-font-family-mono); }
 }
 .brand { display: flex; align-items: center; gap: var(--baroni-space-xs); color: var(--baroni-color-text-primary); text-decoration: none; font-weight: var(--baroni-text-weight-semibold); letter-spacing: -0.01em; }
 .brand:hover { color: var(--baroni-color-text-primary); }
-.logo-mark { inline-size: 1.5rem; block-size: 1.5rem; color: var(--baroni-color-brand-default); }
+.logo-mark { inline-size: 1.75rem; block-size: 1.75rem; color: var(--baroni-color-text-primary); }
 .brand-sub { color: var(--baroni-color-text-tertiary); font-weight: var(--baroni-text-weight-regular); }
 .header-tools { margin-inline-start: auto; display: flex; align-items: center; gap: var(--baroni-space-sm); }
 .menu-button { display: none; }

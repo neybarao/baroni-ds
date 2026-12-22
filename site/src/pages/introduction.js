@@ -40,7 +40,7 @@ ${section(
 )}
 ${section(
   'Status',
-  `<p>Milestone 1 is complete: tokens, buttons and form elements in code, Figma and docs. Components are marked <strong>beta</strong> until the first release.</p>
-${note('The brand color <code>#6855d7</code> is a placeholder until the final brand color is chosen. Changing it regenerates the whole palette.', 'warning')}`,
+  `<p>Milestones 1 to 7 are complete: tokens, form elements, feedback, overlays, navigation, data display, date and range pickers and data grid, in code, Figma and docs. Components are marked <strong>beta</strong> until the first release.</p>
+${note('The brand color is <code>#6855d7</code>, shared with Baroni Icons. Changing the seed regenerates the whole palette, so products can use their own brand.')}`,
 )}
 `;

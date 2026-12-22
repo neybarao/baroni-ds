@@ -1,8 +1,13 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/baroni-logo-white.svg">
+  <img src="assets/brand/baroni-logo.svg" alt="Baroni" width="64" height="64">
+</picture>
+
 # Baroni Design System (baroni-ds)
 
 A complete, scalable and customizable design system for the **web only**: desktop, mobile web and PWA. Native apps are out of scope, permanently.
 
-> **Status: Milestone 1 in progress.** Foundation and tokens are in place; buttons and form elements come next.
+> **Status: Milestones 1 to 7 complete** (see [docs/plan.md](docs/plan.md)). Components are beta until the first release. Docs: https://www.neybarao.com/baroni-ds/
 
 ## Principles
 

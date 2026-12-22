@@ -1,5 +1,5 @@
 {
-  "$description": "Brand theming input. Change these seed colors and run `npm run palette -w @neybarao/baroni-tokens` to regenerate src/primitive/color.json. \"pin\": true places the exact seed color on its closest step. The brand color is a placeholder taken from the Baroni Icons site (#6855d7) until a final brand color is chosen.",
+  "$description": "Brand theming input. Change these seed colors and run `npm run palette -w @neybarao/baroni-tokens` to regenerate src/primitive/color.json. \"pin\": true places the exact seed color on its closest step. The brand color #6855d7 is the Baroni Icons accent color, confirmed as the Baroni brand color on 2026-12-22 (D104).",
   "palettes": {
     "brand": {
       "seed": "#6855d7",
