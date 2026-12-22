@@ -1,0 +1,110 @@
+{
+  "name": "baroni-slider",
+  "class": "BaroniSlider",
+  "level": "atom",
+  "status": "beta",
+  "summary": "Pick a number in a range by dragging a thumb. Native range input with label, value display, help and error text. Form-associated.",
+  "import": "@neybarao/baroni-components/slider",
+  "attributes": {
+    "label": {
+      "type": "string",
+      "description": "Visible label. Required."
+    },
+    "value": {
+      "type": "number",
+      "description": "Current value, clamped to min/max and snapped to step. Default: the middle of the range, like the native input."
+    },
+    "min": {
+      "type": "number",
+      "default": 0,
+      "description": "Minimum."
+    },
+    "max": {
+      "type": "number",
+      "default": 100,
+      "description": "Maximum."
+    },
+    "step": {
+      "type": "number",
+      "default": 1,
+      "description": "Step between values."
+    },
+    "name": {
+      "type": "string",
+      "description": "Form field name. The value is always submitted (a slider always has one) unless disabled."
+    },
+    "show-value": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows the current value at the end of the label row (formatted with valueFormatter)."
+    },
+    "help-text": {
+      "type": "string",
+      "description": "Hint under the slider, linked with aria-describedby."
+    },
+    "error-text": {
+      "type": "string",
+      "description": "Error message; marks the slider invalid and shows the message with an icon."
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Not changeable, not focusable, not submitted."
+    }
+  },
+  "slots": {},
+  "parts": {
+    "label": "The label",
+    "value": "The value display (output)",
+    "control": "The native input type=range",
+    "help": "Help text",
+    "error": "Error text"
+  },
+  "events": {
+    "input": "While the value changes (native, composed)",
+    "change": "When the user commits a value"
+  },
+  "methods": {
+    "valueFormatter": "Property (JS): (value: number) => string. Formats the displayed value and aria-valuetext, for example (v) => `${v}%`. Null by default (plain number, no aria-valuetext)."
+  },
+  "tokens": [
+    "slider.height",
+    "slider.track-height",
+    "slider.thumb-size",
+    "slider.thumb-border-width",
+    "slider.radius",
+    "slider.track.{default|fill|disabled}",
+    "slider.thumb.{background|border|border-disabled}",
+    "input.color.{label|help|error|text-disabled|border-invalid}",
+    "input.label-font-size",
+    "input.label-line-height",
+    "input.label-font-weight",
+    "input.help-font-size",
+    "input.help-line-height",
+    "input.field-gap",
+    "input.gap",
+    "focus-ring.*"
+  ],
+  "accessibility": [
+    "A native input type=range inside the shadow root: role slider with aria-valuemin/max/now from the browser; arrows, Page Up/Down, Home and End work, and touch dragging too. The label is a real <label>.",
+    "Set valueFormatter when the number alone is unclear (\"40%\", \"3 days\"); it also sets aria-valuetext, so screen readers say the same thing as the display.",
+    "The visible value (show-value) is aria-hidden because the slider already announces its value.",
+    "The thumb has a brand border at 3:1 and the filled track uses the brand border color (3:1), so position and value don't depend on the light fill. In right-to-left pages the fill starts on the right, like the native input. CanvasText track in forced colors.",
+    "For a precise value, pair it with a number field; dragging is hard for some people, but the keyboard always works."
+  ],
+  "figma": {
+    "component": "Slider",
+    "page": "Slider",
+    "properties": {
+      "State": "Default | Disabled | Error",
+      "Value": "0 | 25 | 50 | 75 | 100",
+      "Show value": "boolean",
+      "Label": "text"
+    },
+    "script": "packages/components/scripts/figma/slider.plugin.js"
+  },
+  "examples": [
+    "<baroni-slider label=\"Volume\" value=\"40\" show-value></baroni-slider>",
+    "<baroni-slider label=\"Price\" min=\"0\" max=\"500\" step=\"10\" name=\"price\"></baroni-slider>"
+  ]
+}
