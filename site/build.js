@@ -63,6 +63,14 @@ await writeFile(
 );
 await copyFile(join(here, 'public/favicon.svg'), join(outDir, 'favicon.svg'));
 await copyFile(join(here, 'public/avatar-sample.svg'), join(outDir, 'avatar-sample.svg'));
+// The interactive explainer made with Archify (source: src/explainer/). Its agent and feedback buttons are hidden here.
+const explainer = await readFile(join(here, 'src/explainer/how-it-works.html'), 'utf8');
+await writeFile(
+  join(outDir, 'how-it-works/explainer.html'),
+  explainer
+    .replace(/<title>.*?<\/title>/, '<title>How the Baroni Design System works</title>')
+    .replace('</head>', '<style>html body .panel .panel-head button.ask-button.interactive,html body button[aria-controls="explainer-follow-up-list"],.colophon-star-wrap,.colophon-feedback{display:none!important}</style></head>'),
+);
 await writeFile(join(outDir, '.nojekyll'), '');
 
 // Agent-readable files.

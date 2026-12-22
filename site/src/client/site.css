@@ -268,6 +268,10 @@ a.card:hover { color: var(--baroni-color-text-primary); border-color: var(--baro
   .content { grid-template-columns: minmax(0, 1fr); }
   .toc { display: none; }
 }
+.explainer-frame {
+  display: block; inline-size: 100%; block-size: 85vh; margin-block: var(--baroni-space-md) var(--baroni-space-lg);
+  border: var(--baroni-border-width-sm) solid var(--baroni-color-border-default); border-radius: var(--baroni-radius-lg);
+}
 @media (max-width: 64rem) {
   .shell { grid-template-columns: minmax(0, 1fr); }
   .menu-button { display: inline-flex; }
@@ -289,6 +293,7 @@ a.card:hover { color: var(--baroni-color-text-primary); border-color: var(--baro
   .type-row, .bar-row, .motion-demo { grid-template-columns: 1fr; gap: var(--baroni-space-2xs); }
   .scale { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .pager-link { min-inline-size: 0; }
+  .explainer-frame { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .motion-demo.play .motion-dot { transition-duration: 0ms; }

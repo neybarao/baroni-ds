@@ -32,7 +32,14 @@ function applyTheme(choice) {
   else root.dataset.theme = choice;
   store.set('baroni-docs-theme', choice);
   document.querySelectorAll('[data-theme-choice]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.themeChoice === choice)));
+  syncExplainer(choice);
 }
+// The embedded explainer (How it works) has its own theme buttons: press the matching one.
+function syncExplainer(choice) {
+  const doc = document.querySelector('.explainer-frame')?.contentDocument;
+  doc?.querySelector(`[data-theme-choice="${choice === 'system' ? 'auto' : choice}"]`)?.click();
+}
+document.querySelector('.explainer-frame')?.addEventListener('load', () => syncExplainer(store.get('baroni-docs-theme') ?? 'system'));
 // Density: compact, default or comfortable, for the whole page.
 function applyDensity(choice) {
   root.dataset.density = choice;

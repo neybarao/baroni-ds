@@ -4,6 +4,7 @@ export const nav = [
     title: 'Getting started',
     items: [
       { slug: 'introduction', title: 'Introduction' },
+      { slug: 'how-it-works', title: 'How it works' },
       { slug: 'installation', title: 'Installation' },
       { slug: 'theming', title: 'Theming' },
       { slug: 'ai-agents', title: 'For AI agents' },
