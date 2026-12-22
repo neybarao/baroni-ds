@@ -1,0 +1,133 @@
+# @neybarao/baroni-components
+
+## 0.1.0
+
+### Minor Changes
+
+- 0ca4eaf: Add `baroni-accordion` and `baroni-accordion-item`: collapsible sections with heading buttons, optional one-at-a-time mode, arrow-key navigation between headings and find-in-page support for closed content. Adds `accordion.*` component tokens.
+- bb6d975: Add `baroni-alert`: inline message in five variants (neutral, info, success, warning, danger) with icon, heading, actions slot, optional close button and live-region support. Adds `alert.*` component tokens.
+- 91b9fe5: New baroni-app-header: the app top bar with brand, navigation links, actions and a menu button for small screens. New app-header.* tokens.
+- ecebf05: Add `baroni-avatar` (photo, initials or icon; five sizes; circle or square) and `baroni-avatar-group` (overlapping row with a "+N" overflow). Adds the semantic `size.avatar.*` scale and `avatar.*` component tokens.
+- 80f9cd2: Add `baroni-badge`: short status label in six variants (neutral, brand, info, success, warning, danger), subtle or solid, sizes sm and md. Adds `badge.*` component tokens.
+- 262d991: Add `baroni-breadcrumb` and `baroni-breadcrumb-item`: navigation trail in a named nav landmark and ordered list, current page marked automatically, optional icons, separators that mirror in RTL and wrapping on narrow screens. Adds `breadcrumb.*` component tokens.
+- 6e92c6b: Add `<baroni-button>` (primary, secondary, tertiary, ghost, link; sm/md/lg; disabled, loading, icons, icon-only, href, form submit/reset) and its color tokens per variant and state, plus the semantic colors `background.hover`, `background.active`, `background.none`, `brand.subtle-active` and `text.brand-strong`.
+- 09206f2: Add `baroni-card`: outlined, elevated and filled surfaces with media, heading, body and footer slots, four paddings and an optional link that makes the whole card clickable. Adds `card.*` component tokens.
+- 1f685bf: Add `<baroni-checkbox>`: checkbox with label, help and error text, indeterminate state, sizes sm/md/lg, required validation and form integration. Adds shared `choice.*` tokens for selection controls (checkbox, radio, switch).
+- 72d5a0b: Add `baroni-combobox`: text field that filters a list of `<option>`s as you type (case- and accent-insensitive), WAI-ARIA combobox with listbox, optional free text (`allow-custom`), live result count, form-associated. Adds `combobox.*` component tokens; the field and list reuse `input.*` and `menu.*`.
+- 8041704: New baroni-command-menu, baroni-command-group and baroni-command-item: a command palette in a modal dialog, with search, groups, keyboard shortcut and server search. New command-menu.* tokens.
+- e7e977b: New baroni-context-menu: right-click, the Menu key or Shift+F10 on a region opens a menu at the pointer, with the dropdown menu's items, submenus and keyboard.
+- 17220bb: Add `baroni-data-grid`: an interactive table built on `baroni-table` with the WAI-ARIA grid keyboard (one tab stop, arrow keys between cells), sortable headers and single or multiple row selection (`selection`, `row-key`, `selectedKeys`, `baroni-selection-change`). Adds `data-grid.*` component tokens.
+- 16c8cfa: Add `baroni-date-picker` (date field with a calendar popup, typed input in the page language, ISO value, min/max, form-associated) and `baroni-calendar` (month grid with WAI-ARIA date grid keyboard). Adds `calendar.*` and `date-picker.*` component tokens.
+- a7f5ca5: Add `baroni-date-range-picker` (start and end inputs with a range calendar popup, typed input in the page language, min/max and order checks, two form entries) and a range mode for `baroni-calendar` (`selection="range"`, `range-start`, `range-end`, preview while picking the end). Adds `calendar.day.{text,background}.range` tokens.
+- dfa6e03: Add `baroni-divider`: horizontal or vertical rule with an optional centered label, `strong` and `decorative` options. Adds `divider.*` component tokens.
+- 31ab930: Add `baroni-drawer`: a modal side panel (`placement` end or start, following the writing direction) or bottom sheet, with the same behavior, slots and events as `baroni-modal`.
+- 30573da: Add `baroni-dropdown-menu` and `baroni-menu-item`: a menu of actions opened from a button, following the WAI-ARIA menu button pattern (roving focus, arrow keys, Home/End, typeahead, Escape), in the top layer with CSS anchor positioning. Items support icons, end content, disabled and a danger variant. Adds `menu.*` component tokens.
+- 070cbc8: Add `baroni-empty-state`: icon, heading, explanation and actions for empty lists, search results and pages, in two sizes. Adds `empty-state.*` component tokens.
+- 5b67742: Add `baroni-file-upload`: choose files with a button or by dropping them on a dashed zone, list them with size and a remove button, check `accept` and `max-size`, announce changes, form-associated (each accepted file is submitted under `name`). Adds `file-upload.*` component tokens.
+- ee4ee0c: Add `<baroni-icon>` (line, filled and duotone from the pinned Baroni Icons v38 font, sizes xs to xl, stroke weight, `flip-rtl`, accessible label) and the `icon.size.*` and `icon.duotone-opacity` tokens. Figma export now converts opacity tokens to percent.
+- 0ffaa64: Add `baroni-modal`: modal dialog on the native `<dialog>` with heading, footer actions, sizes sm/md/lg, scrolling body, static backdrop and a cancelable `baroni-request-close` event. Adds `modal.*` component tokens, the semantic `color.background.backdrop` and the primitives `color.scrim` and `color.scrim-strong`.
+- b3de41c: Add `baroni-multi-select`: a combobox for several values (multiselectable listbox that stays open, chosen options as removable tags, Backspace removes the last, one form entry per value). Adds `multi-select.*` component tokens.
+- 9161768: Add `baroni-number-field`: number input with decrease and increase buttons, ARIA spinbutton keyboard (arrows, Page Up/Down, Home/End), min/max/step, reading and formatting in the page language (`formatOptions`), form-associated. Adds `number-field.*` component tokens; the field reuses `input.*`.
+- 0d47d0a: Add `baroni-pagination`: previous/next and page numbers with gaps, as links (`href-template`) or buttons that fire `baroni-change`, plus a compact mode. Adds `pagination.*` component tokens.
+- d73594d: Add `baroni-popover`: floating panel anchored to a trigger, opened by click, closed by Escape or a click outside, in the top layer with CSS anchor positioning and six placements. Adds `popover.*` component tokens and shared overlay helpers.
+- d45c534: Add `baroni-progress` (determinate or indeterminate bar with label, percentage, four variants and two sizes) and `baroni-spinner` (indeterminate circle in five sizes). Adds `progress.*` component tokens.
+- 267c5c7: Add `<baroni-radio-group>` and `<baroni-radio>`: pick one option, with a group label, help and error text, sizes, vertical or horizontal layout, arrow-key navigation (RTL-aware), required validation and form integration. Adds `choice.options-gap`.
+- 5614249: Add `baroni-range-slider`: two thumbs on one track for a range (`value-start`, `value-end`), built on two native range inputs in a labelled group, form-associated (two entries with the same name). Reuses the `slider.*` tokens.
+- 2543f98: Add `baroni-segmented-control` and `baroni-segment`: single choice among a few options in a row, radio group semantics with arrow keys, three sizes on the control heights, full width, icon-only segments, form-associated. Adds `segmented.*` component tokens.
+- b34a14a: Add `<baroni-select>`: native dropdown with label, help and error text, placeholder, sizes sm/md/lg, option and optgroup children kept in sync, required validation and form integration.
+- 8551ef4: New baroni-side-nav, baroni-side-nav-group and baroni-side-nav-item: vertical app navigation with groups, collapsible groups and the current page. New side-nav.* tokens.
+- 2a73b56: Add `baroni-skeleton`: pulsing loading placeholder for text lines (sized by the surrounding font), rectangles and circles. Adds `skeleton.*` component tokens.
+- 7365795: Add `baroni-slider`: native range input with label, optional value display and `valueFormatter` (also sets `aria-valuetext`), help and error text, RTL fill, form-associated. Adds `slider.*` component tokens.
+- 2c2aac5: New baroni-stepper and baroni-step: progress through a multi-step flow, horizontal or vertical, with error state. New stepper.* tokens.
+- 09d275c: Add `<baroni-switch>`: on/off switch (native checkbox with role switch) with label, help and error text, sizes sm/md/lg, RTL-aware thumb and form integration. Adds `choice.switch-*` tokens.
+- 7fc8ec9: Add `baroni-table`: a native table built from `columns` and `rows`, with a caption, sortable columns (`baroni-sort`, `manual-sort` for server sorting), three sizes, stripes, a frame, a sticky header and an empty state. Adds `table.*` component tokens.
+- a43ee88: Add `baroni-tabs`, `baroni-tab` and `baroni-tab-panel`: WAI-ARIA tabs with roving focus, arrow/Home/End keys (mirrored in RTL), automatic or manual activation, icons, disabled tabs and a scrolling list. Adds `tabs.*` component tokens.
+- ab6a742: Add `baroni-tag`: compact keyword or chosen value, neutral or brand, two sizes that follow the control heights, optional icon and remove button (`baroni-remove`). Adds `tag.*` component tokens.
+- f220035: Add `<baroni-text-field>`: text input with label, help and error text, sizes sm/md/lg, icons, start/end slots, native validation and form integration. Adds shared form field tokens (`input.line-height.*`, `input.icon-size.*`, label, help and error colors).
+- ef7306a: Add `<baroni-textarea>`: multi-line text input with label, help and error text, sizes sm/md/lg, `rows`, `resize` (vertical/none), native validation and form integration. Adds `input.padding-block`.
+- 3c4f271: New baroni-time-field: time of day input built on the native time input, with label, help, error, range and step.
+- 85fe5b8: Add `baroni-toast`, `baroni-toast-region` and the `toast()` function: temporary notifications with five variants, optional heading and action, a timer that pauses on hover and focus, six screen placements in the top layer and live-region announcements. Adds `toast.*` component tokens.
+- fac0c8a: Add `baroni-tooltip`: short hint on hover and keyboard focus, in the top layer with CSS anchor positioning, four placements with automatic flip, Escape to close. Adds `tooltip.*` component tokens.
+- 54c7700: New baroni-tree and baroni-tree-item: hierarchical list with expand/collapse, keyboard navigation and single selection. New tree.* tokens.
+- 77335e5: `baroni-breadcrumb`: `max-items` collapses long trails into a menu of links (`more-label` names its button). Adds `breadcrumb.background.hover` and `breadcrumb.more-padding-inline`.
+- 7367032: baroni-calendar: months shows up to three months side by side. baroni-date-range-picker shows two months by default (months attribute). New calendar.months-gap token.
+- 1cf23f7: baroni-combobox and baroni-multi-select: options inside <optgroup label> are shown in named groups. New combobox.text.group and combobox.group-label-* tokens.
+- fedb864: baroni-combobox: loadOptions loads options from your code (server search), with loading and error rows and announcements.
+- b1768eb: baroni-data-grid: editable columns (Enter, F2, typing or double-click edit a cell; baroni-cell-edit reports changes).
+- 34ace34: baroni-data-grid: Shift+click, Shift+arrows and Shift+Space select a range of rows (multiple selection).
+- 93c2628: baroni-data-grid: resizable columns (drag a header edge or Alt+Left/Right), columnWidths and baroni-column-resize. New data-grid resize tokens.
+- 96c4f50: baroni-data-grid: virtual renders only the rows in view, for lists with thousands of rows.
+- 477ce62: `baroni-dropdown-menu` supports nested submenus: put a `baroni-dropdown-menu` with a `<baroni-menu-item slot="trigger">` inside a menu. Arrow Right/Left, Enter, Escape and hover open and close levels; choosing an item closes every level. `baroni-menu-item` shows a chevron when it opens a submenu.
+- de8926c: baroni-file-upload: setProgress(file, value) and setUploadError(file, message) show per-file upload progress and failures. New file-upload.item.icon.done and file-upload.item.progress-gap tokens.
+- 49dcb0c: baroni-file-upload: thumbnails shows previews of image files. New file-upload.item.thumbnail-* tokens.
+- 954bf3b: Initial foundation: DTCG design tokens (primitive, semantic and component tiers; light/dark themes; compact/default/comfortable density; OKLCH palettes generated from one brand color) built to CSS custom properties, plus the Lit base class for components.
+- 839cf7c: New layout primitives baroni-stack, baroni-grid and baroni-container, with layout.* default tokens.
+- 0c0384a: `baroni-menu-item`: checkbox and radio items (`type`, `checked`, `name`) and link items (`href`, `target`). `baroni-select` now reports `detail.checked`. Adds `menu.item.indicator.checked`.
+- 3bff218: baroni-slider and baroni-range-slider: tick-step and tick-labels draw tick marks under the track. New slider.tick.* tokens.
+- 6c58b42: `baroni-tabs`: new `variant="pill"` style and `orientation="vertical"` (ArrowUp/ArrowDown, list beside the panels). Adds `tabs.tab.*` pill tokens.
+
+### Patch Changes
+
+- f219f85: Command menu: focus the search field after the inner dialog has opened, so reopening it always focuses the field.
+- 9204211: Add `motion.loop.{default,reduced}` and `button.spinner.{width,duration,duration-reduced}` tokens. `<baroni-button>` now takes every spinner and underline value from tokens, and the visually-hidden `.sr-only` class moved to `BaroniElement` so every component can use it. No visual change.
+- c297434: Figma metadata: switch Error interaction, button "Icon only" property and filled icon glyphs are now in the Figma library (component.json `figma` sections updated).
+- 016a475: `baroni-icon` draws each icon from its private-use codepoint instead of the ligature, so hyphenated names (`arrow-right`, `check-circle`) render in Safari/WebKit. `baroni-radio-group` anchors its validation message on its own label (focus moves on to the selected or first radio), so Firefox can focus it and the group keeps working after a blocked submit.
+- 646814a: Modal (and drawer, command menu): reopening right after closing no longer closes again when the late `close` event arrives.
+- 49cb9d2: `baroni-modal` unlocks page scroll as soon as it closes, instead of one task later.
+- 56afdd5: `baroni-radio-group` anchors its validation message on its own label, which passes focus to the selected (or first) radio. Firefox rejected an anchor inside another component's shadow root and then ignored every click until reload.
+- 26d5524: The package now ships every component.json spec next to its component and all of them in components.json.
+- Updated dependencies [0ca4eaf]
+- Updated dependencies [bb6d975]
+- Updated dependencies [91b9fe5]
+- Updated dependencies [ecebf05]
+- Updated dependencies [80f9cd2]
+- Updated dependencies [262d991]
+- Updated dependencies [6e92c6b]
+- Updated dependencies [09206f2]
+- Updated dependencies [1f685bf]
+- Updated dependencies [72d5a0b]
+- Updated dependencies [8041704]
+- Updated dependencies [17220bb]
+- Updated dependencies [16c8cfa]
+- Updated dependencies [a7f5ca5]
+- Updated dependencies [dfa6e03]
+- Updated dependencies [30573da]
+- Updated dependencies [070cbc8]
+- Updated dependencies [5b67742]
+- Updated dependencies [ee4ee0c]
+- Updated dependencies [0ffaa64]
+- Updated dependencies [b3de41c]
+- Updated dependencies [9161768]
+- Updated dependencies [0d47d0a]
+- Updated dependencies [d73594d]
+- Updated dependencies [d45c534]
+- Updated dependencies [267c5c7]
+- Updated dependencies [2543f98]
+- Updated dependencies [8551ef4]
+- Updated dependencies [2a73b56]
+- Updated dependencies [7365795]
+- Updated dependencies [2c2aac5]
+- Updated dependencies [09d275c]
+- Updated dependencies [7fc8ec9]
+- Updated dependencies [a43ee88]
+- Updated dependencies [ab6a742]
+- Updated dependencies [f220035]
+- Updated dependencies [ef7306a]
+- Updated dependencies [85fe5b8]
+- Updated dependencies [fac0c8a]
+- Updated dependencies [54c7700]
+- Updated dependencies [77335e5]
+- Updated dependencies [7367032]
+- Updated dependencies [1cf23f7]
+- Updated dependencies [9204211]
+- Updated dependencies [93c2628]
+- Updated dependencies [b14fa4c]
+- Updated dependencies [de8926c]
+- Updated dependencies [49dcb0c]
+- Updated dependencies [954bf3b]
+- Updated dependencies [839cf7c]
+- Updated dependencies [0c0384a]
+- Updated dependencies [3bff218]
+- Updated dependencies [6c58b42]
+- Updated dependencies [3c4f271]
+  - @neybarao/baroni-tokens@0.1.0

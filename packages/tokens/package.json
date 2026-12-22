@@ -1,6 +1,6 @@
 {
   "name": "@neybarao/baroni-tokens",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Baroni Design System design tokens: W3C DTCG source, CSS custom properties and a machine-readable manifest.",
   "license": "UNLICENSED",
   "type": "module",

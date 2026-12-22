@@ -1,6 +1,6 @@
 {
   "name": "@neybarao/baroni-components",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Baroni Design System Web Components (Lit, Shadow DOM).",
   "license": "UNLICENSED",
   "type": "module",
@@ -296,7 +296,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@neybarao/baroni-tokens": "0.0.0",
+    "@neybarao/baroni-tokens": "0.1.0",
     "lit": "^3.3.3"
   },
   "publishConfig": {
