@@ -66,3 +66,15 @@ test('works in a form: submit and reset', async ({ page }) => {
   await form.getByRole('button', { name: 'Reset' }).click();
   await expect(form.getByRole('switch', { name: 'Public profile' })).not.toBeChecked();
 });
+
+test('track and thumb transitions are instant with reduced motion', async ({ page }) => {
+  const h = sw(page, 'off');
+  const track = h.locator('[part="control"]');
+  const thumb = h.locator('[part="thumb"]');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect(track).toHaveCSS('transition-duration', '0.1s');
+  await expect(thumb).toHaveCSS('transition-duration', '0.1s');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(track).toHaveCSS('transition-duration', '0s');
+  await expect(thumb).toHaveCSS('transition-duration', '0s');
+});

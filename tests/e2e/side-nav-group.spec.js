@@ -30,3 +30,11 @@ test('a collapsible group toggles with a click and fires baroni-toggle', async (
   await page.keyboard.press('Space');
   await expect(button).toHaveAttribute('aria-expanded', 'false');
 });
+
+test('the transition is instant with reduced motion', async ({ page }) => {
+  const control = group(page, 'collapsible').locator('.chevron svg');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect(control).toHaveCSS('transition-duration', '0.1s');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(control).toHaveCSS('transition-duration', '0s');
+});

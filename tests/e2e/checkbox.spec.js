@@ -97,3 +97,11 @@ test('the checkbox sits at the inline start of the label, on the right in RTL', 
   const label = await h.locator('[part="label"]').boundingBox();
   expect(control.x).toBeGreaterThanOrEqual(label.x + label.width);
 });
+
+test('the transition is instant with reduced motion', async ({ page }) => {
+  const control = box(page, 'unchecked').locator('[part="control"]');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect(control).toHaveCSS('transition-duration', '0.1s');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(control).toHaveCSS('transition-duration', '0s');
+});

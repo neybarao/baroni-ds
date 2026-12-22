@@ -109,3 +109,11 @@ test('label, help and error text start at the right edge in RTL', async ({ page 
   expect(Math.abs(error.textRight - error.spanRight)).toBeLessThan(2);
   expect(error.textRight).toBeLessThanOrEqual(error.iconLeft);
 });
+
+test('the transition is instant with reduced motion', async ({ page }) => {
+  const control = field(page, 'default').locator('[part="field"]');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect(control).toHaveCSS('transition-duration', '0.1s');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(control).toHaveCSS('transition-duration', '0s');
+});

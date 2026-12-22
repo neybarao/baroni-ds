@@ -94,3 +94,11 @@ test('end-aligned columns align to the left in RTL', async ({ page }) => {
   expect(await cell.evaluate((el) => getComputedStyle(el).textAlign)).toBe('end');
   expect(await column(tb(page, 'rtl'), 4)).toEqual(['$12,400.00', '$3,150.00', '$1,200.00', '$860.50', '$95.00']);
 });
+
+test('the transition is instant with reduced motion', async ({ page }) => {
+  const control = tb(page, 'sort').locator('.sort-icon.idle').first();
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect(control).toHaveCSS('transition-duration', '0.1s');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(control).toHaveCSS('transition-duration', '0s');
+});

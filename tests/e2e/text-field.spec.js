@@ -121,3 +121,11 @@ test('the start icon and slotted end action swap sides in RTL', async ({ page })
   const passwordControl = await password.locator('input[part="control"]').boundingBox();
   expect(action.x + action.width).toBeLessThanOrEqual(passwordControl.x);
 });
+
+test('the transition is instant with reduced motion', async ({ page }) => {
+  const control = field(page, 'default').locator('[part="field"]');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect(control).toHaveCSS('transition-duration', '0.1s');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(control).toHaveCSS('transition-duration', '0s');
+});

@@ -135,3 +135,11 @@ test('the decrease and increase buttons mirror their start and end positions in 
   expect(decrease.x).toBeGreaterThanOrEqual(control.x + control.width);
   expect(increase.x + increase.width).toBeLessThanOrEqual(control.x);
 });
+
+test('the transition is instant with reduced motion', async ({ page }) => {
+  const control = host(page, 'qty').locator('[part="field"]');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect(control).toHaveCSS('transition-duration', '0.1s');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(control).toHaveCSS('transition-duration', '0s');
+});

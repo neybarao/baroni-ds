@@ -42,3 +42,11 @@ test('keyboard focus shows a focus ring on the row', async ({ page }) => {
   await expect(focused).toHaveCount(1);
   expect(await focused.locator('[part="row"]').first().evaluate((el) => getComputedStyle(el).outlineStyle)).toBe('solid');
 });
+
+test('the transition is instant with reduced motion', async ({ page }) => {
+  const control = item(page, 'expanded').locator('[part="toggle"] svg').first();
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect(control).toHaveCSS('transition-duration', '0.1s');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(control).toHaveCSS('transition-duration', '0s');
+});

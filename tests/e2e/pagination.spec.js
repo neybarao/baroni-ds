@@ -82,3 +82,11 @@ test('current page uses the current tokens; chevrons mirror in RTL', async ({ pa
   });
   expect(t).not.toBe('none');
 });
+
+test('the transition is instant with reduced motion', async ({ page }) => {
+  const control = pg(page, 'middle').getByRole('button', { name: 'Page 6' });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect(control).toHaveCSS('transition-duration', '0.1s');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(control).toHaveCSS('transition-duration', '0s');
+});

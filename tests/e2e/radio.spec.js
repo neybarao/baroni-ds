@@ -18,3 +18,12 @@ test('the radio sits at the inline start of the label, on the right in RTL', asy
   const label = await h.locator('[part="label"]').boundingBox();
   expect(control.x).toBeGreaterThanOrEqual(label.x + label.width);
 });
+
+test('the transition is instant with reduced motion', async ({ page }) => {
+  await page.goto('/iframe.html?id=components-radio--playground&viewMode=story&globals=theme:light');
+  const control = page.locator('baroni-radio[value="express"]').locator('[part="control"]');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect(control).toHaveCSS('transition-duration', '0.1s');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(control).toHaveCSS('transition-duration', '0s');
+});

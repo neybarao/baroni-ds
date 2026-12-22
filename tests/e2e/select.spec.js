@@ -65,3 +65,11 @@ test('the chevron sits at the inline end of the field, on the left in RTL', asyn
   const box = await h.locator('[part="field"]').boundingBox();
   expect(chevron.x - box.x).toBeLessThan(box.x + box.width - chevron.x - chevron.width);
 });
+
+test('the transition is instant with reduced motion', async ({ page }) => {
+  const control = field(page, 'default').locator('[part="field"]');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect(control).toHaveCSS('transition-duration', '0.1s');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(control).toHaveCSS('transition-duration', '0s');
+});
