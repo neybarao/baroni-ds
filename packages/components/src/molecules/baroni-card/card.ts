@@ -101,7 +101,8 @@ export class BaroniCard extends BaroniElement {
         border-color: transparent;
         box-shadow: var(--baroni-elevation-md);
       }
-      :host([href]) [part='base']:has(a:focus-visible) {
+      /* Set from the link's focus events: Firefox does not update :has(a:focus-visible) here. */
+      :host([href]) [part='base'][data-focus-visible] {
         outline: var(--baroni-focus-ring-width) solid var(--baroni-focus-ring-color);
         outline-offset: var(--baroni-focus-ring-offset);
       }
@@ -181,6 +182,12 @@ export class BaroniCard extends BaroniElement {
     if (slot.name === 'footer') this.hasFooter = filled;
   }
 
+  private _linkFocus = (e: FocusEvent) => {
+    const link = e.currentTarget as HTMLElement;
+    const base = this.renderRoot.querySelector('[part="base"]');
+    base?.toggleAttribute('data-focus-visible', e.type === 'focus' && link.matches(':focus-visible'));
+  };
+
   override render() {
     const level = Math.min(6, Math.max(2, Math.round(this.headingLevel) || 3));
     const showHeading = Boolean(this.heading) || this.hasHeading;
@@ -189,7 +196,7 @@ export class BaroniCard extends BaroniElement {
       <div part="media" ?hidden=${!this.hasMedia}><slot name="media" @slotchange=${this.#slotChange}></slot></div>
       <div part="content">
         <div part="heading" role="heading" aria-level=${level} ?hidden=${!showHeading}>
-          ${this.href ? html`<a part="link" href=${this.href}>${label}</a>` : label}
+          ${this.href ? html`<a part="link" href=${this.href} @focus=${this._linkFocus} @blur=${this._linkFocus}>${label}</a>` : label}
         </div>
         <div part="body"><slot></slot></div>
         <div part="footer" ?hidden=${!this.hasFooter}><slot name="footer" @slotchange=${this.#slotChange}></slot></div>
