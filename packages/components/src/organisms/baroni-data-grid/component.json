@@ -39,7 +39,7 @@
     "WAI-ARIA grid pattern on a native table: role grid named by the caption, th column and row headers, td gridcells.",
     "One tab stop. Arrow keys move between cells (mirrored in RTL), Home and End go to the start and end of the row, Ctrl+Home and Ctrl+End to the first and last cell, Page Up and Page Down move 10 rows.",
     "A cell with a widget (sort button, checkbox, button, link, baroni-button) puts focus on its first widget instead of the cell; keep one widget per cell. Text inputs, selects and comboboxes keep their own arrow keys.",
-    "Rows carry aria-selected when selection is on; the grid has aria-multiselectable with multiple. Space on a cell selects its row; Ctrl+A selects all rows (multiple).",
+    "Rows carry aria-selected when selection is on; the grid has aria-multiselectable with multiple. Space on a cell selects its row; Ctrl+A selects all rows (multiple). With multiple selection, Shift+click on a row checkbox, Shift+Up/Down and Shift+Space add every row from the last selected row to the target row.",
     "Checkboxes are named 'Select {row}' from the row header column; the header checkbox is mixed when some rows are selected.",
     "Selected rows show a brand bar at the inline start (3:1), not only a tint."
   ],

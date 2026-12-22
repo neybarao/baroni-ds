@@ -52,9 +52,9 @@ Order: divider (done 2026-12-22, D82), tag (done 2026-12-22, D83), segmented con
 
 Order: number field (done 2026-12-22, D89), nested submenus (done 2026-12-22, D90), date picker and calendar (done 2026-12-22, D91), data grid (done 2026-12-22, D92). Each one is delivered in code, tests, Figma and the docs website.
 
-## Step 8. Milestone 6 components (in progress, D93)
+## Step 8. Milestone 6 components (done 2026-12-22, D93)
 
-Order: range slider (done 2026-12-22, D94), multi-select combobox (done 2026-12-22, D95), date range picker (done 2026-12-22, D96), data grid range selection. Each one is delivered in code, tests, Figma and the docs website.
+Order: range slider (done 2026-12-22, D94), multi-select combobox (done 2026-12-22, D95), date range picker (done 2026-12-22, D96), data grid range selection (done 2026-12-22, D97). Each one is delivered in code, tests, Figma and the docs website.
 
 ## Step 9. Docs and distribution
 

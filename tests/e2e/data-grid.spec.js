@@ -117,3 +117,30 @@ test('an empty grid keeps the header reachable and shows the empty label', async
   await expect(h.locator('[tabindex="0"]')).toHaveCount(1);
   await expect(h.getByRole('checkbox', { name: 'Select all rows' })).toHaveAttribute('tabindex', '0');
 });
+
+test('multiple selection: Shift+click, Shift+arrows and Shift+Space select a range of rows', async ({ page }) => {
+  const h = grid(page, 'multi');
+  await h.evaluate((el) => (el.selectedKeys = []));
+  const boxes = h.getByRole('checkbox', { name: /^Select (?!all)/ });
+  await boxes.nth(0).click();
+  await boxes.nth(3).click({ modifiers: ['Shift'] });
+  await expect(h.getByRole('row', { selected: true })).toHaveCount(4);
+  await expect(boxes.nth(3)).toBeChecked();
+  await expect(boxes.nth(4)).not.toBeChecked();
+
+  await h.evaluate((el) => (el.selectedKeys = []));
+  await at(page, 'multi', 2, 2).click();
+  await page.keyboard.press(' '); // row 2 selected, anchor
+  await page.keyboard.press('Shift+ArrowDown');
+  await page.keyboard.press('Shift+ArrowDown');
+  await expect(h.getByRole('row', { selected: true })).toHaveCount(3);
+  await expect(at(page, 'multi', 4, 2)).toBeFocused();
+
+  await h.evaluate((el) => (el.selectedKeys = []));
+  await at(page, 'multi', 1, 2).click();
+  await page.keyboard.press(' ');
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Shift+ ');
+  await expect(h.getByRole('row', { selected: true })).toHaveCount(3);
+});

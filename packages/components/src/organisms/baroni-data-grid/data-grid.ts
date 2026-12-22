@@ -182,8 +182,27 @@ export class BaroniDataGrid extends BaroniTable {
     this.dispatchEvent(new CustomEvent('baroni-selection-change', { bubbles: true, composed: true, detail: { selectedKeys: [...keys] } }));
   }
 
+  /** Row (display index) where the last plain selection happened; Shift extends from here. */
+  #anchor = -1;
+  /** Shift was held on the last pointer press on a checkbox. */
+  #shift = false;
+
+  /** Adds every row from the anchor to `index` (display order) to the selection. */
+  #selectRange(index: number) {
+    const rows = this.sortedRows;
+    const from = this.#anchor >= 0 && this.#anchor < rows.length ? this.#anchor : index;
+    const [lo, hi] = from <= index ? [from, index] : [index, from];
+    const keys = [...this.selectedKeys];
+    for (let i = lo; i <= hi; i++) {
+      const k = this.#key(rows[i]);
+      if (!keys.includes(k)) keys.push(k);
+    }
+    this.#setSelection(keys);
+  }
+
   #toggle(row: TableRow) {
     const k = this.#key(row);
+    this.#anchor = this.sortedRows.indexOf(row);
     if (this.selection === 'single') this.#setSelection(this.#isSelected(row) ? [] : [k]);
     else if (this.#multi) this.#setSelection(this.#isSelected(row) ? this.selectedKeys.filter((x) => x !== k) : [...this.selectedKeys, k]);
   }
@@ -262,8 +281,17 @@ export class BaroniDataGrid extends BaroniTable {
     switch (e.key) {
       case 'ArrowRight': c += rtl ? -1 : 1; break;
       case 'ArrowLeft': c += rtl ? 1 : -1; break;
-      case 'ArrowDown': r += 1; break;
-      case 'ArrowUp': r -= 1; break;
+      case 'ArrowDown':
+      case 'ArrowUp': {
+        const next = r + (e.key === 'ArrowDown' ? 1 : -1);
+        // Shift+Arrow extends the selection to the next row (multiple selection).
+        if (e.shiftKey && this.#multi && r > 0 && next > 0 && next <= last) {
+          if (this.#anchor < 0) this.#anchor = r - 1;
+          this.#selectRange(next - 1);
+        }
+        r = next;
+        break;
+      }
       case 'PageDown': r += PAGE; break;
       case 'PageUp': r -= PAGE; break;
       case 'Home': c = 0; if (ctrl) r = 0; break;
@@ -272,7 +300,8 @@ export class BaroniDataGrid extends BaroniTable {
         // Space on a cell (not on a widget inside it) selects its row.
         if (t !== cell || r === 0 || this.selection === 'none') return;
         e.preventDefault();
-        this.#toggle(this.sortedRows[r - 1]);
+        if (e.shiftKey && this.#multi) this.#selectRange(r - 1);
+        else this.#toggle(this.sortedRows[r - 1]);
         return;
       }
       case 'a':
@@ -288,6 +317,18 @@ export class BaroniDataGrid extends BaroniTable {
     this.#focusCell(r, c);
   };
 
+  /** Row checkbox: a plain click toggles the row; Shift+click selects every row from the last one clicked. */
+  #onRowCheck(row: TableRow, index: number) {
+    if (this.#shift && this.#anchor >= 0 && !this.#isSelected(row)) {
+      this.#shift = false;
+      this.#selectRange(index);
+      this.requestUpdate(); // the native checkbox already toggled; keep it in sync
+      return;
+    }
+    this.#shift = false;
+    this.#toggle(row);
+  }
+
   #onRowClick(e: MouseEvent, row: TableRow) {
     if (this.selection !== 'single') return;
     if ((e.target as HTMLElement).closest(WIDGET)) return; // a widget in the cell handles its own click
@@ -296,7 +337,15 @@ export class BaroniDataGrid extends BaroniTable {
 
   #checkbox(checked: boolean, label: string, onChange: () => void, indeterminate = false) {
     return html`<span class="check"
-      ><input part="checkbox" type="checkbox" .checked=${checked} .indeterminate=${indeterminate} aria-label=${label} @change=${onChange} /><svg
+      ><input
+        part="checkbox"
+        type="checkbox"
+        .checked=${checked}
+        .indeterminate=${indeterminate}
+        aria-label=${label}
+        @click=${(e: MouseEvent) => (this.#shift = e.shiftKey)}
+        @change=${onChange}
+      /><svg
         class="mark"
         viewBox="0 0 20 20"
         fill="none"
@@ -376,7 +425,7 @@ export class BaroniDataGrid extends BaroniTable {
                 >
                   ${this.#multi
                     ? html`<td part="cell" role="gridcell" class="select" data-r=${i + 1} data-c="0">
-                        ${this.#checkbox(this.#isSelected(row), this.#rowName(row), () => this.#toggle(row))}
+                        ${this.#checkbox(this.#isSelected(row), this.#rowName(row), () => this.#onRowCheck(row, i))}
                       </td>`
                     : nothing}
                   ${cols.map((col, j) => this.#bodyCell(col, row, i + 1, j + off))}

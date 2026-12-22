@@ -54,6 +54,8 @@ ${section(
 <tr><td>Enter or Space on a header</td><td>Sort by that column</td></tr>
 <tr><td>Space on a cell</td><td>Select the row</td></tr>
 <tr><td>Ctrl+A</td><td>Select all rows (multiple selection)</td></tr>
+<tr><td>Shift+Up / Shift+Down</td><td>Move to the next row and add it to the selection, from the last selected row (multiple selection)</td></tr>
+<tr><td>Shift+Space</td><td>Select every row from the last selected row to this one (multiple selection)</td></tr>
 </tbody></table>`,
   'The grid is one tab stop: Tab moves past it and returns to the last focused cell. A cell with a button or link focuses it directly; keep one widget per cell.',
 )}
