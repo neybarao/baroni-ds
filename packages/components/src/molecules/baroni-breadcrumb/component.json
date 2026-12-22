@@ -3,20 +3,56 @@
   "class": "BaroniBreadcrumb",
   "level": "molecule",
   "status": "beta",
-  "summary": "Navigation trail (nav > ordered list) of baroni-breadcrumb-item links; the last item is the current page.",
+  "summary": "Navigation trail (nav > ordered list) of baroni-breadcrumb-item links; the last item is the current page. Long trails can collapse into a menu (max-items).",
   "import": "@neybarao/baroni-components/breadcrumb",
   "attributes": {
-    "label": { "type": "string", "default": "Breadcrumb", "description": "Accessible name of the navigation landmark (translate it)." }
+    "label": {
+      "type": "string",
+      "default": "Breadcrumb",
+      "description": "Accessible name of the navigation landmark (translate it)."
+    },
+    "max-items": {
+      "type": "number",
+      "default": 0,
+      "description": "Collapses long trails: with more items than this, shows the first item, a menu button with the hidden items and the last max-items - 1 items. 0 (default) never collapses; the minimum is 2."
+    },
+    "more-label": {
+      "type": "string",
+      "default": "Show more breadcrumbs",
+      "description": "Accessible name of the menu button of a collapsed trail (translate it)."
+    }
   },
-  "slots": { "": "baroni-breadcrumb-item elements, from the top level to the current page" },
-  "parts": { "nav": "The <nav> landmark", "list": "The ordered list" },
+  "slots": {
+    "": "baroni-breadcrumb-item elements, from the top level to the current page"
+  },
+  "parts": {
+    "nav": "The <nav> landmark",
+    "list": "The ordered list",
+    "more": "The list item that holds the menu of hidden items",
+    "more-button": "The button that opens that menu"
+  },
   "events": {},
   "methods": {},
-  "tokens": ["breadcrumb.gap"],
+  "tokens": [
+    "breadcrumb.gap",
+    "breadcrumb.background.hover",
+    "breadcrumb.more-padding-inline",
+    "breadcrumb.separator.default",
+    "breadcrumb.separator-size",
+    "breadcrumb.icon-size",
+    "breadcrumb.radius",
+    "breadcrumb.text.default",
+    "breadcrumb.text.hover",
+    "breadcrumb.line-height",
+    "focus-ring.width",
+    "focus-ring.color",
+    "focus-ring.offset"
+  ],
   "accessibility": [
     "A nav landmark named by label (\"Breadcrumb\") around an ordered list, following the WAI-ARIA breadcrumb pattern.",
     "The last item is marked as the current page (aria-current=page) unless another item has current.",
-    "Items wrap onto more lines on narrow screens instead of scrolling."
+    "Items wrap onto more lines on narrow screens instead of scrolling.",
+    "A collapsed trail keeps the hidden pages in a dropdown menu (link items) behind a button named by more-label, so every level stays reachable by keyboard and screen readers."
   ],
   "figma": {
     "component": "Breadcrumb",

@@ -67,3 +67,43 @@ test('an icon renders before the first label', async ({ page }) => {
   const name = await trail(page, 'icon').locator('baroni-breadcrumb-item').first().evaluate((el) => el.shadowRoot.querySelector('.icon baroni-icon')?.getAttribute('name'));
   expect(name).toBe('home');
 });
+
+const shown = (loc) =>
+  loc.evaluate((el) => [...el.querySelectorAll('baroni-breadcrumb-item')].filter((i) => i.assignedSlot).map((i) => i.textContent.trim()));
+
+test('max-items collapses the middle of a long trail into a menu', async ({ page }) => {
+  const t = trail(page, 'collapsed');
+  expect(await shown(t)).toEqual(['Home', 'Design systems', 'Components', 'Breadcrumb']);
+  const button = t.getByRole('button', { name: 'Show more breadcrumbs' });
+  await expect(button).toBeVisible();
+  // The hidden items are not rendered (not in the accessibility tree).
+  await expect(t.getByRole('link', { name: 'Workspace' })).toHaveCount(0);
+  // Order: Home, the menu, then the last items.
+  const order = await t.evaluate((el) => {
+    const a = el.querySelector('baroni-breadcrumb-item').getBoundingClientRect().left;
+    const m = el.shadowRoot.querySelector('[part="more"]').getBoundingClientRect().left;
+    const d = [...el.querySelectorAll('baroni-breadcrumb-item')][3].getBoundingClientRect().left;
+    return a < m && m < d;
+  });
+  expect(order).toBe(true);
+  await button.click();
+  await expect(page.getByRole('menuitem', { name: 'Workspace' })).toBeVisible();
+  await expect(page.getByRole('menuitem')).toHaveCount(2);
+  await page.getByRole('menuitem', { name: 'Projects' }).click();
+  await expect(page).toHaveURL(/#projects$/);
+});
+
+test('a trail within max-items does not collapse', async ({ page }) => {
+  const t = trail(page, 'short-enough');
+  expect(await shown(t)).toHaveLength(6);
+  await expect(t.getByRole('button')).toHaveCount(0);
+});
+
+test('changing max-items expands and collapses again', async ({ page }) => {
+  const t = trail(page, 'collapsed');
+  await t.evaluate((el) => (el.maxItems = 0));
+  await expect.poll(() => shown(t)).toHaveLength(6);
+  await t.evaluate((el) => (el.maxItems = 2));
+  await expect.poll(() => shown(t)).toEqual(['Home', 'Breadcrumb']);
+  await expect(t.getByRole('button', { name: 'Show more breadcrumbs' })).toBeVisible();
+});

@@ -56,6 +56,18 @@
     "current-font-weight": {
       "$type": "fontWeight",
       "$value": "{text.weight.medium}"
+    },
+    "background": {
+      "$type": "color",
+      "hover": {
+        "$value": "{color.background.hover}",
+        "$description": "The menu button of a collapsed trail, on hover."
+      }
+    },
+    "more-padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.2xs}",
+      "$description": "Inline padding of the menu button of a collapsed trail."
     }
   }
 }

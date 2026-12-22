@@ -1,7 +1,7 @@
 // Figma Plugin API script (run with the Figma MCP `use_figma` tool on the Baroni DS file).
 // Builds the "Breadcrumb" page: the Breadcrumb item set (State = Default, Hover, Current × Separator = True, False)
-// bound to the breadcrumb/* variables, with Label and Icon properties, and the Breadcrumb trail made of item
-// instances. Requires the Icon page and the synced variables. Re-running rebuilds the page.
+// bound to the breadcrumb/* variables, with Label and Icon properties, a Breadcrumb more component (the menu button of
+// a collapsed trail) and the Breadcrumb set (Collapsed = False, True) made of their instances. Requires the Icon page and the synced variables. Re-running rebuilds the page.
 const cols = await figma.variables.getLocalVariableCollectionsAsync();
 const colName = Object.fromEntries(cols.map((c) => [c.id, c.name]));
 const all = await figma.variables.getLocalVariablesAsync();
@@ -97,23 +97,70 @@ set.x = 0; set.y = 120;
 // Breadcrumb trail.
 const variant = (state, sep) => set.children.find((n) => n.name === `State=${state}, Separator=${sep ? 'True' : 'False'}`);
 const key = (inst, prefix) => Object.keys(inst.componentProperties).find((k) => k.startsWith(prefix));
-const trail = figma.createComponent();
+// The menu button of a collapsed trail: separator + more-horizontal button.
+const more = figma.createComponent();
+more.name = 'Breadcrumb more';
+more.layoutMode = 'HORIZONTAL';
+more.primaryAxisSizingMode = 'AUTO';
+more.counterAxisSizingMode = 'AUTO';
+more.counterAxisAlignItems = 'CENTER';
+more.setBoundVariable('itemSpacing', V('breadcrumb/gap'));
+more.fills = [];
+const msep = glyph('chevron-right').createInstance();
+msep.name = 'Separator';
+msep.rescale(16 / 24);
+tint(msep, V('breadcrumb/separator/default'));
+more.appendChild(msep);
+const mbtn = figma.createAutoLayout('HORIZONTAL', { name: 'Button' });
+mbtn.counterAxisAlignItems = 'CENTER';
+mbtn.setBoundVariable('paddingLeft', V('breadcrumb/more-padding-inline'));
+mbtn.setBoundVariable('paddingRight', V('breadcrumb/more-padding-inline'));
+for (const r of ['topLeftRadius', 'topRightRadius', 'bottomLeftRadius', 'bottomRightRadius']) mbtn.setBoundVariable(r, V('breadcrumb/radius'));
+mbtn.fills = [];
+const dots = glyph('more-horizontal').createInstance();
+dots.name = 'Icon';
+dots.rescale(16 / 24);
+tint(dots, V('breadcrumb/text/default'));
+mbtn.appendChild(dots);
+more.appendChild(mbtn);
+more.description = 'Menu button of a collapsed <baroni-breadcrumb> (max-items). In code it opens a dropdown menu with the hidden pages as links.';
+page.appendChild(more);
+more.x = 600; more.y = 260;
+
+const trails = [false, true].map((collapsed) => {
+  const trail = figma.createComponent();
+  trail.name = `Collapsed=${collapsed ? 'True' : 'False'}`;
+  trail.layoutMode = 'HORIZONTAL';
+  trail.primaryAxisSizingMode = 'AUTO';
+  trail.counterAxisSizingMode = 'AUTO';
+  trail.counterAxisAlignItems = 'CENTER';
+  trail.setBoundVariable('itemSpacing', V('breadcrumb/gap'));
+  trail.fills = [];
+  const steps = collapsed
+    ? [['Default', false, 'Home', true], 'more', ['Default', true, 'Design systems', false], ['Default', true, 'Components', false], ['Current', true, 'Breadcrumb', false]]
+    : [['Default', false, 'Home', true], ['Default', true, 'Projects', false], ['Default', true, 'Design systems', false], ['Current', true, 'Baroni', false]];
+  for (const step of steps) {
+    if (step === 'more') { trail.appendChild(more.createInstance()); continue; }
+    const [state, sep, label, withIcon] = step;
+    const i = variant(state, sep).createInstance();
+    trail.appendChild(i);
+    i.setProperties({ [key(i, 'Label')]: label, [key(i, 'Icon')]: withIcon });
+  }
+  page.appendChild(trail);
+  return trail;
+});
+const trail = figma.combineAsVariants(trails, page);
 trail.name = 'Breadcrumb';
-trail.layoutMode = 'HORIZONTAL';
+trail.description = '<baroni-breadcrumb>. Spec: packages/components/src/molecules/baroni-breadcrumb/component.json. First item without separator, last item Current. Collapsed = max-items: first item, the menu button, then the last items.';
+trail.layoutMode = 'VERTICAL';
+trail.itemSpacing = 24;
+trail.paddingLeft = trail.paddingRight = trail.paddingTop = trail.paddingBottom = 24;
 trail.primaryAxisSizingMode = 'AUTO';
 trail.counterAxisSizingMode = 'AUTO';
-trail.counterAxisAlignItems = 'CENTER';
-trail.setBoundVariable('itemSpacing', V('breadcrumb/gap'));
-trail.fills = [];
-const steps = [['Default', false, 'Home', true], ['Default', true, 'Projects', false], ['Default', true, 'Design systems', false], ['Current', true, 'Baroni', false]];
-for (const [state, sep, label, withIcon] of steps) {
-  const i = variant(state, sep).createInstance();
-  trail.appendChild(i);
-  i.setProperties({ [key(i, 'Label')]: label, [key(i, 'Icon')]: withIcon });
-}
-trail.description = '<baroni-breadcrumb>. Spec: packages/components/src/molecules/baroni-breadcrumb/component.json. First item without separator, last item Current.';
-page.appendChild(trail);
-trail.x = 600; trail.y = 152;
+trail.fills = [paint(V('color/background/canvas', 'Theme'))];
+trail.cornerRadius = 16;
+trail.x = 600; trail.y = 120;
+more.y = trail.y + trail.height + 40;
 
 const title = figma.createText();
 title.name = 'Breadcrumb';
