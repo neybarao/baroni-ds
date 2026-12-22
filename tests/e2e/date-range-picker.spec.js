@@ -105,3 +105,16 @@ test('in a form: two entries, required needs both, reset restores', async ({ pag
   await form.getByRole('button', { name: 'Reset' }).click();
   await expect(h.getByRole('textbox', { name: 'End date' })).toHaveValue('12/31/2026');
 });
+
+test('the popup shows two months by default, starting on the start month', async ({ page }) => {
+  const h = host(page, 'stay');
+  await h.getByRole('button', { name: /Choose dates/ }).click();
+  const dialog = h.getByRole('dialog');
+  await expect(dialog.getByRole('grid')).toHaveCount(2);
+  await expect(dialog.getByRole('grid', { name: 'December 2026' })).toBeVisible();
+  await expect(dialog.getByRole('grid', { name: 'January 2027' })).toBeVisible();
+  // A range can end in the second month.
+  await cell(h, '2027-01-03').click();
+  await cell(h, '2027-01-08').click();
+  expect(await range(h)).toEqual(['2027-01-03', '2027-01-08']);
+});

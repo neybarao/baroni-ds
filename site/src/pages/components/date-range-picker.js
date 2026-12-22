@@ -24,12 +24,20 @@ ${section(
   'Days outside <code>min</code> and <code>max</code> are disabled in the calendar. Typed text that is not a date, a date outside the limits, or an end before the start stays in the field with a message and blocks the form.',
 )}
 ${section(
+  'Months in the popup',
+  example({
+    html: `
+<baroni-date-range-picker label="Trip" months="1"></baroni-date-range-picker>`,
+  }),
+  'The popup shows two months side by side by default, starting on the month of the start date, so short ranges across a month end fit in one view. They wrap below each other on narrow screens. Set <code>months="1"</code> for a smaller popup, or up to 3.',
+)}
+${section(
   'Range in the calendar',
   example({
     html: `
-<baroni-calendar selection="range" range-start="2026-12-08" range-end="2026-12-12"></baroni-calendar>`,
+<baroni-calendar selection="range" months="2" range-start="2026-12-28" range-end="2027-01-03"></baroni-calendar>`,
   }),
-  '<code>baroni-calendar</code> has the same range mode on its own: <code>selection="range"</code>, with <code>range-start</code> and <code>range-end</code>.',
+  '<code>baroni-calendar</code> has the same range mode on its own: <code>selection="range"</code>, with <code>range-start</code> and <code>range-end</code>. <code>months</code> (1 to 3) shows months side by side; each is a grid named by its month, there is one tab stop, and the arrow keys cross from one month to the next.',
 )}
 ${section(
   'Best practices',

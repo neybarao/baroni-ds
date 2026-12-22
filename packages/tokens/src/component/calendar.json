@@ -123,6 +123,11 @@
           "$value": "{color.text.disabled}"
         }
       }
+    },
+    "months-gap": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "Between months side by side (months=\"2\")."
     }
   }
 }

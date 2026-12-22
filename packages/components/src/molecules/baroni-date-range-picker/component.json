@@ -6,28 +6,117 @@
   "summary": "Field for a range of dates: start and end inputs typed in the page language, and a calendar popup where the first click picks the start and the second the end. Form-associated.",
   "import": "@neybarao/baroni-components/date-range-picker",
   "attributes": {
-    "label": { "type": "string", "description": "Visible label of the group. Required." },
-    "start": { "type": "string", "description": "Start date, ISO (2026-12-22). Empty means none." },
-    "end": { "type": "string", "description": "End date, ISO. Empty means none." },
-    "min": { "type": "string", "description": "Earliest date (ISO). Earlier days are dimmed and invalid when typed." },
-    "max": { "type": "string", "description": "Latest date (ISO)." },
-    "name": { "type": "string", "description": "Form field name. The start and the end are submitted as two entries with this name (FormData.getAll(name))." },
-    "size": { "type": "string", "enum": ["sm", "md", "lg"], "default": "md", "description": "Field height, following density." },
-    "help-text": { "type": "string", "description": "Hint under the field; a good place for the date format." },
-    "error-text": { "type": "string", "description": "Error message; marks the field invalid and shows the message with an icon." },
-    "required": { "type": "boolean", "default": false, "description": "Both dates are needed. Adds a marker to the label." },
-    "disabled": { "type": "boolean", "default": false, "description": "Not editable, not focusable, not submitted." },
-    "first-day": { "type": "number", "description": "First day of the week in the calendar, 0 (Sunday) to 6. Default: from the page language." },
-    "start-label": { "type": "string", "default": "Start date", "description": "Name of the start input. Translate it." },
-    "end-label": { "type": "string", "default": "End date", "description": "Name of the end input. Translate it." },
-    "button-label": { "type": "string", "default": "Choose dates", "description": "Name of the calendar button; the chosen range is appended. Translate it." },
-    "dialog-label": { "type": "string", "default": "Choose dates", "description": "Name of the calendar popup. Translate it." },
-    "prev-label": { "type": "string", "default": "Previous month", "description": "Translate it." },
-    "next-label": { "type": "string", "default": "Next month", "description": "Translate it." },
-    "invalid-label": { "type": "string", "default": "Enter a valid date.", "description": "Message when a typed text is not a date. Translate it." },
-    "range-label": { "type": "string", "default": "Enter dates in the allowed range.", "description": "Message when a date is outside min/max. Translate it." },
-    "order-label": { "type": "string", "default": "The end date must be on or after the start date.", "description": "Message when the end is before the start. Translate it." },
-    "required-label": { "type": "string", "default": "required", "description": "Text announced for the required marker. Translate it." }
+    "label": {
+      "type": "string",
+      "description": "Visible label of the group. Required."
+    },
+    "start": {
+      "type": "string",
+      "description": "Start date, ISO (2026-12-22). Empty means none."
+    },
+    "end": {
+      "type": "string",
+      "description": "End date, ISO. Empty means none."
+    },
+    "min": {
+      "type": "string",
+      "description": "Earliest date (ISO). Earlier days are dimmed and invalid when typed."
+    },
+    "max": {
+      "type": "string",
+      "description": "Latest date (ISO)."
+    },
+    "name": {
+      "type": "string",
+      "description": "Form field name. The start and the end are submitted as two entries with this name (FormData.getAll(name))."
+    },
+    "size": {
+      "type": "string",
+      "enum": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md",
+      "description": "Field height, following density."
+    },
+    "help-text": {
+      "type": "string",
+      "description": "Hint under the field; a good place for the date format."
+    },
+    "error-text": {
+      "type": "string",
+      "description": "Error message; marks the field invalid and shows the message with an icon."
+    },
+    "required": {
+      "type": "boolean",
+      "default": false,
+      "description": "Both dates are needed. Adds a marker to the label."
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Not editable, not focusable, not submitted."
+    },
+    "first-day": {
+      "type": "number",
+      "description": "First day of the week in the calendar, 0 (Sunday) to 6. Default: from the page language."
+    },
+    "start-label": {
+      "type": "string",
+      "default": "Start date",
+      "description": "Name of the start input. Translate it."
+    },
+    "end-label": {
+      "type": "string",
+      "default": "End date",
+      "description": "Name of the end input. Translate it."
+    },
+    "button-label": {
+      "type": "string",
+      "default": "Choose dates",
+      "description": "Name of the calendar button; the chosen range is appended. Translate it."
+    },
+    "dialog-label": {
+      "type": "string",
+      "default": "Choose dates",
+      "description": "Name of the calendar popup. Translate it."
+    },
+    "prev-label": {
+      "type": "string",
+      "default": "Previous month",
+      "description": "Translate it."
+    },
+    "next-label": {
+      "type": "string",
+      "default": "Next month",
+      "description": "Translate it."
+    },
+    "invalid-label": {
+      "type": "string",
+      "default": "Enter a valid date.",
+      "description": "Message when a typed text is not a date. Translate it."
+    },
+    "range-label": {
+      "type": "string",
+      "default": "Enter dates in the allowed range.",
+      "description": "Message when a date is outside min/max. Translate it."
+    },
+    "order-label": {
+      "type": "string",
+      "default": "The end date must be on or after the start date.",
+      "description": "Message when the end is before the start. Translate it."
+    },
+    "required-label": {
+      "type": "string",
+      "default": "required",
+      "description": "Text announced for the required marker. Translate it."
+    },
+    "months": {
+      "type": "number",
+      "default": 2,
+      "description": "Months shown side by side in the calendar popup, 1 to 3. Default 2; they wrap below each other on narrow screens."
+    }
   },
   "slots": {},
   "parts": {
@@ -41,12 +130,20 @@
     "help": "Help text",
     "error": "Error text"
   },
-  "events": { "change": "The start or the end changed: both picked in the calendar, or one typed and confirmed (Enter or leaving the input)." },
+  "events": {
+    "change": "The start or the end changed: both picked in the calendar, or one typed and confirmed (Enter or leaving the input)."
+  },
   "methods": {
     "show()": "Opens the calendar on the start date (or today) and focuses that day.",
     "hide()": "Closes the calendar."
   },
-  "tokens": ["input.*", "menu.*", "date-picker.toggle.*", "calendar.*", "focus-ring.*"],
+  "tokens": [
+    "input.*",
+    "menu.*",
+    "date-picker.toggle.*",
+    "calendar.*",
+    "focus-ring.*"
+  ],
   "accessibility": [
     "A group named by the label with two text inputs named start-label and end-label, so each is announced as 'Start date' or 'End date' in the group.",
     "The calendar button (aria-haspopup=dialog, named with the chosen range) or Alt+Arrow Down opens a dialog with a range calendar focused on the start date; the first pick sets the start and the second the end, in either order, then the dialog closes and focus returns to the button. Escape closes without changing anything; Tab stays in the dialog.",
@@ -57,7 +154,10 @@
   "figma": {
     "component": "Date range picker",
     "page": "Date picker",
-    "properties": { "State": "Default | Focus | Filled | Disabled | Error", "Label": "text" },
+    "properties": {
+      "State": "Default | Focus | Filled | Disabled | Error",
+      "Label": "text"
+    },
     "notes": "Plus Calendar day states In range, Range start and Range end, and an open range example.",
     "script": "packages/components/scripts/figma/date-range-picker.plugin.js"
   },

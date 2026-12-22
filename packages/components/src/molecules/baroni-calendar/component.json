@@ -52,10 +52,16 @@
     "range-end": {
       "type": "string",
       "description": "End of the selected range, ISO. Empty while the end is being picked."
+    },
+    "months": {
+      "type": "number",
+      "default": 1,
+      "description": "Months shown side by side, 1 (default) to 3; they wrap when there is no room. Arrow keys cross months; the month buttons move all of them by one month."
     }
   },
   "slots": {},
   "parts": {
+    "month": "One month (header and grid); repeated with months > 1",
     "header": "Row with the month buttons and the title",
     "title": "Month and year shown",
     "prev": "Previous month button",
@@ -79,14 +85,16 @@
     "calendar.day.border.today",
     "calendar.nav.icon.{default|disabled}",
     "focus-ring.*",
-    "calendar.day.{text|background}.range"
+    "calendar.day.{text|background}.range",
+    "calendar.months-gap"
   ],
   "accessibility": [
     "WAI-ARIA date grid: a table with role=grid named by the month title; one day is in the tab order (roving tabindex). Each day's name is the full date in the page language (\"Tuesday, December 22, 2026\"); column headers carry the full weekday name.",
     "Arrow keys move by day and week (left and right swap in right-to-left pages), Home and End go to the start and end of the week, Page Up and Page Down change month, with Shift change year. Enter or Space picks the day.",
     "The selected day has aria-selected=true and a brand fill with on-brand text; today has aria-current=date and a 3:1 brand ring; days outside min/max have aria-disabled=true and are struck through, so none of these depend on color alone.",
     "The month title is a polite live region, so changing month with the buttons is announced. Day cells are 40px squares by default (density-aware).",
-    "In range mode every day from the start to the end has aria-selected; days between them are tinted (calendar.day.background.range) and the endpoints keep the brand fill. While the end is picked, the range previews up to the focused or hovered day."
+    "In range mode every day from the start to the end has aria-selected; days between them are tinted (calendar.day.background.range) and the endpoints keep the brand fill. While the end is picked, the range previews up to the focused or hovered day.",
+    "With months > 1 each month is its own grid named by its title, inside a group; there is still one tab stop (the active day), and the arrow keys move across months. The first month has the previous button and the last month the next button."
   ],
   "figma": {
     "component": "Calendar",

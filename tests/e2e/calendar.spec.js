@@ -79,3 +79,26 @@ test('first-day and the page language set the columns and names', async ({ page 
   await expect(pt.getByRole('button', { name: 'Próximo mês' })).toBeVisible();
   await expect(pt.getByRole('gridcell', { name: /14 de fevereiro de 2026/ })).toHaveAttribute('aria-selected', 'true');
 });
+
+test('months="2" shows two named grids; arrows cross months with one tab stop; month buttons move both', async ({ page }) => {
+  const h = host(page, 'two');
+  await expect(h.getByRole('grid')).toHaveCount(2);
+  await expect(h.getByRole('grid', { name: 'December 2026' })).toBeVisible();
+  await expect(h.getByRole('grid', { name: 'January 2027' })).toBeVisible();
+  await expect(h.locator('[part="day"][tabindex="0"]')).toHaveCount(1);
+  await cell(page, 'two', '2026-12-30').click();
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowRight');
+  await expect(cell(page, 'two', '2027-01-01')).toBeFocused();
+  await expect(h.getByRole('grid', { name: 'December 2026' })).toBeVisible(); // no slide while the day is shown
+  await h.getByRole('button', { name: 'Next month' }).click();
+  await expect(h.getByRole('grid', { name: 'January 2027' })).toBeVisible();
+  await expect(h.getByRole('grid', { name: 'February 2027' })).toBeVisible();
+  await expect(h.getByRole('button', { name: 'Previous month' })).toHaveCount(1);
+  // Moving past the last month slides the months by one.
+  await cell(page, 'two', '2027-02-27').click();
+  await page.keyboard.press('ArrowDown');
+  await expect(cell(page, 'two', '2027-03-06')).toBeFocused();
+  await expect(h.getByRole('grid', { name: 'March 2027' })).toBeVisible();
+  await expect(h.getByRole('grid', { name: 'February 2027' })).toBeVisible();
+});

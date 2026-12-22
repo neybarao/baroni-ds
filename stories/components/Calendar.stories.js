@@ -35,6 +35,13 @@ export const Overview = {
           </div>`,
         )}
         ${section(
+          'Several months',
+          html`${code('months')} shows up to three months side by side; they wrap when there is no room. The arrow keys cross from one month to the next, and the month buttons move all of them.`,
+          html`<div>
+            <baroni-calendar data-case="two" months="2" value="2026-12-30" first-day="0"></baroni-calendar>
+          </div>`,
+        )}
+        ${section(
           'Language',
           html`Month and day names follow the page language; ${code('first-day')} sets the first column.`,
           html`<div lang="pt-BR"><baroni-calendar data-case="ptbr" value="2026-02-14" first-day="0" prev-label="Mês anterior" next-label="Próximo mês"></baroni-calendar></div>`,

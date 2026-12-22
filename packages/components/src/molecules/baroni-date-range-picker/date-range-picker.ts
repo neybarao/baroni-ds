@@ -28,6 +28,7 @@ let nextId = 0;
  * @attr error-text - Error message. When set, the field is invalid and the message is shown with an icon.
  * @attr required - Both dates are needed. Adds a marker to the label.
  * @attr disabled - Not editable, not focusable, not submitted.
+ * @attr months - Months shown side by side in the calendar, 1 to 3. Default 2. They wrap below each other on narrow screens.
  * @attr first-day - First day of the week in the calendar, 0 (Sunday) to 6. Default: from the page language.
  * @attr start-label - Name of the start input. Default "Start date" (translate it).
  * @attr end-label - Name of the end input. Default "End date" (translate it).
@@ -68,6 +69,7 @@ export class BaroniDateRangePicker extends BaroniElement {
     required: { type: Boolean, reflect: true },
     disabled: { type: Boolean, reflect: true },
     firstDay: { type: Number, attribute: 'first-day' },
+    months: { type: Number },
     startLabel: { attribute: 'start-label' },
     endLabel: { attribute: 'end-label' },
     buttonLabel: { attribute: 'button-label' },
@@ -96,6 +98,7 @@ export class BaroniDateRangePicker extends BaroniElement {
   declare required: boolean;
   declare disabled: boolean;
   declare firstDay: number;
+  declare months: number;
   declare startLabel: string;
   declare endLabel: string;
   declare buttonLabel: string;
@@ -128,6 +131,9 @@ export class BaroniDateRangePicker extends BaroniElement {
       [part='toggle'] {
         margin-inline-start: auto;
       }
+      [part='popup'] {
+        max-inline-size: calc(100vw - 2 * var(--baroni-menu-viewport-margin));
+      }
       [part='separator'] {
         flex: none;
         color: var(--baroni-input-color-placeholder);
@@ -155,6 +161,7 @@ export class BaroniDateRangePicker extends BaroniElement {
     this.required = false;
     this.disabled = false;
     this.firstDay = NaN;
+    this.months = 2;
     this.startLabel = 'Start date';
     this.endLabel = 'End date';
     this.buttonLabel = 'Choose dates';
@@ -441,6 +448,7 @@ export class BaroniDateRangePicker extends BaroniElement {
         <baroni-calendar
           part="calendar"
           selection="range"
+          months=${this.months}
           .rangeStart=${this.start}
           .rangeEnd=${this.end}
           min=${this.min}

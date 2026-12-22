@@ -21,8 +21,10 @@ let nextId = 0;
  * @attr next-label - Name of the next month button. Default "Next month" (translate it).
  * @attr selection - `single` (default) picks one date into `value`; `range` picks a start and an end into `range-start` and `range-end`.
  * @attr range-start - Start of the selected range, ISO (with selection="range").
+ * @attr months - Months shown side by side, 1 (default) to 3. They wrap below each other when there is no room. The arrow keys move across them; the month buttons move all of them by one month.
  * @attr range-end - End of the selected range, ISO (with selection="range"). Empty while the end is being picked.
  *
+ * @csspart month - One month (header and grid); repeated with months > 1.
  * @csspart header - Row with the month buttons and the title.
  * @csspart title - Month and year shown (announced when it changes).
  * @csspart prev - Previous month button.
@@ -44,7 +46,9 @@ export class BaroniCalendar extends BaroniElement {
     selection: { reflect: true },
     rangeStart: { attribute: 'range-start' },
     rangeEnd: { attribute: 'range-end' },
+    months: { type: Number },
     active: { state: true },
+    _first: { state: true },
     _hover: { state: true },
   };
 
@@ -60,8 +64,11 @@ export class BaroniCalendar extends BaroniElement {
   declare rangeEnd: string;
   /** Day under the pointer while the end of a range is being picked (preview). */
   declare _hover: Date | null;
-  /** The day that has the tab stop; the month shown is its month. */
+  declare months: number;
+  /** The day that has the tab stop; its month is always one of the months shown. */
   declare active: Date;
+  /** First day of the first month shown. */
+  declare _first: Date;
 
   readonly #id = `baroni-calendar-${nextId++}`;
 
@@ -72,6 +79,15 @@ export class BaroniCalendar extends BaroniElement {
         display: inline-block;
         padding: var(--baroni-calendar-padding);
         font-family: var(--baroni-font-family-sans);
+      }
+      .months {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--baroni-calendar-months-gap);
+      }
+      .nav-space {
+        inline-size: var(--baroni-calendar-nav-size);
+        flex: none;
       }
       [part='header'] {
         display: flex;
@@ -205,7 +221,13 @@ export class BaroniCalendar extends BaroniElement {
     this.rangeStart = '';
     this.rangeEnd = '';
     this._hover = null;
+    this.months = 1;
     this.active = this.#today();
+    this._first = day(this.active.getFullYear(), this.active.getMonth(), 1);
+  }
+
+  get #count(): number {
+    return Math.min(3, Math.max(1, Math.floor(this.months) || 1));
   }
 
   #today(): Date {
@@ -238,7 +260,9 @@ export class BaroniCalendar extends BaroniElement {
   /** Moves the tab stop to `date` (ISO, kept inside min/max) and shows its month, without selecting it. */
   showMonth(date: string): void {
     const d = parseISODate(date);
-    if (d) this.active = clampDate(d, this.#minDate, this.#maxDate);
+    if (!d) return;
+    this.active = clampDate(d, this.#minDate, this.#maxDate);
+    this._first = day(this.active.getFullYear(), this.active.getMonth(), 1);
   }
 
   protected override willUpdate(changed: PropertyValues<this>): void {
@@ -253,12 +277,23 @@ export class BaroniCalendar extends BaroniElement {
     if (changed.has('value') || changed.has('min') || changed.has('max') || changed.has('rangeStart')) {
       this.active = clampDate(this.active, this.#minDate, this.#maxDate);
     }
+    // Keep the active day in one of the months shown, sliding them as little as possible.
+    const a = day(this.active.getFullYear(), this.active.getMonth(), 1);
+    const n = this.#count;
+    if (a < this._first) this._first = a;
+    else if (a >= addMonths(this._first, n)) this._first = addMonths(a, -(n - 1));
   }
 
   #move(to: Date, focus = true): void {
     this.active = clampDate(to, this.#minDate, this.#maxDate);
     if (this.selection === 'range' && this.rangeStart && !this.rangeEnd) this._hover = this.active;
     if (focus) this.focusActiveDay();
+  }
+
+  /** Month buttons: every month shown moves by `n`, and the active day with them. */
+  #shift(n: number): void {
+    this._first = addMonths(this._first, n);
+    this.#move(addMonths(this.active, n), false);
   }
 
   #pick(d: Date): void {
@@ -314,8 +349,6 @@ export class BaroniCalendar extends BaroniElement {
   protected override render() {
     const lang = this.#lang();
     const a = this.active;
-    const y = a.getFullYear();
-    const m = a.getMonth();
     const first = this.#weekStart();
     const range = this.selection === 'range';
     const selected = range ? null : parseISODate(this.value);
@@ -328,67 +361,82 @@ export class BaroniCalendar extends BaroniElement {
     const today = this.#today();
     const min = this.#minDate;
     const max = this.#maxDate;
-    const title = new Intl.DateTimeFormat(lang, { month: 'long', year: 'numeric' }).format(day(y, m, 1));
+    const n = this.#count;
+    const titleFmt = new Intl.DateTimeFormat(lang, { month: 'long', year: 'numeric' });
     const fullFmt = new Intl.DateTimeFormat(lang, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     const weekdayShort = new Intl.DateTimeFormat(lang, { weekday: 'narrow' });
     const weekdayLong = new Intl.DateTimeFormat(lang, { weekday: 'long' });
     // A known Sunday (2026-11-22) plus offsets gives the weekday names in order.
     const weekdays = Array.from({ length: 7 }, (_, i) => day(2026, 10, 22 + ((first + i) % 7)));
-    const lead = (day(y, m, 1).getDay() - first + 7) % 7;
-    const total = daysInMonth(y, m);
-    const cells: Array<Date | null> = [...Array(lead).fill(null), ...Array.from({ length: total }, (_, i) => day(y, m, i + 1))];
-    while (cells.length % 7) cells.push(null);
-    const rows = Array.from({ length: cells.length / 7 }, (_, r) => cells.slice(r * 7, r * 7 + 7));
-    const prevDisabled = !!min && day(y, m, 0) < min;
-    const nextDisabled = !!max && day(y, m + 1, 1) > max;
-    return html`
-      <div part="header">
-        <button part="prev" type="button" aria-label=${this.prevLabel} title=${this.prevLabel} ?disabled=${prevDisabled} @click=${() => this.#move(addMonths(a, -1), false)}>
-          <baroni-icon name="chevron-left" size="inherit"></baroni-icon>
-        </button>
-        <span part="title" id="${this.#id}-title" aria-live="polite">${title}</span>
-        <button part="next" type="button" aria-label=${this.nextLabel} title=${this.nextLabel} ?disabled=${nextDisabled} @click=${() => this.#move(addMonths(a, 1), false)}>
-          <baroni-icon name="chevron-right" size="inherit"></baroni-icon>
-        </button>
-      </div>
-      <table part="grid" role="grid" aria-label=${this.label || nothing} aria-labelledby=${this.label ? nothing : `${this.#id}-title`} @keydown=${this.#onKeyDown}>
-        <thead>
-          <tr>
-            ${weekdays.map((d) => html`<th scope="col" abbr=${weekdayLong.format(d)}><span aria-hidden="true">${weekdayShort.format(d)}</span><span class="sr-only">${weekdayLong.format(d)}</span></th>`)}
-          </tr>
-        </thead>
-        <tbody>
-          ${rows.map(
-            (row) => html`<tr>
-              ${row.map((d) =>
-                d
-                  ? html`<td
-                      part="day"
-                      role="gridcell"
-                      tabindex=${sameDay(d, a) ? '0' : '-1'}
-                      data-date=${toISODate(d)}
-                      aria-label=${fullFmt.format(d)}
-                      aria-selected=${sameDay(d, selected) || isEnd(d) || (inRange(d) && !!this.rangeEnd) ? 'true' : 'false'}
-                      ?data-in-range=${inRange(d) && !isEnd(d)}
-                      aria-current=${sameDay(d, today) ? 'date' : nothing}
-                      aria-disabled=${this.#outOfRange(d) ? 'true' : nothing}
-                      @click=${() => {
-                        this.active = d;
-                        this.#pick(d);
-                      }}
-                      @pointerenter=${() => {
-                        if (range && rs && !this.rangeEnd) this._hover = d;
-                      }}
-                    >
-                      ${d.getDate()}
-                    </td>`
-                  : html`<td role="gridcell" aria-hidden="true"></td>`,
-              )}
-            </tr>`,
-          )}
-        </tbody>
-      </table>
-    `;
+    const f = this._first;
+    const prevDisabled = !!min && day(f.getFullYear(), f.getMonth(), 0) < min;
+    const last = addMonths(f, n - 1);
+    const nextDisabled = !!max && day(last.getFullYear(), last.getMonth() + 1, 1) > max;
+    const prev = html`<button part="prev" type="button" aria-label=${this.prevLabel} title=${this.prevLabel} ?disabled=${prevDisabled} @click=${() => this.#shift(-1)}>
+      <baroni-icon name="chevron-left" size="inherit"></baroni-icon>
+    </button>`;
+    const next = html`<button part="next" type="button" aria-label=${this.nextLabel} title=${this.nextLabel} ?disabled=${nextDisabled} @click=${() => this.#shift(1)}>
+      <baroni-icon name="chevron-right" size="inherit"></baroni-icon>
+    </button>`;
+    const month = (k: number) => {
+      const start = addMonths(f, k);
+      const y = start.getFullYear();
+      const m = start.getMonth();
+      const titleId = `${this.#id}-title-${k}`;
+      const lead = (day(y, m, 1).getDay() - first + 7) % 7;
+      const total = daysInMonth(y, m);
+      const cells: Array<Date | null> = [...Array(lead).fill(null), ...Array.from({ length: total }, (_, i) => day(y, m, i + 1))];
+      while (cells.length % 7) cells.push(null);
+      const rows = Array.from({ length: cells.length / 7 }, (_, r) => cells.slice(r * 7, r * 7 + 7));
+      return html`<div part="month">
+        <div part="header">
+          ${k === 0 ? prev : html`<span class="nav-space"></span>`}
+          <span part="title" id=${titleId} aria-live="polite">${titleFmt.format(day(y, m, 1))}</span>
+          ${k === n - 1 ? next : html`<span class="nav-space"></span>`}
+        </div>
+        <table part="grid" role="grid" aria-label=${this.label && n === 1 ? this.label : nothing} aria-labelledby=${this.label && n === 1 ? nothing : titleId} @keydown=${this.#onKeyDown}>
+          <thead>
+            <tr>
+              ${weekdays.map((d) => html`<th scope="col" abbr=${weekdayLong.format(d)}><span aria-hidden="true">${weekdayShort.format(d)}</span><span class="sr-only">${weekdayLong.format(d)}</span></th>`)}
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map(
+              (row) => html`<tr>
+                ${row.map((d) =>
+                  d
+                    ? html`<td
+                        part="day"
+                        role="gridcell"
+                        tabindex=${sameDay(d, a) ? '0' : '-1'}
+                        data-date=${toISODate(d)}
+                        aria-label=${fullFmt.format(d)}
+                        aria-selected=${sameDay(d, selected) || isEnd(d) || (inRange(d) && !!this.rangeEnd) ? 'true' : 'false'}
+                        ?data-in-range=${inRange(d) && !isEnd(d)}
+                        aria-current=${sameDay(d, today) ? 'date' : nothing}
+                        aria-disabled=${this.#outOfRange(d) ? 'true' : nothing}
+                        @click=${() => {
+                          this.active = d;
+                          this.#pick(d);
+                        }}
+                        @pointerenter=${() => {
+                          if (range && rs && !this.rangeEnd) this._hover = d;
+                        }}
+                      >
+                        ${d.getDate()}
+                      </td>`
+                    : html`<td role="gridcell" aria-hidden="true"></td>`,
+                )}
+              </tr>`,
+            )}
+          </tbody>
+        </table>
+      </div>`;
+    };
+    const content = Array.from({ length: n }, (_, k) => month(k));
+    return n === 1
+      ? content[0]
+      : html`<div class="months" role="group" aria-label=${this.label || nothing}>${content}</div>`;
   }
 }
 
