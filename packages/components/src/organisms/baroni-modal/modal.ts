@@ -244,6 +244,8 @@ export class BaroniModal extends BaroniElement {
       this.dispatchEvent(new CustomEvent('baroni-show', { bubbles: true, composed: true }));
     } else if (!this.open && dialog.open) {
       dialog.close();
+      // The close event comes a task later; unlock scroll now so the page never stays locked after close().
+      this.#unlock();
     }
   }
 
