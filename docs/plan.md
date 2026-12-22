@@ -64,7 +64,11 @@ Order: slider tick marks (done 2026-12-22, D99), combobox option groups (done 20
 
 Order: file upload thumbnails (done 2026-12-22, D106), combobox options loaded from a server (done 2026-12-22, D107), data grid cell editing (done 2026-12-22, D108), data grid virtualization for long lists (done 2026-12-22, D109). Milestone 8 is complete. Each one is delivered in code, tests, Figma (where it changes the look) and the docs website.
 
-## Step 11. Docs and distribution
+## Step 11. Milestone 9 (in progress, D110)
+
+Order: stepper, time field, tree view, side navigation. Each one is delivered in code, tests, Figma and the docs website.
+
+## Step 12. Docs and distribution
 
 - Documentation in this GitHub repository.
 - Private, versioned package on GitHub Packages (D31).
