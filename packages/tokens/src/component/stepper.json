@@ -1,0 +1,46 @@
+{
+  "stepper": {
+    "$description": "baroni-stepper and baroni-step component tokens. Each step has a numbered indicator, a label and an optional description; connectors join the steps. State is shown by the indicator's content (number, check mark, exclamation mark) as well as its color.",
+    "text": {
+      "$type": "color",
+      "label": { "$value": "{color.text.primary}", "$description": "Label of the current and completed steps." },
+      "upcoming": { "$value": "{color.text.secondary}", "$description": "Label of steps not reached yet." },
+      "description": { "$value": "{color.text.secondary}" },
+      "error": { "$value": "{color.feedback.danger.text}", "$description": "Label of a step with an error." },
+      "indicator-upcoming": { "$value": "{color.text.secondary}" },
+      "indicator-current": { "$value": "{color.text.brand-strong}" },
+      "indicator-complete": { "$value": "{color.text.on-brand}" },
+      "indicator-error": { "$value": "{color.feedback.danger.on-solid}" }
+    },
+    "background": {
+      "$type": "color",
+      "indicator-upcoming": { "$value": "{color.background.surface}" },
+      "indicator-current": { "$value": "{color.brand.subtle}" },
+      "indicator-complete": { "$value": "{color.brand.default}" },
+      "indicator-error": { "$value": "{color.feedback.danger.solid}" }
+    },
+    "border": {
+      "$type": "color",
+      "indicator-upcoming": { "$value": "{color.border.strong}" },
+      "indicator-current": { "$value": "{color.border.brand}" },
+      "indicator-complete": { "$value": "{color.border.brand}" },
+      "indicator-error": { "$value": "{color.feedback.danger.border}" },
+      "connector": { "$value": "{color.border.default}", "$description": "Line after a step that is not completed." },
+      "connector-complete": { "$value": "{color.border.brand}", "$description": "Line after a completed step." }
+    },
+    "indicator-size": { "$type": "dimension", "$value": "{size.icon.lg}", "$description": "32px circle." },
+    "indicator-border-width": { "$type": "dimension", "$value": "{border-width.md}" },
+    "icon-size": { "$type": "dimension", "$value": "{size.icon.xs}", "$description": "Check and exclamation marks in the indicator." },
+    "connector-width": { "$type": "dimension", "$value": "{border-width.md}", "$description": "Thickness of the line between steps." },
+    "connector-min-size": { "$type": "dimension", "$value": "{space.lg}", "$description": "Shortest line between steps." },
+    "gap": { "$type": "dimension", "$value": "{space.xs}", "$description": "Between the indicator, the text and the line." },
+    "text-gap": { "$type": "dimension", "$value": "{space.3xs}", "$description": "Between the label and the description." },
+    "vertical-step-gap": { "$type": "dimension", "$value": "{space.md}", "$description": "Vertical stepper: space under each step's text." },
+    "radius": { "$type": "dimension", "$value": "{radius.sm}", "$description": "Corners of a step link's focus ring." },
+    "font-size": { "$type": "dimension", "$value": "{text.sm.size}" },
+    "line-height": { "$type": "dimension", "$value": "{text.sm.line-height}" },
+    "description-font-size": { "$type": "dimension", "$value": "{text.xs.size}" },
+    "description-line-height": { "$type": "dimension", "$value": "{text.xs.line-height}" },
+    "font-weight": { "$type": "fontWeight", "$value": "{text.weight.medium}", "$description": "Label and indicator number." }
+  }
+}

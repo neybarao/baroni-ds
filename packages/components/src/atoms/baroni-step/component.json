@@ -1,0 +1,98 @@
+{
+  "name": "baroni-step",
+  "class": "BaroniStep",
+  "level": "atom",
+  "status": "beta",
+  "summary": "One step of a stepper: indicator (number, check mark or error mark), label, description and the line to the next step.",
+  "import": "@neybarao/baroni-components/step",
+  "attributes": {
+    "description": {
+      "type": "string",
+      "default": "",
+      "description": "Short extra text under the label."
+    },
+    "href": {
+      "type": "string",
+      "default": "",
+      "description": "Makes the step a link, for example to go back to a completed step."
+    },
+    "error": {
+      "type": "boolean",
+      "default": false,
+      "description": "Marks the step as having a problem (shown with an exclamation mark and announced)."
+    },
+    "state": {
+      "type": "'upcoming' | 'current' | 'complete' | 'error'",
+      "default": "upcoming",
+      "description": "Set by baroni-stepper from its current attribute; do not set it yourself."
+    }
+  },
+  "slots": {
+    "": "The label"
+  },
+  "parts": {
+    "step": "The link, or the wrapper when there is no link",
+    "indicator": "The circle with the number or mark",
+    "label": "The label",
+    "description": "The description",
+    "connector": "The line to the next step (hidden on the last step)"
+  },
+  "events": {},
+  "methods": {},
+  "tokens": [
+    "stepper.text.label",
+    "stepper.text.upcoming",
+    "stepper.text.description",
+    "stepper.text.error",
+    "stepper.text.indicator-upcoming",
+    "stepper.text.indicator-current",
+    "stepper.text.indicator-complete",
+    "stepper.text.indicator-error",
+    "stepper.background.indicator-upcoming",
+    "stepper.background.indicator-current",
+    "stepper.background.indicator-complete",
+    "stepper.background.indicator-error",
+    "stepper.border.indicator-upcoming",
+    "stepper.border.indicator-current",
+    "stepper.border.indicator-complete",
+    "stepper.border.indicator-error",
+    "stepper.border.connector",
+    "stepper.border.connector-complete",
+    "stepper.indicator-size",
+    "stepper.indicator-border-width",
+    "stepper.icon-size",
+    "stepper.connector-width",
+    "stepper.connector-min-size",
+    "stepper.gap",
+    "stepper.text-gap",
+    "stepper.vertical-step-gap",
+    "stepper.radius",
+    "stepper.font-size",
+    "stepper.line-height",
+    "stepper.description-font-size",
+    "stepper.description-line-height",
+    "stepper.font-weight"
+  ],
+  "accessibility": [
+    "role=listitem inside the stepper's ordered list.",
+    "The label is read with its position (\"Step 2 of 4: Shipping\") and, when completed or in error, its status (\", Completed\" / \", Error\"); the texts come from the stepper's step-label, completed-label and error-label.",
+    "The current step has aria-current=step.",
+    "State is shown by the indicator's content (number, check mark, exclamation mark) and the label color, not by color alone. The indicator and the connector are decorative (aria-hidden).",
+    "Indicator borders are 3:1 against the page (WCAG 1.4.11); numbers and marks are 4.5:1 against the indicator fill."
+  ],
+  "figma": {
+    "component": "Step",
+    "page": "Stepper",
+    "properties": {
+      "State": "Upcoming, Current, Complete, Error",
+      "Label": "text",
+      "Description": "boolean",
+      "Connector": "boolean, off on the last step"
+    },
+    "notes": "Stepper examples on the same page are built from Step instances.",
+    "script": "packages/components/scripts/figma/stepper.plugin.js"
+  },
+  "examples": [
+    "<baroni-step description=\"Where to send it\">Shipping</baroni-step>"
+  ]
+}

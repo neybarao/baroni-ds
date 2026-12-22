@@ -214,7 +214,15 @@
       "types": "./dist/molecules/baroni-date-range-picker/index.d.ts",
       "default": "./dist/molecules/baroni-date-range-picker/index.js"
     },
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./step": {
+      "types": "./dist/atoms/baroni-step/index.d.ts",
+      "default": "./dist/atoms/baroni-step/index.js"
+    },
+    "./stepper": {
+      "types": "./dist/molecules/baroni-stepper/index.d.ts",
+      "default": "./dist/molecules/baroni-stepper/index.js"
+    }
   },
   "sideEffects": [
     "./dist/index.js",

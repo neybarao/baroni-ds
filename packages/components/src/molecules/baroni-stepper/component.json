@@ -1,0 +1,66 @@
+{
+  "name": "baroni-stepper",
+  "class": "BaroniStepper",
+  "level": "molecule",
+  "status": "beta",
+  "summary": "Ordered list of baroni-step items with numbered indicators; steps before current are complete, the current one has aria-current=step.",
+  "import": "@neybarao/baroni-components/stepper",
+  "attributes": {
+    "current": {
+      "type": "number",
+      "default": 1,
+      "description": "Number of the current step, from 1. Steps before it are complete; 0 means none started, a number past the last step means all are complete."
+    },
+    "orientation": {
+      "type": "'horizontal' | 'vertical'",
+      "default": "horizontal",
+      "description": "Use vertical on narrow screens or with long descriptions."
+    },
+    "label": {
+      "type": "string",
+      "default": "Progress",
+      "description": "Accessible name of the list, such as \"Checkout progress\" (translate it)."
+    },
+    "step-label": {
+      "type": "string",
+      "default": "Step {n} of {total}",
+      "description": "Read before each step's label; {n} and {total} are replaced (translate it)."
+    },
+    "completed-label": {
+      "type": "string",
+      "default": "Completed",
+      "description": "Read after the label of a completed step (translate it)."
+    },
+    "error-label": {
+      "type": "string",
+      "default": "Error",
+      "description": "Read after the label of a step with error (translate it)."
+    }
+  },
+  "slots": {
+    "": "baroni-step elements, in order"
+  },
+  "parts": {
+    "list": "The ordered list"
+  },
+  "events": {},
+  "methods": {
+    "steps": "Property (JS, read-only): the baroni-step children, in order."
+  },
+  "tokens": [],
+  "accessibility": [
+    "An ordered list (role=list) named by label; each step is a listitem.",
+    "The stepper only shows progress: it does not move between steps or manage focus. When the page moves to the next step, move focus to that step's heading or form.",
+    "Steps with href are links, for going back to a completed step; leave upcoming steps without links."
+  ],
+  "figma": {
+    "component": "Stepper examples",
+    "page": "Stepper",
+    "properties": {},
+    "notes": "Horizontal and vertical examples built from Step instances.",
+    "script": "packages/components/scripts/figma/stepper.plugin.js"
+  },
+  "examples": [
+    "<baroni-stepper label=\"Checkout progress\" current=\"2\">\n  <baroni-step href=\"/cart\">Cart</baroni-step>\n  <baroni-step>Shipping</baroni-step>\n  <baroni-step>Payment</baroni-step>\n</baroni-stepper>"
+  ]
+}
