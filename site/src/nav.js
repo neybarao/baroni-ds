@@ -51,6 +51,7 @@ export const nav = [
       { slug: 'components/pagination', title: 'Pagination' },
       { slug: 'components/table', title: 'Table' },
       { slug: 'components/divider', title: 'Divider' },
+      { slug: 'components/tag', title: 'Tag' },
     ],
   },
 ];

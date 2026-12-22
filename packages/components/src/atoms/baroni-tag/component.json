@@ -1,0 +1,39 @@
+{
+  "name": "baroni-tag",
+  "class": "BaroniTag",
+  "level": "atom",
+  "status": "beta",
+  "summary": "Compact keyword, filter or chosen value, neutral or brand, optionally removable.",
+  "import": "@neybarao/baroni-components/tag",
+  "attributes": {
+    "variant": { "type": "string", "enum": ["neutral", "brand"], "default": "neutral", "description": "neutral for keywords and categories; brand for active filters or chosen values that should stand out." },
+    "size": { "type": "string", "enum": ["sm", "md"], "default": "md", "description": "Heights follow control.height xs/sm (28/32px in default density), so tags line up with buttons and fields." },
+    "icon": { "type": "string", "description": "Icon name before the text. Decorative." },
+    "removable": { "type": "boolean", "default": false, "description": "Shows a remove button at the end. Pressing it fires baroni-remove; the tag does not remove itself." },
+    "remove-label": { "type": "string", "default": "Remove", "description": "Start of the remove button's accessible name; the tag text is appended (\"Remove Design\"). Translate it." },
+    "disabled": { "type": "boolean", "default": false, "description": "Dims the tag and disables the remove button." }
+  },
+  "slots": { "": "Tag text, short", "start": "Content before the text (overrides icon), such as a small avatar" },
+  "parts": { "base": "The tag box", "label": "The text wrapper", "remove": "The remove button" },
+  "events": { "baroni-remove": "The remove button was pressed, or Delete/Backspace while it had focus. Not cancelable: the app decides whether to remove the tag." },
+  "methods": {},
+  "tokens": ["tag.height.*", "tag.padding-inline.*", "tag.font-size.*", "tag.line-height.*", "tag.gap", "tag.icon-size", "tag.font-weight", "tag.radius", "tag.border-width", "tag.text.{neutral|brand|disabled}", "tag.background.{neutral|brand|disabled|remove-hover|remove-active}", "tag.border.{neutral|brand}", "focus-ring.*"],
+  "accessibility": [
+    "The tag itself is static text. Only the remove button takes focus; its name is remove-label plus the tag text, so a list of tags reads \"Remove Design\", \"Remove Research\".",
+    "Delete and Backspace on the remove button also remove, as in most tag inputs.",
+    "After removal, move focus to the next tag's remove button, the previous one, or the related input, so keyboard users do not lose their place. The tag cannot do this because the app owns the list.",
+    "Group related tags in a list (<ul role=\"list\"> with <li> items) so screen readers announce the count.",
+    "Text/background pairs are AA 4.5:1 in both themes; the brand border is 3:1. The remove button is as tall as the tag (at least 24px, WCAG 2.5.8). In forced colors the border uses CanvasText."
+  ],
+  "figma": {
+    "component": "Tag",
+    "page": "Tag",
+    "properties": { "Variant": "Neutral | Brand", "Size": "sm | md", "State": "Default | Disabled", "Removable": "boolean", "Label": "text", "Icon": "boolean + glyph swap" },
+    "script": "packages/components/scripts/figma/tag.plugin.js"
+  },
+  "examples": [
+    "<baroni-tag>Design</baroni-tag>",
+    "<baroni-tag variant=\"brand\" removable>Status: open</baroni-tag>",
+    "<baroni-tag icon=\"calendar\" size=\"sm\">This week</baroni-tag>"
+  ]
+}

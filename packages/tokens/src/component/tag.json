@@ -1,0 +1,49 @@
+{
+  "tag": {
+    "$description": "baroni-tag component tokens. Tags label an item with a keyword or a chosen value and can be removable, so their height follows the control heights (and density).",
+    "height": {
+      "$type": "dimension",
+      "sm": { "$value": "{control.height.xs}" },
+      "md": { "$value": "{control.height.sm}" }
+    },
+    "padding-inline": {
+      "$type": "dimension",
+      "sm": { "$value": "{space.xs}" },
+      "md": { "$value": "{space.sm}" }
+    },
+    "font-size": {
+      "$type": "dimension",
+      "sm": { "$value": "{text.xs.size}" },
+      "md": { "$value": "{text.sm.size}" }
+    },
+    "line-height": {
+      "$type": "dimension",
+      "sm": { "$value": "{text.xs.line-height}" },
+      "md": { "$value": "{text.sm.line-height}" }
+    },
+    "gap": { "$type": "dimension", "$value": "{space.2xs}" },
+    "icon-size": { "$type": "dimension", "$value": "{size.icon.xs}" },
+    "font-weight": { "$type": "fontWeight", "$value": "{text.weight.medium}" },
+    "radius": { "$type": "dimension", "$value": "{radius.sm}" },
+    "border-width": { "$type": "dimension", "$value": "{border-width.sm}" },
+    "text": {
+      "$type": "color",
+      "neutral": { "$value": "{color.text.primary}" },
+      "brand": { "$value": "{color.text.brand-strong}" },
+      "disabled": { "$value": "{color.text.disabled}" }
+    },
+    "background": {
+      "$type": "color",
+      "neutral": { "$value": "{color.background.surface-sunken}" },
+      "brand": { "$value": "{color.brand.subtle-hover}", "$description": "The tint that shows on the canvas (brand.subtle is too close to it)." },
+      "disabled": { "$value": "{color.background.disabled}" },
+      "remove-hover": { "$value": "{color.background.hover}" },
+      "remove-active": { "$value": "{color.background.active}" }
+    },
+    "border": {
+      "$type": "color",
+      "neutral": { "$value": "{color.border.subtle}" },
+      "brand": { "$value": "{color.border.brand}" }
+    }
+  }
+}

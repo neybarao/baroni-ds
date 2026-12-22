@@ -162,6 +162,10 @@
       "types": "./dist/atoms/baroni-divider/index.d.ts",
       "default": "./dist/atoms/baroni-divider/index.js"
     },
+    "./tag": {
+      "types": "./dist/atoms/baroni-tag/index.d.ts",
+      "default": "./dist/atoms/baroni-tag/index.js"
+    },
     "./package.json": "./package.json"
   },
   "sideEffects": [
