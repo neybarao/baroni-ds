@@ -50,6 +50,11 @@ export const Overview = {
           html`<baroni-data-grid data-g="single" caption="Pick an invoice" row-key="number" selection="single" bordered .columns=${COLUMNS} .rows=${INVOICES}></baroni-data-grid>`,
         )}
         ${section(
+          'Resizable columns',
+          html`With ${code('resizable')}, drag the edge of a header, or press Alt+Left/Right on a header cell (16 pixels per step). ${code('columnWidths')} holds the widths, to save and restore them; ${code('resizable: false')} keeps a column fixed.`,
+          html`<baroni-data-grid data-g="resize" caption="Resizable invoices" row-key="number" resizable selection="multiple" bordered .columns=${COLUMNS} .rows=${INVOICES.slice(0, 3)}></baroni-data-grid>`,
+        )}
+        ${section(
           'Widgets in cells',
           html`A cell with one button or link puts focus on it; Enter activates it.`,
           html`<baroni-data-grid data-g="actions" caption="Invoices with actions" row-key="number" size="sm" .columns=${ACTION_COLUMNS} .rows=${INVOICES.slice(0, 3)}></baroni-data-grid>`,

@@ -19,6 +19,10 @@ export interface TableColumn {
   rowHeader?: boolean;
   /** CSS width of the column, for example `30%` or `12ch`. */
   width?: string;
+  /** baroni-data-grid with `resizable`: set false to keep this column's width fixed. */
+  resizable?: boolean;
+  /** baroni-data-grid with `resizable`: narrowest width in pixels when resizing. Default 48. */
+  minWidth?: number;
   /** Custom cell content. Default: the value as text. */
   render?: (row: TableRow) => TemplateResult | string | number;
   /** Custom sort value. Default: the value itself. */

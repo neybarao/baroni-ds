@@ -10,6 +10,10 @@ const WIDGET = 'button, a[href], input, select, textarea, [tabindex]:not([data-r
 const KEEPS_KEYS = 'input:not([type="checkbox"]):not([type="radio"]), textarea, select, [contenteditable], baroni-text-field, baroni-number-field, baroni-select, baroni-combobox';
 /** Rows moved by Page Up and Page Down. */
 const PAGE = 10;
+/** Pixels added or removed by Alt+Left/Right on a header cell. */
+const RESIZE_STEP = 16;
+/** Narrowest column when resizing, unless the column sets minWidth. */
+const MIN_WIDTH = 48;
 
 /**
  * `<baroni-data-grid>` is an interactive table: one tab stop, arrow keys move between cells (WAI-ARIA grid pattern),
@@ -30,6 +34,8 @@ const PAGE = 10;
  * @attr selection - `none` (default), `single` or `multiple` (adds a checkbox column).
  * @attr row-key - Property that identifies each row in selectedKeys. Default `id`.
  * @attr select-all-label - Name of the header checkbox. Default "Select all rows".
+ * @attr resizable - Columns can be resized: drag the edge of a header, or press Alt+Left/Right on a header cell. A column with `resizable: false` keeps its width.
+ * @attr resize-label - Announced after a keyboard resize; `{column}` and `{width}` (pixels) are replaced. Default "{column}: {width} px" (translate it).
  * @attr select-row-label - Name of each row checkbox; `{row}` is replaced by the row header text. Default "Select {row}".
  *
  * @slot empty - Content shown when there are no rows (replaces empty-label), for example a baroni-empty-state.
@@ -42,9 +48,11 @@ const PAGE = 10;
  * @csspart row - Each body row.
  * @csspart cell - Each body cell.
  * @csspart checkbox - The selection checkboxes.
+ * @csspart resize-handle - The drag handle on the inline-end edge of a resizable header.
  *
  * @event baroni-sort - The person sorted a column. `detail` = { key, direction }. Cancel it to keep the old order.
  * @event baroni-selection-change - The selected rows changed. `detail` = { selectedKeys }.
+ * @event baroni-column-resize - A column was resized (end of a drag, or each keyboard step). `detail` = { key, width } (pixels).
  */
 export class BaroniDataGrid extends BaroniTable {
   static override properties = {
@@ -54,7 +62,11 @@ export class BaroniDataGrid extends BaroniTable {
     selectedKeys: { attribute: false },
     selectAllLabel: { attribute: 'select-all-label' },
     selectRowLabel: { attribute: 'select-row-label' },
+    resizable: { type: Boolean, reflect: true },
+    resizeLabel: { attribute: 'resize-label' },
+    columnWidths: { attribute: false },
     _active: { state: true },
+    _status: { state: true },
   };
 
   declare selection: GridSelection;
@@ -62,6 +74,14 @@ export class BaroniDataGrid extends BaroniTable {
   declare selectedKeys: unknown[];
   declare selectAllLabel: string;
   declare selectRowLabel: string;
+  declare resizable: boolean;
+  declare resizeLabel: string;
+  /**
+   * Column widths in pixels by column key, set by resizing (or by you, to restore saved widths).
+   * Empty until the first resize; then every column has a width and the grid uses a fixed layout.
+   */
+  declare columnWidths: Record<string, number>;
+  declare _status: string;
   /** Active cell: row 0 is the header row; column 0 is the checkbox column when selection is multiple. */
   declare _active: { r: number; c: number };
 
@@ -142,7 +162,48 @@ export class BaroniDataGrid extends BaroniTable {
       [part='checkbox']:indeterminate + .mark {
         visibility: visible;
       }
+      th.resizable {
+        position: relative;
+      }
+      :host([sticky-header]) th.resizable {
+        position: sticky;
+      }
+      [part='resize-handle'] {
+        position: absolute;
+        z-index: 1;
+        inset-block: 0;
+        inset-inline-end: 0;
+        inline-size: var(--baroni-data-grid-resize-handle-width);
+        cursor: col-resize;
+        touch-action: none;
+      }
+      [part='resize-handle']::after {
+        content: '';
+        position: absolute;
+        inset-block: 0;
+        inset-inline-end: 0;
+        inline-size: var(--baroni-data-grid-resize-indicator-width);
+      }
+      [part='resize-handle']:hover::after,
+      [part='resize-handle'][data-dragging]::after {
+        background: var(--baroni-data-grid-border-resize);
+      }
+      table.fixed {
+        table-layout: fixed;
+      }
+      table.fixed .select {
+        inline-size: calc(var(--baroni-choice-size-sm) + 2 * var(--baroni-data-grid-checkbox-gap));
+      }
+      table.fixed th,
+      table.fixed td {
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
       @media (forced-colors: active) {
+        [part='resize-handle']:hover::after,
+        [part='resize-handle'][data-dragging]::after {
+          background: Highlight;
+        }
         tbody tr[aria-selected='true'] > :first-child {
           border-inline-start: var(--baroni-data-grid-selected-indicator-width) solid Highlight;
         }
@@ -157,6 +218,10 @@ export class BaroniDataGrid extends BaroniTable {
     this.selectedKeys = [];
     this.selectAllLabel = 'Select all rows';
     this.selectRowLabel = 'Select {row}';
+    this.resizable = false;
+    this.resizeLabel = '{column}: {width} px';
+    this.columnWidths = {};
+    this._status = '';
     this._active = { r: 0, c: 0 };
   }
 
@@ -278,6 +343,16 @@ export class BaroniDataGrid extends BaroniTable {
     const rtl = this.matches(':dir(rtl)');
     const ctrl = e.ctrlKey || e.metaKey;
     const last = this.sortedRows.length;
+    if (e.altKey && r === 0 && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+      const col = (this.columns ?? [])[c - (this.#multi ? 1 : 0)];
+      if (!this.#canResize(col)) return;
+      e.preventDefault();
+      const grow = (e.key === 'ArrowRight') !== rtl;
+      const current = this.#freezeWidths()[col.key];
+      const w = this.#setWidth(col, current + (grow ? RESIZE_STEP : -RESIZE_STEP), true);
+      this._status = this.resizeLabel.replace('{column}', col.label).replace('{width}', String(w));
+      return;
+    }
     switch (e.key) {
       case 'ArrowRight': c += rtl ? -1 : 1; break;
       case 'ArrowLeft': c += rtl ? 1 : -1; break;
@@ -360,17 +435,70 @@ export class BaroniDataGrid extends BaroniTable {
     >`;
   }
 
+  #canResize(col: TableColumn | undefined): col is TableColumn {
+    return !!col && this.resizable && col.resizable !== false;
+  }
+
+  /** Measures every column once, so a resize changes only the column being resized. */
+  #freezeWidths(): Record<string, number> {
+    if (Object.keys(this.columnWidths).length) return { ...this.columnWidths };
+    const off = this.#multi ? 1 : 0;
+    const widths: Record<string, number> = {};
+    (this.columns ?? []).forEach((col, i) => {
+      const th = this.renderRoot.querySelector<HTMLElement>(`thead [data-c="${i + off}"]`);
+      widths[col.key] = Math.round(th?.getBoundingClientRect().width ?? MIN_WIDTH);
+    });
+    return widths;
+  }
+
+  #setWidth(col: TableColumn, width: number, notify: boolean) {
+    const widths = this.#freezeWidths();
+    widths[col.key] = Math.max(col.minWidth ?? MIN_WIDTH, Math.round(width));
+    this.columnWidths = widths;
+    if (notify) {
+      this.dispatchEvent(new CustomEvent('baroni-column-resize', { bubbles: true, composed: true, detail: { key: col.key, width: widths[col.key] } }));
+    }
+    return widths[col.key];
+  }
+
+  #onResizeDown(e: PointerEvent, col: TableColumn) {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const handle = e.currentTarget as HTMLElement;
+    const th = handle.closest('th') as HTMLElement;
+    const start = e.clientX;
+    const startWidth = th.getBoundingClientRect().width;
+    const dir = this.matches(':dir(rtl)') ? -1 : 1;
+    handle.setPointerCapture(e.pointerId);
+    handle.dataset.dragging = '';
+    const move = (ev: PointerEvent) => this.#setWidth(col, startWidth + (ev.clientX - start) * dir, false);
+    const up = () => {
+      handle.removeEventListener('pointermove', move);
+      handle.removeEventListener('pointerup', up);
+      handle.removeEventListener('pointercancel', up);
+      delete handle.dataset.dragging;
+      this.#setWidth(col, this.columnWidths[col.key] ?? startWidth, true);
+    };
+    handle.addEventListener('pointermove', move);
+    handle.addEventListener('pointerup', up);
+    handle.addEventListener('pointercancel', up);
+  }
+
   #headerCell(col: TableColumn, c: number) {
     const sorted = this.sortKey === col.key && col.sortable;
     const align = col.align && col.align !== 'start' ? `align-${col.align}` : '';
     const icon = sorted ? (this.sortDirection === 'descending' ? 'arrow-down' : 'arrow-up') : 'unfold-more';
+    const resizable = this.#canResize(col);
+    const px = this.columnWidths[col.key];
+    const width = px !== undefined ? `${px}px` : col.width;
     return html`<th
       part="header"
       scope="col"
-      class=${align}
+      class="${align}${resizable ? ' resizable' : ''}"
       data-r="0"
       data-c=${c}
-      style=${col.width ? `inline-size: ${col.width}` : nothing}
+      style=${width ? `inline-size: ${width}` : nothing}
       aria-sort=${sorted ? this.sortDirection : nothing}
     >
       ${col.sortable
@@ -379,6 +507,9 @@ export class BaroniDataGrid extends BaroniTable {
             ><span class="sort-icon ${sorted ? '' : 'idle'}" aria-hidden="true"><baroni-icon name=${icon} size="inherit"></baroni-icon></span>
           </button>`
         : col.label}
+      ${resizable
+        ? html`<span part="resize-handle" aria-hidden="true" @pointerdown=${(e: PointerEvent) => this.#onResizeDown(e, col)} @click=${(e: Event) => e.stopPropagation()}></span>`
+        : nothing}
     </th>`;
   }
 
@@ -398,6 +529,8 @@ export class BaroniDataGrid extends BaroniTable {
     return html`<div part="scroller">
       <table
         part="table"
+        class=${Object.keys(this.columnWidths).length ? 'fixed' : ''}
+        style=${this.#tableWidth()}
         role="grid"
         aria-labelledby=${this.caption ? 'caption' : nothing}
         aria-multiselectable=${this.#multi ? 'true' : nothing}
@@ -436,7 +569,18 @@ export class BaroniDataGrid extends BaroniTable {
               </tr>`}
         </tbody>
       </table>
+      <div class="sr-only" role="status">${this._status}</div>
     </div>`;
+  }
+
+  /** With resized columns the table is as wide as its columns (it scrolls when wider than the grid). */
+  #tableWidth() {
+    const widths = this.columnWidths;
+    const cols = this.columns ?? [];
+    if (!Object.keys(widths).length) return nothing;
+    const sum = cols.reduce((t, col) => t + (widths[col.key] ?? MIN_WIDTH), 0);
+    const select = this.#multi ? this.renderRoot.querySelector<HTMLElement>('thead .select')?.getBoundingClientRect().width ?? 0 : 0;
+    return `inline-size: ${Math.round(sum + select)}px; min-inline-size: 0`;
   }
 
   override willUpdate() {

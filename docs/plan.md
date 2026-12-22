@@ -58,7 +58,7 @@ Order: range slider (done 2026-12-22, D94), multi-select combobox (done 2026-12-
 
 ## Step 9. Milestone 7 follow-ups (in progress, D98)
 
-Order: slider tick marks (done 2026-12-22, D99), combobox option groups (done 2026-12-22, D100), file upload per-file progress (done 2026-12-22, D101), data grid column resizing, two months in the date range picker. Each one is delivered in code, tests, Figma (where it changes the look) and the docs website.
+Order: slider tick marks (done 2026-12-22, D99), combobox option groups (done 2026-12-22, D100), file upload per-file progress (done 2026-12-22, D101), data grid column resizing (done 2026-12-22, D102), two months in the date range picker. Each one is delivered in code, tests, Figma (where it changes the look) and the docs website.
 
 ## Step 10. Docs and distribution
 

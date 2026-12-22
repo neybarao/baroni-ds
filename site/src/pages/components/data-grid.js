@@ -36,6 +36,16 @@ ${setup('g-multi', "\n    grid.addEventListener('baroni-selection-change', (e) =
   'The grid takes the same <code>columns</code> and <code>rows</code> as <a href="../table/">table</a>. <code>selection="multiple"</code> adds a checkbox column with select all; <code>row-key</code> names the property that identifies each row in <code>selectedKeys</code>. Tab into the grid, move with the arrow keys and press Space to select a row.',
 )}
 ${section(
+  'Resizable columns',
+  example({
+    layout: 'column',
+    html: `<baroni-data-grid id="g-resize" caption="Invoices" row-key="number" resizable bordered></baroni-data-grid>
+${setup('g-resize', `
+    grid.addEventListener('baroni-column-resize', () => localStorage.setItem('invoice-widths', JSON.stringify(grid.columnWidths)));`)}`,
+  }),
+  'With <code>resizable</code>, drag the edge of a header to change a column, or press Alt+Right / Alt+Left on a header cell. Only that column changes; once a column is resized the grid uses fixed widths and scrolls sideways when it gets wider than its container. <code>baroni-column-resize</code> fires with the key and width, and <code>columnWidths</code> holds every width, so you can save it and set it back later. Use <code>resizable: false</code> on a column to keep it fixed and <code>minWidth</code> (pixels, default 48) to set its narrowest width.',
+)}
+${section(
   'Single selection',
   example({
     layout: 'column',
@@ -56,6 +66,7 @@ ${section(
 <tr><td>Ctrl+A</td><td>Select all rows (multiple selection)</td></tr>
 <tr><td>Shift+Up / Shift+Down</td><td>Move to the next row and add it to the selection, from the last selected row (multiple selection)</td></tr>
 <tr><td>Shift+Space</td><td>Select every row from the last selected row to this one (multiple selection)</td></tr>
+<tr><td>Alt+Right / Alt+Left</td><td>On a header cell: widen or narrow the column by 16 pixels (with <code>resizable</code>; mirrored in RTL)</td></tr>
 </tbody></table>`,
   'The grid is one tab stop: Tab moves past it and returns to the last focused cell. A cell with a button or link focuses it directly; keep one widget per cell.',
 )}

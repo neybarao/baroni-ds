@@ -144,3 +144,48 @@ test('multiple selection: Shift+click, Shift+arrows and Shift+Space select a ran
   await page.keyboard.press('Shift+ ');
   await expect(h.getByRole('row', { selected: true })).toHaveCount(3);
 });
+
+test('resizable: dragging a header edge resizes only that column and fires baroni-column-resize', async ({ page }) => {
+  const h = grid(page, 'resize');
+  const client = at(page, 'resize', 0, 2);
+  const status = at(page, 'resize', 0, 3);
+  await h.scrollIntoViewIfNeeded();
+  const before = await client.boundingBox();
+  const statusBefore = await status.boundingBox();
+  const events = [];
+  await page.exposeFunction('logResize', (d) => events.push(d));
+  await h.evaluate((el) => el.addEventListener('baroni-column-resize', (e) => window.logResize(e.detail)));
+  const handle = client.locator('[part="resize-handle"]');
+  await expect(handle).toHaveAttribute('aria-hidden', 'true');
+  const hb = await handle.boundingBox();
+  await page.mouse.move(hb.x + hb.width / 2, hb.y + hb.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(hb.x + hb.width / 2 + 60, hb.y + hb.height / 2, { steps: 4 });
+  await page.mouse.up();
+  const after = await client.boundingBox();
+  expect(Math.abs(after.width - (before.width + 60))).toBeLessThan(3);
+  expect(Math.abs((await status.boundingBox()).width - statusBefore.width)).toBeLessThan(2);
+  expect(events).toHaveLength(1);
+  expect(events[0].key).toBe('client');
+  // The drag did not sort the column.
+  await expect(client).not.toHaveAttribute('aria-sort', /.*/);
+  expect(await h.evaluate((el) => Object.keys(el.columnWidths))).toEqual(['number', 'client', 'status', 'date', 'amount']);
+});
+
+test('resizable: Alt+Left/Right on a header cell resizes the column and announces the width', async ({ page }) => {
+  const client = at(page, 'resize', 0, 2);
+  await at(page, 'resize', 1, 2).click();
+  await page.keyboard.press('ArrowUp');
+  await expect(client.getByRole('button', { name: 'Client' })).toBeFocused();
+  const before = (await client.boundingBox()).width;
+  await page.keyboard.press('Alt+ArrowRight');
+  await page.keyboard.press('Alt+ArrowRight');
+  expect(Math.round((await client.boundingBox()).width - before)).toBe(32);
+  const w = await grid(page, 'resize').evaluate((el) => el.columnWidths.client);
+  await expect(grid(page, 'resize').locator('[role="status"]')).toHaveText(`Client: ${w} px`);
+  await page.keyboard.press('Alt+ArrowLeft');
+  expect(Math.round((await client.boundingBox()).width - before)).toBe(16);
+  // Plain arrows still move between cells.
+  await page.keyboard.press('ArrowRight');
+  await expect(at(page, 'resize', 0, 3).getByRole('button', { name: 'Status' })).toBeFocused();
+});
