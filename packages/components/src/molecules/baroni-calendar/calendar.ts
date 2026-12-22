@@ -1,0 +1,344 @@
+import { css, html, nothing, type PropertyValues } from 'lit';
+import { BaroniElement, defineElement } from '../../shared/baroni-element.js';
+import { addDays, addMonths, clampDate, day, daysInMonth, firstDayOfWeek, parseISODate, sameDay, toISODate } from '../../shared/date.js';
+import '../../atoms/baroni-icon/icon.js';
+
+let nextId = 0;
+
+/**
+ * `<baroni-calendar>` shows one month as a grid of days to pick a date from. It is used inside
+ * `<baroni-date-picker>` and can also stand alone, for example next to a list of events.
+ * Follows the WAI-ARIA date grid: one day in the tab order, arrow keys move by day and week.
+ *
+ * @summary Month grid to pick a date, with keyboard navigation, min/max and today. Week and names follow the page language.
+ *
+ * @attr value - Selected date, ISO format (2026-12-22). Empty means none.
+ * @attr min - Earliest date that can be picked (ISO). Earlier days are shown dimmed.
+ * @attr max - Latest date that can be picked (ISO).
+ * @attr first-day - First day of the week, 0 (Sunday) to 6 (Saturday). Default: from the page language when the browser knows it, otherwise Sunday.
+ * @attr label - Accessible name of the calendar. Default: the month and year shown.
+ * @attr prev-label - Name of the previous month button. Default "Previous month" (translate it).
+ * @attr next-label - Name of the next month button. Default "Next month" (translate it).
+ *
+ * @csspart header - Row with the month buttons and the title.
+ * @csspart title - Month and year shown (announced when it changes).
+ * @csspart prev - Previous month button.
+ * @csspart next - Next month button.
+ * @csspart grid - The day grid (`<table role="grid">`).
+ * @csspart day - One day cell.
+ *
+ * @fires change - A date was picked (click, Enter or Space). Read `value`.
+ */
+export class BaroniCalendar extends BaroniElement {
+  static override properties = {
+    value: {},
+    min: {},
+    max: {},
+    firstDay: { type: Number, attribute: 'first-day' },
+    label: {},
+    prevLabel: { attribute: 'prev-label' },
+    nextLabel: { attribute: 'next-label' },
+    active: { state: true },
+  };
+
+  declare value: string;
+  declare min: string;
+  declare max: string;
+  declare firstDay: number;
+  declare label: string;
+  declare prevLabel: string;
+  declare nextLabel: string;
+  /** The day that has the tab stop; the month shown is its month. */
+  declare active: Date;
+
+  readonly #id = `baroni-calendar-${nextId++}`;
+
+  static override styles = [
+    BaroniElement.baseStyles,
+    css`
+      :host {
+        display: inline-block;
+        padding: var(--baroni-calendar-padding);
+        font-family: var(--baroni-font-family-sans);
+      }
+      [part='header'] {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--baroni-calendar-gap);
+        margin-block-end: var(--baroni-calendar-gap);
+      }
+      [part='title'] {
+        color: var(--baroni-calendar-text-title);
+        font-size: var(--baroni-calendar-title-font-size);
+        line-height: var(--baroni-calendar-title-line-height);
+        font-weight: var(--baroni-calendar-title-font-weight);
+        text-transform: capitalize;
+      }
+      [part='prev'],
+      [part='next'] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        inline-size: var(--baroni-calendar-nav-size);
+        block-size: var(--baroni-calendar-nav-size);
+        padding: 0;
+        border: 0;
+        border-radius: var(--baroni-calendar-radius);
+        background: none;
+        color: var(--baroni-calendar-nav-icon-default);
+        font-size: var(--baroni-calendar-icon-size);
+        cursor: pointer;
+      }
+      :host(:dir(rtl)) [part='prev'] baroni-icon,
+      :host(:dir(rtl)) [part='next'] baroni-icon {
+        transform: scaleX(-1);
+      }
+      [part='prev']:hover:not(:disabled),
+      [part='next']:hover:not(:disabled) {
+        background: var(--baroni-calendar-day-background-hover);
+      }
+      [part='prev']:disabled,
+      [part='next']:disabled {
+        color: var(--baroni-calendar-nav-icon-disabled);
+        cursor: not-allowed;
+      }
+      [part='grid'] {
+        border-collapse: collapse;
+        border-spacing: 0;
+      }
+      th {
+        block-size: var(--baroni-calendar-cell-size);
+        padding: 0;
+        color: var(--baroni-calendar-text-weekday);
+        font-size: var(--baroni-calendar-weekday-font-size);
+        line-height: var(--baroni-calendar-weekday-line-height);
+        font-weight: var(--baroni-calendar-title-font-weight);
+        text-align: center;
+      }
+      td {
+        padding: 0;
+        text-align: center;
+      }
+      [part='day'] {
+        box-sizing: border-box;
+        inline-size: var(--baroni-calendar-cell-size);
+        block-size: var(--baroni-calendar-cell-size);
+        border-radius: var(--baroni-calendar-radius);
+        color: var(--baroni-calendar-day-text-default);
+        font-size: var(--baroni-calendar-day-font-size);
+        line-height: var(--baroni-calendar-cell-size);
+        font-variant-numeric: tabular-nums;
+        cursor: pointer;
+        outline: none;
+      }
+      [part='day']:hover {
+        background: var(--baroni-calendar-day-background-hover);
+      }
+      [part='day']:active {
+        background: var(--baroni-calendar-day-background-active);
+      }
+      [part='day'][aria-current='date'] {
+        box-shadow: inset 0 0 0 var(--baroni-calendar-today-border-width) var(--baroni-calendar-day-border-today);
+      }
+      [part='day'][aria-selected='true'] {
+        background: var(--baroni-calendar-day-background-selected);
+        color: var(--baroni-calendar-day-text-selected);
+        font-weight: var(--baroni-calendar-title-font-weight);
+      }
+      [part='day'][aria-selected='true']:hover {
+        background: var(--baroni-calendar-day-background-selected-hover);
+      }
+      [part='day'][aria-disabled='true'] {
+        background: none;
+        color: var(--baroni-calendar-day-text-disabled);
+        text-decoration: line-through;
+        cursor: not-allowed;
+      }
+      [part='day']:focus-visible {
+        outline: var(--baroni-focus-ring-width) solid var(--baroni-focus-ring-color);
+        outline-offset: calc(-1 * var(--baroni-focus-ring-width));
+      }
+      [part='prev']:focus-visible,
+      [part='next']:focus-visible {
+        outline: var(--baroni-focus-ring-width) solid var(--baroni-focus-ring-color);
+        outline-offset: var(--baroni-focus-ring-offset);
+      }
+      @media (forced-colors: active) {
+        [part='day'][aria-selected='true'] {
+          outline: var(--baroni-focus-ring-width) solid Highlight;
+        }
+      }
+    `,
+  ];
+
+  constructor() {
+    super();
+    this.value = '';
+    this.min = '';
+    this.max = '';
+    this.firstDay = NaN;
+    this.label = '';
+    this.prevLabel = 'Previous month';
+    this.nextLabel = 'Next month';
+    this.active = this.#today();
+  }
+
+  #today(): Date {
+    const n = new Date();
+    return day(n.getFullYear(), n.getMonth(), n.getDate());
+  }
+
+  #lang(): string | undefined {
+    return (this.closest('[lang]') as HTMLElement | null)?.lang || undefined;
+  }
+
+  get #minDate(): Date | null {
+    return parseISODate(this.min);
+  }
+  get #maxDate(): Date | null {
+    return parseISODate(this.max);
+  }
+
+  #outOfRange(d: Date): boolean {
+    const min = this.#minDate;
+    const max = this.#maxDate;
+    return (!!min && d < min) || (!!max && d > max);
+  }
+
+  /** Moves the tab stop to the selected day (or today) and focuses it. */
+  focusActiveDay(): void {
+    this.updateComplete.then(() => this.renderRoot.querySelector<HTMLElement>('[part="day"][tabindex="0"]')?.focus());
+  }
+
+  /** Moves the tab stop to `date` (ISO, kept inside min/max) and shows its month, without selecting it. */
+  showMonth(date: string): void {
+    const d = parseISODate(date);
+    if (d) this.active = clampDate(d, this.#minDate, this.#maxDate);
+  }
+
+  protected override willUpdate(changed: PropertyValues<this>): void {
+    if (changed.has('value') || changed.has('min') || changed.has('max')) {
+      const selected = parseISODate(this.value);
+      if (changed.has('value') && selected) this.active = selected;
+      this.active = clampDate(this.active, this.#minDate, this.#maxDate);
+    }
+  }
+
+  #move(to: Date, focus = true): void {
+    this.active = clampDate(to, this.#minDate, this.#maxDate);
+    if (focus) this.focusActiveDay();
+  }
+
+  #pick(d: Date): void {
+    if (this.#outOfRange(d)) return;
+    this.value = toISODate(d);
+    this.active = d;
+    this.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+
+  #onKeyDown = (e: KeyboardEvent): void => {
+    const a = this.active;
+    const rtl = this.matches(':dir(rtl)');
+    const first = this.#weekStart();
+    const col = (a.getDay() - first + 7) % 7;
+    const moves: Record<string, () => Date> = {
+      ArrowLeft: () => addDays(a, rtl ? 1 : -1),
+      ArrowRight: () => addDays(a, rtl ? -1 : 1),
+      ArrowUp: () => addDays(a, -7),
+      ArrowDown: () => addDays(a, 7),
+      Home: () => addDays(a, -col),
+      End: () => addDays(a, 6 - col),
+      PageUp: () => addMonths(a, e.shiftKey ? -12 : -1),
+      PageDown: () => addMonths(a, e.shiftKey ? 12 : 1),
+    };
+    if (moves[e.key]) {
+      e.preventDefault();
+      this.#move(moves[e.key]());
+    } else if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      this.#pick(a);
+    }
+  };
+
+  #weekStart(): number {
+    return Number.isInteger(this.firstDay) && this.firstDay >= 0 && this.firstDay <= 6 ? this.firstDay : firstDayOfWeek(this.#lang());
+  }
+
+  protected override render() {
+    const lang = this.#lang();
+    const a = this.active;
+    const y = a.getFullYear();
+    const m = a.getMonth();
+    const first = this.#weekStart();
+    const selected = parseISODate(this.value);
+    const today = this.#today();
+    const min = this.#minDate;
+    const max = this.#maxDate;
+    const title = new Intl.DateTimeFormat(lang, { month: 'long', year: 'numeric' }).format(day(y, m, 1));
+    const fullFmt = new Intl.DateTimeFormat(lang, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    const weekdayShort = new Intl.DateTimeFormat(lang, { weekday: 'narrow' });
+    const weekdayLong = new Intl.DateTimeFormat(lang, { weekday: 'long' });
+    // A known Sunday (2026-11-22) plus offsets gives the weekday names in order.
+    const weekdays = Array.from({ length: 7 }, (_, i) => day(2026, 10, 22 + ((first + i) % 7)));
+    const lead = (day(y, m, 1).getDay() - first + 7) % 7;
+    const total = daysInMonth(y, m);
+    const cells: Array<Date | null> = [...Array(lead).fill(null), ...Array.from({ length: total }, (_, i) => day(y, m, i + 1))];
+    while (cells.length % 7) cells.push(null);
+    const rows = Array.from({ length: cells.length / 7 }, (_, r) => cells.slice(r * 7, r * 7 + 7));
+    const prevDisabled = !!min && day(y, m, 0) < min;
+    const nextDisabled = !!max && day(y, m + 1, 1) > max;
+    return html`
+      <div part="header">
+        <button part="prev" type="button" aria-label=${this.prevLabel} title=${this.prevLabel} ?disabled=${prevDisabled} @click=${() => this.#move(addMonths(a, -1), false)}>
+          <baroni-icon name="chevron-left" size="inherit"></baroni-icon>
+        </button>
+        <span part="title" id="${this.#id}-title" aria-live="polite">${title}</span>
+        <button part="next" type="button" aria-label=${this.nextLabel} title=${this.nextLabel} ?disabled=${nextDisabled} @click=${() => this.#move(addMonths(a, 1), false)}>
+          <baroni-icon name="chevron-right" size="inherit"></baroni-icon>
+        </button>
+      </div>
+      <table part="grid" role="grid" aria-label=${this.label || nothing} aria-labelledby=${this.label ? nothing : `${this.#id}-title`} @keydown=${this.#onKeyDown}>
+        <thead>
+          <tr>
+            ${weekdays.map((d) => html`<th scope="col" abbr=${weekdayLong.format(d)}><span aria-hidden="true">${weekdayShort.format(d)}</span><span class="sr-only">${weekdayLong.format(d)}</span></th>`)}
+          </tr>
+        </thead>
+        <tbody>
+          ${rows.map(
+            (row) => html`<tr>
+              ${row.map((d) =>
+                d
+                  ? html`<td
+                      part="day"
+                      role="gridcell"
+                      tabindex=${sameDay(d, a) ? '0' : '-1'}
+                      data-date=${toISODate(d)}
+                      aria-label=${fullFmt.format(d)}
+                      aria-selected=${sameDay(d, selected) ? 'true' : 'false'}
+                      aria-current=${sameDay(d, today) ? 'date' : nothing}
+                      aria-disabled=${this.#outOfRange(d) ? 'true' : nothing}
+                      @click=${() => {
+                        this.active = d;
+                        this.#pick(d);
+                      }}
+                    >
+                      ${d.getDate()}
+                    </td>`
+                  : html`<td role="gridcell" aria-hidden="true"></td>`,
+              )}
+            </tr>`,
+          )}
+        </tbody>
+      </table>
+    `;
+  }
+}
+
+defineElement('baroni-calendar', BaroniCalendar);
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'baroni-calendar': BaroniCalendar;
+  }
+}

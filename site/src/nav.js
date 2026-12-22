@@ -57,6 +57,7 @@ export const nav = [
       { slug: 'components/combobox', title: 'Combobox' },
       { slug: 'components/file-upload', title: 'File upload' },
       { slug: 'components/number-field', title: 'Number field' },
+      { slug: 'components/date-picker', title: 'Date picker' },
     ],
   },
 ];

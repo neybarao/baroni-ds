@@ -1,0 +1,84 @@
+{
+  "name": "baroni-calendar",
+  "class": "BaroniCalendar",
+  "level": "molecule",
+  "status": "beta",
+  "summary": "One month as a grid of days to pick a date from, with keyboard navigation, min/max and today. Week start, month and day names follow the page language.",
+  "import": "@neybarao/baroni-components/calendar",
+  "attributes": {
+    "value": {
+      "type": "string",
+      "description": "Selected date, ISO format (2026-12-22). Empty means none."
+    },
+    "min": {
+      "type": "string",
+      "description": "Earliest date that can be picked (ISO). Earlier days are dimmed, struck through and not selectable."
+    },
+    "max": {
+      "type": "string",
+      "description": "Latest date that can be picked (ISO)."
+    },
+    "first-day": {
+      "type": "number",
+      "description": "First day of the week, 0 (Sunday) to 6 (Saturday). Default: from the page language when the browser exposes it (Intl.Locale week info), otherwise Sunday."
+    },
+    "label": {
+      "type": "string",
+      "description": "Accessible name of the grid. Default: the month and year shown."
+    },
+    "prev-label": {
+      "type": "string",
+      "default": "Previous month",
+      "description": "Name of the previous month button (translate it)."
+    },
+    "next-label": {
+      "type": "string",
+      "default": "Next month",
+      "description": "Name of the next month button (translate it)."
+    }
+  },
+  "slots": {},
+  "parts": {
+    "header": "Row with the month buttons and the title",
+    "title": "Month and year shown",
+    "prev": "Previous month button",
+    "next": "Next month button",
+    "grid": "The day grid (table role=grid)",
+    "day": "One day cell"
+  },
+  "events": {
+    "change": "A date was picked (click, Enter or Space). Read value."
+  },
+  "methods": {
+    "focusActiveDay()": "Focuses the day that has the tab stop (the selected day, or today).",
+    "showMonth(iso)": "Moves the tab stop to an ISO date (kept inside min/max) and shows its month, without selecting it."
+  },
+  "tokens": [
+    "calendar.{padding|gap|cell-size|radius|nav-size|icon-size}",
+    "calendar.{title-font-size|title-line-height|title-font-weight|weekday-font-size|weekday-line-height|day-font-size|day-line-height|today-border-width}",
+    "calendar.text.{title|weekday}",
+    "calendar.day.text.{default|selected|disabled}",
+    "calendar.day.background.{hover|active|selected|selected-hover}",
+    "calendar.day.border.today",
+    "calendar.nav.icon.{default|disabled}",
+    "focus-ring.*"
+  ],
+  "accessibility": [
+    "WAI-ARIA date grid: a table with role=grid named by the month title; one day is in the tab order (roving tabindex). Each day's name is the full date in the page language (\"Tuesday, December 22, 2026\"); column headers carry the full weekday name.",
+    "Arrow keys move by day and week (left and right swap in right-to-left pages), Home and End go to the start and end of the week, Page Up and Page Down change month, with Shift change year. Enter or Space picks the day.",
+    "The selected day has aria-selected=true and a brand fill with on-brand text; today has aria-current=date and a 3:1 brand ring; days outside min/max have aria-disabled=true and are struck through, so none of these depend on color alone.",
+    "The month title is a polite live region, so changing month with the buttons is announced. Day cells are 40px squares by default (density-aware)."
+  ],
+  "figma": {
+    "component": "Calendar",
+    "page": "Date picker",
+    "properties": {
+      "Day": "Default | Hover | Today | Selected | Disabled"
+    },
+    "script": "packages/components/scripts/figma/date-picker.plugin.js"
+  },
+  "examples": [
+    "<baroni-calendar value=\"2026-12-22\"></baroni-calendar>",
+    "<baroni-calendar min=\"2026-12-01\" max=\"2026-12-31\" first-day=\"1\"></baroni-calendar>"
+  ]
+}

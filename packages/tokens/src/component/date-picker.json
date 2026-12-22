@@ -1,0 +1,20 @@
+{
+  "date-picker": {
+    "$description": "baroni-date-picker tokens. The field uses input.*, the popup uses menu.* for its panel and calendar.* for the grid; these style the calendar button inside the field.",
+    "toggle": {
+      "size": {
+        "$type": "dimension",
+        "$description": "Square button inside the field, smaller than the field height.",
+        "sm": { "$value": "{control.height.xs}" },
+        "md": { "$value": "{control.height.xs}" },
+        "lg": { "$value": "{control.height.sm}" }
+      },
+      "radius": { "$type": "dimension", "$value": "{radius.sm}" },
+      "background": {
+        "$type": "color",
+        "hover": { "$value": "{color.background.hover}" },
+        "active": { "$value": "{color.background.active}" }
+      }
+    }
+  }
+}

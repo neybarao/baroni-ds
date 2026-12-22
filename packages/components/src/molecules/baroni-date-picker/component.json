@@ -1,0 +1,150 @@
+{
+  "name": "baroni-date-picker",
+  "class": "BaroniDatePicker",
+  "level": "molecule",
+  "status": "beta",
+  "summary": "Date field: type the date in the page language or pick it from a calendar popup. ISO value, min/max, label, help and error text. Form-associated.",
+  "import": "@neybarao/baroni-components/date-picker",
+  "attributes": {
+    "label": {
+      "type": "string",
+      "description": "Visible label. Required."
+    },
+    "value": {
+      "type": "string",
+      "description": "Selected date, ISO format (2026-12-22). Empty means none. Submitted as is."
+    },
+    "min": {
+      "type": "string",
+      "description": "Earliest date (ISO). Earlier days are disabled in the calendar; a typed earlier date shows range-label and is invalid."
+    },
+    "max": {
+      "type": "string",
+      "description": "Latest date (ISO)."
+    },
+    "name": {
+      "type": "string",
+      "description": "Form field name. Submits the ISO date; nothing when empty."
+    },
+    "size": {
+      "type": "'sm' | 'md' | 'lg'",
+      "default": "md",
+      "description": "Field height; follows the density mode."
+    },
+    "placeholder": {
+      "type": "string",
+      "description": "Example of the expected input, such as dd/mm/yyyy. Never the label."
+    },
+    "help-text": {
+      "type": "string",
+      "description": "Hint under the field, linked with aria-describedby. Put the expected format here."
+    },
+    "error-text": {
+      "type": "string",
+      "description": "Error message; marks the field invalid and shows the message with an icon."
+    },
+    "required": {
+      "type": "boolean",
+      "default": false,
+      "description": "A date is needed. Adds a marker to the label."
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Not editable, not focusable, not submitted."
+    },
+    "readonly": {
+      "type": "boolean",
+      "default": false,
+      "description": "Not editable but focusable and submitted; the calendar button is disabled."
+    },
+    "first-day": {
+      "type": "number",
+      "description": "First day of the week in the calendar, 0 (Sunday) to 6. Default: from the page language."
+    },
+    "button-label": {
+      "type": "string",
+      "default": "Choose date",
+      "description": "Name of the calendar button; the selected date is added to it (translate it)."
+    },
+    "dialog-label": {
+      "type": "string",
+      "default": "Choose date",
+      "description": "Name of the calendar popup (translate it)."
+    },
+    "prev-label": {
+      "type": "string",
+      "default": "Previous month",
+      "description": "Name of the previous month button (translate it)."
+    },
+    "next-label": {
+      "type": "string",
+      "default": "Next month",
+      "description": "Name of the next month button (translate it)."
+    },
+    "invalid-label": {
+      "type": "string",
+      "default": "Enter a valid date.",
+      "description": "Message when the typed text is not a date (translate it)."
+    },
+    "range-label": {
+      "type": "string",
+      "default": "Enter a date in the allowed range.",
+      "description": "Message when the date is outside min/max (translate it)."
+    },
+    "required-label": {
+      "type": "string",
+      "default": "required",
+      "description": "Text announced for the required marker (translate it)."
+    }
+  },
+  "slots": {},
+  "parts": {
+    "label": "The label",
+    "field": "The box around the input and the button",
+    "control": "The native input",
+    "toggle": "The calendar button",
+    "popup": "The calendar popup (popover, role=dialog)",
+    "calendar": "The baroni-calendar inside the popup",
+    "help": "Help text",
+    "error": "Error text"
+  },
+  "events": {
+    "change": "A new date was committed: picked in the calendar, or typed and confirmed with Enter or by leaving the field"
+  },
+  "methods": {
+    "show()": "Opens the calendar on the selected date (or today) and focuses that day.",
+    "hide()": "Closes the calendar.",
+    "valueAsDate": "Property (JS, read only): the selected date as a Date at local noon, or null."
+  },
+  "tokens": [
+    "date-picker.toggle.size.{sm|md|lg}",
+    "date-picker.toggle.radius",
+    "date-picker.toggle.background.{hover|active}",
+    "calendar.*",
+    "menu.{background|border|border-width|radius|offset}",
+    "input.*",
+    "focus-ring.*"
+  ],
+  "accessibility": [
+    "WAI-ARIA date picker dialog pattern: the text input stays editable for people who prefer typing; the calendar button (aria-haspopup=dialog, aria-expanded) opens a non-modal dialog with the calendar and focuses the selected day or today. Alt+Arrow Down in the input opens it too.",
+    "In the popup, Tab moves between the month buttons and the day grid, Escape closes it and returns focus to the button, and picking a day closes it, fills the input and returns focus to the button. The button's name includes the selected date.",
+    "Typed dates are read in the page language's numeric order (22/12/2026 in Portuguese, 12/22/2026 in American English) or as ISO; two-digit years mean 2000-2099. Text that is not a date stays in the field with a visible message (invalid-label) so it can be fixed; dates outside min/max show range-label. Both block form submission.",
+    "Say the expected format in help-text. The value is always ISO, whatever the display language."
+  ],
+  "figma": {
+    "component": "Date picker",
+    "page": "Date picker",
+    "properties": {
+      "State": "Default | Focus | Filled | Disabled | Error",
+      "Size": "sm | md | lg",
+      "Label": "text",
+      "Value": "text"
+    },
+    "script": "packages/components/scripts/figma/date-picker.plugin.js"
+  },
+  "examples": [
+    "<baroni-date-picker label=\"Start date\" name=\"start\" help-text=\"Format: mm/dd/yyyy\"></baroni-date-picker>",
+    "<div lang=\"pt-BR\"><baroni-date-picker label=\"Data de entrega\" min=\"2026-12-01\" button-label=\"Escolher data\"></baroni-date-picker></div>"
+  ]
+}

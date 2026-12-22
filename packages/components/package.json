@@ -190,6 +190,14 @@
       "types": "./dist/atoms/baroni-number-field/index.d.ts",
       "default": "./dist/atoms/baroni-number-field/index.js"
     },
+    "./calendar": {
+      "types": "./dist/molecules/baroni-calendar/index.d.ts",
+      "default": "./dist/molecules/baroni-calendar/index.js"
+    },
+    "./date-picker": {
+      "types": "./dist/molecules/baroni-date-picker/index.d.ts",
+      "default": "./dist/molecules/baroni-date-picker/index.js"
+    },
     "./package.json": "./package.json"
   },
   "sideEffects": [

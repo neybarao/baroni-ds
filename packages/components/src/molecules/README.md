@@ -17,3 +17,5 @@ Small groups of atoms that work together, for example a form field with label, h
 | [`baroni-pagination`](baroni-pagination/component.json) | beta |
 | [`baroni-segmented-control`](baroni-segmented-control/component.json) | beta |
 | [`baroni-file-upload`](baroni-file-upload/component.json) | beta |
+| [`baroni-calendar`](baroni-calendar/component.json) | beta |
+| [`baroni-date-picker`](baroni-date-picker/component.json) | beta |

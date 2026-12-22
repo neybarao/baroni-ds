@@ -50,7 +50,7 @@ Order: divider (done 2026-12-22, D82), tag (done 2026-12-22, D83), segmented con
 
 ## Step 7. Milestone 5 components (in progress, D88)
 
-Order: number field (done 2026-12-22, D89), nested submenus (done 2026-12-22, D90), date picker, data grid. Each one is delivered in code, tests, Figma and the docs website.
+Order: number field (done 2026-12-22, D89), nested submenus (done 2026-12-22, D90), date picker and calendar (done 2026-12-22, D91), data grid. Each one is delivered in code, tests, Figma and the docs website.
 
 ## Step 8. Docs and distribution
 
