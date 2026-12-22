@@ -4,18 +4,54 @@
     "option": {
       "background": {
         "$type": "color",
-        "active": { "$value": "{color.background.active}", "$description": "The option the arrow keys point at (aria-activedescendant), and the one under the pointer. Uses the pressed fill because background.hover equals the raised surface in dark mode." }
+        "active": {
+          "$value": "{color.background.active}",
+          "$description": "The option the arrow keys point at (aria-activedescendant), and the one under the pointer. Uses the pressed fill because background.hover equals the raised surface in dark mode."
+        }
       },
       "indicator": {
         "$type": "color",
-        "selected": { "$value": "{color.border.brand}", "$description": "Check mark of the selected option, 3:1." }
+        "selected": {
+          "$value": "{color.border.brand}",
+          "$description": "Check mark of the selected option, 3:1."
+        }
       }
     },
     "text": {
       "$type": "color",
-      "empty": { "$value": "{color.text.secondary}", "$description": "The no-results message." },
-      "match": { "$value": "{color.text.primary}" }
+      "empty": {
+        "$value": "{color.text.secondary}",
+        "$description": "The no-results message."
+      },
+      "match": {
+        "$value": "{color.text.primary}"
+      },
+      "group": {
+        "$value": "{color.text.secondary}",
+        "$description": "Label of a group of options (<optgroup label>)."
+      }
     },
-    "match-font-weight": { "$type": "fontWeight", "$value": "{text.weight.semibold}", "$description": "The part of each option that matches the typed text." }
+    "match-font-weight": {
+      "$type": "fontWeight",
+      "$value": "{text.weight.semibold}",
+      "$description": "The part of each option that matches the typed text."
+    },
+    "group-label-font-size": {
+      "$type": "dimension",
+      "$value": "{text.xs.size}"
+    },
+    "group-label-line-height": {
+      "$type": "dimension",
+      "$value": "{text.xs.line-height}"
+    },
+    "group-label-font-weight": {
+      "$type": "fontWeight",
+      "$value": "{text.weight.semibold}"
+    },
+    "group-label-padding-block": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Above and below a group label; the first group has no space above."
+    }
   }
 }

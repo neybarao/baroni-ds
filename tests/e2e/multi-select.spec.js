@@ -98,3 +98,13 @@ test('in a form: one entry per value, required when empty, reset restores the se
   await form.getByRole('button', { name: 'Reset' }).click();
   expect(await values(h)).toEqual(['typography']);
 });
+
+test('optgroup options are listed in named groups', async ({ page }) => {
+  const h = page.locator('baroni-multi-select[data-case="groups"]');
+  await h.getByRole('combobox', { name: 'Tools' }).click();
+  const lb = h.locator('[part="listbox"]');
+  await expect.poll(async () => (await lb.getByRole('group', { name: 'Design' }).getByRole('option').allTextContents()).map((t) => t.trim())).toEqual(['Figma', 'Penpot']);
+  await expect(lb.getByRole('option', { name: 'Figma' })).toHaveAttribute('aria-selected', 'true');
+  await lb.getByRole('group', { name: 'Code' }).getByRole('option', { name: 'Zed' }).click();
+  expect(await h.evaluate((el) => el.values)).toEqual(['Figma', 'Zed']);
+});

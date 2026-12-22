@@ -38,6 +38,17 @@ export const Overview = {
           </div>`,
         )}
         ${section(
+          'Groups',
+          html`Wrap options in ${code('<optgroup label>')}, as in a select. Each group gets a label and ${code('role="group"')}; a disabled group disables its options.`,
+          html`<div style="max-inline-size:24rem">
+            <baroni-combobox data-case="groups" label="Time zone" placeholder="Search time zones">
+              <optgroup label="Americas"><option value="America/Sao_Paulo">São Paulo</option><option value="America/New_York">New York</option><option value="America/Mexico_City">Mexico City</option></optgroup>
+              <optgroup label="Europe"><option value="Europe/Lisbon">Lisbon</option><option value="Europe/Paris">Paris</option></optgroup>
+              <optgroup label="Asia (not available)" disabled><option value="Asia/Tokyo">Tokyo</option></optgroup>
+            </baroni-combobox>
+          </div>`,
+        )}
+        ${section(
           'Free text',
           html`With ${code('allow-custom')}, text that matches no option is kept as the value.`,
           html`<div style="max-inline-size:24rem">

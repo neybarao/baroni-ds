@@ -42,6 +42,10 @@ export const Overview = {
               ${skills(['Design systems', 'Research'])}
             </baroni-multi-select>
             <baroni-multi-select data-case="empty" label="Topics" placeholder="Search topics">${skills()}</baroni-multi-select>
+            <baroni-multi-select data-case="groups" label="Tools" placeholder="Search tools">
+              <optgroup label="Design"><option selected>Figma</option><option>Penpot</option></optgroup>
+              <optgroup label="Code"><option>VS Code</option><option>Zed</option></optgroup>
+            </baroni-multi-select>
           </div>`,
         )}
         ${section(

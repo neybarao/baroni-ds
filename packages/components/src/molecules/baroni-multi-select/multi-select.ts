@@ -1,5 +1,6 @@
 import { css, html, nothing, type PropertyValues } from 'lit';
 import { BaroniElement, defineElement } from '../../shared/baroni-element.js';
+import { optionDisabled, optionGroup, renderGrouped } from '../../shared/option-groups.js';
 import { BaroniCombobox } from '../../atoms/baroni-combobox/combobox.js';
 import '../../atoms/baroni-icon/icon.js';
 import '../../atoms/baroni-tag/tag.js';
@@ -10,6 +11,8 @@ interface Option {
   value: string;
   label: string;
   disabled: boolean;
+  /** Label of the option's <optgroup>, or ''. */
+  group: string;
   selected: boolean;
 }
 
@@ -41,7 +44,7 @@ const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCas
  * @attr removed-label - Template announced when an option is removed; `{option}` is replaced. Default "{option} removed" (translate it).
  * @attr remove-label - Start of each tag's remove button name. Default "Remove" (translate it).
  *
- * @slot - `<option>` elements (value, text, disabled, selected). They are read, not rendered.
+ * @slot - `<option>` elements (value, text, disabled, selected), optionally inside `<optgroup label>`. They are read, not rendered.
  *
  * @csspart label - The `<label>`.
  * @csspart field - The box around the tags, the input and the toggle button.
@@ -51,6 +54,8 @@ const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCas
  * @csspart toggle - The button that opens and closes the list.
  * @csspart listbox - The list of options (role=listbox, multiselectable), in the top layer.
  * @csspart option - Each option.
+ * @csspart group - A group of options (role=group), from an `<optgroup>`.
+ * @csspart group-label - The visible label of a group.
  * @csspart empty - The no-results message.
  * @csspart help - Help text.
  * @csspart error - Error text.
@@ -223,7 +228,8 @@ export class BaroniMultiSelect extends BaroniElement {
     this._options = [...this.querySelectorAll('option')].map((o) => ({
       value: o.value,
       label: (o.textContent ?? '').replace(/\s+/g, ' ').trim(),
-      disabled: o.disabled,
+      disabled: optionDisabled(o),
+      group: optionGroup(o),
       selected: o.defaultSelected,
     }));
     // The first time options are read, `selected` ones become the initial (and reset) values.
@@ -487,7 +493,9 @@ export class BaroniMultiSelect extends BaroniElement {
           @click=${this.#onOptionClick}
           @pointermove=${this.#onOptionMove}
         >
-          ${list.map(
+          ${renderGrouped(
+            list,
+            id,
             (o, i) => html`<div
               part="option"
               id="${id}-opt-${i}"

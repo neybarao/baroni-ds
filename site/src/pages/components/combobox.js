@@ -23,6 +23,23 @@ ${section(
   'Typing filters by "contains", ignoring case and accents, and the arrow keys move through the matches. Use it when the list is long enough that scrolling a select gets slow (roughly 15 or more options).',
 )}
 ${section(
+  'Groups',
+  example({
+    html: `
+<baroni-combobox label="Time zone" placeholder="Search time zones">
+  <optgroup label="Americas">
+    <option value="America/Sao_Paulo">São Paulo</option>
+    <option value="America/New_York">New York</option>
+  </optgroup>
+  <optgroup label="Europe">
+    <option value="Europe/Lisbon">Lisbon</option>
+    <option value="Europe/Paris">Paris</option>
+  </optgroup>
+</baroni-combobox>`,
+  }),
+  'Wrap options in <code>&lt;optgroup label&gt;</code>, as in a select. Each group shows its label and is a <code>role="group"</code> named by it, so screen readers say the group when the active option enters it. Typing filters options, not group names; a group with no match disappears. A disabled <code>optgroup</code> disables its options. The same works in <code>baroni-multi-select</code>.',
+)}
+${section(
   'Free text with suggestions',
   example({
     html: `

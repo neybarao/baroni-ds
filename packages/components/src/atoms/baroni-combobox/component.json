@@ -6,38 +6,159 @@
   "summary": "Text field with a list of options that filters as you type (accent-insensitive). WAI-ARIA combobox with listbox, form-associated.",
   "import": "@neybarao/baroni-components/combobox",
   "attributes": {
-    "label": { "type": "string", "description": "Visible label. Required; the list is named by it too." },
-    "value": { "type": "string", "default": "", "description": "Value of the selected option, or the typed text with allow-custom. The field shows the option's text." },
-    "name": { "type": "string", "description": "Form field name." },
-    "size": { "type": "string", "enum": ["sm", "md", "lg"], "default": "md", "description": "Same heights as the text field and select (density applies)." },
-    "placeholder": { "type": "string", "description": "Hint in the empty field. Never a replacement for the label." },
-    "help-text": { "type": "string", "description": "Hint under the field, linked with aria-describedby." },
-    "error-text": { "type": "string", "description": "Error message; marks the field invalid and shows the message with an icon." },
-    "required": { "type": "boolean", "default": false, "description": "An option must be selected (valueMissing otherwise). Adds a marker to the label." },
-    "disabled": { "type": "boolean", "default": false, "description": "Not changeable, not focusable, not submitted." },
-    "allow-custom": { "type": "boolean", "default": false, "description": "Text that matches no option is kept and becomes the value (free text with suggestions). Without it, leaving the field restores the selected option." },
-    "empty-label": { "type": "string", "default": "No results", "description": "Shown in the list, and announced, when nothing matches. Translate it." },
-    "toggle-label": { "type": "string", "default": "Show options", "description": "Accessible name of the chevron button. Translate it." },
-    "required-label": { "type": "string", "default": "required", "description": "Announced for the required marker. Translate it." },
-    "results-label": { "type": "string", "default": "{count} results", "description": "Announced in a polite live region after typing; {count} is replaced. Translate it." }
+    "label": {
+      "type": "string",
+      "description": "Visible label. Required; the list is named by it too."
+    },
+    "value": {
+      "type": "string",
+      "default": "",
+      "description": "Value of the selected option, or the typed text with allow-custom. The field shows the option's text."
+    },
+    "name": {
+      "type": "string",
+      "description": "Form field name."
+    },
+    "size": {
+      "type": "string",
+      "enum": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md",
+      "description": "Same heights as the text field and select (density applies)."
+    },
+    "placeholder": {
+      "type": "string",
+      "description": "Hint in the empty field. Never a replacement for the label."
+    },
+    "help-text": {
+      "type": "string",
+      "description": "Hint under the field, linked with aria-describedby."
+    },
+    "error-text": {
+      "type": "string",
+      "description": "Error message; marks the field invalid and shows the message with an icon."
+    },
+    "required": {
+      "type": "boolean",
+      "default": false,
+      "description": "An option must be selected (valueMissing otherwise). Adds a marker to the label."
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Not changeable, not focusable, not submitted."
+    },
+    "allow-custom": {
+      "type": "boolean",
+      "default": false,
+      "description": "Text that matches no option is kept and becomes the value (free text with suggestions). Without it, leaving the field restores the selected option."
+    },
+    "empty-label": {
+      "type": "string",
+      "default": "No results",
+      "description": "Shown in the list, and announced, when nothing matches. Translate it."
+    },
+    "toggle-label": {
+      "type": "string",
+      "default": "Show options",
+      "description": "Accessible name of the chevron button. Translate it."
+    },
+    "required-label": {
+      "type": "string",
+      "default": "required",
+      "description": "Announced for the required marker. Translate it."
+    },
+    "results-label": {
+      "type": "string",
+      "default": "{count} results",
+      "description": "Announced in a polite live region after typing; {count} is replaced. Translate it."
+    }
   },
-  "slots": { "": "<option> elements (value, text, disabled). Read into the list, not rendered." },
-  "parts": { "label": "The label", "field": "Box around the input and toggle", "control": "The native input (role=combobox)", "toggle": "Chevron button that opens the list", "listbox": "The list (role=listbox), in the top layer", "option": "Each option", "empty": "No-results message", "help": "Help text", "error": "Error text" },
-  "events": { "input": "While typing (native, composed)", "change": "When the value changes: an option is chosen, the field is cleared (Escape or emptied), or custom text is committed" },
+  "slots": {
+    "": "<option> elements, optionally inside <optgroup label> (a disabled optgroup disables its options) (value, text, disabled). Read into the list, not rendered."
+  },
+  "parts": {
+    "label": "The label",
+    "field": "Box around the input and toggle",
+    "control": "The native input (role=combobox)",
+    "toggle": "Chevron button that opens the list",
+    "listbox": "The list (role=listbox), in the top layer",
+    "option": "Each option",
+    "group": "A group of options (role=group named by its label), from an <optgroup>",
+    "group-label": "The visible label of a group",
+    "empty": "No-results message",
+    "help": "Help text",
+    "error": "Error text"
+  },
+  "events": {
+    "input": "While typing (native, composed)",
+    "change": "When the value changes: an option is chosen, the field is cleared (Escape or emptied), or custom text is committed"
+  },
   "methods": {},
-  "tokens": ["input.height.*", "input.padding-inline.*", "input.font-size.*", "input.line-height.*", "input.icon-size.*", "input.radius", "input.border-width", "input.gap", "input.field-gap", "input.color.*", "input.label-font-size", "input.label-line-height", "input.label-font-weight", "input.help-font-size", "input.help-line-height", "menu.background.default", "menu.border.default", "menu.border-width", "menu.radius", "menu.padding", "menu.offset", "menu.viewport-margin", "menu.item.height", "menu.item.padding-inline", "menu.item.gap", "menu.item.radius", "menu.item.font-size", "menu.item.line-height", "menu.item.icon-size", "menu.item.text.default", "menu.item.text.disabled", "combobox.option.background.active", "combobox.option.indicator.selected", "combobox.text.{empty|match}", "combobox.match-font-weight", "focus-ring.*"],
+  "tokens": [
+    "input.height.*",
+    "input.padding-inline.*",
+    "input.font-size.*",
+    "input.line-height.*",
+    "input.icon-size.*",
+    "input.radius",
+    "input.border-width",
+    "input.gap",
+    "input.field-gap",
+    "input.color.*",
+    "input.label-font-size",
+    "input.label-line-height",
+    "input.label-font-weight",
+    "input.help-font-size",
+    "input.help-line-height",
+    "menu.background.default",
+    "menu.border.default",
+    "menu.border-width",
+    "menu.radius",
+    "menu.padding",
+    "menu.offset",
+    "menu.viewport-margin",
+    "menu.item.height",
+    "menu.item.padding-inline",
+    "menu.item.gap",
+    "menu.item.radius",
+    "menu.item.font-size",
+    "menu.item.line-height",
+    "menu.item.icon-size",
+    "menu.item.text.default",
+    "menu.item.text.disabled",
+    "combobox.option.background.active",
+    "combobox.option.indicator.selected",
+    "combobox.text.{empty|match}",
+    "combobox.match-font-weight",
+    "focus-ring.*",
+    "combobox.text.group",
+    "combobox.group-label-font-size",
+    "combobox.group-label-line-height",
+    "combobox.group-label-font-weight",
+    "combobox.group-label-padding-block"
+  ],
   "accessibility": [
     "Follows the WAI-ARIA combobox pattern with a listbox popup and list autocomplete: the input has role=\"combobox\", aria-expanded, aria-controls and aria-autocomplete=\"list\"; focus stays in the input and aria-activedescendant points at the active option (same shadow root, so the reference works).",
     "Keys: ArrowDown/ArrowUp open the list and move through enabled options; Alt+ArrowDown opens without moving; Enter chooses the active option; Escape closes the list, and on a closed list clears the field. Typing filters (contains, ignoring case and accents) and makes the first match active.",
     "Options have aria-selected; the selected one also shows a check mark in the brand border color (3:1). The matching part of each option is bold, not just colored.",
     "The result count (or the no-results message) is announced in a polite live region after typing.",
     "The chevron button is out of the tab order (tabindex=-1), as the pattern recommends; the input is the only stop. The list panel is in the top layer and positioned with CSS anchor positioning, flipping above the field near the bottom of the screen.",
-    "Leaving the field keeps a valid state: an exact text match selects that option, an emptied field clears the value, and other text is reverted (or kept with allow-custom)."
+    "Leaving the field keeps a valid state: an exact text match selects that option, an emptied field clears the value, and other text is reverted (or kept with allow-custom).",
+    "Options inside <optgroup> are rendered in role=group named by the visible group label (APG listbox with grouped options); typing filters options, and a group with no matching option disappears."
   ],
   "figma": {
     "component": "Combobox",
     "page": "Combobox",
-    "properties": { "State": "Default | Focus | Open | Disabled | Error", "Size": "sm | md | lg", "Label": "text", "Value": "text" },
+    "properties": {
+      "State": "Default | Focus | Open | Disabled | Error",
+      "Size": "sm | md | lg",
+      "Label": "text",
+      "Value": "text"
+    },
     "script": "packages/components/scripts/figma/combobox.plugin.js"
   },
   "examples": [

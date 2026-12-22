@@ -146,3 +146,22 @@ test('the list is as wide as the field and sits under it', async ({ page }) => {
   expect(Math.round(list.width)).toBe(Math.round(field.width));
   expect(list.y).toBeGreaterThanOrEqual(field.y + field.height);
 });
+
+test('optgroup options are listed in named groups; filtering hides empty groups; a disabled group disables its options', async ({ page }) => {
+  const input = box(page, 'Time zone');
+  await input.click();
+  const lb = listbox(page, 'groups');
+  await expect(lb.getByRole('group')).toHaveCount(3);
+  await expect.poll(async () => (await lb.getByRole('group', { name: 'Europe' }).getByRole('option').allTextContents()).map((t) => t.trim())).toEqual(['Lisbon', 'Paris']);
+  await expect(lb.getByRole('group', { name: 'Asia (not available)' }).getByRole('option', { name: 'Tokyo' })).toHaveAttribute('aria-disabled', 'true');
+  // Arrow keys run through the groups in order, skipping the group labels.
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Enter');
+  await expect(host(page, 'groups')).toHaveJSProperty('value', 'Europe/Lisbon');
+  await input.fill('par');
+  await expect(lb.getByRole('group')).toHaveCount(1);
+  await expect.poll(async () => (await lb.getByRole('group', { name: 'Europe' }).getByRole('option').allTextContents()).map((t) => t.trim())).toEqual(['Paris']);
+});

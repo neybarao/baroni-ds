@@ -1,5 +1,6 @@
 import { css, html, nothing, type PropertyValues } from 'lit';
 import { BaroniElement, defineElement } from '../../shared/baroni-element.js';
+import { optionDisabled, optionGroup, renderGrouped, optionGroupStyles } from '../../shared/option-groups.js';
 import '../baroni-icon/icon.js';
 
 export type ComboboxSize = 'sm' | 'md' | 'lg';
@@ -8,6 +9,8 @@ interface Option {
   value: string;
   label: string;
   disabled: boolean;
+  /** Label of the option's <optgroup>, or ''. */
+  group: string;
 }
 
 let nextId = 0;
@@ -36,7 +39,7 @@ const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCas
  * @attr required-label - Text announced for the required marker. Default "required" (translate it).
  * @attr results-label - Template announced after typing; `{count}` is replaced. Default "{count} results" (translate it).
  *
- * @slot - `<option>` elements (value, text, disabled). They are read, not rendered.
+ * @slot - `<option>` elements (value, text, disabled), optionally inside `<optgroup label>`. They are read, not rendered.
  *
  * @csspart label - The `<label>`.
  * @csspart field - The box around the input and the toggle button.
@@ -44,6 +47,8 @@ const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCas
  * @csspart toggle - The button that opens and closes the list.
  * @csspart listbox - The list of options (role=listbox), in the top layer.
  * @csspart option - Each option.
+ * @csspart group - A group of options (role=group), from an `<optgroup>`.
+ * @csspart group-label - The visible label of a group.
  * @csspart empty - The no-results message.
  * @csspart help - Help text.
  * @csspart error - Error text.
@@ -110,6 +115,7 @@ export class BaroniCombobox extends BaroniElement {
 
   static override styles = [
     BaroniElement.baseStyles,
+    optionGroupStyles,
     css`
       :host {
         --_height: var(--baroni-input-height-md);
@@ -373,7 +379,8 @@ export class BaroniCombobox extends BaroniElement {
     this._options = [...this.querySelectorAll('option')].map((o) => ({
       value: o.value,
       label: (o.textContent ?? '').replace(/\s+/g, ' ').trim(),
-      disabled: o.disabled,
+      disabled: optionDisabled(o),
+      group: optionGroup(o),
     }));
   }
 
@@ -620,7 +627,9 @@ export class BaroniCombobox extends BaroniElement {
           @click=${this.#onOptionClick}
           @pointermove=${this.#onOptionMove}
         >
-          ${list.map(
+          ${renderGrouped(
+            list,
+            id,
             (o, i) => html`<div
               part="option"
               id="${id}-opt-${i}"
