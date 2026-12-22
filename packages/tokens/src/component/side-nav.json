@@ -1,0 +1,42 @@
+{
+  "side-nav": {
+    "$description": "baroni-side-nav, baroni-side-nav-group and baroni-side-nav-item component tokens. Items follow the density mode through control.height; the current page gets a tinted background, the brand text color, a heavier weight and a bar on the inline-start edge.",
+    "text": {
+      "$type": "color",
+      "default": { "$value": "{color.text.secondary}", "$description": "Item label." },
+      "hover": { "$value": "{color.text.primary}" },
+      "current": { "$value": "{color.text.brand-strong}", "$description": "Label of the current page." },
+      "group": { "$value": "{color.text.secondary}", "$description": "Group label." }
+    },
+    "background": {
+      "$type": "color",
+      "default": { "$value": "{color.background.none}" },
+      "hover": { "$value": "{color.background.hover}" },
+      "current": { "$value": "{color.brand.subtle}" }
+    },
+    "icon": {
+      "$type": "color",
+      "default": { "$value": "{color.text.secondary}" },
+      "current": { "$value": "{color.text.brand-strong}" }
+    },
+    "indicator": {
+      "$type": "color",
+      "current": { "$value": "{color.border.brand}", "$description": "Bar on the inline-start edge of the current item." }
+    },
+    "item-height": { "$type": "dimension", "$value": "{control.height.md}", "$description": "Follows density: 32/40/48px." },
+    "padding-inline": { "$type": "dimension", "$value": "{space.sm}" },
+    "padding": { "$type": "dimension", "$value": "{space.xs}", "$description": "Around the list of items." },
+    "gap": { "$type": "dimension", "$value": "{space.xs}", "$description": "Between the icon, the label and the end content." },
+    "item-gap": { "$type": "dimension", "$value": "{space.3xs}", "$description": "Between items." },
+    "group-gap": { "$type": "dimension", "$value": "{space.md}", "$description": "Above each group." },
+    "radius": { "$type": "dimension", "$value": "{radius.md}" },
+    "indicator-width": { "$type": "dimension", "$value": "{border-width.md}" },
+    "icon-size": { "$type": "dimension", "$value": "{size.icon.sm}" },
+    "font-size": { "$type": "dimension", "$value": "{text.sm.size}" },
+    "line-height": { "$type": "dimension", "$value": "{text.sm.line-height}" },
+    "current-font-weight": { "$type": "fontWeight", "$value": "{text.weight.medium}" },
+    "group-font-size": { "$type": "dimension", "$value": "{text.xs.size}" },
+    "group-line-height": { "$type": "dimension", "$value": "{text.xs.line-height}" },
+    "group-font-weight": { "$type": "fontWeight", "$value": "{text.weight.medium}" }
+  }
+}

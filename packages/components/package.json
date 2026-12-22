@@ -234,6 +234,18 @@
     "./tree": {
       "types": "./dist/molecules/baroni-tree/index.d.ts",
       "default": "./dist/molecules/baroni-tree/index.js"
+    },
+    "./side-nav-item": {
+      "types": "./dist/atoms/baroni-side-nav-item/index.d.ts",
+      "default": "./dist/atoms/baroni-side-nav-item/index.js"
+    },
+    "./side-nav-group": {
+      "types": "./dist/molecules/baroni-side-nav-group/index.d.ts",
+      "default": "./dist/molecules/baroni-side-nav-group/index.js"
+    },
+    "./side-nav": {
+      "types": "./dist/organisms/baroni-side-nav/index.d.ts",
+      "default": "./dist/organisms/baroni-side-nav/index.js"
     }
   },
   "sideEffects": [

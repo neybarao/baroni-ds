@@ -1,0 +1,93 @@
+{
+  "name": "baroni-side-nav-item",
+  "class": "BaroniSideNavItem",
+  "level": "atom",
+  "status": "beta",
+  "summary": "One side navigation link: icon, label and end content; the current page has aria-current=page.",
+  "import": "@neybarao/baroni-components/side-nav-item",
+  "attributes": {
+    "href": {
+      "type": "string",
+      "default": "",
+      "description": "Where the link goes."
+    },
+    "current": {
+      "type": "boolean",
+      "default": false,
+      "description": "Marks the page the person is on (aria-current=page)."
+    },
+    "icon": {
+      "type": "string",
+      "default": "",
+      "description": "Icon name shown before the label, such as home."
+    },
+    "target": {
+      "type": "string",
+      "default": "",
+      "description": "Passed to the link."
+    },
+    "rel": {
+      "type": "string",
+      "default": "",
+      "description": "Passed to the link."
+    }
+  },
+  "slots": {
+    "": "The label",
+    "end": "Content after the label, such as a count badge (non-interactive)"
+  },
+  "parts": {
+    "link": "The link",
+    "icon": "The icon",
+    "label": "The label"
+  },
+  "events": {},
+  "methods": {},
+  "tokens": [
+    "side-nav.text.default",
+    "side-nav.text.hover",
+    "side-nav.text.current",
+    "side-nav.text.group",
+    "side-nav.background.default",
+    "side-nav.background.hover",
+    "side-nav.background.current",
+    "side-nav.icon.default",
+    "side-nav.icon.current",
+    "side-nav.indicator.current",
+    "side-nav.item-height",
+    "side-nav.padding-inline",
+    "side-nav.padding",
+    "side-nav.gap",
+    "side-nav.item-gap",
+    "side-nav.group-gap",
+    "side-nav.radius",
+    "side-nav.indicator-width",
+    "side-nav.icon-size",
+    "side-nav.font-size",
+    "side-nav.line-height",
+    "side-nav.current-font-weight",
+    "side-nav.group-font-size",
+    "side-nav.group-line-height",
+    "side-nav.group-font-weight"
+  ],
+  "accessibility": [
+    "role=listitem with a native link inside, reached with Tab.",
+    "The current page has aria-current=page and is shown with a tinted background, the brand color, a heavier weight and a bar on the inline-start edge, not by color alone.",
+    "The icon is decorative; the label is the link's name. Long labels are cut with an ellipsis."
+  ],
+  "figma": {
+    "component": "Side nav item",
+    "properties": {
+      "State": "Default, Hover, Current",
+      "Icon": "boolean",
+      "Label": "text",
+      "Badge": "boolean"
+    },
+    "notes": "The Side navigation example is built from Side nav item instances.",
+    "page": "Side navigation",
+    "script": "packages/components/scripts/figma/side-nav.plugin.js"
+  },
+  "examples": [
+    "<baroni-side-nav-item href=\"/inbox\" icon=\"inbox\" current>Inbox</baroni-side-nav-item>"
+  ]
+}

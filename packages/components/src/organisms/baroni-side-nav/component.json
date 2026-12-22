@@ -1,0 +1,50 @@
+{
+  "name": "baroni-side-nav",
+  "class": "BaroniSideNav",
+  "level": "organism",
+  "status": "beta",
+  "summary": "Navigation landmark with a vertical list of links (baroni-side-nav-item) and groups (baroni-side-nav-group), header and footer slots.",
+  "import": "@neybarao/baroni-components/side-nav",
+  "attributes": {
+    "label": {
+      "type": "string",
+      "default": "Main",
+      "description": "Accessible name of the navigation landmark (translate it)."
+    },
+    "current-href": {
+      "type": "string",
+      "default": "",
+      "description": "Marks as current the item whose href equals this value (for example location.pathname), and clears the others."
+    }
+  },
+  "slots": {
+    "": "baroni-side-nav-item and baroni-side-nav-group elements",
+    "header": "Content above the links, such as a logo or a workspace switcher",
+    "footer": "Content below the links, such as the account menu"
+  },
+  "parts": {
+    "nav": "The <nav> landmark",
+    "list": "The list of links and groups (scrolls when taller than the nav)"
+  },
+  "events": {},
+  "methods": {
+    "items": "Property (JS, read-only): every link, groups included."
+  },
+  "tokens": [],
+  "accessibility": [
+    "A navigation landmark (<nav>) named by label, with lists of native links.",
+    "No arrow-key model: people move with Tab, as in any list of links (the APG treats site navigation as links, not a menu).",
+    "Give each navigation landmark on a page a different label.",
+    "On small screens put the side nav inside a baroni-drawer with a menu button; the drawer handles focus."
+  ],
+  "figma": {
+    "component": "Example: side navigation",
+    "properties": {},
+    "notes": "Built from Side nav item and Side nav group instances.",
+    "page": "Side navigation",
+    "script": "packages/components/scripts/figma/side-nav.plugin.js"
+  },
+  "examples": [
+    "<baroni-side-nav label=\"Main\" current-href=\"/inbox\">\n  <baroni-side-nav-item href=\"/\" icon=\"home\">Home</baroni-side-nav-item>\n  <baroni-side-nav-item href=\"/inbox\" icon=\"inbox\">Inbox</baroni-side-nav-item>\n</baroni-side-nav>"
+  ]
+}

@@ -65,6 +65,7 @@ export const nav = [
       { slug: 'components/stepper', title: 'Stepper' },
       { slug: 'components/time-field', title: 'Time field' },
       { slug: 'components/tree', title: 'Tree' },
+      { slug: 'components/side-nav', title: 'Side navigation' },
     ],
   },
 ];

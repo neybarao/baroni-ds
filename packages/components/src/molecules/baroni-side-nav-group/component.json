@@ -1,0 +1,62 @@
+{
+  "name": "baroni-side-nav-group",
+  "class": "BaroniSideNavGroup",
+  "level": "molecule",
+  "status": "beta",
+  "summary": "Group of side navigation links: a label, or a disclosure button (collapsible) with aria-expanded.",
+  "import": "@neybarao/baroni-components/side-nav-group",
+  "attributes": {
+    "label": {
+      "type": "string",
+      "default": "",
+      "description": "The group's label. It also names its list of links.",
+      "required": true
+    },
+    "collapsible": {
+      "type": "boolean",
+      "default": false,
+      "description": "Makes the label a button that shows and hides the links."
+    },
+    "expanded": {
+      "type": "boolean",
+      "default": false,
+      "description": "With collapsible: the links are shown. Set automatically when the group holds the current page."
+    },
+    "icon": {
+      "type": "string",
+      "default": "",
+      "description": "With collapsible: icon shown before the label, such as folder."
+    }
+  },
+  "slots": {
+    "": "baroni-side-nav-item elements"
+  },
+  "parts": {
+    "label": "The group label (a button when collapsible)",
+    "list": "The list of links"
+  },
+  "events": {
+    "baroni-toggle": "A collapsible group was opened or closed. detail = { expanded }."
+  },
+  "methods": {
+    "items": "Property (JS, read-only): the links of the group."
+  },
+  "tokens": [],
+  "accessibility": [
+    "role=listitem holding a list (role=list) named by the label (aria-labelledby).",
+    "collapsible uses the disclosure pattern: a button with aria-expanded and aria-controls; Enter or Space opens and closes it.",
+    "A group that holds the current page starts open, so the current link is never hidden."
+  ],
+  "figma": {
+    "component": "Side nav group",
+    "properties": {
+      "Kind": "Label, Collapsed, Expanded"
+    },
+    "notes": "Group header row; links below are Side nav item instances.",
+    "page": "Side navigation",
+    "script": "packages/components/scripts/figma/side-nav.plugin.js"
+  },
+  "examples": [
+    "<baroni-side-nav-group label=\"Projects\" collapsible>\n  <baroni-side-nav-item href=\"/p/baroni\">Baroni</baroni-side-nav-item>\n</baroni-side-nav-group>"
+  ]
+}
