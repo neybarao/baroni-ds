@@ -1,0 +1,35 @@
+{
+  "name": "baroni-empty-state",
+  "class": "BaroniEmptyState",
+  "level": "molecule",
+  "status": "beta",
+  "summary": "Icon, heading, short explanation and actions for an empty list, search result or page.",
+  "import": "@neybarao/baroni-components/empty-state",
+  "attributes": {
+    "heading": { "type": "string", "default": "", "description": "What is empty or what happened, for example \"No invoices yet\"." },
+    "heading-level": { "type": "number", "default": 3, "description": "Heading level, 2 to 6. Match the page outline." },
+    "icon": { "type": "string", "default": "inbox", "description": "Icon name (decorative). An empty string shows no icon." },
+    "size": { "type": "string", "enum": ["sm", "md"], "default": "md", "description": "sm inside a card, table or panel; md for a whole page or section." }
+  },
+  "slots": { "": "Short explanation: why it is empty and what to do", "icon": "Custom illustration (replaces the icon)", "heading": "Rich heading (replaces heading)", "actions": "One primary action, and at most one more" },
+  "parts": { "base": "The centered column", "icon": "The icon circle", "heading": "The heading (role=heading)", "body": "Wrapper of the explanation", "actions": "Wrapper of the actions" },
+  "events": {},
+  "methods": {},
+  "tokens": ["empty-state.gap.*", "empty-state.actions-gap", "empty-state.actions-margin", "empty-state.padding.*", "empty-state.icon-size.*", "empty-state.icon-box.*", "empty-state.heading-font-size.*", "empty-state.heading-line-height.*", "empty-state.heading-font-weight", "empty-state.font-size", "empty-state.line-height", "empty-state.radius", "empty-state.text.default", "empty-state.text.body", "empty-state.icon.default", "empty-state.background.icon"],
+  "accessibility": [
+    "The heading is a real heading (role=heading, aria-level from heading-level), so the empty state shows up in the page outline.",
+    "The icon or illustration is decorative and hidden from assistive technology; the heading and text carry the message.",
+    "When the empty state appears after an action (a search, a filter), announce the result in a live region, for example \"No results for 'tax'\".",
+    "Actions are ordinary buttons or links in the actions slot, with their own accessible names."
+  ],
+  "figma": {
+    "component": "Empty state",
+    "page": "Empty state",
+    "properties": { "Size": "sm | md", "Heading": "text", "Body": "text", "Show icon": "boolean", "Show actions": "boolean" },
+    "script": "packages/components/scripts/figma/empty-state.plugin.js"
+  },
+  "examples": [
+    "<baroni-empty-state heading=\"No invoices yet\">\n  Invoices you send will show up here.\n  <baroni-button slot=\"actions\" variant=\"primary\">Create invoice</baroni-button>\n</baroni-empty-state>",
+    "<baroni-empty-state size=\"sm\" icon=\"search\" heading=\"No results for “tax”\">Check the spelling or try other words.</baroni-empty-state>"
+  ]
+}

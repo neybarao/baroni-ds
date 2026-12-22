@@ -1,0 +1,54 @@
+{
+  "empty-state": {
+    "$description": "baroni-empty-state component tokens.",
+    "gap": {
+      "$type": "dimension",
+      "sm": { "$value": "{space.xs}" },
+      "md": { "$value": "{space.sm}" }
+    },
+    "actions-gap": { "$type": "dimension", "$value": "{space.sm}" },
+    "actions-margin": { "$type": "dimension", "$value": "{space.xs}", "$description": "Extra space above the actions." },
+    "padding": {
+      "$type": "dimension",
+      "sm": { "$value": "{space.lg}" },
+      "md": { "$value": "{space.2xl}" }
+    },
+    "icon-size": {
+      "$type": "dimension",
+      "sm": { "$value": "{size.icon.md}" },
+      "md": { "$value": "{size.icon.lg}" }
+    },
+    "icon-box": {
+      "$type": "dimension",
+      "sm": { "$value": "{size.avatar.md}" },
+      "md": { "$value": "{size.avatar.xl}" }
+    },
+    "heading-font-size": {
+      "$type": "dimension",
+      "sm": { "$value": "{text.md.size}" },
+      "md": { "$value": "{text.lg.size}" }
+    },
+    "heading-line-height": {
+      "$type": "dimension",
+      "sm": { "$value": "{text.md.line-height}" },
+      "md": { "$value": "{text.lg.line-height}" }
+    },
+    "heading-font-weight": { "$type": "fontWeight", "$value": "{text.weight.semibold}" },
+    "font-size": { "$type": "dimension", "$value": "{text.sm.size}" },
+    "line-height": { "$type": "dimension", "$value": "{text.sm.line-height}" },
+    "radius": { "$type": "dimension", "$value": "{radius.full}" },
+    "text": {
+      "$type": "color",
+      "default": { "$value": "{color.text.primary}", "$description": "Heading." },
+      "body": { "$value": "{color.text.secondary}", "$description": "Description." }
+    },
+    "icon": {
+      "$type": "color",
+      "default": { "$value": "{color.text.secondary}", "$description": "Decorative icon." }
+    },
+    "background": {
+      "$type": "color",
+      "icon": { "$value": "{color.background.surface-sunken}", "$description": "Circle behind the icon." }
+    }
+  }
+}

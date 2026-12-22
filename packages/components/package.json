@@ -134,6 +134,10 @@
       "types": "./dist/atoms/baroni-skeleton/index.d.ts",
       "default": "./dist/atoms/baroni-skeleton/index.js"
     },
+    "./empty-state": {
+      "types": "./dist/molecules/baroni-empty-state/index.d.ts",
+      "default": "./dist/molecules/baroni-empty-state/index.js"
+    },
     "./package.json": "./package.json"
   },
   "sideEffects": [

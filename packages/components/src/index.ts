@@ -31,6 +31,7 @@ export * from './molecules/baroni-tabs/index.js';
 export * from './molecules/baroni-breadcrumb/index.js';
 export * from './molecules/baroni-card/index.js';
 export * from './molecules/baroni-avatar-group/index.js';
+export * from './molecules/baroni-empty-state/index.js';
 
 // Organisms
 export * from './organisms/baroni-modal/index.js';
