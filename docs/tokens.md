@@ -73,7 +73,7 @@ Every variable has explicit scopes and WEB code syntax `var(--baroni-…)`, so D
 
 ### Icons in Figma
 
-The icon font cannot be drawn by Figma, so the **Icon** page holds SVG copies of the Baroni Icons as `Glyph/line/*`, `Glyph/duotone/*` and `Glyph/filled/*` components, plus the `Icon` component (Size xs to xl, bound to `icon/size/*`, with a `Glyph` instance swap). Outlines and fills are bound to `color/text/primary`, the duotone fill opacity to `icon/duotone-opacity`. To add icons, extend `packages/components/scripts/figma/icon-glyphs.plugin.js` and run it with the Figma MCP (filled glyphs: `icon-glyphs-filled.plugin.js`).
+The icon font cannot be drawn by Figma, so the **Icon** page holds SVG copies of the Baroni Icons as `Glyph/line/*`, `Glyph/duotone/*` and `Glyph/filled/*` components, plus the `Icon` component (Size xs to xl, bound to `icon/size/*`, with a `Glyph` instance swap). Outlines and fills are bound to `color/text/primary`, the duotone fill opacity to `icon/duotone-opacity`. To add icons, extend `packages/components/scripts/figma/icon-glyphs.plugin.js` and run it with the Figma MCP (filled glyphs: `icon-glyphs-filled.plugin.js`, then `icon-glyphs-filled-extra.plugin.js` for icons added later). Every glyph now exists in all three styles.
 
 ### Components in Figma
 
