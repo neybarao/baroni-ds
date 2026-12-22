@@ -1,7 +1,7 @@
 import { html } from 'lit';
 import '../../packages/components/src/molecules/baroni-avatar-group/index.ts';
 import { page, section, code } from '../foundations/_shared.js';
-import { PHOTO } from './Avatar.stories.js';
+import { PHOTO } from './_avatar-photo.js';
 
 const intro = 'A row of overlapping avatars. Past max, the rest collapse into a "+N" avatar.';
 const PEOPLE = ['Ana Souza', 'Bruno Lima', 'Carla Dias', 'Davi Rocha', 'Eva Nunes', 'Felipe Melo'];
