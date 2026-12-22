@@ -270,7 +270,11 @@ export class BaroniCommandMenu extends BaroniElement {
       const input = this.#input;
       if (input) input.value = '';
       this.#filter(true);
-      input?.focus();
+      // The inner modal calls showModal() in its own update, after this one: focus once it is open.
+      const modal = this.renderRoot.querySelector<HTMLElement & { updateComplete: Promise<boolean> }>('baroni-modal');
+      void (modal?.updateComplete ?? Promise.resolve(true)).then(() => {
+        if (this.open) input?.focus();
+      });
     }
   }
 
