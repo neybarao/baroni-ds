@@ -7,7 +7,7 @@ import { page, section, code } from '../foundations/_shared.js';
 const intro = 'Switches between panels of related content in the same place, one at a time.';
 const box = (content) => html`<div style="padding-block:var(--baroni-space-lg);max-inline-size:40rem">${content}</div>`;
 const p = (text) => html`<p style="margin:0;color:var(--baroni-color-text-secondary)">${text}</p>`;
-const settings = (attrs = {}) => html`<baroni-tabs label="Settings" data-tabs=${attrs.id ?? 'default'} activation=${attrs.activation ?? 'auto'} value=${attrs.value ?? ''}>
+const settings = (attrs = {}) => html`<baroni-tabs label="Settings" data-tabs=${attrs.id ?? 'default'} activation=${attrs.activation ?? 'auto'} value=${attrs.value ?? ''} variant=${attrs.variant ?? 'underline'} orientation=${attrs.orientation ?? 'horizontal'}>
   <baroni-tab panel="general">General</baroni-tab>
   <baroni-tab panel="notifications">Notifications</baroni-tab>
   <baroni-tab panel="billing">Billing</baroni-tab>
@@ -23,9 +23,13 @@ const settings = (attrs = {}) => html`<baroni-tabs label="Settings" data-tabs=${
 export default { title: 'Components/Tabs', parameters: { layout: 'fullscreen' } };
 
 export const Playground = {
-  args: { activation: 'auto' },
-  argTypes: { activation: { control: 'select', options: ['auto', 'manual'] } },
-  render: (a) => page('Tabs', intro, box(settings({ activation: a.activation })), 'Components'),
+  args: { activation: 'auto', variant: 'underline', orientation: 'horizontal' },
+  argTypes: {
+    activation: { control: 'select', options: ['auto', 'manual'] },
+    variant: { control: 'inline-radio', options: ['underline', 'pill'] },
+    orientation: { control: 'inline-radio', options: ['horizontal', 'vertical'] },
+  },
+  render: (a) => page('Tabs', intro, box(settings({ activation: a.activation, variant: a.variant, orientation: a.orientation })), 'Components'),
 };
 
 export const Overview = {
@@ -51,6 +55,16 @@ export const Overview = {
             <baroni-tab-panel name="alerts">${p('Push and email alerts.')}</baroni-tab-panel>
             <baroni-tab-panel name="payment">${p('Cards and billing address.')}</baroni-tab-panel>
           </baroni-tabs>`),
+        )}
+        ${section(
+          'Pill',
+          html`${code('variant="pill"')} draws the selected tab as a tinted pill with a border, without the divider. Use it for compact toolbars and filters.`,
+          box(settings({ id: 'pill', variant: 'pill' })),
+        )}
+        ${section(
+          'Vertical',
+          html`${code('orientation="vertical"')} puts the list in a column beside the panels, for settings pages. ArrowUp and ArrowDown move between tabs.`,
+          html`${box(settings({ id: 'vertical', orientation: 'vertical', value: 'notifications' }))}${box(settings({ id: 'vertical-pill', orientation: 'vertical', variant: 'pill' }))}`,
         )}
         ${section(
           'Manual activation',

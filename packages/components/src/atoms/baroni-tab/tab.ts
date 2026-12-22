@@ -91,7 +91,47 @@ export class BaroniTab extends BaroniElement {
       :host([selected]) [part='indicator'] {
         transform: none;
       }
+      /* Vertical underline: the indicator is a bar on the inline-end edge, over the list divider. */
+      :host([data-orientation='vertical']) {
+        border-radius: var(--baroni-tabs-tab-radius) 0 0 var(--baroni-tabs-tab-radius);
+      }
+      :host([data-orientation='vertical']) [part='indicator'] {
+        inset-inline: auto 0;
+        inset-block: 0;
+        inline-size: var(--baroni-tabs-tab-indicator-width);
+        block-size: auto;
+        transform: scaleY(0);
+      }
+      :host([data-orientation='vertical'][selected]) [part='indicator'] {
+        transform: none;
+      }
+      /* Pill: no indicator; the selected tab is a tinted pill with a brand border (3:1). */
+      :host([data-variant='pill']) {
+        border: var(--baroni-tabs-border-width) solid transparent;
+        border-radius: var(--baroni-tabs-tab-pill-radius);
+        transition-property: color, background-color;
+      }
+      :host([data-variant='pill']:hover) {
+        background: var(--baroni-tabs-tab-background-hover);
+      }
+      :host([data-variant='pill'][selected]) {
+        border-color: var(--baroni-tabs-tab-border-pill-selected);
+        background: var(--baroni-tabs-tab-background-pill-selected);
+        color: var(--baroni-tabs-tab-text-pill-selected);
+      }
+      :host([data-variant='pill'][disabled]) {
+        background: none;
+      }
+      :host([data-variant='pill']) [part='indicator'] {
+        display: none;
+      }
+      :host([data-variant='pill']:focus-visible) {
+        outline-offset: var(--baroni-focus-ring-offset);
+      }
       @media (forced-colors: active) {
+        :host([data-variant='pill'][selected]) {
+          border-color: Highlight;
+        }
         [part='indicator'] {
           background: Highlight;
         }

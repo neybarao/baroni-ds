@@ -106,3 +106,53 @@ test('a narrow list scrolls to the focused tab', async ({ page }) => {
   });
   expect(visible).toBe(true);
 });
+
+test('pill: the selected tab has a fill and a border, no indicator and no divider', async ({ page }) => {
+  const t = tabs(page, 'pill');
+  const sel = t.getByRole('tab', { name: 'General' });
+  const style = await sel.evaluate((el) => ({
+    bg: getComputedStyle(el).backgroundColor,
+    border: getComputedStyle(el).borderTopColor,
+    indicator: getComputedStyle(el.shadowRoot.querySelector('[part="indicator"]')).display,
+  }));
+  expect(style.bg).not.toBe('rgba(0, 0, 0, 0)');
+  expect(style.border).not.toBe('rgba(0, 0, 0, 0)');
+  expect(style.indicator).toBe('none');
+  const other = await t.getByRole('tab', { name: 'Billing' }).evaluate((el) => getComputedStyle(el).borderTopColor);
+  expect(other).toBe('rgba(0, 0, 0, 0)');
+  const divider = await t.evaluate((el) => getComputedStyle(el.shadowRoot.querySelector('[part="tablist"]')).borderBottomStyle);
+  expect(divider).toBe('none');
+  await t.getByRole('tab', { name: 'Billing' }).click();
+  await expect(t.getByRole('tab', { name: 'Billing' })).toHaveAttribute('aria-selected', 'true');
+});
+
+test('vertical: column beside the panels, aria-orientation, ArrowUp/ArrowDown', async ({ page }) => {
+  const t = tabs(page, 'vertical');
+  await expect(t.getByRole('tablist')).toHaveAttribute('aria-orientation', 'vertical');
+  const box = (name) => t.getByRole('tab', { name }).boundingBox();
+  const [a, b] = [await box('General'), await box('Notifications')];
+  expect(b.y).toBeGreaterThan(a.y);
+  expect(Math.round(b.x)).toBe(Math.round(a.x));
+  const panel = await t.getByRole('tabpanel').boundingBox();
+  expect(panel.x).toBeGreaterThan(a.x + a.width - 1);
+  await t.getByRole('tab', { name: 'Notifications' }).focus();
+  await page.keyboard.press('ArrowDown');
+  await expect(t.getByRole('tab', { name: 'Billing' })).toBeFocused();
+  await expect(t.getByRole('tab', { name: 'Billing' })).toHaveAttribute('aria-selected', 'true');
+  await page.keyboard.press('ArrowDown'); // skips the disabled tab
+  await expect(t.getByRole('tab', { name: 'Team' })).toBeFocused();
+  await page.keyboard.press('ArrowUp');
+  await expect(t.getByRole('tab', { name: 'Billing' })).toBeFocused();
+  // Left and right do nothing in a vertical list.
+  await page.keyboard.press('ArrowRight');
+  await expect(t.getByRole('tab', { name: 'Billing' })).toBeFocused();
+});
+
+test('vertical: the indicator is a bar on the inline-end edge of the selected tab', async ({ page }) => {
+  const t = tabs(page, 'vertical');
+  const tab = t.getByRole('tab', { name: 'Notifications' });
+  const [r, ind] = await tab.evaluate((el) => [el.getBoundingClientRect().toJSON(), el.shadowRoot.querySelector('[part="indicator"]').getBoundingClientRect().toJSON()]);
+  expect(Math.round(ind.right)).toBe(Math.round(r.right));
+  expect(Math.round(ind.height)).toBe(Math.round(r.height));
+  expect(ind.width).toBeLessThan(4);
+});
