@@ -1,0 +1,93 @@
+{
+  "name": "baroni-file-upload",
+  "class": "BaroniFileUpload",
+  "level": "molecule",
+  "status": "beta",
+  "summary": "Choose files with a button or by dropping them on a dashed zone; the chosen files are listed with their size and a remove button. Checks type and size. Form-associated.",
+  "import": "@neybarao/baroni-components/file-upload",
+  "attributes": {
+    "label": { "type": "string", "description": "Visible label. Required." },
+    "name": { "type": "string", "description": "Form field name. Every accepted file is submitted under it (FormData entries). Default \"file\" when empty." },
+    "accept": { "type": "string", "description": "Accepted types, as in the native input: extensions (.pdf), MIME types (image/png) or groups (image/*), comma separated. Filters the picker and is checked again for dropped files." },
+    "multiple": { "type": "boolean", "default": false, "description": "Allows more than one file; new files are added to the list. Without it, a new file replaces the current one." },
+    "max-size": { "type": "number", "description": "Largest accepted file, in bytes (for example 5000000 for 5 MB). Larger files are listed with an error and not submitted." },
+    "required": { "type": "boolean", "default": false, "description": "At least one accepted file is needed to submit. Adds a marker to the label." },
+    "required-label": { "type": "string", "default": "required", "description": "Text announced for the required marker (translate it)." },
+    "disabled": { "type": "boolean", "default": false, "description": "Not changeable, not focusable, not submitted. Drops are ignored." },
+    "help-text": { "type": "string", "description": "Hint under the zone, linked to the choose button with aria-describedby. Say which types and sizes are accepted." },
+    "error-text": { "type": "string", "description": "Error message; marks the field invalid and shows the message with an icon." },
+    "drop-label": { "type": "string", "default": "Drag files here or", "description": "Text in the zone, before the button (translate it)." },
+    "button-label": { "type": "string", "description": "Text of the choose button. Default \"Choose file\", or \"Choose files\" with multiple (translate it)." },
+    "remove-label": { "type": "string", "default": "Remove", "description": "Start of each remove button's accessible name; the file name is added (translate it)." },
+    "type-error-label": { "type": "string", "default": "File type not accepted.", "description": "Message shown on a file of the wrong type (translate it)." },
+    "size-error-label": { "type": "string", "default": "File is larger than {size}.", "description": "Message shown on a file over max-size; {size} becomes the formatted limit (translate it)." }
+  },
+  "slots": {},
+  "parts": {
+    "label": "The label",
+    "dropzone": "The dashed drop zone",
+    "trigger": "The choose button",
+    "list": "The file list (ul)",
+    "item": "One file of the list",
+    "remove": "The remove button of a file",
+    "help": "Help text",
+    "error": "Error text"
+  },
+  "events": {
+    "change": "The list of files changed (added or removed)",
+    "baroni-reject": "Files were refused by accept or max-size. detail.files lists the refused entries ({ file, error: 'type' | 'size' })"
+  },
+  "methods": {
+    "files": "Property (JS, read only): File[]. The accepted files, in the order they were added.",
+    "entries": "Property (JS): { file: File, error: '' | 'type' | 'size' }[]. Every listed file, refused ones included.",
+    "clear()": "Removes every file and fires change."
+  },
+  "tokens": [
+    "file-upload.dropzone.{padding|gap|radius|border-width|icon-size|font-size|line-height}",
+    "file-upload.dropzone.background.{default|dragging|disabled}",
+    "file-upload.dropzone.border.{default|dragging|invalid|disabled}",
+    "file-upload.dropzone.text.{default|disabled}",
+    "file-upload.dropzone.icon.default",
+    "file-upload.list-gap",
+    "file-upload.item.{gap|padding-block|padding-inline|radius|border-width|icon-size|remove-size}",
+    "file-upload.item.{name-font-size|name-line-height|name-font-weight|meta-font-size|meta-line-height}",
+    "file-upload.item.background.{default|remove-hover|remove-active}",
+    "file-upload.item.border.{default|invalid}",
+    "file-upload.item.text.{name|meta|error}",
+    "file-upload.item.icon.{default|error}",
+    "button.{height-sm|padding-inline-sm|font-size-sm|line-height-sm|font-weight|radius|border-width}",
+    "button.secondary.*",
+    "button.disabled.*",
+    "input.color.{label|help|error|text-disabled}",
+    "input.label-font-size",
+    "input.label-line-height",
+    "input.label-font-weight",
+    "input.help-font-size",
+    "input.help-line-height",
+    "input.field-gap",
+    "input.gap",
+    "focus-ring.*"
+  ],
+  "accessibility": [
+    "The choose button is a real button; its name is the button text plus the label (\"Choose file, Resume\"), and help and error text are linked with aria-describedby. The native file input is hidden and out of the tab order; the button opens it.",
+    "Dropping is an extra: everything works with the keyboard through the button. The drop prompt is aria-hidden because the button already says what to do.",
+    "Added files are announced in a polite live region, refused ones with their reason. The list is a <ul> named by the label.",
+    "Each file has a remove button named \"Remove <file name>\". After removing, focus moves to the next file's remove button, or back to the choose button when the list is empty.",
+    "Refused files stay in the list with an error icon, a danger border and the reason in text, so the state does not depend on color. They are not submitted.",
+    "The dashed zone edge uses the strong border (3:1) and turns brand while files are dragged over it."
+  ],
+  "figma": {
+    "component": "File upload",
+    "page": "File upload",
+    "properties": {
+      "State": "Default | Dragging | Disabled | Error",
+      "Label": "text",
+      "Show list": "boolean"
+    },
+    "script": "packages/components/scripts/figma/file-upload.plugin.js"
+  },
+  "examples": [
+    "<baroni-file-upload label=\"Resume\" accept=\".pdf,.docx\" max-size=\"5000000\" help-text=\"PDF or Word, up to 5 MB.\" name=\"resume\"></baroni-file-upload>",
+    "<baroni-file-upload label=\"Photos\" accept=\"image/*\" multiple></baroni-file-upload>"
+  ]
+}

@@ -41,6 +41,7 @@ export * from './molecules/baroni-empty-state/index.js';
 export * from './molecules/baroni-accordion/index.js';
 export * from './molecules/baroni-pagination/index.js';
 export * from './molecules/baroni-segmented-control/index.js';
+export * from './molecules/baroni-file-upload/index.js';
 
 // Organisms
 export * from './organisms/baroni-modal/index.js';

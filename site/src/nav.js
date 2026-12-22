@@ -55,6 +55,7 @@ export const nav = [
       { slug: 'components/segmented-control', title: 'Segmented control' },
       { slug: 'components/slider', title: 'Slider' },
       { slug: 'components/combobox', title: 'Combobox' },
+      { slug: 'components/file-upload', title: 'File upload' },
     ],
   },
 ];

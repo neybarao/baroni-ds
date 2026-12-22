@@ -182,6 +182,10 @@
       "types": "./dist/atoms/baroni-combobox/index.d.ts",
       "default": "./dist/atoms/baroni-combobox/index.js"
     },
+    "./file-upload": {
+      "types": "./dist/molecules/baroni-file-upload/index.d.ts",
+      "default": "./dist/molecules/baroni-file-upload/index.js"
+    },
     "./package.json": "./package.json"
   },
   "sideEffects": [
