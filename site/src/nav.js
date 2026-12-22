@@ -59,6 +59,7 @@ export const nav = [
       { slug: 'components/number-field', title: 'Number field' },
       { slug: 'components/date-picker', title: 'Date picker' },
       { slug: 'components/data-grid', title: 'Data grid' },
+      { slug: 'components/range-slider', title: 'Range slider' },
     ],
   },
 ];

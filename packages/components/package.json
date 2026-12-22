@@ -202,6 +202,10 @@
       "types": "./dist/organisms/baroni-data-grid/index.d.ts",
       "default": "./dist/organisms/baroni-data-grid/index.js"
     },
+    "./range-slider": {
+      "types": "./dist/atoms/baroni-range-slider/index.d.ts",
+      "default": "./dist/atoms/baroni-range-slider/index.js"
+    },
     "./package.json": "./package.json"
   },
   "sideEffects": [
