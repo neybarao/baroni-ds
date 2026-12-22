@@ -1,13 +1,19 @@
 import { css, html, nothing, type PropertyValues } from 'lit';
 import { BaroniElement, defineElement } from '../../shared/baroni-element.js';
 import '../../atoms/baroni-icon/icon.js';
+import '../../atoms/baroni-progress/progress.js';
 
 let nextId = 0;
 
 /** One entry of the file list. Rejected files are listed with their reason but never submitted. */
 export interface BaroniFileEntry {
   file: File;
-  error: '' | 'type' | 'size';
+  /** Why the file is not submitted: wrong type, too large, or a failed upload (setUploadError). */
+  error: '' | 'type' | 'size' | 'upload';
+  /** Upload progress from setProgress: 0-100, null while the amount is unknown, undefined when not tracked. */
+  progress?: number | null;
+  /** Message of a failed upload (setUploadError). */
+  message?: string;
 }
 
 /** Does `file` match an `accept` list such as ".pdf, image/*, text/plain"? Empty accept = anything. */
@@ -46,6 +52,8 @@ export function fileMatchesAccept(file: File, accept: string): boolean {
  * @attr button-label - Text of the choose button. Default "Choose file", or "Choose files" with multiple (translate it).
  * @attr remove-label - Start of each remove button's name; the file name is added. Default "Remove" (translate it).
  * @attr type-error-label - Message for a file of the wrong type. Default "File type not accepted." (translate it).
+ * @attr progress-label - Name of each progress bar; `{file}` is replaced by the file name. Default "Uploading {file}" (translate it).
+ * @attr done-label - Shown after the size once setProgress reaches 100, and announced with the file name. Default "Uploaded" (translate it).
  * @attr size-error-label - Message for a file over max-size; `{size}` is replaced by the limit. Default "File is larger than {size}." (translate it).
  *
  * @csspart label - The label.
@@ -54,6 +62,7 @@ export function fileMatchesAccept(file: File, accept: string): boolean {
  * @csspart list - The file list (`<ul>`).
  * @csspart item - One file of the list.
  * @csspart remove - The remove button of a file.
+ * @csspart progress - The progress bar of a file being uploaded (a baroni-progress), after setProgress.
  * @csspart help - Help text.
  * @csspart error - Error text.
  *
@@ -78,6 +87,8 @@ export class BaroniFileUpload extends BaroniElement {
     buttonLabel: { attribute: 'button-label' },
     removeLabel: { attribute: 'remove-label' },
     typeErrorLabel: { attribute: 'type-error-label' },
+    progressLabel: { attribute: 'progress-label' },
+    doneLabel: { attribute: 'done-label' },
     sizeErrorLabel: { attribute: 'size-error-label' },
     formDisabled: { state: true },
     dragging: { state: true },
@@ -97,6 +108,8 @@ export class BaroniFileUpload extends BaroniElement {
   declare dropLabel: string;
   declare buttonLabel: string;
   declare removeLabel: string;
+  declare progressLabel: string;
+  declare doneLabel: string;
   declare typeErrorLabel: string;
   declare sizeErrorLabel: string;
   declare formDisabled: boolean;
@@ -235,6 +248,12 @@ export class BaroniFileUpload extends BaroniElement {
         font-size: var(--baroni-file-upload-item-icon-size);
         color: var(--baroni-file-upload-item-icon-default);
       }
+      [part='item'].done > baroni-icon {
+        color: var(--baroni-file-upload-item-icon-done);
+      }
+      [part='progress'] {
+        margin-block-start: var(--baroni-file-upload-item-progress-gap);
+      }
       [part='item'].invalid > baroni-icon {
         color: var(--baroni-file-upload-item-icon-error);
       }
@@ -325,6 +344,8 @@ export class BaroniFileUpload extends BaroniElement {
     this.dropLabel = 'Drag files here or';
     this.buttonLabel = '';
     this.removeLabel = 'Remove';
+    this.progressLabel = 'Uploading {file}';
+    this.doneLabel = 'Uploaded';
     this.typeErrorLabel = 'File type not accepted.';
     this.sizeErrorLabel = 'File is larger than {size}.';
     this.formDisabled = false;
@@ -336,6 +357,37 @@ export class BaroniFileUpload extends BaroniElement {
   /** The accepted files, in the order they were added. Read only: add files through the picker or drop. */
   get files(): File[] {
     return this.entries.filter((e) => !e.error).map((e) => e.file);
+  }
+
+  /**
+   * Shows the upload progress of one listed file: a number from 0 to 100, or null while the amount is unknown.
+   * The component does not upload; call this from your own upload code. At 100 the bar is replaced by
+   * the done label and a check icon, and the file name is announced as uploaded.
+   */
+  setProgress(file: File, value: number | null): void {
+    const entry = this.entries.find((e) => e.file === file);
+    if (!entry || entry.error) return;
+    const next = value === null ? null : Math.min(100, Math.max(0, Number(value) || 0));
+    const wasDone = entry.progress === 100;
+    this.entries = this.entries.map((e) => (e === entry ? { ...e, progress: next } : e));
+    if (next === 100 && !wasDone) this.#say(`${file.name}: ${this.doneLabel}`);
+  }
+
+  /**
+   * Marks one listed file as failed to upload, with a message shown in place of its size and announced.
+   * Like a refused file, it stays listed until removed and is not submitted with the form.
+   */
+  setUploadError(file: File, message: string): void {
+    const entry = this.entries.find((e) => e.file === file);
+    if (!entry) return;
+    this.entries = this.entries.map((e) => (e === entry ? { ...e, error: 'upload', message, progress: undefined } : e));
+    this.#say(`${file.name}: ${message}`);
+    this.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+
+  #say(text: string): void {
+    const status = this.renderRoot.querySelector('[role="status"]');
+    if (status) status.textContent = text;
   }
 
   get form(): HTMLFormElement | null {
@@ -394,6 +446,7 @@ export class BaroniFileUpload extends BaroniElement {
   #errorMessage(entry: BaroniFileEntry): string {
     if (entry.error === 'type') return this.typeErrorLabel;
     if (entry.error === 'size') return this.sizeErrorLabel.replace('{size}', this.#formatSize(this.maxSize));
+    if (entry.error === 'upload') return entry.message ?? '';
     return '';
   }
 
@@ -547,11 +600,31 @@ export class BaroniFileUpload extends BaroniElement {
       ${this.entries.length
         ? html`<ul part="list" aria-label=${this.label}>
             ${this.entries.map(
-              (entry, i) => html`<li part="item" class=${entry.error ? 'invalid' : ''}>
-                <baroni-icon name=${entry.error ? 'error' : 'document'} size="inherit"></baroni-icon>
+              (entry, i) => {
+                const done = !entry.error && entry.progress === 100;
+                const busy = !entry.error && entry.progress !== undefined && !done;
+                const size = this.#formatSize(entry.file.size);
+                const meta = entry.error
+                  ? this.#errorMessage(entry)
+                  : done
+                    ? `${size} · ${this.doneLabel}`
+                    : busy && entry.progress !== null
+                      ? `${size} · ${Math.round(entry.progress as number)}%`
+                      : size;
+                return html`<li part="item" class=${entry.error ? 'invalid' : done ? 'done' : ''}>
+                <baroni-icon name=${entry.error ? 'error' : done ? 'check-circle' : 'document'} size="inherit"></baroni-icon>
                 <span class="info">
                   <span class="name" title=${entry.file.name}>${entry.file.name}</span>
-                  <span class="meta">${entry.error ? this.#errorMessage(entry) : this.#formatSize(entry.file.size)}</span>
+                  <span class="meta">${meta}</span>
+                  ${busy
+                    ? html`<baroni-progress
+                        part="progress"
+                        size="sm"
+                        hide-label
+                        label=${this.progressLabel.replace('{file}', entry.file.name)}
+                        value=${entry.progress ?? nothing}
+                      ></baroni-progress>`
+                    : nothing}
                 </span>
                 <button
                   part="remove"
@@ -563,7 +636,8 @@ export class BaroniFileUpload extends BaroniElement {
                 >
                   <baroni-icon name="close" size="inherit"></baroni-icon>
                 </button>
-              </li>`,
+              </li>`;
+              },
             )}
           </ul>`
         : nothing}

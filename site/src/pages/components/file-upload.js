@@ -34,7 +34,27 @@ ${section(
 )}
 ${section(
   'Uploading',
-  '<p>The component only collects files. Inside a <code>&lt;form&gt;</code>, each accepted file is submitted under <code>name</code> (use <code>enctype="multipart/form-data"</code>). To upload right away, listen to <code>change</code> and send <code>element.files</code> yourself; show progress with <code>baroni-progress</code> next to it.</p>',
+  example({
+    html: `
+<baroni-file-upload id="assets" label="Assets" multiple></baroni-file-upload>
+<script type="module">
+  const el = document.getElementById('assets');
+  el.addEventListener('change', () => {
+    for (const entry of el.entries) {
+      if (entry.error || entry.progress !== undefined) continue;
+      // Replace this timer with your upload (for example XMLHttpRequest upload.onprogress).
+      let p = 0;
+      el.setProgress(entry.file, 0);
+      const timer = setInterval(() => {
+        p += 20;
+        el.setProgress(entry.file, p);
+        if (p >= 100) clearInterval(timer);
+      }, 300);
+    }
+  });
+</script>`,
+  }),
+  'The component only collects files. Inside a <code>&lt;form&gt;</code>, each accepted file is submitted under <code>name</code> (use <code>enctype="multipart/form-data"</code>). To upload right away, listen to <code>change</code>, send each file yourself and report back: <code>setProgress(file, value)</code> draws a progress bar on that file (0 to 100, or <code>null</code> while the amount is unknown), and at 100 shows <code>done-label</code> with a check icon. <code>setUploadError(file, message)</code> shows the message on the file and keeps it out of the form. Both are announced to screen readers.',
 )}
 ${section(
   'Best practices',

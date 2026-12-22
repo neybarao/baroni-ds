@@ -12,6 +12,28 @@ const sample = () => [
   { file: file('raw-footage.mov', 48_000_000, 'video/quicktime'), error: 'type' },
 ];
 
+const uploading = () => [
+  { file: file('brand-guide.pdf', 3_100_000, 'application/pdf'), error: '', progress: 64 },
+  { file: file('logo.svg', 12_000, 'image/svg+xml'), error: '', progress: null },
+  { file: file('cover.png', 920_000, 'image/png'), error: '', progress: 100 },
+  { file: file('interview.mp4', 4_200_000, 'video/mp4'), error: 'upload', message: 'Upload failed. Try again.' },
+];
+
+/** Fake upload for the demo: moves every new file from 0 to 100 with setProgress. */
+const simulate = (e) => {
+  const el = e.currentTarget;
+  for (const entry of el.entries) {
+    if (entry.error || entry.progress !== undefined) continue;
+    let p = 0;
+    el.setProgress(entry.file, 0);
+    const timer = setInterval(() => {
+      p += 20;
+      el.setProgress(entry.file, p);
+      if (p >= 100) clearInterval(timer);
+    }, 300);
+  }
+};
+
 export default { title: 'Components/File upload', parameters: { layout: 'fullscreen' } };
 
 export const Playground = {
@@ -49,6 +71,14 @@ export const Overview = {
           html`<div style="display:grid;gap:var(--baroni-space-xl);max-inline-size:28rem">
             <baroni-file-upload data-case="resume" label="Resume" accept=".pdf,.docx" max-size="5000000" help-text="PDF or Word, up to 5 MB."></baroni-file-upload>
             <baroni-file-upload data-case="list" label="Attachments" multiple accept="image/*,.pdf" max-size="5000000" .entries=${sample()}></baroni-file-upload>
+          </div>`,
+        )}
+        ${section(
+          'Upload progress',
+          html`The component does not upload. Your code calls ${code('setProgress(file, value)')} (0 to 100, or ${code('null')} while unknown) and ${code('setUploadError(file, message)')}. Files picked in the second example get a simulated upload.`,
+          html`<div style="display:grid;gap:var(--baroni-space-xl);max-inline-size:28rem">
+            <baroni-file-upload data-case="progress" label="Assets" multiple .entries=${uploading()}></baroni-file-upload>
+            <baroni-file-upload data-case="simulate" label="Try it" multiple @change=${simulate}></baroni-file-upload>
           </div>`,
         )}
         ${section(

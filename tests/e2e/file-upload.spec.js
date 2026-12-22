@@ -134,3 +134,24 @@ test('in a form: required until a file is chosen, submits every file under name,
   await expect(h.getByRole('listitem')).toHaveCount(0);
   expect(await form.evaluate((f) => new FormData(f).getAll('receipts').length)).toBe(0);
 });
+
+test('setProgress shows a named progress bar per file, then the done label; setUploadError marks the file failed', async ({ page }) => {
+  const h = host(page, 'progress');
+  const items = h.locator('[part="item"]');
+  await expect(items.nth(0).getByRole('progressbar', { name: 'Uploading brand-guide.pdf' })).toHaveAttribute('aria-valuenow', '64');
+  await expect(items.nth(0).locator('.meta')).toContainText('64%');
+  // null = indeterminate: a bar without a value.
+  await expect(items.nth(1).getByRole('progressbar', { name: 'Uploading logo.svg' })).not.toHaveAttribute('aria-valuenow', /.*/);
+  await expect(items.nth(2).getByRole('progressbar')).toHaveCount(0);
+  await expect(items.nth(2).locator('.meta')).toContainText('Uploaded');
+  await expect(items.nth(3).locator('.meta')).toHaveText('Upload failed. Try again.');
+  expect(await h.evaluate((el) => el.files.map((f) => f.name))).toEqual(['brand-guide.pdf', 'logo.svg', 'cover.png']);
+
+  await h.evaluate((el) => el.setProgress(el.entries[0].file, 100));
+  await expect(items.nth(0).getByRole('progressbar')).toHaveCount(0);
+  await expect(h.locator('[role="status"]')).toHaveText('brand-guide.pdf: Uploaded');
+  await h.evaluate((el) => el.setUploadError(el.entries[1].file, 'Server error.'));
+  await expect(items.nth(1).locator('.meta')).toHaveText('Server error.');
+  await expect(h.locator('[role="status"]')).toHaveText('logo.svg: Server error.');
+  expect(await h.evaluate((el) => el.files.length)).toBe(2);
+});
