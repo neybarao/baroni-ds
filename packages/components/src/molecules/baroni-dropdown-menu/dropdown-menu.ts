@@ -263,7 +263,12 @@ export class BaroniDropdownMenu extends BaroniElement {
   #onContextMenu = (e: MouseEvent) => {
     if (!this.#context || this.disabled || !this.#isTrigger(e)) return;
     e.preventDefault();
-    this.#openAt(e.clientX, e.clientY);
+    const { clientX: x, clientY: y } = e;
+    if (e.buttons & 2) {
+      // Firefox and Safari on some systems fire contextmenu on mousedown: opening now would let the release of the
+      // same button light-dismiss the popover, so open after it.
+      window.addEventListener('pointerup', () => setTimeout(() => this.#openAt(x, y)), { once: true, capture: true });
+    } else this.#openAt(x, y);
   };
 
   #onToggle = (e: Event) => {
