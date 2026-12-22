@@ -1,12 +1,12 @@
 /* Playground. Loaded after landing.css, which holds the shared header, color picker and table rules. */
 
-.bench { display: grid; grid-template-columns: 22rem minmax(0, 1fr); max-inline-size: 120rem; margin-inline: auto; }
-.playground .top { --baroni-app-header-padding-inline: var(--baroni-space-lg); }
+.bench { display: grid; grid-template-columns: 22rem minmax(0, 1fr); gap: var(--baroni-space-xl); max-inline-size: 96rem; margin-inline: auto; padding: var(--baroni-space-xl) var(--gutter) var(--baroni-space-3xl); }
 
 .tools {
-  position: sticky; inset-block-start: 3.5rem; align-self: start; display: grid; align-content: start; gap: var(--baroni-space-xl);
-  block-size: calc(100dvh - 3.5rem); overflow-y: auto; padding: var(--baroni-space-lg);
-  border-inline-end: var(--baroni-border-width-sm) solid var(--baroni-color-border-default); background: var(--baroni-color-background-surface);
+  --below-header: 6rem;
+  position: sticky; inset-block-start: var(--below-header); align-self: start; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--baroni-space-xl);
+  max-block-size: calc(100dvh - var(--below-header) - var(--baroni-space-md)); overflow-y: auto; padding: var(--baroni-space-lg);
+  border: var(--line); border-radius: var(--soft); background: var(--baroni-color-background-surface);
 }
 .landing .tools h1 { font-size: var(--baroni-text-2xl-size); line-height: var(--baroni-text-2xl-line-height); letter-spacing: -0.02em; }
 .tools header p { color: var(--baroni-color-text-secondary); }
@@ -21,7 +21,7 @@
 .found-colors button { inline-size: 2.5rem; block-size: 2.5rem; border: var(--baroni-border-width-sm) solid var(--baroni-color-border-strong); border-radius: var(--baroni-radius-md); background: var(--seed); cursor: pointer; }
 .found-colors button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--baroni-color-background-surface), 0 0 0 4px var(--baroni-color-text-primary); }
 
-.stage { min-inline-size: 0; padding: var(--baroni-space-lg) clamp(var(--baroni-space-md), 3vw, var(--baroni-space-2xl)) var(--baroni-space-3xl); }
+.stage { min-inline-size: 0; }
 .stage-scale { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); block-size: 5rem; margin-block-end: var(--baroni-space-md); overflow: hidden; border: var(--baroni-border-width-sm) solid var(--baroni-color-border-subtle); border-radius: var(--baroni-radius-lg); }
 .stage-scale .scale-col { padding: var(--baroni-space-2xs) var(--baroni-space-xs); }
 [data-contrast-count] { font-variant-numeric: tabular-nums; color: var(--baroni-color-text-tertiary); }
@@ -57,7 +57,7 @@
 
 @media (max-width: 64rem) {
   .bench { grid-template-columns: minmax(0, 1fr); }
-  .tools { position: static; block-size: auto; overflow: visible; border-inline-end: 0; border-block-end: var(--baroni-border-width-sm) solid var(--baroni-color-border-default); }
+  .tools { position: static; max-block-size: none; overflow: visible; }
 }
 @media (max-width: 40rem) {
   .playground .pairs { font-size: var(--baroni-text-xs-size); }

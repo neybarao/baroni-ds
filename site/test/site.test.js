@@ -7,10 +7,10 @@ import { pages } from '../src/nav.js';
 import { components, repoRoot, tokens } from '../src/lib/data.js';
 
 const pageFile = (slug) => join(repoRoot, 'site/src/pages', `${slug}.js`);
-import { body as landing } from '../src/landing/page.js';
+import { body as landing, render as landingPage } from '../src/landing/page.js';
 import { body as playground } from '../src/playground/page.js';
 import { dominantColors } from '../src/playground/image-colors.js';
-import { contrastReport, DEFAULTS, designMd, fromQuery, paletteFor, themeCss, toHex, toQuery } from '../src/landing/theme.js';
+import { contrastReport, DEFAULTS, LANDING_TINT, designMd, fromQuery, paletteFor, themeCss, toHex, toQuery } from '../src/landing/theme.js';
 
 describe('landing page', () => {
   it('links every component to a docs page', () => {
@@ -18,6 +18,12 @@ describe('landing page', () => {
     const html = landing({ base: '/', docPages });
     for (const tag of Object.keys(components)) expect(html).toContain(`href="/components/${tag}/"`);
     expect(html).not.toContain('undefined');
+  });
+
+  it('starts with its own grays, before any script runs', () => {
+    const css = themeCss({ tint: LANDING_TINT });
+    expect(css).toContain('--baroni-color-neutral-50: oklch(');
+    expect(landingPage({ base: '/', siteUrl: '', docPages: {}, assets: { js: 'a.js', css: [] } })).toContain(`<style data-theme-css>${css}</style>`);
   });
 });
 

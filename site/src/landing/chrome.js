@@ -28,10 +28,9 @@ export const segmented = (label, key, value, options) => `<div class="control">
 </div>`;
 
 const SECTIONS = [
-  ['theming', 'Theming', 'palette'],
   ['components', 'Components', 'grid'],
-  ['tokens', 'Tokens', 'code'],
-  ['agents', 'AI agents', 'ai-agent'],
+  ['ai-ready', 'AI ready', 'ai-agent'],
+  ['customize', 'Customize', 'palette'],
   ['accessibility', 'Accessibility', 'accessibility'],
 ];
 
@@ -46,8 +45,8 @@ export const siteHeader = ({ base, here = 'landing' }) => {
   return `<baroni-app-header class="top" sticky menu-button nav-label="Site">
   <a slot="brand" class="top-brand" href="${base}">${logo}<span>Baroni</span></a>
   ${nav.map((l) => `<a href="${l.href}"${l.current ? ' aria-current="page"' : ''}>${l.label}</a>`).join('\n  ')}
-  <baroni-button slot="actions" variant="ghost" type="button" icon-only icon-start="dark-mode" label="Switch between light and dark" data-theme-toggle></baroni-button>
-  <baroni-button slot="actions" href="${base}introduction/">Docs</baroni-button>
+  <baroni-button slot="actions" variant="ghost" type="button" class="soft" icon-only icon-start="dark-mode" label="Switch between light and dark" data-theme-toggle></baroni-button>
+  <baroni-button slot="actions" class="ink" href="${base}introduction/">Docs</baroni-button>
 </baroni-app-header>
 <baroni-drawer id="top-drawer" label="Site" placement="start">
   <baroni-side-nav label="Site">
@@ -76,8 +75,8 @@ export const commandMenu = ({ base, docPages, here = 'landing' }) => {
 </baroni-command-menu>`;
 };
 
-/** A full page outside the docs layout. siteUrl is the origin, for the absolute links that social previews need. */
-export const pageDocument = ({ base, siteUrl, assets, path, title, description, bodyClass, body }) => {
+/** A full page outside the docs layout. style: theme CSS the page starts with. siteUrl is the origin, for the absolute links that social previews need. */
+export const pageDocument = ({ base, siteUrl, assets, path, title, description, bodyClass, body, style = '' }) => {
   const url = `${siteUrl}${base}${path}`;
   return `<!doctype html>
 <html lang="en" data-density="default">
@@ -98,6 +97,7 @@ export const pageDocument = ({ base, siteUrl, assets, path, title, description, 
 <link rel="icon" href="${base}favicon.svg" type="image/svg+xml">
 <script>${bootScript}document.documentElement.dataset.density='default';</script>
 ${assets.css.map((c) => `<link rel="stylesheet" href="${base}${c}">`).join('\n')}
+${style && `<style data-theme-css>${style}</style>`}
 <script type="module" src="${base}${assets.js}"></script>
 </head>
 <body class="${bodyClass}">

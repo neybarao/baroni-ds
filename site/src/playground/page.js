@@ -92,9 +92,9 @@ ${siteHeader({ base, here: 'playground' })}
     </section>
 
     <div class="tools-actions">
-      <baroni-button type="button" variant="secondary" data-share>Copy link</baroni-button>
-      <baroni-button type="button" variant="ghost" data-shuffle>Shuffle</baroni-button>
-      <baroni-button type="button" variant="ghost" data-reset>Reset</baroni-button>
+      <baroni-button type="button" variant="secondary" class="soft" data-share>Copy link</baroni-button>
+      <baroni-button type="button" variant="ghost" class="soft" data-shuffle>Shuffle</baroni-button>
+      <baroni-button type="button" variant="ghost" class="soft" data-reset>Reset</baroni-button>
     </div>
   </div>
 

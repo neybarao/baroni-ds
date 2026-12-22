@@ -12,9 +12,10 @@ The public website of the Baroni Design System: a landing page at the root and t
 
 The root of the site presents the system and lets visitors restyle it live.
 
-- `src/landing/page.js` is the HTML. Counts, the token chain and the spec excerpt come from the system's own files.
+- `src/landing/page.js` is the HTML. It has three messages: the components, AI ready and fully customizable. Counts, the token chain and the spec excerpt come from the system's own files.
 - `src/landing/theme.js` turns a brand color and a corner style into CSS, with the same palette generator as `npm run palette`. When the exact color would break an AA contrast pair, only its hue and chroma are used.
 - `src/client/landing.js` and `landing.css` are its own bundle entry; the docs do not load them.
+- The look is flat: pure grays (`LANDING_TINT`), one column between hairlines, dark buttons (`.ink`) and white ones (`.soft`). The brand color is kept for the components on show. The shapes follow the corner tokens.
 - `public/og.png` (1200 x 630) is the social preview, a screenshot of the hero. Redo it when the headline changes.
 
 ## Playground

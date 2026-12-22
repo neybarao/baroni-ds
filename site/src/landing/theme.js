@@ -9,6 +9,8 @@ import primitives from '../../../packages/tokens/src/primitive/color.json' with 
 import { pairs } from './pairs.js';
 
 export const DEFAULT_SEED = '#6855d7';
+/** The landing page starts with pure grays, so the components and the brand color stand out. */
+export const LANDING_TINT = 0;
 export const DEFAULTS = { seed: DEFAULT_SEED, tint: 12, font: 'geist', radius: 'default', pill: false, shadows: true, density: 'default' };
 
 /** Fonts offered in the playground. All are free for commercial use (SIL Open Font License 1.1). */

@@ -26,6 +26,7 @@ function set(change) {
 function render() {
   const palette = paletteFor(theme.seed, theme.tint);
   sheet.textContent = themeCss(theme, palette);
+  document.documentElement.dataset.corners = theme.radius;
   $$('.pane').forEach((p) => (p.dataset.density = theme.density));
 
   // Controls, so shuffle, reset, links and logos show their choice.

@@ -1,7 +1,7 @@
 // Behavior of the landing page. main.js loads the fonts, tokens, components and the shared theme code.
 import { onThemeChange, setSiteTheme, siteTheme } from './chrome.js';
 import { wcagContrast } from 'culori';
-import { DEFAULT_SEED, paletteFor, themeCss, toQuery } from '../landing/theme.js';
+import { DEFAULT_SEED, LANDING_TINT, paletteFor, themeCss, toQuery } from '../landing/theme.js';
 import './landing.css';
 
 const root = document.documentElement;
@@ -9,8 +9,8 @@ const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
 
 // The visitor's theme: a <style> after the system's own CSS, exactly what "Copy theme CSS" gives.
-const state = { seed: DEFAULT_SEED, radius: 'default' };
-const sheet = document.head.appendChild(document.createElement('style'));
+const state = { seed: DEFAULT_SEED, tint: LANDING_TINT, radius: 'default' };
+const sheet = $('[data-theme-css]');
 
 function measure() {
   const styles = getComputedStyle(root);
@@ -23,8 +23,9 @@ function measure() {
 }
 
 function update() {
-  const palette = paletteFor(state.seed);
+  const palette = paletteFor(state.seed, state.tint);
   sheet.textContent = themeCss(state, palette);
+  root.dataset.corners = state.radius;
   $$('[data-seed]').forEach((i) => (i.checked = i.value === state.seed));
   $$('[data-seed-custom]').forEach((i) => {
     i.value = state.seed;
@@ -41,7 +42,7 @@ function update() {
 // The playground opens with the theme built here.
 function linkPlayground() {
   const link = $('[data-playground-link]');
-  link.hash = toQuery({ ...state, density: control('density').value });
+  link.setAttribute('href', `${link.getAttribute('href').split('#')[0]}#${toQuery({ ...state, density: control('density').value })}`);
 }
 
 $$('[data-seed]').forEach((i) => i.addEventListener('change', () => { state.seed = i.value; update(); }));
@@ -68,10 +69,6 @@ $('[data-reset]').addEventListener('click', () => {
 });
 $('[data-copy-theme]').addEventListener('click', async () => {
   const css = themeCss(state);
-  if (!css) {
-    window.toast('This is the default theme. Change the color or the corners first.');
-    return;
-  }
   try {
     await navigator.clipboard.writeText(css);
     window.toast('Theme CSS copied. Load it after tokens.css.', { variant: 'success' });
@@ -132,14 +129,5 @@ grid.rows = Array.from({ length: 5000 }, (_, i) => ({
 const month = new Date().toLocaleDateString('en-CA').slice(0, 8);
 Object.assign($('#show-calendar'), { rangeStart: `${month}08`, rangeEnd: `${month}17` });
 $('[data-open-command]').addEventListener('click', () => ($('#site-commands').open = true));
-
-// Right-to-left demo. The stepper is vertical where its labels do not fit side by side.
-const narrow = matchMedia('(max-width: 40rem)');
-const fitStepper = () => ($('#rtl-stepper').orientation = narrow.matches ? 'vertical' : 'horizontal');
-narrow.addEventListener('change', fitStepper);
-fitStepper();
-$('[data-rtl-switch]').addEventListener('change', (e) => {
-  $('[data-rtl-stage]').dir = e.currentTarget.checked ? 'rtl' : 'ltr';
-});
 
 update();
