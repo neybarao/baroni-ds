@@ -46,6 +46,15 @@ export class BaroniDropdownMenu extends BaroniElement {
   #hoverTimer = 0;
   #typed = '';
   #typedAt = 0;
+  /** Context menus (baroni-context-menu): where to open, in viewport coordinates. */
+  #point = { x: 0, y: 0 };
+
+  /** Set by baroni-context-menu: the trigger slot is a region that opens the menu with a right-click. */
+  static contextMode = false;
+
+  get #context(): boolean {
+    return (this.constructor as typeof BaroniDropdownMenu).contextMode;
+  }
 
   static override styles = [
     BaroniElement.baseStyles,
@@ -143,6 +152,7 @@ export class BaroniDropdownMenu extends BaroniElement {
     this.addEventListener('keydown', this.#onKeyDown);
     this.addEventListener('click', this.#onClick);
     this.addEventListener('pointermove', this.#onPointerMove);
+    this.addEventListener('contextmenu', this.#onContextMenu);
   }
 
   override disconnectedCallback() {
@@ -150,6 +160,7 @@ export class BaroniDropdownMenu extends BaroniElement {
     this.removeEventListener('keydown', this.#onKeyDown);
     this.removeEventListener('click', this.#onClick);
     this.removeEventListener('pointermove', this.#onPointerMove);
+    this.removeEventListener('contextmenu', this.#onContextMenu);
   }
 
   get #menu(): HTMLElement | null {
@@ -207,6 +218,7 @@ export class BaroniDropdownMenu extends BaroniElement {
     const isOpen = menu.matches(':popover-open');
     if (this.open && !isOpen) {
       menu.showPopover();
+      if (this.#context) this.#place(menu);
       const items = this.#items;
       if (this.#focusOnOpen !== 'none') (this.#focusOnOpen === 'last' ? items.at(-1) : items[0])?.focus();
       this.#focusOnOpen = 'first';
@@ -215,8 +227,44 @@ export class BaroniDropdownMenu extends BaroniElement {
       for (const sub of this.#submenus) sub.open = false;
       menu.hidePopover();
     }
-    this.#target?.setAttribute('aria-expanded', String(this.open));
+    if (!this.#context) this.#target?.setAttribute('aria-expanded', String(this.open));
   }
+
+  /** Context menus: puts the menu at the pointer (or under the focused element), kept inside the viewport. */
+  #place(menu: HTMLElement) {
+    // The viewport margin, read back from the max-block-size (100vh minus twice the margin) so it follows the token.
+    const margin = Math.max(0, (window.innerHeight - parseFloat(getComputedStyle(menu).maxBlockSize)) / 2) || 0;
+    const r = menu.getBoundingClientRect();
+    let { x, y } = this.#point;
+    if (this.matches(':dir(rtl)')) x -= r.width;
+    if (x + r.width > window.innerWidth - margin) x = window.innerWidth - margin - r.width;
+    if (y + r.height > window.innerHeight - margin) y = Math.max(margin, y - r.height);
+    menu.style.left = `${Math.max(margin, x)}px`;
+    menu.style.top = `${Math.max(margin, y)}px`;
+  }
+
+  /** The focused element, looking inside shadow roots. */
+  #deepActive(): HTMLElement | null {
+    let el = document.activeElement;
+    while (el?.shadowRoot?.activeElement) el = el.shadowRoot.activeElement;
+    return el instanceof HTMLElement && el !== document.body ? el : null;
+  }
+
+  #openAt(x: number, y: number) {
+    this.#point = { x, y };
+    this.#target = this.#deepActive() ?? (slotted(this.renderRoot, 'trigger') as HTMLElement | null);
+    if (this.open) {
+      const menu = this.#menu;
+      if (menu) this.#place(menu);
+      this.#items[0]?.focus();
+    } else this.open = true;
+  }
+
+  #onContextMenu = (e: MouseEvent) => {
+    if (!this.#context || this.disabled || !this.#isTrigger(e)) return;
+    e.preventDefault();
+    this.#openAt(e.clientX, e.clientY);
+  };
 
   #onToggle = (e: Event) => {
     if ((e as ToggleEvent).newState !== 'closed') return;
@@ -241,7 +289,7 @@ export class BaroniDropdownMenu extends BaroniElement {
 
   #onClick = (e: MouseEvent) => {
     if (this.#isTrigger(e)) {
-      if (this.disabled) return;
+      if (this.disabled || this.#context) return;
       if (this.#parentMenu) {
         // A submenu item opens its submenu (it is not an action) and stays open on a second click.
         if (!this.open) this.open = true;
@@ -364,6 +412,16 @@ export class BaroniDropdownMenu extends BaroniElement {
     }
     if (this.#isTrigger(e)) {
       if (this.disabled) return;
+      if (this.#context) {
+        // Keyboard equivalents of a right-click: the Menu key and Shift+F10, opened under the focused element.
+        if (e.key === 'ContextMenu' || (e.shiftKey && e.key === 'F10')) {
+          e.preventDefault();
+          const el = (e.composedPath()[0] as Element) ?? this;
+          const r = el.getBoundingClientRect();
+          this.#openAt(this.matches(':dir(rtl)') ? r.right : r.left, r.bottom);
+        }
+        return;
+      }
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
         e.preventDefault();
         this.#focusOnOpen = e.key === 'ArrowUp' ? 'last' : 'first';
@@ -417,6 +475,11 @@ export class BaroniDropdownMenu extends BaroniElement {
       this.#target.removeAttribute('aria-expanded');
       this.#target.removeAttribute('aria-haspopup');
     }
+    if (this.#context) {
+      // A context menu's trigger is a region, not a button: no aria-haspopup or aria-expanded on it.
+      this.requestUpdate();
+      return;
+    }
     this.#target = target;
     const nested = host instanceof BaroniMenuItem && this.parentElement instanceof BaroniDropdownMenu;
     this.toggleAttribute('data-submenu', nested);
@@ -428,6 +491,7 @@ export class BaroniDropdownMenu extends BaroniElement {
 
   #menuLabel() {
     if (this.label) return this.label;
+    if (this.#context) return nothing;
     const t = this.#target;
     return t?.getAttribute('aria-label') || (slotted(this.renderRoot, 'trigger')?.textContent ?? '').trim() || nothing;
   }

@@ -49,6 +49,7 @@ export * from './molecules/baroni-stepper/index.js';
 export * from './molecules/baroni-tree/index.js';
 export * from './molecules/baroni-side-nav-group/index.js';
 export * from './molecules/baroni-command-group/index.js';
+export * from './molecules/baroni-context-menu/index.js';
 export * from './molecules/baroni-card/index.js';
 export * from './molecules/baroni-avatar-group/index.js';
 export * from './molecules/baroni-empty-state/index.js';

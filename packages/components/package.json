@@ -274,6 +274,10 @@
     "./app-header": {
       "types": "./dist/organisms/baroni-app-header/index.d.ts",
       "default": "./dist/organisms/baroni-app-header/index.js"
+    },
+    "./context-menu": {
+      "types": "./dist/molecules/baroni-context-menu/index.d.ts",
+      "default": "./dist/molecules/baroni-context-menu/index.js"
     }
   },
   "sideEffects": [

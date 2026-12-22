@@ -1,0 +1,70 @@
+{
+  "name": "baroni-context-menu",
+  "class": "BaroniContextMenu",
+  "level": "molecule",
+  "status": "beta",
+  "summary": "Context menu: right-click, the Menu key or Shift+F10 on a region opens a menu of actions at the pointer. Same items and keyboard as baroni-dropdown-menu.",
+  "import": "@neybarao/baroni-components/context-menu",
+  "attributes": {
+    "open": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the menu is open. Set it to close the menu from code."
+    },
+    "label": {
+      "type": "string",
+      "default": "",
+      "description": "Accessible name of the menu, such as \"File actions\" (translate it)."
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "The region keeps the browser's own context menu."
+    }
+  },
+  "slots": {
+    "trigger": "The region that opens the menu, such as a card, a table row or a canvas. Make it, or something inside it, focusable",
+    "": "<baroni-menu-item> elements, <hr> between groups, and nested <baroni-dropdown-menu> elements for submenus"
+  },
+  "parts": {
+    "anchor": "Wrapper around the region",
+    "menu": "The floating list (a popover with role=menu), placed at the pointer"
+  },
+  "events": {
+    "baroni-select": "When an item is chosen. detail = { item, value, checked }. Cancelable: preventDefault() keeps the menu open.",
+    "baroni-show": "After the menu opens.",
+    "baroni-hide": "After the menu closes."
+  },
+  "methods": {
+    "hide()": "Closes the menu."
+  },
+  "tokens": [
+    "menu.background.default",
+    "menu.border.default",
+    "menu.border-width",
+    "menu.radius",
+    "menu.padding",
+    "menu.offset",
+    "menu.viewport-margin",
+    "menu.separator.default",
+    "elevation.md",
+    "motion.duration.sm",
+    "motion.easing.enter"
+  ],
+  "accessibility": [
+    "Opens with a right-click, the Menu key or Shift+F10 on the region (or an element inside it); the browser's own menu is replaced only there.",
+    "The menu (role=menu) uses the same keyboard as baroni-dropdown-menu: focus moves to the first item, Up/Down/Home/End, typeahead, Enter or Space to choose, Escape closes and returns focus to the element that had it, submenus open with Arrow Right.",
+    "The region is not a button: it gets no aria-haspopup. Every action in a context menu must also be reachable another way (a toolbar or a More button), because the context menu is hard to discover.",
+    "The menu opens at the pointer, or under the focused element from the keyboard, and stays inside the viewport."
+  ],
+  "figma": {
+    "page": "Context menu",
+    "script": "packages/components/scripts/figma/context-menu.plugin.js",
+    "component": "Example: context menu",
+    "properties": {},
+    "notes": "Built from Menu item instances (Dropdown menu page)."
+  },
+  "examples": [
+    "<baroni-context-menu label=\"File actions\">\n  <baroni-card slot=\"trigger\" tabindex=\"0\">report.pdf</baroni-card>\n  <baroni-menu-item value=\"open\">Open</baroni-menu-item>\n  <baroni-menu-item value=\"rename\">Rename</baroni-menu-item>\n  <hr />\n  <baroni-menu-item value=\"delete\">Delete</baroni-menu-item>\n</baroni-context-menu>"
+  ]
+}
