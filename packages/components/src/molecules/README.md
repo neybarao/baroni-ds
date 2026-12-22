@@ -22,3 +22,4 @@ Small groups of atoms that work together, for example a form field with label, h
 | [`baroni-multi-select`](baroni-multi-select/component.json) | beta |
 | [`baroni-date-range-picker`](baroni-date-range-picker/component.json) | beta |
 | [`baroni-stepper`](baroni-stepper/component.json) | beta |
+| [`baroni-tree`](baroni-tree/component.json) | beta |

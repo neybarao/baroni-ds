@@ -64,6 +64,7 @@ export const nav = [
       { slug: 'components/date-range-picker', title: 'Date range picker' },
       { slug: 'components/stepper', title: 'Stepper' },
       { slug: 'components/time-field', title: 'Time field' },
+      { slug: 'components/tree', title: 'Tree' },
     ],
   },
 ];

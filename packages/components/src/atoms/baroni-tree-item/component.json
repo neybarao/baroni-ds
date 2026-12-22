@@ -1,0 +1,102 @@
+{
+  "name": "baroni-tree-item",
+  "class": "BaroniTreeItem",
+  "level": "atom",
+  "status": "beta",
+  "summary": "One tree item (role=treeitem): label, optional icon, nested child items that expand and collapse.",
+  "import": "@neybarao/baroni-components/tree-item",
+  "attributes": {
+    "label": {
+      "type": "string",
+      "default": "",
+      "description": "The item's text. It is also its accessible name.",
+      "required": true
+    },
+    "icon": {
+      "type": "string",
+      "default": "",
+      "description": "Icon name shown before the label, such as folder."
+    },
+    "expanded": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows the child items. Only meaningful when the item has children."
+    },
+    "selected": {
+      "type": "boolean",
+      "default": false,
+      "description": "Marks the item as selected (with the tree's selection)."
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Can be focused but not selected, expanded or collapsed."
+    },
+    "value": {
+      "type": "string",
+      "default": "",
+      "description": "Identifies the item in events and in the tree's value. Defaults to the label."
+    }
+  },
+  "slots": {
+    "": "Child baroni-tree-item elements",
+    "end": "Content at the end of the row, such as a count badge (non-interactive)"
+  },
+  "parts": {
+    "row": "The visible row (chevron, icon, label)",
+    "toggle": "The expand chevron (decorative)",
+    "icon": "The item icon",
+    "label": "The label",
+    "group": "The container of the child items (role=group)"
+  },
+  "events": {
+    "baroni-toggle": "The item was expanded or collapsed by the person. detail = { expanded }."
+  },
+  "methods": {
+    "toggle(force?)": "Expands or collapses the item (ignored when disabled or without children) and fires baroni-toggle.",
+    "items": "Property (JS, read-only): the direct child items.",
+    "key": "Property (JS, read-only): value, or the label."
+  },
+  "tokens": [
+    "tree.text.default",
+    "tree.text.selected",
+    "tree.text.disabled",
+    "tree.background.default",
+    "tree.background.hover",
+    "tree.background.selected",
+    "tree.background.selected-hover",
+    "tree.icon.default",
+    "tree.icon.selected",
+    "tree.row-height",
+    "tree.padding-inline",
+    "tree.indent",
+    "tree.gap",
+    "tree.radius",
+    "tree.icon-size",
+    "tree.font-size",
+    "tree.line-height",
+    "tree.selected-font-weight"
+  ],
+  "accessibility": [
+    "role=treeitem with aria-level, aria-setsize and aria-posinset set by the tree; aria-expanded only on items with children; aria-selected with selection=\"single\".",
+    "The accessible name is the label (aria-label), so child items are not read as part of their parent.",
+    "The chevron is decorative and mirrors in right-to-left pages; expanding is done with the Right and Left keys or a click.",
+    "Disabled items stay focusable (aria-disabled) so people can find them."
+  ],
+  "figma": {
+    "component": "Tree item",
+    "page": "Tree",
+    "properties": {
+      "State": "Default, Hover, Selected, Disabled",
+      "Expandable": "None, Collapsed, Expanded",
+      "Level": "1, 2, 3",
+      "Label": "text",
+      "Icon": "boolean"
+    },
+    "notes": "The Tree example on the same page is built from Tree item instances.",
+    "script": "packages/components/scripts/figma/tree.plugin.js"
+  },
+  "examples": [
+    "<baroni-tree-item label=\"src\" icon=\"folder\" expanded>\n  <baroni-tree-item label=\"index.ts\" icon=\"document\"></baroni-tree-item>\n</baroni-tree-item>"
+  ]
+}

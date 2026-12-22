@@ -66,7 +66,7 @@ Order: file upload thumbnails (done 2026-12-22, D106), combobox options loaded f
 
 ## Step 11. Milestone 9 (in progress, D110)
 
-Order: stepper (done 2026-12-22, D111), time field (done 2026-12-22, D112), tree view, side navigation. Each one is delivered in code, tests, Figma and the docs website.
+Order: stepper (done 2026-12-22, D111), time field (done 2026-12-22, D112), tree view (done 2026-12-22, D113), side navigation. Each one is delivered in code, tests, Figma and the docs website.
 
 ## Step 12. Docs and distribution
 

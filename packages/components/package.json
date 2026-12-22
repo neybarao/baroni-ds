@@ -226,6 +226,14 @@
     "./time-field": {
       "types": "./dist/atoms/baroni-time-field/index.d.ts",
       "default": "./dist/atoms/baroni-time-field/index.js"
+    },
+    "./tree-item": {
+      "types": "./dist/atoms/baroni-tree-item/index.d.ts",
+      "default": "./dist/atoms/baroni-tree-item/index.js"
+    },
+    "./tree": {
+      "types": "./dist/molecules/baroni-tree/index.d.ts",
+      "default": "./dist/molecules/baroni-tree/index.js"
     }
   },
   "sideEffects": [

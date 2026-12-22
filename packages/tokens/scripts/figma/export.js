@@ -50,7 +50,7 @@ function scopesFor(t, collection) {
     if (/radius/.test(n)) return ['CORNER_RADIUS'];
     if (/border-width|ring\.width|spinner\.width/.test(n)) return ['STROKE_FLOAT'];
     if (/height|icon\.size|size\.(icon|avatar)|icon-size|avatar\.size|spinner\.size|circle-size|rect-height|thumb-size|remove-size|stepper\.size|toggle\.size|cell-size|nav-size|indicator-width|tick-width|handle-width|thumbnail-size|indicator-size|connector-min-size|connector-width|icon-box/.test(n)) return ['WIDTH_HEIGHT'];
-    if (/^space\.|padding|gap|offset|margin/.test(n)) return ['GAP'];
+    if (/^space\.|padding|gap|offset|margin|indent/.test(n)) return ["GAP"];
     return []; // breakpoints, letter-spacing: reference only
   }
   if (/opacity/.test(n)) return ['OPACITY'];

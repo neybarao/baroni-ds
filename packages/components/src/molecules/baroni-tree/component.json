@@ -1,0 +1,59 @@
+{
+  "name": "baroni-tree",
+  "class": "BaroniTree",
+  "level": "molecule",
+  "status": "beta",
+  "summary": "Hierarchical list (role=tree) of baroni-tree-item elements with expand/collapse, keyboard navigation and optional single selection.",
+  "import": "@neybarao/baroni-components/tree",
+  "attributes": {
+    "label": {
+      "type": "string",
+      "default": "",
+      "description": "Accessible name of the tree (translate it).",
+      "required": true
+    },
+    "selection": {
+      "type": "'none' | 'single'",
+      "default": "none",
+      "description": "none: Enter and clicks expand or collapse parents and fire baroni-activate. single: they also select the item."
+    },
+    "value": {
+      "type": "string",
+      "default": "",
+      "description": "With selection=\"single\": value of the selected item. Setting it selects that item."
+    }
+  },
+  "slots": {
+    "": "baroni-tree-item elements (the top level)"
+  },
+  "parts": {
+    "tree": "The tree container (role=tree)"
+  },
+  "events": {
+    "baroni-activate": "An item was clicked or activated with Enter or Space. detail = { item, value }.",
+    "baroni-selection-change": "With selection=\"single\", the selected item changed. detail = { item, value }.",
+    "baroni-toggle": "An item was expanded or collapsed (bubbles from the item). detail = { expanded }."
+  },
+  "methods": {
+    "items": "Property (JS, read-only): every item, in order.",
+    "visibleItems": "Property (JS, read-only): items whose parents are all expanded.",
+    "selectedItem": "Property (JS, read-only): the selected item, or null."
+  },
+  "tokens": [],
+  "accessibility": [
+    "WAI-ARIA tree pattern: role=tree named by label, one tab stop (roving tabindex) that remembers the last item.",
+    "Up/Down move between visible items; Right expands a closed item or moves to its first child; Left collapses an open item or moves to its parent; Home/End go to the first/last visible item; * expands every sibling; typing letters jumps to the next matching item. Right and Left swap in right-to-left pages.",
+    "Enter and Space activate the item (select it with selection=\"single\", otherwise expand or collapse a parent).",
+    "Use a tree for real hierarchies (files, categories). For site navigation use the side navigation; for a flat list use a menu or listbox."
+  ],
+  "figma": {
+    "component": "Tree example",
+    "page": "Tree",
+    "properties": {},
+    "notes": "Built from Tree item instances.",
+    "script": "packages/components/scripts/figma/tree.plugin.js"
+  },
+  "examples": [
+    "<baroni-tree label=\"Project files\" selection=\"single\">\n  <baroni-tree-item label=\"src\" icon=\"folder\" expanded>\n    <baroni-tree-item label=\"index.ts\" icon=\"document\"></baroni-tree-item>\n  </baroni-tree-item>\n  <baroni-tree-item label=\"README.md\" icon=\"document\"></baroni-tree-item>\n</baroni-tree>"
+  ]
+}
