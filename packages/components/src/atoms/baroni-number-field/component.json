@@ -1,0 +1,76 @@
+{
+  "name": "baroni-number-field",
+  "class": "BaroniNumberField",
+  "level": "atom",
+  "status": "beta",
+  "summary": "Enter a number by typing or with decrease and increase buttons. ARIA spinbutton with range, step, keyboard stepping and formatting in the page language. Form-associated.",
+  "import": "@neybarao/baroni-components/number-field",
+  "attributes": {
+    "label": { "type": "string", "description": "Visible label. Required." },
+    "value": { "type": "number", "description": "Current value. Empty (NaN in JS) means no value." },
+    "min": { "type": "number", "description": "Minimum. Typed values are clamped to it when committed; Home jumps to it." },
+    "max": { "type": "number", "description": "Maximum. Typed values are clamped to it when committed; End jumps to it." },
+    "step": { "type": "number", "default": 1, "description": "Amount added or removed by the buttons and the arrow keys (Page Up/Down use ten steps)." },
+    "name": { "type": "string", "description": "Form field name. Submits the plain number (\"1.5\"), not the formatted text; nothing when empty." },
+    "size": { "type": "'sm' | 'md' | 'lg'", "default": "md", "description": "Field height; follows the density mode." },
+    "placeholder": { "type": "string", "description": "Example of the expected input. Never the label." },
+    "help-text": { "type": "string", "description": "Hint under the field, linked with aria-describedby." },
+    "error-text": { "type": "string", "description": "Error message; marks the field invalid and shows the message with an icon." },
+    "required": { "type": "boolean", "default": false, "description": "A value is needed. Adds a marker to the label." },
+    "disabled": { "type": "boolean", "default": false, "description": "Not editable, not focusable, not submitted." },
+    "readonly": { "type": "boolean", "default": false, "description": "Not editable but focusable and submitted; the buttons and keys don't step." },
+    "hide-steppers": { "type": "boolean", "default": false, "description": "Hides the decrease and increase buttons. The arrow keys still step." },
+    "decrease-label": { "type": "string", "default": "Decrease", "description": "Accessible name and tooltip of the decrease button (translate it)." },
+    "increase-label": { "type": "string", "default": "Increase", "description": "Accessible name and tooltip of the increase button (translate it)." },
+    "required-label": { "type": "string", "default": "required", "description": "Text announced for the required marker (translate it)." }
+  },
+  "slots": {},
+  "parts": {
+    "label": "The label",
+    "field": "The box around the input and the buttons",
+    "control": "The native input (role spinbutton)",
+    "decrease": "The decrease button",
+    "increase": "The increase button",
+    "help": "Help text",
+    "error": "Error text"
+  },
+  "events": {
+    "input": "While typing (native, composed)",
+    "change": "When a new value is committed: a button, a key, Enter or leaving the field"
+  },
+  "methods": {
+    "stepBy(count)": "Adds count steps (negative to remove), clamps to min/max and fires change. Starts from min, or 0, when empty.",
+    "parse(text)": "Reads text in the page language (\"1.234,5\" in pt-BR) and returns a number, or NaN.",
+    "formatOptions": "Property (JS): Intl.NumberFormatOptions for the displayed text, for example { style: 'currency', currency: 'BRL' } or { minimumFractionDigits: 2 }. Grouping is off unless you set useGrouping."
+  },
+  "tokens": [
+    "number-field.stepper.size.{sm|md|lg}",
+    "number-field.stepper.radius",
+    "number-field.stepper.background.{hover|active}",
+    "number-field.stepper.icon.{default|disabled}",
+    "input.*",
+    "focus-ring.*"
+  ],
+  "accessibility": [
+    "The input has role spinbutton with aria-valuenow, aria-valuemin, aria-valuemax and aria-valuetext (the formatted text, so \"R$ 10,00\" is read as shown).",
+    "Arrow Up/Down step, Page Up/Down step ten times, Home and End go to min and max. inputmode=decimal opens the numeric keyboard on phones.",
+    "The decrease and increase buttons are for pointer and touch users: they are out of the tab order (the keys do the same) and pressing them keeps focus in the input. Each has a translatable name. A button is disabled at its end of the range.",
+    "Typed text is read in the page language, so a comma works as the decimal separator in Portuguese. Text that can't be read goes back to the last value when the field is left, and values outside the range are clamped, so the field never submits an out-of-range number.",
+    "Use it for quantities and amounts. For codes that only contain digits (card numbers, ZIP codes) use baroni-text-field with inputmode=numeric."
+  ],
+  "figma": {
+    "component": "Number field",
+    "page": "Number field",
+    "properties": {
+      "State": "Default | Focus | Filled | Disabled | Error",
+      "Size": "sm | md | lg",
+      "Label": "text",
+      "Value": "text"
+    },
+    "script": "packages/components/scripts/figma/number-field.plugin.js"
+  },
+  "examples": [
+    "<baroni-number-field label=\"Quantity\" value=\"1\" min=\"1\" max=\"10\"></baroni-number-field>",
+    "<baroni-number-field label=\"Weight (kg)\" step=\"0.5\" min=\"0\" name=\"weight\"></baroni-number-field>"
+  ]
+}

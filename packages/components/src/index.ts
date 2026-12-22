@@ -27,6 +27,7 @@ export * from './atoms/baroni-tag/index.js';
 export * from './atoms/baroni-segment/index.js';
 export * from './atoms/baroni-slider/index.js';
 export * from './atoms/baroni-combobox/index.js';
+export * from './atoms/baroni-number-field/index.js';
 
 // Molecules
 export * from './molecules/baroni-radio-group/index.js';

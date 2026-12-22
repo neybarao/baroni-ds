@@ -186,6 +186,10 @@
       "types": "./dist/molecules/baroni-file-upload/index.d.ts",
       "default": "./dist/molecules/baroni-file-upload/index.js"
     },
+    "./number-field": {
+      "types": "./dist/atoms/baroni-number-field/index.d.ts",
+      "default": "./dist/atoms/baroni-number-field/index.js"
+    },
     "./package.json": "./package.json"
   },
   "sideEffects": [

@@ -1,0 +1,25 @@
+{
+  "number-field": {
+    "$description": "baroni-number-field tokens. The field itself uses input.*; these style the decrease and increase buttons inside it.",
+    "stepper": {
+      "size": {
+        "$type": "dimension",
+        "$description": "Square buttons inside the field, smaller than the field height.",
+        "sm": { "$value": "{control.height.xs}" },
+        "md": { "$value": "{control.height.xs}" },
+        "lg": { "$value": "{control.height.sm}" }
+      },
+      "radius": { "$type": "dimension", "$value": "{radius.sm}" },
+      "background": {
+        "$type": "color",
+        "hover": { "$value": "{color.background.hover}" },
+        "active": { "$value": "{color.background.active}" }
+      },
+      "icon": {
+        "$type": "color",
+        "default": { "$value": "{color.text.secondary}" },
+        "disabled": { "$value": "{color.text.disabled}" }
+      }
+    }
+  }
+}
