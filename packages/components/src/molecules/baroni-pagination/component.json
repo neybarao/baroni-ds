@@ -1,0 +1,45 @@
+{
+  "name": "baroni-pagination",
+  "class": "BaroniPagination",
+  "level": "molecule",
+  "status": "beta",
+  "summary": "Previous and next controls with page numbers and gaps, as links (href-template) or buttons that fire baroni-change. Compact mode for narrow screens.",
+  "import": "@neybarao/baroni-components/pagination",
+  "attributes": {
+    "page": { "type": "number", "default": 1, "description": "Current page, from 1." },
+    "total-pages": { "type": "number", "default": 1, "description": "Number of pages." },
+    "siblings": { "type": "number", "default": 1, "description": "Pages shown on each side of the current page." },
+    "boundaries": { "type": "number", "default": 1, "description": "Pages always shown at the start and the end." },
+    "href-template": { "type": "string", "default": "", "description": "URL for each page with {page} in it (for example ?page={page}). Makes the items links, so pages can be opened in a new tab and shared. Without it they are buttons." },
+    "compact": { "type": "boolean", "default": false, "description": "Shows \"Page 3 of 10\" between previous and next instead of the numbers." },
+    "label": { "type": "string", "default": "Pagination", "description": "Accessible name of the navigation landmark. Name it after the list when a page has several (\"Results pages\")." },
+    "previous-label": { "type": "string", "default": "Previous", "description": "Text of the previous control. Translate it." },
+    "next-label": { "type": "string", "default": "Next", "description": "Text of the next control. Translate it." },
+    "page-label": { "type": "string", "default": "Page {page}", "description": "Accessible name of each page item. Translate it." },
+    "summary-label": { "type": "string", "default": "Page {page} of {total}", "description": "Compact text. Translate it." }
+  },
+  "slots": {},
+  "parts": { "base": "The list", "item": "Each page link or button", "current": "The current page item", "previous": "The previous control", "next": "The next control", "ellipsis": "Each gap", "summary": "The compact text" },
+  "events": { "baroni-change": "Buttons only: the person picked a page. detail.page is the new page; page is already updated. Cancelable (keeps the old page)." },
+  "methods": {},
+  "tokens": ["pagination.text.{default|current|disabled|ellipsis|summary}", "pagination.background.{hover|active|current}", "pagination.border.current", "pagination.border-width", "pagination.height", "pagination.padding-inline", "pagination.gap", "pagination.icon-gap", "pagination.icon-size", "pagination.radius", "pagination.font-size", "pagination.line-height", "pagination.font-weight", "focus-ring.width", "focus-ring.color", "focus-ring.offset", "motion.duration.sm", "motion.easing.standard"],
+  "accessibility": [
+    "A navigation landmark (nav, named by label) around a list, so screen readers announce the number of items.",
+    "The current page has aria-current=\"page\" and a brand border (3:1), not only a tint. Page items are named \"Page 3\" (page-label), which contains the visible number.",
+    "Previous and next stay in place at the first and last page with aria-disabled, so the layout does not shift and focus is not lost.",
+    "Gaps (…) are hidden from assistive technology. Chevrons mirror in right-to-left pages.",
+    "With buttons, move focus or announce the new content after a page change; the component does not know where the content is."
+  ],
+  "figma": {
+    "component": "Pagination",
+    "page": "Pagination",
+    "properties": { "Type": "Numbers | Compact" },
+    "notes": "Built from a Pagination item set (State Default, Hover, Current, Disabled; Kind Page, Previous, Next).",
+    "script": "packages/components/scripts/figma/pagination.plugin.js"
+  },
+  "examples": [
+    "<baroni-pagination page=\"4\" total-pages=\"12\" href-template=\"?page={page}\"></baroni-pagination>",
+    "<baroni-pagination page=\"1\" total-pages=\"5\"></baroni-pagination>",
+    "<baroni-pagination page=\"3\" total-pages=\"10\" compact></baroni-pagination>"
+  ]
+}

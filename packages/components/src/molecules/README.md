@@ -14,3 +14,4 @@ Small groups of atoms that work together, for example a form field with label, h
 | [`baroni-avatar-group`](baroni-avatar-group/component.json) | beta |
 | [`baroni-empty-state`](baroni-empty-state/component.json) | beta |
 | [`baroni-accordion`](baroni-accordion/component.json) | beta |
+| [`baroni-pagination`](baroni-pagination/component.json) | beta |

@@ -146,6 +146,10 @@
       "types": "./dist/molecules/baroni-accordion/index.d.ts",
       "default": "./dist/molecules/baroni-accordion/index.js"
     },
+    "./pagination": {
+      "types": "./dist/molecules/baroni-pagination/index.d.ts",
+      "default": "./dist/molecules/baroni-pagination/index.js"
+    },
     "./package.json": "./package.json"
   },
   "sideEffects": [
