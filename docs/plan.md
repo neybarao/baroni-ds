@@ -68,7 +68,11 @@ Order: file upload thumbnails (done 2026-12-22, D106), combobox options loaded f
 
 Order: stepper (done 2026-12-22, D111), time field (done 2026-12-22, D112), tree view (done 2026-12-22, D113), side navigation (done 2026-12-22, D114). Milestone 9 is complete. Each one is delivered in code, tests, Figma and the docs website.
 
-## Step 12. Docs and distribution
+## Step 12. Milestone 10 (in progress, D115)
+
+Order: command menu, layout primitives (stack, grid, container), app header, context menu. Each one is delivered in code, tests, Figma and the docs website.
+
+## Step 13. Docs and distribution
 
 - Documentation in this GitHub repository.
 - Private, versioned package on GitHub Packages (D31).
