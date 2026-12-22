@@ -1,0 +1,36 @@
+{
+  "name": "baroni-avatar-group",
+  "class": "BaroniAvatarGroup",
+  "level": "molecule",
+  "status": "beta",
+  "summary": "Overlapping row of avatars that can collapse the rest into a \"+N\" avatar.",
+  "import": "@neybarao/baroni-components/avatar-group",
+  "attributes": {
+    "label": { "type": "string", "default": "", "description": "Accessible name of the group, for example \"Project members\"." },
+    "size": { "type": "string", "enum": ["xs", "sm", "md", "lg", "xl"], "default": "md", "description": "Size given to every avatar in the group." },
+    "shape": { "type": "string", "enum": ["circle", "square"], "default": "circle", "description": "Shape given to every avatar in the group." },
+    "max": { "type": "number", "default": 0, "description": "Shows at most this many avatars and counts the rest in a \"+N\" avatar. 0 shows all." },
+    "more-label": { "type": "string", "default": "{count} more", "description": "Accessible text of the \"+N\" avatar. {count} is replaced by the number of hidden avatars. Translate it." }
+  },
+  "slots": { "": "baroni-avatar elements" },
+  "parts": { "base": "The row (role=group)", "overflow": "The \"+N\" avatar" },
+  "cssProperties": { "--baroni-avatar-ring-color": "Ring that separates overlapping avatars; set it to the surface behind the group (default: canvas)" },
+  "events": {},
+  "methods": {},
+  "tokens": ["avatar.ring.color", "avatar.ring.width", "avatar.size.*", "avatar.radius.circle", "avatar.radius.square"],
+  "accessibility": [
+    "The row is a group (role=group) named by label.",
+    "Each avatar keeps its own name, so a screen reader lists the people in order. The \"+N\" avatar is named by more-label (\"5 more\").",
+    "Hidden avatars are display:none, so they are not read either. Show the full list somewhere else (a tooltip, a popover or a page) when the names matter.",
+    "A ring in the color of the surface separates overlapping avatars; set --baroni-avatar-ring-color when the group sits on another surface."
+  ],
+  "figma": {
+    "component": "Avatar group",
+    "page": "Avatar",
+    "properties": { "Size": "sm | md | lg", "Overflow": "boolean" },
+    "script": "packages/components/scripts/figma/avatar.plugin.js"
+  },
+  "examples": [
+    "<baroni-avatar-group label=\"Project members\" max=\"3\">\n  <baroni-avatar name=\"Ana Souza\"></baroni-avatar>\n  <baroni-avatar name=\"Bruno Lima\"></baroni-avatar>\n  <baroni-avatar name=\"Carla Dias\"></baroni-avatar>\n  <baroni-avatar name=\"Davi Rocha\"></baroni-avatar>\n</baroni-avatar-group>"
+  ]
+}

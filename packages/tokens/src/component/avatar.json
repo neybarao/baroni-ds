@@ -1,0 +1,49 @@
+{
+  "avatar": {
+    "$description": "baroni-avatar and baroni-avatar-group component tokens.",
+    "size": {
+      "$type": "dimension",
+      "xs": { "$value": "{size.avatar.xs}" },
+      "sm": { "$value": "{size.avatar.sm}" },
+      "md": { "$value": "{size.avatar.md}" },
+      "lg": { "$value": "{size.avatar.lg}" },
+      "xl": { "$value": "{size.avatar.xl}" }
+    },
+    "font-size": {
+      "$type": "dimension",
+      "$description": "Initials size per avatar size.",
+      "xs": { "$value": "{text.xs.size}" },
+      "sm": { "$value": "{text.xs.size}" },
+      "md": { "$value": "{text.sm.size}" },
+      "lg": { "$value": "{text.md.size}" },
+      "xl": { "$value": "{text.xl.size}" }
+    },
+    "icon-size": {
+      "$type": "dimension",
+      "$description": "Fallback icon size per avatar size.",
+      "xs": { "$value": "{size.icon.xs}" },
+      "sm": { "$value": "{size.icon.sm}" },
+      "md": { "$value": "{size.icon.md}" },
+      "lg": { "$value": "{size.icon.lg}" },
+      "xl": { "$value": "{size.icon.xl}" }
+    },
+    "font-weight": { "$type": "fontWeight", "$value": "{text.weight.semibold}" },
+    "radius": {
+      "$type": "dimension",
+      "circle": { "$value": "{radius.full}" },
+      "square": { "$value": "{radius.md}" }
+    },
+    "text": {
+      "$type": "color",
+      "default": { "$value": "{color.text.brand}", "$description": "Initials and fallback icon." }
+    },
+    "background": {
+      "$type": "color",
+      "default": { "$value": "{color.brand.subtle-hover}", "$description": "One step stronger than brand.subtle so the avatar stands out on the canvas." }
+    },
+    "ring": {
+      "color": { "$type": "color", "$value": "{color.background.canvas}", "$description": "Ring that separates overlapping avatars in a group. Set --baroni-avatar-ring-color to the surface the group sits on." },
+      "width": { "$type": "dimension", "$value": "{border-width.md}" }
+    }
+  }
+}

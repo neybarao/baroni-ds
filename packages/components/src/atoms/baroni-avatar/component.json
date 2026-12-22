@@ -1,0 +1,39 @@
+{
+  "name": "baroni-avatar",
+  "class": "BaroniAvatar",
+  "level": "atom",
+  "status": "beta",
+  "summary": "Photo, initials or icon that stands for a person or an entity, in five sizes and two shapes.",
+  "import": "@neybarao/baroni-components/avatar",
+  "attributes": {
+    "src": { "type": "string", "default": "", "description": "Image URL. If it is missing or fails to load, the avatar falls back to initials, then to an icon." },
+    "name": { "type": "string", "default": "", "description": "Name of the person or entity. It is the accessible name and the source of the initials." },
+    "initials": { "type": "string", "default": "", "description": "Initials to show instead of the ones made from name (first letter of the first and last words)." },
+    "size": { "type": "string", "enum": ["xs", "sm", "md", "lg", "xl"], "default": "md", "description": "24, 32, 40, 48 or 64px. Does not follow density." },
+    "shape": { "type": "string", "enum": ["circle", "square"], "default": "circle", "description": "circle for people; square for teams, organizations and projects." },
+    "decorative": { "type": "boolean", "default": false, "description": "Hides the avatar from assistive technology. Use it when the name is written right next to the avatar." }
+  },
+  "slots": {},
+  "parts": { "base": "The avatar box (role=img)", "image": "The image", "initials": "The initials", "icon": "The fallback icon" },
+  "events": {},
+  "methods": {},
+  "tokens": ["avatar.size.*", "avatar.font-size.*", "avatar.icon-size.*", "avatar.font-weight", "avatar.radius.circle", "avatar.radius.square", "avatar.text.default", "avatar.background.default"],
+  "accessibility": [
+    "The avatar is one image (role=img) named by name. The photo, initials and icon inside are hidden, so a screen reader reads the name once.",
+    "With no name, or with decorative, the avatar is hidden from assistive technology. Use decorative when the name is already written next to it.",
+    "Initials use color.text.brand on color.brand.subtle-hover, a pair in contrast-pairs.json (WCAG AA 4.5:1) in both themes.",
+    "Not focusable. To make an avatar open a profile, wrap it in a link or a button with an accessible name."
+  ],
+  "figma": {
+    "component": "Avatar",
+    "page": "Avatar",
+    "properties": { "Type": "Image | Initials | Icon", "Size": "xs | sm | md | lg | xl", "Shape": "Circle | Square", "Initials": "text" },
+    "script": "packages/components/scripts/figma/avatar.plugin.js"
+  },
+  "examples": [
+    "<baroni-avatar name=\"Ana Souza\" src=\"/people/ana.jpg\"></baroni-avatar>",
+    "<baroni-avatar name=\"Ana Souza\"></baroni-avatar>",
+    "<baroni-avatar name=\"Design team\" shape=\"square\" size=\"lg\"></baroni-avatar>",
+    "<baroni-avatar></baroni-avatar>"
+  ]
+}

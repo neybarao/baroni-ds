@@ -114,6 +114,14 @@
       "types": "./dist/molecules/baroni-card/index.d.ts",
       "default": "./dist/molecules/baroni-card/index.js"
     },
+    "./avatar": {
+      "types": "./dist/atoms/baroni-avatar/index.d.ts",
+      "default": "./dist/atoms/baroni-avatar/index.js"
+    },
+    "./avatar-group": {
+      "types": "./dist/molecules/baroni-avatar-group/index.d.ts",
+      "default": "./dist/molecules/baroni-avatar-group/index.js"
+    },
     "./package.json": "./package.json"
   },
   "sideEffects": [

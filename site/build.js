@@ -62,6 +62,7 @@ await writeFile(
   `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Page not found | Baroni Design System</title><meta name="viewport" content="width=device-width, initial-scale=1"></head><body style="font-family:system-ui;padding:3rem"><h1>Page not found</h1><p><a href="${first}">Go to the documentation</a></p></body></html>\n`,
 );
 await copyFile(join(here, 'public/favicon.svg'), join(outDir, 'favicon.svg'));
+await copyFile(join(here, 'public/avatar-sample.svg'), join(outDir, 'avatar-sample.svg'));
 await writeFile(join(outDir, '.nojekyll'), '');
 
 // Agent-readable files.

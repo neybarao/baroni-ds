@@ -396,6 +396,12 @@
       "background": "color.feedback.danger.subtle",
       "min": 4.5,
       "use": "text"
+    },
+    {
+      "foreground": "color.text.brand",
+      "background": "color.brand.subtle-hover",
+      "min": 4.5,
+      "use": "text"
     }
   ]
 }
