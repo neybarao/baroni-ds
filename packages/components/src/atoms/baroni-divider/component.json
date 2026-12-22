@@ -1,0 +1,35 @@
+{
+  "name": "baroni-divider",
+  "class": "BaroniDivider",
+  "level": "atom",
+  "status": "beta",
+  "summary": "Thin horizontal or vertical rule between groups of content, optionally with a short centered label.",
+  "import": "@neybarao/baroni-components/divider",
+  "attributes": {
+    "orientation": { "type": "string", "enum": ["horizontal", "vertical"], "default": "horizontal", "description": "horizontal: full width of its container. vertical: as tall as its flex row (at least one line), for toolbars and inline groups." },
+    "strong": { "type": "boolean", "default": false, "description": "Stronger border color, for separations on busy surfaces." },
+    "decorative": { "type": "boolean", "default": false, "description": "Hides the divider from assistive technology. Use it when headings or landmarks already show the grouping." }
+  },
+  "slots": { "": "Optional label, horizontal only (for example \"or\"). Keep it to one or two words." },
+  "parts": { "base": "The divider box", "line": "Each side of the rule", "label": "The label wrapper" },
+  "events": {},
+  "methods": {},
+  "tokens": ["divider.border.default", "divider.border.strong", "divider.text.label", "divider.border-width", "divider.label-gap", "divider.label-font-size", "divider.label-line-height"],
+  "accessibility": [
+    "Without a label it has role=\"separator\" (with aria-orientation=\"vertical\" when vertical), so screen readers announce the break between groups.",
+    "With a label the label is read as text and the two lines are hidden: a separator's children are presentational, so the label would be lost inside one.",
+    "decorative removes it from the accessibility tree when the structure is already clear.",
+    "The rule is decorative (WCAG 1.4.11 does not require 3:1 for it), so the grouping must not depend on it alone. The label uses text.secondary, AA 4.5:1 on the canvas and surfaces. In forced colors the rule uses CanvasText."
+  ],
+  "figma": {
+    "component": "Divider",
+    "page": "Divider",
+    "properties": { "Orientation": "Horizontal | Vertical", "Strong": "False | True", "Label": "text (Horizontal, Show label)" },
+    "script": "packages/components/scripts/figma/divider.plugin.js"
+  },
+  "examples": [
+    "<baroni-divider></baroni-divider>",
+    "<baroni-divider>or</baroni-divider>",
+    "<div style=\"display: flex; gap: 0.5rem\"><span>Edit</span><baroni-divider orientation=\"vertical\"></baroni-divider><span>Share</span></div>"
+  ]
+}

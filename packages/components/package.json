@@ -158,6 +158,10 @@
       "types": "./dist/organisms/baroni-drawer/index.d.ts",
       "default": "./dist/organisms/baroni-drawer/index.js"
     },
+    "./divider": {
+      "types": "./dist/atoms/baroni-divider/index.d.ts",
+      "default": "./dist/atoms/baroni-divider/index.js"
+    },
     "./package.json": "./package.json"
   },
   "sideEffects": [

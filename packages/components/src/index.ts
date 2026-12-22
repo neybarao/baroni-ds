@@ -22,6 +22,7 @@ export * from './atoms/baroni-progress/index.js';
 export * from './atoms/baroni-spinner/index.js';
 export * from './atoms/baroni-skeleton/index.js';
 export * from './atoms/baroni-accordion-item/index.js';
+export * from './atoms/baroni-divider/index.js';
 
 // Molecules
 export * from './molecules/baroni-radio-group/index.js';

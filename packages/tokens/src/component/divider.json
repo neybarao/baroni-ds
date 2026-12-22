@@ -1,0 +1,18 @@
+{
+  "divider": {
+    "$description": "baroni-divider component tokens. A thin rule between groups of content, optionally with a short label in the middle.",
+    "border": {
+      "$type": "color",
+      "default": { "$value": "{color.border.subtle}", "$description": "The rule. Decorative, so it does not need 3:1." },
+      "strong": { "$value": "{color.border.default}", "$description": "The rule with strong, for separations that must read on busy surfaces." }
+    },
+    "text": {
+      "$type": "color",
+      "label": { "$value": "{color.text.secondary}" }
+    },
+    "border-width": { "$type": "dimension", "$value": "{border-width.sm}" },
+    "label-gap": { "$type": "dimension", "$value": "{space.sm}", "$description": "Space between the label and each side of the rule." },
+    "label-font-size": { "$type": "dimension", "$value": "{text.sm.size}" },
+    "label-line-height": { "$type": "dimension", "$value": "{text.sm.line-height}" }
+  }
+}

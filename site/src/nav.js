@@ -50,6 +50,7 @@ export const nav = [
       { slug: 'components/accordion', title: 'Accordion' },
       { slug: 'components/pagination', title: 'Pagination' },
       { slug: 'components/table', title: 'Table' },
+      { slug: 'components/divider', title: 'Divider' },
     ],
   },
 ];
