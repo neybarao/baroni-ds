@@ -57,3 +57,11 @@ test('works in a form: required, submit and reset', async ({ page }) => {
   await form.getByRole('button', { name: 'Reset' }).click();
   await expect(form.getByRole('combobox', { name: /^Country/ })).toHaveValue('');
 });
+
+test('the chevron sits at the inline end of the field, on the left in RTL', async ({ page }) => {
+  const h = field(page, 'default');
+  await h.evaluate((el) => (el.dir = 'rtl'));
+  const chevron = await h.locator('[part="chevron"]').boundingBox();
+  const box = await h.locator('[part="field"]').boundingBox();
+  expect(chevron.x - box.x).toBeLessThan(box.x + box.width - chevron.x - chevron.width);
+});

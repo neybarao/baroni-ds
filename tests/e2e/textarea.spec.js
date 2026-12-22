@@ -79,3 +79,33 @@ test('works in a form: validation, submit and reset', async ({ page }) => {
   await form.getByRole('button', { name: 'Reset' }).click();
   await expect(form.getByRole('textbox', { name: /^Feedback/ })).toHaveValue('');
 });
+
+test('label, help and error text start at the right edge in RTL', async ({ page }) => {
+  await page.evaluate(() => (document.documentElement.dir = 'rtl'));
+  const aligned = await field(page, 'default').evaluate((el) => {
+    const root = el.shadowRoot;
+    const right = root.querySelector('[part="field"]').getBoundingClientRect().right;
+    return ['label', 'help'].map((part) => {
+      const range = document.createRange();
+      range.selectNodeContents(root.querySelector(`[part="${part}"]`));
+      return Math.abs(range.getBoundingClientRect().right - right);
+    });
+  });
+  for (const distance of aligned) expect(distance).toBeLessThan(2);
+  const error = await field(page, 'error').evaluate((el) => {
+    const root = el.shadowRoot;
+    const icon = root.querySelector('[part="error"] baroni-icon').getBoundingClientRect();
+    const span = root.querySelector('[part="error"] span');
+    const range = document.createRange();
+    range.selectNodeContents(span);
+    return {
+      iconFromRight: Math.abs(icon.right - root.querySelector('[part="field"]').getBoundingClientRect().right),
+      textRight: range.getBoundingClientRect().right,
+      spanRight: span.getBoundingClientRect().right,
+      iconLeft: icon.left,
+    };
+  });
+  expect(error.iconFromRight).toBeLessThan(2);
+  expect(Math.abs(error.textRight - error.spanRight)).toBeLessThan(2);
+  expect(error.textRight).toBeLessThanOrEqual(error.iconLeft);
+});

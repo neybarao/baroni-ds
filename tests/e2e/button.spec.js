@@ -103,3 +103,15 @@ test('playground args reach the element', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Hello' })).toBeVisible();
   expect(await page.locator('baroni-button').getAttribute('variant')).toBe('ghost');
 });
+
+test('start and end icons sit on the right and left of the label in RTL', async ({ page }) => {
+  await page.evaluate(() => (document.documentElement.dir = 'rtl'));
+  const start = page.locator('baroni-button[icon-start="upload"]');
+  const end = page.locator('baroni-button[icon-end="chevron-down"]');
+  const startLabel = await start.locator('[part="label"]').boundingBox();
+  const startIcon = await start.locator('baroni-icon').boundingBox();
+  const endLabel = await end.locator('[part="label"]').boundingBox();
+  const endIcon = await end.locator('baroni-icon').boundingBox();
+  expect(startIcon.x).toBeGreaterThanOrEqual(startLabel.x + startLabel.width);
+  expect(endIcon.x + endIcon.width).toBeLessThanOrEqual(endLabel.x);
+});

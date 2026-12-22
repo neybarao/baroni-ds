@@ -89,3 +89,11 @@ test('works in a form: required, submit and reset', async ({ page }) => {
   await form.getByRole('button', { name: 'Reset' }).click();
   expect(await form.locator('baroni-checkbox[name="terms"]').evaluate((n) => n.checked)).toBe(false);
 });
+
+test('the checkbox sits at the inline start of the label, on the right in RTL', async ({ page }) => {
+  const h = box(page, 'unchecked');
+  await h.evaluate((el) => (el.dir = 'rtl'));
+  const control = await h.locator('[part="control"]').boundingBox();
+  const label = await h.locator('[part="label"]').boundingBox();
+  expect(control.x).toBeGreaterThanOrEqual(label.x + label.width);
+});

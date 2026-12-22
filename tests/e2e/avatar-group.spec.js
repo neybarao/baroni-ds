@@ -49,3 +49,14 @@ test('the ring takes the color of the surface behind the group', async ({ page }
   });
   expect(s.shadow.startsWith(s.want)).toBe(true);
 });
+
+test('avatars overlap by a quarter of their size from right to left in RTL', async ({ page }) => {
+  const g = group(page, '[data-group="all"]');
+  await g.evaluate((el) => (el.dir = 'rtl'));
+  const boxes = await g.locator('baroni-avatar').evaluateAll((els) => els.map((el) => el.getBoundingClientRect().toJSON()));
+  expect(boxes).toHaveLength(4);
+  for (let i = 1; i < boxes.length; i++) {
+    expect(boxes[i].x).toBeLessThan(boxes[i - 1].x);
+    expect(Math.round(boxes[i].right - boxes[i - 1].left)).toBe(Math.round(boxes[i].width / 4));
+  }
+});
