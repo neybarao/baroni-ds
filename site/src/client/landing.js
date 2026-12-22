@@ -1,7 +1,7 @@
 // Behavior of the landing page. main.js loads the fonts, tokens, components and the shared theme code.
-import { applyTheme, currentTheme } from './main.js';
+import { onThemeChange, setSiteTheme, siteTheme } from './chrome.js';
 import { wcagContrast } from 'culori';
-import { DEFAULT_SEED, paletteFor, themeCss } from '../landing/theme.js';
+import { DEFAULT_SEED, paletteFor, themeCss, toQuery } from '../landing/theme.js';
 import './landing.css';
 
 const root = document.documentElement;
@@ -35,7 +35,13 @@ function update() {
   $('[data-seed-note]').textContent = palette.exact
     ? `${state.seed} is in the scale as is, and text on it passes AA.`
     : `${state.seed} sets the hue. Its lightness was adjusted so text stays readable (AA).`;
+  linkPlayground();
   measure();
+}
+// The playground opens with the theme built here.
+function linkPlayground() {
+  const link = $('[data-playground-link]');
+  link.hash = toQuery({ ...state, density: control('density').value });
 }
 
 $$('[data-seed]').forEach((i) => i.addEventListener('change', () => { state.seed = i.value; update(); }));
@@ -44,29 +50,20 @@ $$('[data-seed-custom]').forEach((i) => i.addEventListener('input', () => { stat
 // Corners, density and theme.
 const control = (key) => $(`[data-control="${key}"]`);
 control('radius').addEventListener('change', (e) => { state.radius = e.currentTarget.value; update(); });
-control('density').addEventListener('change', (e) => { root.dataset.density = e.currentTarget.value; });
-control('theme').addEventListener('change', (e) => setTheme(e.currentTarget.value));
+control('density').addEventListener('change', (e) => { root.dataset.density = e.currentTarget.value; linkPlayground(); });
+control('theme').addEventListener('change', (e) => setSiteTheme(e.currentTarget.value));
 
-const prefersDark = matchMedia('(prefers-color-scheme: dark)');
-const isDark = () => (currentTheme() === 'system' ? prefersDark.matches : currentTheme() === 'dark');
-function setTheme(choice) {
-  applyTheme(choice);
-  syncTheme();
-}
-function syncTheme() {
-  control('theme').value = currentTheme();
-  $('[data-theme-toggle]').setAttribute('icon-start', isDark() ? 'sun' : 'dark-mode');
+onThemeChange(() => {
+  control('theme').value = siteTheme();
   measure();
-}
-$('[data-theme-toggle]').addEventListener('click', () => setTheme(isDark() ? 'light' : 'dark'));
-prefersDark.addEventListener('change', syncTheme);
+});
 
 $('[data-reset]').addEventListener('click', () => {
   Object.assign(state, { seed: DEFAULT_SEED, radius: 'default' });
   control('radius').value = 'default';
   control('density').value = 'default';
   root.dataset.density = 'default';
-  setTheme('system');
+  setSiteTheme('system');
   update();
 });
 $('[data-copy-theme]').addEventListener('click', async () => {
@@ -81,15 +78,6 @@ $('[data-copy-theme]').addEventListener('click', async () => {
   } catch {
     window.toast('The browser blocked the clipboard.', { variant: 'danger' });
   }
-});
-
-// Section navigation on small screens.
-const header = $('.top');
-const drawer = $('#top-drawer');
-header.addEventListener('baroni-menu-toggle', (e) => (e.detail.expanded ? drawer.show() : drawer.hide()));
-drawer.addEventListener('baroni-hide', () => (header.menuExpanded = false));
-drawer.addEventListener('click', (e) => {
-  if (e.target.closest('baroni-side-nav-item')) drawer.hide();
 });
 
 // Example app.
@@ -155,4 +143,3 @@ $('[data-rtl-switch]').addEventListener('change', (e) => {
 });
 
 update();
-syncTheme();

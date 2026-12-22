@@ -3,7 +3,8 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { esc, codeBlock } from '../lib/html.js';
-import { bootScript, logo } from '../lib/layout.js';
+import { logo } from '../lib/layout.js';
+import { commandMenu, pageDocument, seedPicker, segmented, siteHeader } from './chrome.js';
 import { byName, components, repoRoot, tokens } from '../lib/data.js';
 
 const count = Object.keys(components).length;
@@ -13,31 +14,6 @@ const STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
 
 export const title = 'Baroni Design System: change one color, the whole system follows';
 export const description = `A design system for the web with ${count} components and ${tokenCount} design tokens. Built on Web Components, so it works in any framework.`;
-
-/** Seed colors offered on the page. The first one is the Baroni brand. */
-const SEEDS = [
-  ['#6855d7', 'Violet'],
-  ['#1d5fd1', 'Blue'],
-  ['#0f766e', 'Teal'],
-  ['#47720f', 'Olive'],
-  ['#b83a0a', 'Rust'],
-  ['#be185d', 'Raspberry'],
-];
-
-const seedPicker = (name) => `<fieldset class="seeds">
-  <legend>Brand color</legend>
-  ${SEEDS.map(
-    ([hex, label], i) => `<label class="seed" style="--seed:${hex}"><input type="radio" name="${name}" value="${hex}" data-seed${i === 0 ? ' checked' : ''}><span class="sr-only">${label}</span></label>`,
-  ).join('')}
-  <label class="seed seed-custom"><input type="color" value="#6855d7" data-seed-custom><span>Your own</span></label>
-</fieldset>`;
-
-const segmented = (label, key, value, options) => `<div class="control">
-  <span class="control-label" aria-hidden="true">${label}</span>
-  <baroni-segmented-control label="${label}" value="${value}" full-width data-control="${key}">
-    ${options.map(([v, text]) => `<baroni-segment value="${v}">${text}</baroni-segment>`).join('')}
-  </baroni-segmented-control>
-</div>`;
 
 /** One step of a token's alias chain, read from the manifest. */
 const chainStep = (name, tier, note) => {
@@ -75,14 +51,6 @@ const LEVELS = [
   ['organism', 'Organisms'],
 ];
 
-const NAV = [
-  ['#theming', 'Theming', 'palette'],
-  ['#components', 'Components', 'grid'],
-  ['#tokens', 'Tokens', 'code'],
-  ['#agents', 'AI agents', 'ai-agent'],
-  ['#accessibility', 'Accessibility', 'accessibility'],
-];
-
 /**
  * @param {{ base: string, docPages: Record<string, string> }} options
  *   base: site base path. docPages: docs page slug of every component tag.
@@ -90,17 +58,7 @@ const NAV = [
 export const body = ({ base, docPages }) => {
   const docs = (slug) => `${base}${slug}/`;
   return `
-<baroni-app-header class="top" sticky menu-button nav-label="Sections">
-  <a slot="brand" class="top-brand" href="${base}">${logo}<span>Baroni</span></a>
-  ${NAV.map(([href, label]) => `<a href="${href}">${label}</a>`).join('\n  ')}
-  <baroni-button slot="actions" class="theme-toggle" variant="ghost" type="button" icon-only icon-start="dark-mode" label="Switch between light and dark" data-theme-toggle></baroni-button>
-  <baroni-button slot="actions" href="${docs('introduction')}">Docs</baroni-button>
-</baroni-app-header>
-<baroni-drawer id="top-drawer" label="Sections" placement="start">
-  <baroni-side-nav label="Sections">
-    ${NAV.map(([href, label, icon]) => `<baroni-side-nav-item href="${href}" icon="${icon}">${label}</baroni-side-nav-item>`).join('\n    ')}
-  </baroni-side-nav>
-</baroni-drawer>
+${siteHeader({ base })}
 
 <main id="content">
 <section class="hero" aria-labelledby="hero-title">
@@ -139,6 +97,7 @@ export const body = ({ base, docPages }) => {
         <baroni-button type="button" variant="secondary" data-copy-theme>Copy theme CSS</baroni-button>
         <baroni-button type="button" variant="ghost" data-reset>Reset</baroni-button>
       </div>
+      <p class="console-more"><a href="${base}playground/" data-playground-link>Open it in the playground</a> to change the font, shadows and more.</p>
     </div>
     <div class="app" role="group" aria-label="Example app built with Baroni components">
       <baroni-app-header nav-label="Example app">
@@ -319,52 +278,9 @@ export const body = ({ base, docPages }) => {
   <div class="closing-mark" aria-hidden="true">${logo}</div>
 </footer>
 
-<baroni-command-menu id="site-commands" shortcut="k" label="Search this site" placeholder="Search the docs">
-  <baroni-command-group label="This page">
-    ${NAV.map(([href, label, icon]) => `<baroni-command-item icon="${icon}" href="${href}">${label}</baroni-command-item>`).join('')}
-  </baroni-command-group>
-  <baroni-command-group label="Docs">
-    <baroni-command-item icon="book" href="${docs('introduction')}">Introduction</baroni-command-item>
-    <baroni-command-item icon="download" href="${docs('installation')}">Installation</baroni-command-item>
-    <baroni-command-item icon="palette" href="${docs('theming')}">Theming guide</baroni-command-item>
-  </baroni-command-group>
-  <baroni-command-group label="Components">
-    ${[...new Set(Object.values(docPages))]
-      .sort()
-      .map((slug) => `<baroni-command-item href="${docs(slug)}">${esc(slug.replace('components/', '').replaceAll('-', ' ').replace(/^./, (c) => c.toUpperCase()))}</baroni-command-item>`)
-      .join('')}
-  </baroni-command-group>
-</baroni-command-menu>`;
+${commandMenu({ base, docPages })}`;
 };
 
 /** The whole document. siteUrl is the origin, used for the absolute links that social previews need. */
-export function render({ base, siteUrl, docPages, assets }) {
-  const url = `${siteUrl}${base}`;
-  return `<!doctype html>
-<html lang="en" data-density="default">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)}</title>
-<meta name="description" content="${esc(description)}">
-<link rel="canonical" href="${url}">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Baroni Design System">
-<meta property="og:description" content="${esc(description)}">
-<meta property="og:url" content="${url}">
-<meta property="og:image" content="${url}og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="${base}favicon.svg" type="image/svg+xml">
-<script>${bootScript}document.documentElement.dataset.density='default';</script>
-${assets.css.map((c) => `<link rel="stylesheet" href="${base}${c}">`).join('\n')}
-<script type="module" src="${base}${assets.js}"></script>
-</head>
-<body class="landing">
-<a class="skip-link" href="#content">Skip to content</a>
-${body({ base, docPages })}
-</body>
-</html>
-`;
-}
+export const render = ({ base, siteUrl, docPages, assets }) =>
+  pageDocument({ base, siteUrl, assets, path: '', title, description, bodyClass: 'landing', body: body({ base, docPages }) });

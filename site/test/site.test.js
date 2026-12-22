@@ -4,12 +4,13 @@ import { describe, it, expect } from 'vitest';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { pages } from '../src/nav.js';
-import { components, repoRoot } from '../src/lib/data.js';
+import { components, repoRoot, tokens } from '../src/lib/data.js';
 
 const pageFile = (slug) => join(repoRoot, 'site/src/pages', `${slug}.js`);
 import { body as landing } from '../src/landing/page.js';
-import { DEFAULT_SEED, paletteFor, themeCss } from '../src/landing/theme.js';
-import { wcagContrast } from 'culori';
+import { body as playground } from '../src/playground/page.js';
+import { dominantColors } from '../src/playground/image-colors.js';
+import { contrastReport, DEFAULTS, designMd, fromQuery, paletteFor, themeCss, toHex, toQuery } from '../src/landing/theme.js';
 
 describe('landing page', () => {
   it('links every component to a docs page', () => {
@@ -18,16 +19,69 @@ describe('landing page', () => {
     for (const tag of Object.keys(components)) expect(html).toContain(`href="/components/${tag}/"`);
     expect(html).not.toContain('undefined');
   });
+});
 
-  it('has no theme CSS until something changes', () => {
-    expect(themeCss({ seed: DEFAULT_SEED, radius: 'default' })).toBe('');
-    expect(themeCss({ seed: DEFAULT_SEED, radius: 'sharp' })).toContain('--baroni-radius-md: 0;');
+describe('themes built on the site', () => {
+  it('has no CSS until something changes', () => {
+    expect(themeCss(DEFAULTS)).toBe('');
+    expect(themeCss({ radius: 'sharp' })).toContain('--baroni-radius-md: var(--baroni-dimension-0);');
   });
 
-  it.each([DEFAULT_SEED, '#ffe94d', '#111111', '#ffffff', '#00ff66', '#ff0000', '#7a6cf0'])('keeps text readable for the seed %s', (seed) => {
-    const { brand } = paletteFor(seed);
-    expect(wcagContrast('#ffffff', brand[600].hex)).toBeGreaterThanOrEqual(4.5);
-    expect(wcagContrast('#ffffff', brand[700].hex)).toBeGreaterThanOrEqual(4.5);
+  it('sets only tokens that exist', () => {
+    const known = new Set(tokens.map((t) => t.cssVar));
+    const css = themeCss({ seed: '#0f766e', tint: 20, font: 'inter', radius: 'round', pill: true, shadows: false });
+    const used = [...css.matchAll(/--baroni-[a-z0-9-]+/g)].map((m) => m[0]);
+    expect(used.length).toBeGreaterThan(30);
+    expect(used.filter((v) => !known.has(v))).toEqual([]);
+  });
+
+  it('measures the default theme like the token tests: every pair passes', () => {
+    expect(contrastReport(paletteFor(DEFAULTS.seed)).filter((p) => !p.pass)).toEqual([]);
+    expect(paletteFor(DEFAULTS.seed).exact).toBe(true);
+  });
+
+  it('keeps every pair readable for any brand color and tint', () => {
+    const channel = ['00', '33', '66', '99', 'cc', 'ff'];
+    const failing = [];
+    for (const r of channel) for (const g of channel) for (const b of channel) for (const tint of [0, 12, 30]) {
+      const seed = `#${r}${g}${b}`;
+      if (contrastReport(paletteFor(seed, tint)).some((p) => !p.pass)) failing.push(`${seed} tint ${tint}`);
+    }
+    expect(failing).toEqual([]);
+  });
+
+  it('survives a round trip through a shared link, and ignores invalid values', () => {
+    const theme = { seed: '#0f766e', tint: 0, font: 'serif', radius: 'round', pill: true, shadows: false, density: 'compact' };
+    expect(fromQuery(toQuery(theme))).toEqual(theme);
+    expect(toQuery(DEFAULTS)).toBe('');
+    expect(fromQuery('seed=red;}&font=constructor&radius=__proto__&tint=999&density=x')).toEqual(DEFAULTS);
+  });
+
+  it('reads typed colors', () => {
+    expect(toHex('1D5FD1')).toBe('#1d5fd1');
+    expect(toHex('rgb(29 95 209)')).toBe('#1d5fd1');
+    expect(toHex('not a color')).toBe(null);
+  });
+
+  it('writes a design.md with the scale and the CSS', () => {
+    const md = designMd({ seed: '#0f766e', density: 'compact' }, 'Acme');
+    expect(md).toContain('# Acme: design.md');
+    expect(md).toContain('| 600 | `#0f766e` |');
+    expect(md).toContain('data-density="compact"');
+    expect(md).toContain(themeCss({ seed: '#0f766e' }).trim());
+  });
+
+  it('finds the brand colors of an image and skips grays and transparent pixels', () => {
+    const pixels = (n, ...rgba) => Array.from({ length: n }, () => rgba).flat();
+    const data = [...pixels(500, 255, 255, 255, 255), ...pixels(200, 104, 85, 215, 255), ...pixels(60, 240, 120, 20, 255), ...pixels(400, 0, 200, 0, 0), ...pixels(90, 30, 30, 30, 255)];
+    expect(dominantColors(data)).toEqual(['#6855d7', '#f07814']);
+    expect(dominantColors(pixels(50, 128, 128, 128, 255))).toEqual([]);
+  });
+
+  it('renders the playground', () => {
+    const html = playground({ base: '/', docPages: {} });
+    expect(html).toContain('aria-current="page">Playground');
+    expect(html).not.toContain('undefined');
   });
 });
 

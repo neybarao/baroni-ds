@@ -3,6 +3,7 @@ import { section, codeBlock, example, note } from '../lib/html.js';
 export const description = 'Light and dark themes, three densities and a brand palette generated from one color.';
 
 export const body = () => `
+${note('Build a theme in the <a href="../playground/">playground</a>: pick a color or a logo, see it on real components and export the CSS.')}
 ${section(
   'Theme',
   `<p>Without any attribute, the page follows the operating system setting. Force a theme with <code>data-theme</code> on any element; everything inside follows it.</p>

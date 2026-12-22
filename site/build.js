@@ -1,7 +1,7 @@
 // Builds the documentation site into site/dist.
 // 1. Vite bundles the client (fonts, tokens.css, the real Baroni components, site.css, page behaviors).
 // 2. Every page module in src/pages renders to static HTML that loads that bundle.
-// 3. The landing page (src/landing/page.js) goes to the root.
+// 3. The landing page (src/landing/page.js) goes to the root and the playground to /playground/.
 // 4. Machine-readable files for agents: llms.txt, component specs and the token manifest.
 // Usage: node site/build.js            (base path "/")
 //        SITE_BASE=/baroni-ds/ node site/build.js   (GitHub Pages project site)
@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { pages } from './src/nav.js';
 import { layout } from './src/lib/layout.js';
 import { render as renderLanding } from './src/landing/page.js';
+import { render as renderPlayground } from './src/playground/page.js';
 import { components, repoRoot } from './src/lib/data.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -30,7 +31,7 @@ await build({
     outDir,
     emptyOutDir: false,
     manifest: true,
-    rolldownOptions: { input: [join(here, 'src/client/main.js'), join(here, 'src/client/landing.js')] },
+    rolldownOptions: { input: [join(here, 'src/client/main.js'), join(here, 'src/client/landing.js'), join(here, 'src/client/playground.js')] },
   },
 });
 
@@ -67,6 +68,8 @@ for (const entryPage of pages) {
 // Root: the landing page.
 const first = `${base}${pages[0].slug}/`;
 await writeFile(join(outDir, 'index.html'), renderLanding({ base, siteUrl, docPages, assets: assetsOf('src/client/landing.js') }));
+await mkdir(join(outDir, 'playground'), { recursive: true });
+await writeFile(join(outDir, 'playground/index.html'), renderPlayground({ base, siteUrl, docPages, assets: assetsOf('src/client/playground.js') }));
 await writeFile(
   join(outDir, '404.html'),
   `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Page not found | Baroni Design System</title><meta name="viewport" content="width=device-width, initial-scale=1"></head><body style="font-family:system-ui;padding:3rem"><h1>Page not found</h1><p><a href="${first}">Go to the documentation</a></p></body></html>\n`,

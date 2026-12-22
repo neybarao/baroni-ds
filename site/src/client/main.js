@@ -59,7 +59,7 @@ document.addEventListener('click', (e) => {
 
 // Copy buttons on code blocks.
 document.addEventListener('click', async (e) => {
-  const button = e.target.closest('.copy-button');
+  const button = e.target.closest('.copy-button:not([data-download])');
   if (!button) return;
   const text = button.closest('.code-block').querySelector('pre').innerText;
   try {

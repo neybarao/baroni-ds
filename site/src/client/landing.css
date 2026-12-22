@@ -59,6 +59,7 @@
 .control-label { font-size: var(--baroni-text-sm-size); font-weight: var(--baroni-text-weight-medium); }
 .seed-note { min-block-size: 3lh; font-size: var(--baroni-text-sm-size); line-height: var(--baroni-text-sm-line-height); color: var(--baroni-color-text-secondary); }
 .console-actions { display: flex; flex-wrap: wrap; gap: var(--baroni-space-xs); }
+.console-more { font-size: var(--baroni-text-sm-size); line-height: var(--baroni-text-sm-line-height); color: var(--baroni-color-text-secondary); }
 .app { overflow: hidden; border: var(--baroni-border-width-sm) solid var(--baroni-color-border-default); border-radius: var(--baroni-radius-xl); background: var(--baroni-color-background-surface); box-shadow: var(--baroni-elevation-lg); }
 .app-body { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; gap: var(--baroni-space-lg); padding: var(--baroni-space-lg); }
 .app-main, .app-side { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--baroni-space-md); min-inline-size: 0; }

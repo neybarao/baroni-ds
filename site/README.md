@@ -13,9 +13,18 @@ The public website of the Baroni Design System: a landing page at the root and t
 The root of the site presents the system and lets visitors restyle it live.
 
 - `src/landing/page.js` is the HTML. Counts, the token chain and the spec excerpt come from the system's own files.
-- `src/landing/theme.js` turns a brand color and a corner style into CSS, with the same palette generator as `npm run palette`. When the exact color would break AA text contrast, only its hue and chroma are used.
+- `src/landing/theme.js` turns a brand color and a corner style into CSS, with the same palette generator as `npm run palette`. When the exact color would break an AA contrast pair, only its hue and chroma are used.
 - `src/client/landing.js` and `landing.css` are its own bundle entry; the docs do not load them.
 - `public/og.png` (1200 x 630) is the social preview, a screenshot of the hero. Redo it when the headline changes.
+
+## Playground
+
+`/playground/` builds a theme and exports it as `theme.css` and `design.md`.
+
+- `src/playground/page.js` is the HTML and `src/client/playground.js` its behavior. `src/landing/chrome.js` holds what it shares with the landing page.
+- `src/landing/theme.js` does the work for both pages: palette, contrast report (every pair of `contrast-pairs.json`, both themes), CSS, `design.md` and shareable links.
+- `src/playground/image-colors.js` finds brand colors in an image, in the browser.
+- To add a font, add its Fontsource package, an entry in `FONTS` and the import in `playground.js`. Only fonts cleared for commercial use.
 
 ## Commands
 
