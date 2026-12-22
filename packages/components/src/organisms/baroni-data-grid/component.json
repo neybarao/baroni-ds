@@ -95,6 +95,11 @@
       "default": false,
       "description": "Columns can be resized: drag the inline-end edge of a header, or press Alt+Left/Right on a header cell (16 px per step). A column with resizable: false keeps its width."
     },
+    "virtual": {
+      "type": "boolean",
+      "default": false,
+      "description": "Renders only the rows in view, for long lists. The grid scrolls inside itself (70vh unless ::part(scroller) is sized), keeps the header in view, and needs rows of equal height."
+    },
     "edit-label": {
       "type": "string",
       "default": "{column}, {row}",
@@ -161,7 +166,8 @@
     "Checkboxes are named 'Select {row}' from the row header column; the header checkbox is mixed when some rows are selected.",
     "Selected rows show a brand bar at the inline start (3:1), not only a tint.",
     "Resizing works from the keyboard: Alt+Left/Right on a header cell (mirrored in RTL); the new width is announced in a status region. The drag handle itself is aria-hidden.",
-    "Editable cells: Enter or F2 edits, typing replaces the value, Enter or Tab saves, Escape cancels and returns focus to the cell. The editor input is named by edit-label; when any column is editable, cells of the other columns have aria-readonly=\"true\"."
+    "Editable cells: Enter or F2 edits, typing replaces the value, Enter or Tab saves, Escape cancels and returns focus to the cell. The editor input is named by edit-label; when any column is editable, cells of the other columns have aria-readonly=\"true\".",
+    "With virtual, the grid has aria-rowcount (all rows + header) and each row aria-rowindex, so screen readers announce the real position. Keyboard moves (Page Down, Ctrl+End...) scroll to rows that are not rendered yet and focus them. Find in page only sees rendered rows."
   ],
   "figma": {
     "component": "Data grid row",

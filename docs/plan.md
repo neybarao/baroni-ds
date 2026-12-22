@@ -60,9 +60,9 @@ Order: range slider (done 2026-12-22, D94), multi-select combobox (done 2026-12-
 
 Order: slider tick marks (done 2026-12-22, D99), combobox option groups (done 2026-12-22, D100), file upload per-file progress (done 2026-12-22, D101), data grid column resizing (done 2026-12-22, D102), two months in the date range picker (done 2026-12-22, D103). Each one is delivered in code, tests, Figma (where it changes the look) and the docs website.
 
-## Step 10. Milestone 8 (in progress, D105)
+## Step 10. Milestone 8 (done, D105)
 
-Order: file upload thumbnails (done 2026-12-22, D106), combobox options loaded from a server (done 2026-12-22, D107), data grid cell editing (done 2026-12-22, D108), data grid virtualization for long lists. Each one is delivered in code, tests, Figma (where it changes the look) and the docs website.
+Order: file upload thumbnails (done 2026-12-22, D106), combobox options loaded from a server (done 2026-12-22, D107), data grid cell editing (done 2026-12-22, D108), data grid virtualization for long lists (done 2026-12-22, D109). Milestone 8 is complete. Each one is delivered in code, tests, Figma (where it changes the look) and the docs website.
 
 ## Step 11. Docs and distribution
 

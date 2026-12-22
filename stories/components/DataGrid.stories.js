@@ -19,6 +19,17 @@ const EDIT_COLUMNS = COLUMNS.map((c) =>
 );
 const EDIT_ROWS = INVOICES.slice(0, 3).map((r) => ({ ...r }));
 
+// 5,000 generated rows for the long list example.
+const CLIENTS = ['Acme Corp', 'Globex', 'Initech', 'Umbrella', 'Hooli', 'Stark', 'Wayne', 'Wonka'];
+const STATUSES = ['Paid', 'Pending', 'Overdue'];
+const LONG_ROWS = Array.from({ length: 5000 }, (_, i) => ({
+  number: `INV-${String(i + 1).padStart(5, '0')}`,
+  client: CLIENTS[i % CLIENTS.length],
+  status: STATUSES[i % 3],
+  date: `2026-${String((i % 12) + 1).padStart(2, '0')}-${String((i % 28) + 1).padStart(2, '0')}`,
+  amount: ((i * 7919) % 20000) + 0.5,
+}));
+
 export default { title: 'Components/Data grid', parameters: { layout: 'fullscreen' } };
 
 export const Playground = {
@@ -64,6 +75,11 @@ export const Overview = {
           'Editable cells',
           html`Columns with ${code('editable')} can be changed: Enter, F2 or a double-click edits the value, typing replaces it. Enter or Tab saves, Escape cancels. ${code('baroni-cell-edit')} reports each change and can be canceled.`,
           html`<baroni-data-grid data-g="edit" caption="Editable invoices" row-key="number" bordered .columns=${EDIT_COLUMNS} .rows=${EDIT_ROWS}></baroni-data-grid>`,
+        )}
+        ${section(
+          'Long lists',
+          html`With ${code('virtual')}, only the rows in view are in the page, so thousands of rows stay fast. The grid scrolls inside itself and keeps its header in view; keyboard, sorting and selection work across every row. Rows must all have the same height.`,
+          html`<baroni-data-grid data-g="long" caption="5,000 invoices" row-key="number" virtual selection="multiple" bordered size="sm" .columns=${COLUMNS} .rows=${LONG_ROWS}></baroni-data-grid>`,
         )}
         ${section(
           'Widgets in cells',

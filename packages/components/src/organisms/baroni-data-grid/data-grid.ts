@@ -1,4 +1,5 @@
 import { css, html, nothing, svg } from 'lit';
+import { repeat } from 'lit/directives/repeat.js';
 import { defineElement } from '../../shared/baroni-element.js';
 import { BaroniTable, type TableColumn, type TableRow } from '../baroni-table/table.js';
 
@@ -14,6 +15,10 @@ const PAGE = 10;
 const RESIZE_STEP = 16;
 /** Narrowest column when resizing, unless the column sets minWidth. */
 const MIN_WIDTH = 48;
+/** With `virtual`: rows rendered above and below the visible ones. */
+const OVERSCAN = 8;
+/** With `virtual`: row height in pixels assumed until the first row is measured. */
+const GUESS_ROW_HEIGHT = 40;
 
 /**
  * `<baroni-data-grid>` is an interactive table: one tab stop, arrow keys move between cells (WAI-ARIA grid pattern),
@@ -36,6 +41,7 @@ const MIN_WIDTH = 48;
  * @attr select-all-label - Name of the header checkbox. Default "Select all rows".
  * @attr resizable - Columns can be resized: drag the edge of a header, or press Alt+Left/Right on a header cell. A column with `resizable: false` keeps its width.
  * @attr resize-label - Announced after a keyboard resize; `{column}` and `{width}` (pixels) are replaced. Default "{column}: {width} px" (translate it).
+ * @attr virtual - Renders only the rows in view, for long lists (thousands of rows). The grid scrolls inside itself (70% of the viewport tall unless you size `::part(scroller)`), keeps its header visible, and every row must have the same height.
  * @attr edit-label - Name of the cell editor; `{column}` and `{row}` are replaced. Default "{column}, {row}" (translate it).
  * @attr select-row-label - Name of each row checkbox; `{row}` is replaced by the row header text. Default "Select {row}".
  *
@@ -68,6 +74,8 @@ export class BaroniDataGrid extends BaroniTable {
     resizable: { type: Boolean, reflect: true },
     resizeLabel: { attribute: 'resize-label' },
     editLabel: { attribute: 'edit-label' },
+    virtual: { type: Boolean, reflect: true },
+    _range: { state: true },
     _editing: { state: true },
     columnWidths: { attribute: false },
     _active: { state: true },
@@ -82,6 +90,12 @@ export class BaroniDataGrid extends BaroniTable {
   declare resizable: boolean;
   declare resizeLabel: string;
   declare editLabel: string;
+  declare virtual: boolean;
+  /** With `virtual`: first and last (exclusive) row indexes that are rendered. */
+  declare _range: { start: number; end: number };
+  #rowHeight = GUESS_ROW_HEIGHT;
+  #frame = 0;
+  #sorted: { key: unknown[]; rows: TableRow[] } | null = null;
   /** Cell being edited (row and column indexes, as data-r/data-c), with its draft text. */
   declare _editing: { r: number; c: number; draft: string } | null;
   /**
@@ -170,6 +184,21 @@ export class BaroniDataGrid extends BaroniTable {
       [part='checkbox']:indeterminate + .mark {
         visibility: visible;
       }
+:host([virtual]) [part='scroller'] {
+        max-block-size: 70vh;
+        overflow: auto;
+        overscroll-behavior: contain;
+      }
+      :host([virtual]) thead th {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 1;
+      }
+      tr.spacer,
+      tr.spacer td {
+        padding: 0;
+        border: 0;
+      }
       td.editable {
         cursor: text;
       }
@@ -250,6 +279,8 @@ export class BaroniDataGrid extends BaroniTable {
     this.resizable = false;
     this.resizeLabel = '{column}: {width} px';
     this.editLabel = '{column}, {row}';
+    this.virtual = false;
+    this._range = { start: 0, end: 40 };
     this._editing = null;
     this.columnWidths = {};
     this._status = '';
@@ -315,6 +346,16 @@ export class BaroniDataGrid extends BaroniTable {
     return this.selectRowLabel.replace('{row}', name);
   }
 
+  /** Sorting runs once per change of rows, columns or sort, not on every read (long lists). */
+  override get sortedRows(): TableRow[] {
+    const key = [this.rows, this.columns, this.sortKey, this.sortDirection, this.manualSort];
+    const c = this.#sorted;
+    if (c && c.key.every((v, i) => v === key[i])) return c.rows;
+    const rows = super.sortedRows;
+    this.#sorted = { key, rows };
+    return rows;
+  }
+
   get #colCount() {
     return (this.columns?.length ?? 0) + (this.#multi ? 1 : 0);
   }
@@ -341,8 +382,77 @@ export class BaroniDataGrid extends BaroniTable {
     this._active = { r: Math.max(0, Math.min(rows - 1, r)), c: Math.max(0, Math.min(this.#colCount - 1, c)) };
     this.#syncTabStops();
     const cell = this.#cell(this._active.r, this._active.c);
-    if (cell) this.#target(cell).focus();
+    if (cell) {
+      this.#target(cell).focus();
+      if (this.virtual && this._active.r > 0) this.#reveal(cell);
+      return;
+    }
+    // With `virtual` the row may not be rendered: scroll to it, then focus it.
+    if (this.virtual && this._active.r > 0) {
+      const { r: ar, c: ac } = this._active;
+      this.#scrollToRow(ar - 1);
+      this.updateComplete.then(() => {
+        const next = this.#cell(ar, ac);
+        if (!next) return;
+        this.#syncTabStops();
+        this.#target(next).focus();
+        this.#reveal(next);
+      });
+    }
   }
+
+  get #scrollerEl() {
+    return this.renderRoot.querySelector<HTMLElement>('[part="scroller"]');
+  }
+
+  /** Header height inside the scroller (the sticky header covers the top rows). */
+  get #headHeight() {
+    return this.renderRoot.querySelector<HTMLElement>('thead')?.getBoundingClientRect().height ?? 0;
+  }
+
+  /** Scrolls so that a focused cell is not hidden under the sticky header or below the bottom edge. */
+  #reveal(cell: HTMLElement) {
+    const s = this.#scrollerEl;
+    if (!s) return;
+    const box = s.getBoundingClientRect();
+    const c = cell.getBoundingClientRect();
+    const top = box.top + this.#headHeight;
+    if (c.top < top) s.scrollTop -= top - c.top;
+    else if (c.bottom > box.bottom) s.scrollTop += c.bottom - box.bottom;
+  }
+
+  /** Scrolls a row index into view and renders the rows around it. */
+  #scrollToRow(index: number) {
+    const s = this.#scrollerEl;
+    if (!s) return;
+    const view = s.clientHeight - this.#headHeight;
+    const rowTop = index * this.#rowHeight;
+    const bodyTop = s.scrollTop;
+    if (rowTop < bodyTop) s.scrollTop = rowTop;
+    else if (rowTop + this.#rowHeight > bodyTop + view) s.scrollTop = rowTop + this.#rowHeight - view;
+    this.#computeRange();
+  }
+
+  /** With `virtual`: works out which rows are in view from the scroll position. */
+  #computeRange() {
+    const s = this.#scrollerEl;
+    const total = this.sortedRows.length;
+    if (!s) return;
+    const h = this.#rowHeight;
+    const first = Math.floor(s.scrollTop / h);
+    const count = Math.ceil(s.clientHeight / h) + 1;
+    const start = Math.max(0, first - OVERSCAN);
+    const end = Math.min(total, first + count + OVERSCAN);
+    if (start !== this._range.start || end !== this._range.end) this._range = { start, end };
+  }
+
+  #onScroll = () => {
+    if (!this.virtual || this.#frame) return;
+    this.#frame = requestAnimationFrame(() => {
+      this.#frame = 0;
+      this.#computeRange();
+    });
+  };
 
   #syncTabStops() {
     for (const cell of this.#cells()) {
@@ -514,6 +624,7 @@ export class BaroniDataGrid extends BaroniTable {
         );
         if (ok) {
           row[col.key] = value;
+          this.#sorted = null;
           this.requestUpdate();
         }
       }
@@ -661,8 +772,16 @@ export class BaroniDataGrid extends BaroniTable {
     const cols = this.columns ?? [];
     const rows = this.sortedRows;
     const off = this.#multi ? 1 : 0;
-    const selectedCount = rows.filter((r) => this.#isSelected(r)).length;
-    return html`<div part="scroller">
+    const selected = new Set(this.selectedKeys);
+    const selectedCount = this.selectedKeys.length ? rows.filter((r) => selected.has(this.#key(r))).length : 0;
+    const virtual = this.virtual && rows.length > 0;
+    const start = virtual ? Math.min(this._range.start, rows.length) : 0;
+    const end = virtual ? Math.min(this._range.end, rows.length) : rows.length;
+    const shown = virtual ? rows.slice(start, end) : rows;
+    const span = Math.max(1, cols.length + off);
+    const spacer = (px: number) =>
+      px > 0 ? html`<tr class="spacer" role="presentation" aria-hidden="true"><td colspan=${span} style="block-size: ${px}px"></td></tr>` : nothing;
+    return html`<div part="scroller" @scroll=${this.#onScroll}>
       <table
         part="table"
         class=${Object.keys(this.columnWidths).length ? 'fixed' : ''}
@@ -670,12 +789,13 @@ export class BaroniDataGrid extends BaroniTable {
         role="grid"
         aria-labelledby=${this.caption ? 'caption' : nothing}
         aria-multiselectable=${this.#multi ? 'true' : nothing}
+        aria-rowcount=${virtual ? rows.length + 1 : nothing}
         @keydown=${this.#onKeyDown}
         @focusin=${this.#onFocusIn}
       >
         ${this.caption ? html`<caption part="caption" id="caption" class=${this.hideCaption ? 'sr-only' : ''}>${this.caption}</caption>` : nothing}
         <thead>
-          <tr>
+          <tr aria-rowindex=${virtual ? 1 : nothing}>
             ${this.#multi
               ? html`<th part="header" scope="col" class="select" data-r="0" data-c="0">
                   ${this.#checkbox(rows.length > 0 && selectedCount === rows.length, this.selectAllLabel, () => this.#toggleAll(), selectedCount > 0 && selectedCount < rows.length)}
@@ -685,10 +805,13 @@ export class BaroniDataGrid extends BaroniTable {
           </tr>
         </thead>
         <tbody>
+          ${virtual ? spacer(start * this.#rowHeight) : nothing}
           ${rows.length
-            ? rows.map(
-                (row, i) => html`<tr
+            ? repeat(shown, (row) => this.#key(row), (row, n) => {
+                const i = n + start;
+                return html`<tr
                   part="row"
+                  aria-rowindex=${virtual ? i + 2 : nothing}
                   aria-selected=${this.selection === 'none' ? nothing : String(this.#isSelected(row))}
                   @click=${(e: MouseEvent) => this.#onRowClick(e, row)}
                 >
@@ -698,11 +821,12 @@ export class BaroniDataGrid extends BaroniTable {
                       </td>`
                     : nothing}
                   ${cols.map((col, j) => this.#bodyCell(col, row, i + 1, j + off))}
-                </tr>`,
-              )
+                </tr>`;
+              })
             : html`<tr class="empty-row">
-                <td class="empty" colspan=${Math.max(1, cols.length + off)}><slot name="empty">${this.emptyLabel}</slot></td>
+                <td class="empty" colspan=${span}><slot name="empty">${this.emptyLabel}</slot></td>
               </tr>`}
+          ${virtual ? spacer((rows.length - end) * this.#rowHeight) : nothing}
         </tbody>
       </table>
       <div class="sr-only" role="status">${this._status}</div>
@@ -719,7 +843,10 @@ export class BaroniDataGrid extends BaroniTable {
     return `inline-size: ${Math.round(sum + select)}px; min-inline-size: 0`;
   }
 
-  override willUpdate() {
+  #needRange = false;
+
+  override willUpdate(changed: Map<string, unknown>) {
+    if (['virtual', 'rows', 'sortKey', 'sortDirection'].some((k) => changed.has(k))) this.#needRange = true;
     // Keep the tab stop on an existing cell when rows, columns or the selection mode change.
     const rows = this.sortedRows.length ? this.#rowCount : 1;
     const { r, c } = this._active;
@@ -729,6 +856,24 @@ export class BaroniDataGrid extends BaroniTable {
   override updated() {
     super.updated();
     this.#syncTabStops();
+    if (!this.virtual) return;
+    // Measure the real row height once rows are rendered, then fill the view.
+    const row = this.renderRoot.querySelector<HTMLElement>('tbody tr[part="row"]');
+    const h = row?.getBoundingClientRect().height;
+    if (h && Math.abs(h - this.#rowHeight) > 0.5) {
+      this.#rowHeight = h;
+      this.requestUpdate();
+    }
+    if (this.#needRange) {
+      this.#needRange = false;
+      this.#computeRange();
+    }
+  }
+
+  override disconnectedCallback() {
+    super.disconnectedCallback();
+    cancelAnimationFrame(this.#frame);
+    this.#frame = 0;
   }
 }
 

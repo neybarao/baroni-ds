@@ -58,6 +58,30 @@ ${setup('g-edit', `
   'Set <code>editable: true</code> on a column to let people change its cells. On an editable cell, Enter, F2 or a double-click opens an input with the value selected, and typing a character starts over with that character. Enter or Tab saves, Escape cancels and puts focus back on the cell; while editing, the arrow keys move inside the text. <code>editor: \'number\'</code> uses a number input. Each saved change fires <code>baroni-cell-edit</code> with <code>{ row, key, value, oldValue }</code> and then updates the row; call <code>preventDefault()</code> to keep the old value (for example when your server refuses it). Cells of other columns get <code>aria-readonly</code>, so screen readers can tell which ones can be edited. The input is named by <code>edit-label</code>, "{column}, {row}" by default.',
 )}
 ${section(
+  'Long lists',
+  example({
+    layout: 'column',
+    html: `<baroni-data-grid id="g-long" caption="5,000 invoices" row-key="number" virtual selection="multiple" bordered size="sm"></baroni-data-grid>
+<script>
+  customElements.whenDefined('baroni-data-grid').then(() => {
+    const grid = document.getElementById('g-long');
+    grid.columns = [
+      { key: 'number', label: 'Invoice', rowHeader: true },
+      { key: 'client', label: 'Client', sortable: true },
+      { key: 'amount', label: 'Amount', sortable: true, align: 'end' },
+    ];
+    const clients = ['Acme Corp', 'Globex', 'Initech', 'Umbrella'];
+    grid.rows = Array.from({ length: 5000 }, (_, i) => ({
+      number: 'INV-' + String(i + 1).padStart(5, '0'),
+      client: clients[i % clients.length],
+      amount: (i * 7919) % 20000,
+    }));
+  });
+</script>`,
+  }),
+  'With <code>virtual</code>, the grid puts only the rows in view (plus a few around them) in the page, so lists with thousands of rows stay fast. It scrolls inside itself, 70% of the window tall by default (set a height on <code>::part(scroller)</code> to change it), and keeps the header in view. Keyboard navigation, sorting, selection and editing work across every row: Ctrl+End or Page Down scroll to rows that were not rendered yet. Screen readers get the full count through <code>aria-rowcount</code> and each row\'s place through <code>aria-rowindex</code>. Every row must have the same height, so keep cells to one line. Find in page (Ctrl+F) only sees the rendered rows; add your own search or filter for long lists.',
+)}
+${section(
   'Single selection',
   example({
     layout: 'column',

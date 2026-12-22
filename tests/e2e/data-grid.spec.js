@@ -247,3 +247,40 @@ test('editable cells: typing replaces a number, double-click edits, a canceled e
   await page.keyboard.type('x');
   await expect(grid(page, 'edit').locator('[part="editor"]')).toHaveCount(0);
 });
+
+test('virtual: renders only the rows in view and reports the full row count', async ({ page }) => {
+  const g = grid(page, 'long');
+  await g.scrollIntoViewIfNeeded();
+  const table = g.getByRole('grid', { name: '5,000 invoices' });
+  await expect(table).toHaveAttribute('aria-rowcount', '5001');
+  const rendered = await g.locator('tbody tr[part="row"]').count();
+  expect(rendered).toBeGreaterThan(5);
+  expect(rendered).toBeLessThan(100);
+  await expect(g.locator('tbody tr[part="row"]').first()).toHaveAttribute('aria-rowindex', '2');
+  // Scrolling renders later rows, still numbered by their place in the whole list.
+  await g.evaluate((el) => (el.shadowRoot.querySelector('[part="scroller"]').scrollTop = 20000));
+  await expect.poll(() => g.locator('tbody tr[part="row"]').first().getAttribute('aria-rowindex').then(Number)).toBeGreaterThan(400);
+  expect(await g.locator('tbody tr[part="row"]').count()).toBeLessThan(100);
+});
+
+test('virtual: Ctrl+End and Page Down reach rows that were not rendered; select all covers every row', async ({ page }) => {
+  const g = grid(page, 'long');
+  await g.scrollIntoViewIfNeeded();
+  await at(page, 'long', 1, 1).click();
+  await page.keyboard.press('Control+End');
+  const last = at(page, 'long', 5000, 5);
+  await expect(last).toBeFocused();
+  await expect(last.locator('xpath=..')).toHaveAttribute('aria-rowindex', '5001');
+  await expect(last).toBeInViewport();
+  await page.keyboard.press('Control+Home');
+  await expect(at(page, 'long', 0, 0).getByRole('checkbox')).toBeFocused();
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('PageDown');
+  await page.keyboard.press('PageDown');
+  await page.keyboard.press('PageDown');
+  await page.keyboard.press('PageDown');
+  await expect(at(page, 'long', 41, 0).getByRole('checkbox')).toBeFocused();
+  await expect(at(page, 'long', 41, 0)).toBeInViewport();
+  await page.keyboard.press('Control+a');
+  expect(await g.evaluate((el) => el.selectedKeys.length)).toBe(5000);
+});
