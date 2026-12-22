@@ -30,6 +30,26 @@ npm test              # token build + unit tests (grid, tiers, WCAG AA contrast)
 
 See [AGENTS.md](AGENTS.md) for conventions and every command.
 
+## Install
+
+The packages are private, on GitHub Packages. Add an `.npmrc` next to your project's `package.json`, with a GitHub token that can read packages (`read:packages`):
+
+```ini
+@neybarao:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
+```
+
+```sh
+npm install @neybarao/baroni-components
+```
+
+```js
+import '@neybarao/baroni-tokens/tokens.css';
+import '@neybarao/baroni-components/button';
+```
+
+Each component's machine-readable spec ships in the package (`dist/<level>/baroni-<name>/component.json`, and all of them in `@neybarao/baroni-components/components.json`).
+
 ## Packages
 
 | Package | Contents |

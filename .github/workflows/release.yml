@@ -1,0 +1,41 @@
+name: Release
+
+# Publishes @neybarao/baroni-tokens and @neybarao/baroni-components to GitHub Packages when a version tag (v1.2.3) is
+# pushed. The tag must match the version in both package.json files (set by `npm run version-packages`).
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          registry-url: https://npm.pkg.github.com
+          scope: '@neybarao'
+      - run: npm ci
+      - name: Check the tag matches the package versions
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          for p in packages/tokens packages/components; do
+            v=$(node -p "require('./$p/package.json').version")
+            if [ "$v" != "$tag" ]; then echo "$p is $v, tag is $tag"; exit 1; fi
+          done
+      - name: Unit tests and type check
+        run: npm test && npm run typecheck
+      - name: Build packages
+        run: npm run build
+      - name: Publish to GitHub Packages
+        run: |
+          npm publish -w @neybarao/baroni-tokens
+          npm publish -w @neybarao/baroni-components
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

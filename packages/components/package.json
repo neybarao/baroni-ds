@@ -278,7 +278,8 @@
     "./context-menu": {
       "types": "./dist/molecules/baroni-context-menu/index.d.ts",
       "default": "./dist/molecules/baroni-context-menu/index.js"
-    }
+    },
+    "./components.json": "./dist/components.json"
   },
   "sideEffects": [
     "./dist/index.js",
@@ -291,7 +292,7 @@
     "./src/organisms/*/*.ts"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.json && node scripts/copy-specs.js",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
