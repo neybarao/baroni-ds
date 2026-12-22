@@ -155,3 +155,18 @@ test('setProgress shows a named progress bar per file, then the done label; setU
   await expect(h.locator('[role="status"]')).toHaveText('logo.svg: Server error.');
   expect(await h.evaluate((el) => el.files.length)).toBe(2);
 });
+
+test('thumbnails shows decorative previews of image files only, and frees them when a file is removed', async ({ page }) => {
+  const h = host(page, 'thumbs');
+  const thumbs = h.locator('[part="thumbnail"]');
+  await expect(thumbs).toHaveCount(2);
+  await expect(thumbs.first()).toHaveAttribute('alt', '');
+  await expect(thumbs.first()).toHaveAttribute('src', /^blob:/);
+  expect(await thumbs.first().evaluate((img) => img.complete && img.naturalWidth > 0)).toBe(true);
+  await expect(h.locator('[part="item"]').nth(2).locator('[part="thumbnail"]')).toHaveCount(0);
+  const url = await thumbs.first().getAttribute('src');
+  await h.getByRole('button', { name: 'Remove beach.svg' }).click();
+  await expect(thumbs).toHaveCount(1);
+  // The object URL of the removed file is revoked.
+  expect(await page.evaluate((u) => fetch(u).then(() => 'ok', () => 'revoked'), url)).toBe('revoked');
+});

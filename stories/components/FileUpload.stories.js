@@ -19,6 +19,15 @@ const uploading = () => [
   { file: file('interview.mp4', 4_200_000, 'video/mp4'), error: 'upload', message: 'Upload failed. Try again.' },
 ];
 
+/** Small SVG pictures, so the thumbnails show real image data. */
+const picture = (name, color) =>
+  new File([`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" fill="${color}"/><circle cx="14" cy="14" r="6" fill="#fff8"/><path d="M0 40 16 22l10 10 6-6 8 8v6z" fill="#0004"/></svg>`], name, { type: 'image/svg+xml' });
+const photos = () => [
+  { file: picture('beach.svg', '#3a86c8'), error: '' },
+  { file: picture('forest.svg', '#2f8f5b'), error: '', progress: 40 },
+  { file: file('notes.pdf', 120_000, 'application/pdf'), error: '' },
+];
+
 /** Fake upload for the demo: moves every new file from 0 to 100 with setProgress. */
 const simulate = (e) => {
   const el = e.currentTarget;
@@ -71,6 +80,13 @@ export const Overview = {
           html`<div style="display:grid;gap:var(--baroni-space-xl);max-inline-size:28rem">
             <baroni-file-upload data-case="resume" label="Resume" accept=".pdf,.docx" max-size="5000000" help-text="PDF or Word, up to 5 MB."></baroni-file-upload>
             <baroni-file-upload data-case="list" label="Attachments" multiple accept="image/*,.pdf" max-size="5000000" .entries=${sample()}></baroni-file-upload>
+          </div>`,
+        )}
+        ${section(
+          'Thumbnails',
+          html`${code('thumbnails')} shows a preview of image files in place of the file icon. Other files keep the icon.`,
+          html`<div style="max-inline-size:28rem">
+            <baroni-file-upload data-case="thumbs" label="Photos" multiple thumbnails accept="image/*,.pdf" .entries=${photos()}></baroni-file-upload>
           </div>`,
         )}
         ${section(

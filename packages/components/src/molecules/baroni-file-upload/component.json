@@ -69,6 +69,11 @@
       "default": "File type not accepted.",
       "description": "Message shown on a file of the wrong type (translate it)."
     },
+    "thumbnails": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a small preview of image files (image/*) in place of the file icon."
+    },
     "progress-label": {
       "type": "string",
       "default": "Uploading {file}",
@@ -93,6 +98,7 @@
     "list": "The file list (ul)",
     "item": "One file of the list",
     "remove": "The remove button of a file",
+    "thumbnail": "The image preview of a file (an img with empty alt), with thumbnails",
     "progress": "The progress bar of a file being uploaded (a baroni-progress, size sm), after setProgress",
     "help": "Help text",
     "error": "Error text"
@@ -134,7 +140,9 @@
     "input.gap",
     "focus-ring.*",
     "file-upload.item.icon.done",
-    "file-upload.item.progress-gap"
+    "file-upload.item.progress-gap",
+    "file-upload.item.thumbnail-size",
+    "file-upload.item.thumbnail-radius"
   ],
   "accessibility": [
     "The choose button is a real button; its name is the button text plus the label (\"Choose file, Resume\"), and help and error text are linked with aria-describedby. The native file input is hidden and out of the tab order; the button opens it.",
@@ -143,7 +151,8 @@
     "Each file has a remove button named \"Remove <file name>\". After removing, focus moves to the next file's remove button, or back to the choose button when the list is empty.",
     "Refused files stay in the list with an error icon, a danger border and the reason in text, so the state does not depend on color. They are not submitted.",
     "The dashed zone edge uses the strong border (3:1) and turns brand while files are dragged over it.",
-    "Each progress bar is a baroni-progress named by progress-label (\"Uploading report.pdf\"); finishing (100) and failing are announced in the polite status region."
+    "Each progress bar is a baroni-progress named by progress-label (\"Uploading report.pdf\"); finishing (100) and failing are announced in the polite status region.",
+    "Thumbnails are decorative (alt=\"\"): the file name next to them already names the file."
   ],
   "figma": {
     "component": "File upload",

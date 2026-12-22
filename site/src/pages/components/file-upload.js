@@ -24,6 +24,14 @@ ${section(
   'With <code>multiple</code>, new files are added to the list. Files that fail <code>accept</code> or <code>max-size</code> stay in the list with the reason, are not submitted, and fire <code>baroni-reject</code>.',
 )}
 ${section(
+  'Thumbnails',
+  example({
+    html: `
+<baroni-file-upload label="Photos" accept="image/*" multiple thumbnails></baroni-file-upload>`,
+  }),
+  'With <code>thumbnails</code>, image files show a small preview in place of the file icon. The preview is made in the browser from the chosen file (nothing is uploaded) and released when the file is removed. It is decorative: the file name already names it.',
+)}
+${section(
   'States',
   example({
     html: `

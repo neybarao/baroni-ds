@@ -180,6 +180,15 @@
         "$type": "dimension",
         "$value": "{space.2xs}",
         "$description": "Between the file meta line and its progress bar."
+      },
+      "thumbnail-size": {
+        "$type": "dimension",
+        "$value": "{size.avatar.sm}",
+        "$description": "Image preview in place of the file icon (thumbnails)."
+      },
+      "thumbnail-radius": {
+        "$type": "dimension",
+        "$value": "{radius.sm}"
       }
     }
   }

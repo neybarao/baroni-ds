@@ -52,6 +52,7 @@ export function fileMatchesAccept(file: File, accept: string): boolean {
  * @attr button-label - Text of the choose button. Default "Choose file", or "Choose files" with multiple (translate it).
  * @attr remove-label - Start of each remove button's name; the file name is added. Default "Remove" (translate it).
  * @attr type-error-label - Message for a file of the wrong type. Default "File type not accepted." (translate it).
+ * @attr thumbnails - Shows a small preview of image files (types `image/*`) in place of the file icon. Default off.
  * @attr progress-label - Name of each progress bar; `{file}` is replaced by the file name. Default "Uploading {file}" (translate it).
  * @attr done-label - Shown after the size once setProgress reaches 100, and announced with the file name. Default "Uploaded" (translate it).
  * @attr size-error-label - Message for a file over max-size; `{size}` is replaced by the limit. Default "File is larger than {size}." (translate it).
@@ -62,6 +63,7 @@ export function fileMatchesAccept(file: File, accept: string): boolean {
  * @csspart list - The file list (`<ul>`).
  * @csspart item - One file of the list.
  * @csspart remove - The remove button of a file.
+ * @csspart thumbnail - The image preview of a file, with thumbnails.
  * @csspart progress - The progress bar of a file being uploaded (a baroni-progress), after setProgress.
  * @csspart help - Help text.
  * @csspart error - Error text.
@@ -87,6 +89,7 @@ export class BaroniFileUpload extends BaroniElement {
     buttonLabel: { attribute: 'button-label' },
     removeLabel: { attribute: 'remove-label' },
     typeErrorLabel: { attribute: 'type-error-label' },
+    thumbnails: { type: Boolean, reflect: true },
     progressLabel: { attribute: 'progress-label' },
     doneLabel: { attribute: 'done-label' },
     sizeErrorLabel: { attribute: 'size-error-label' },
@@ -108,7 +111,10 @@ export class BaroniFileUpload extends BaroniElement {
   declare dropLabel: string;
   declare buttonLabel: string;
   declare removeLabel: string;
+  declare thumbnails: boolean;
   declare progressLabel: string;
+  /** Object URLs of image previews, revoked when their file leaves the list. */
+  readonly #previews = new Map<File, string>();
   declare doneLabel: string;
   declare typeErrorLabel: string;
   declare sizeErrorLabel: string;
@@ -251,6 +257,13 @@ export class BaroniFileUpload extends BaroniElement {
       [part='item'].done > baroni-icon {
         color: var(--baroni-file-upload-item-icon-done);
       }
+      [part='thumbnail'] {
+        flex: none;
+        inline-size: var(--baroni-file-upload-item-thumbnail-size);
+        block-size: var(--baroni-file-upload-item-thumbnail-size);
+        border-radius: var(--baroni-file-upload-item-thumbnail-radius);
+        object-fit: cover;
+      }
       [part='progress'] {
         margin-block-start: var(--baroni-file-upload-item-progress-gap);
       }
@@ -344,6 +357,7 @@ export class BaroniFileUpload extends BaroniElement {
     this.dropLabel = 'Drag files here or';
     this.buttonLabel = '';
     this.removeLabel = 'Remove';
+    this.thumbnails = false;
     this.progressLabel = 'Uploading {file}';
     this.doneLabel = 'Uploaded';
     this.typeErrorLabel = 'File type not accepted.';
@@ -383,6 +397,30 @@ export class BaroniFileUpload extends BaroniElement {
     this.entries = this.entries.map((e) => (e === entry ? { ...e, error: 'upload', message, progress: undefined } : e));
     this.#say(`${file.name}: ${message}`);
     this.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+
+  /** Preview URL for an image file (created once per file), or '' for other files. */
+  #preview(file: File): string {
+    if (!this.thumbnails || !file.type.startsWith('image/') || typeof URL.createObjectURL !== 'function') return '';
+    let url = this.#previews.get(file);
+    if (!url) {
+      url = URL.createObjectURL(file);
+      this.#previews.set(file, url);
+    }
+    return url;
+  }
+
+  #revokePreviews(keep: Set<File> = new Set()): void {
+    for (const [file, url] of this.#previews) {
+      if (keep.has(file)) continue;
+      URL.revokeObjectURL(url);
+      this.#previews.delete(file);
+    }
+  }
+
+  override disconnectedCallback(): void {
+    super.disconnectedCallback();
+    this.#revokePreviews();
   }
 
   #say(text: string): void {
@@ -537,6 +575,7 @@ export class BaroniFileUpload extends BaroniElement {
   }
 
   protected override updated(): void {
+    if (this.#previews.size) this.#revokePreviews(new Set(this.thumbnails ? this.entries.map((e) => e.file) : []));
     this.toggleAttribute('data-dragging', this.dragging);
     this.toggleAttribute('data-disabled', this.#isDisabled);
     const files = this.files;
@@ -604,6 +643,7 @@ export class BaroniFileUpload extends BaroniElement {
                 const done = !entry.error && entry.progress === 100;
                 const busy = !entry.error && entry.progress !== undefined && !done;
                 const size = this.#formatSize(entry.file.size);
+                const preview = entry.error ? '' : this.#preview(entry.file);
                 const meta = entry.error
                   ? this.#errorMessage(entry)
                   : done
@@ -612,7 +652,9 @@ export class BaroniFileUpload extends BaroniElement {
                       ? `${size} · ${Math.round(entry.progress as number)}%`
                       : size;
                 return html`<li part="item" class=${entry.error ? 'invalid' : done ? 'done' : ''}>
-                <baroni-icon name=${entry.error ? 'error' : done ? 'check-circle' : 'document'} size="inherit"></baroni-icon>
+                ${preview && !entry.error && !done
+                  ? html`<img part="thumbnail" src=${preview} alt="" />`
+                  : html`<baroni-icon name=${entry.error ? 'error' : done ? 'check-circle' : 'document'} size="inherit"></baroni-icon>`}
                 <span class="info">
                   <span class="name" title=${entry.file.name}>${entry.file.name}</span>
                   <span class="meta">${meta}</span>
