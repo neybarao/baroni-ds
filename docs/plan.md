@@ -46,7 +46,7 @@ Order: card (done 2026-12-22, D69), avatar (done 2026-12-22, D70), progress (don
 
 ## Step 6. Milestone 4 components (in progress, D81)
 
-Order: divider (done 2026-12-22, D82), tag (done 2026-12-22, D83), segmented control, slider, combobox, file upload. Each one is delivered in code, tests, Figma and the docs website.
+Order: divider (done 2026-12-22, D82), tag (done 2026-12-22, D83), segmented control (done 2026-12-22, D84), slider, combobox, file upload. Each one is delivered in code, tests, Figma and the docs website.
 
 ## Step 7. Docs and distribution
 

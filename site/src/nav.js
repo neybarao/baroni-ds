@@ -52,6 +52,7 @@ export const nav = [
       { slug: 'components/table', title: 'Table' },
       { slug: 'components/divider', title: 'Divider' },
       { slug: 'components/tag', title: 'Tag' },
+      { slug: 'components/segmented-control', title: 'Segmented control' },
     ],
   },
 ];

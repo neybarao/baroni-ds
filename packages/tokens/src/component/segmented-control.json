@@ -1,0 +1,54 @@
+{
+  "segmented": {
+    "$description": "baroni-segmented-control and baroni-segment tokens. A track on the sunken surface holds the segments; the selected one uses the same recipe as pill tabs (tint, brand-strong text, brand border at 3:1).",
+    "height": {
+      "$type": "dimension",
+      "sm": { "$value": "{control.height.sm}" },
+      "md": { "$value": "{control.height.md}" },
+      "lg": { "$value": "{control.height.lg}" }
+    },
+    "padding-inline": {
+      "$type": "dimension",
+      "sm": { "$value": "{control.padding-inline.sm}" },
+      "md": { "$value": "{control.padding-inline.md}" },
+      "lg": { "$value": "{control.padding-inline.lg}" }
+    },
+    "font-size": {
+      "$type": "dimension",
+      "sm": { "$value": "{text.sm.size}" },
+      "md": { "$value": "{text.sm.size}" },
+      "lg": { "$value": "{text.md.size}" }
+    },
+    "line-height": {
+      "$type": "dimension",
+      "sm": { "$value": "{text.sm.line-height}" },
+      "md": { "$value": "{text.sm.line-height}" },
+      "lg": { "$value": "{text.md.line-height}" }
+    },
+    "font-weight": { "$type": "fontWeight", "$value": "{text.weight.medium}" },
+    "track-padding": { "$type": "dimension", "$value": "{space.3xs}", "$description": "Inset of the segments inside the track. Segment height = height - 2 × (track-padding + border-width)." },
+    "gap": { "$type": "dimension", "$value": "{space.3xs}" },
+    "icon-gap": { "$type": "dimension", "$value": "{space.xs}" },
+    "icon-size": { "$type": "dimension", "$value": "{size.icon.sm}" },
+    "radius": { "$type": "dimension", "$value": "{radius.md}", "$description": "Track corners." },
+    "segment-radius": { "$type": "dimension", "$value": "{radius.sm}" },
+    "border-width": { "$type": "dimension", "$value": "{border-width.sm}" },
+    "text": {
+      "$type": "color",
+      "default": { "$value": "{color.text.secondary}" },
+      "hover": { "$value": "{color.text.primary}" },
+      "selected": { "$value": "{color.text.brand-strong}" },
+      "disabled": { "$value": "{color.text.disabled}" }
+    },
+    "background": {
+      "$type": "color",
+      "default": { "$value": "{color.background.surface-sunken}", "$description": "The track." },
+      "selected": { "$value": "{color.brand.subtle-hover}" }
+    },
+    "border": {
+      "$type": "color",
+      "default": { "$value": "{color.border.subtle}", "$description": "Track outline." },
+      "selected": { "$value": "{color.border.brand}", "$description": "Selected segment, 3:1 so selection does not rely on the tint." }
+    }
+  }
+}

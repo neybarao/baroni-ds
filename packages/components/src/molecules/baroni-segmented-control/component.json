@@ -1,0 +1,37 @@
+{
+  "name": "baroni-segmented-control",
+  "class": "BaroniSegmentedControl",
+  "level": "molecule",
+  "status": "beta",
+  "summary": "Single choice among 2 to 5 options shown side by side, with radio semantics and form association.",
+  "import": "@neybarao/baroni-components/segmented-control",
+  "attributes": {
+    "label": { "type": "string", "description": "Accessible name of the group. Required: the control has no visible label, so name what is being chosen (\"View\", \"Period\")." },
+    "value": { "type": "string", "default": "", "description": "Value of the selected segment. Reflects. Defaults to the first enabled segment, so there is always a selection." },
+    "name": { "type": "string", "description": "Form field name; the value is submitted with the form, and form reset restores the initial value." },
+    "size": { "type": "string", "enum": ["sm", "md", "lg"], "default": "md", "description": "Heights on control.height sm/md/lg (32/40/48px in default density), to line up with buttons." },
+    "full-width": { "type": "boolean", "default": false, "description": "Fills its container; segments share the width equally." },
+    "disabled": { "type": "boolean", "default": false, "description": "Disables every segment and leaves the value out of the form." }
+  },
+  "slots": { "": "baroni-segment elements, 2 to 5" },
+  "parts": { "base": "The track (role=radiogroup)" },
+  "events": { "change": "After the user selects another segment (bubbles). Read value on the control." },
+  "methods": {},
+  "tokens": ["segmented.height.*", "segmented.track-padding", "segmented.gap", "segmented.radius", "segmented.border-width", "segmented.background.default", "segmented.border.default"],
+  "accessibility": [
+    "Follows the WAI-ARIA radio group pattern: role=\"radiogroup\" named by label, segments are role=\"radio\". Tab enters on the selected segment; arrow keys move and select (mirrored in right-to-left pages), skipping disabled segments; Space selects the focused one.",
+    "Use it for a choice that changes the view or a setting right away. For content panels use tabs; for many options or long labels use a radio group or a select.",
+    "There is always a selection (the first enabled segment by default), like a radio group with a checked default.",
+    "Form-associated: submits name=value, follows fieldset disabled, and restores its initial value on form reset."
+  ],
+  "figma": {
+    "component": "Segmented control",
+    "page": "Segmented control",
+    "properties": { "Size": "sm | md | lg", "Segments": "instances of Segment" },
+    "script": "packages/components/scripts/figma/segmented-control.plugin.js"
+  },
+  "examples": [
+    "<baroni-segmented-control label=\"View\" value=\"list\"><baroni-segment value=\"list\" icon=\"list\">List</baroni-segment><baroni-segment value=\"grid\" icon=\"grid\">Grid</baroni-segment></baroni-segmented-control>",
+    "<baroni-segmented-control label=\"Period\" name=\"period\" size=\"sm\"><baroni-segment value=\"day\">Day</baroni-segment><baroni-segment value=\"week\">Week</baroni-segment><baroni-segment value=\"month\">Month</baroni-segment></baroni-segmented-control>"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "baroni-segment",
+  "class": "BaroniSegment",
+  "level": "atom",
+  "status": "beta",
+  "summary": "One option of a segmented control (role=radio). Selection, focus and keyboard are handled by baroni-segmented-control.",
+  "import": "@neybarao/baroni-components/segment",
+  "attributes": {
+    "value": { "type": "string", "default": "", "description": "Value the control takes when this segment is selected. Unique within the control." },
+    "icon": { "type": "string", "description": "Icon name before the label, or alone for an icon-only segment (then set label)." },
+    "label": { "type": "string", "description": "Accessible name of an icon-only segment, also shown as a native tooltip. Leave it unset when the segment has visible text." },
+    "disabled": { "type": "boolean", "default": false, "description": "Can't be selected; the arrow keys skip it." },
+    "checked": { "type": "boolean", "default": false, "description": "Set by the control. Do not set it yourself; set value on the control." }
+  },
+  "slots": { "": "The label (empty for icon-only)" },
+  "parts": { "base": "Wrapper of the icon and label" },
+  "events": {},
+  "methods": {},
+  "tokens": ["segmented.text.{default|hover|selected|disabled}", "segmented.background.selected", "segmented.border.selected", "segmented.padding-inline.*", "segmented.font-size.*", "segmented.line-height.*", "segmented.font-weight", "segmented.segment-radius", "segmented.icon-size", "segmented.icon-gap", "focus-ring.*"],
+  "accessibility": [
+    "role=\"radio\" with aria-checked and aria-disabled, set by the segment. Only the selected segment is in the tab order (roving tabindex, set by the control).",
+    "An icon-only segment needs label, which becomes its accessible name and a native tooltip.",
+    "Selected = tint plus a brand border at 3:1 and brand-strong text (AA 4.5:1), so selection does not rely on the fill alone. Highlight border in forced colors."
+  ],
+  "figma": {
+    "component": "Segment",
+    "page": "Segmented control",
+    "properties": { "State": "Default | Hover | Selected | Disabled", "Size": "sm | md | lg", "Label": "text", "Icon": "boolean + glyph swap" },
+    "script": "packages/components/scripts/figma/segmented-control.plugin.js"
+  },
+  "examples": ["<baroni-segment value=\"list\" icon=\"list\">List</baroni-segment>", "<baroni-segment value=\"grid\" icon=\"grid\" label=\"Grid\"></baroni-segment>"]
+}

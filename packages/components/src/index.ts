@@ -24,6 +24,7 @@ export * from './atoms/baroni-skeleton/index.js';
 export * from './atoms/baroni-accordion-item/index.js';
 export * from './atoms/baroni-divider/index.js';
 export * from './atoms/baroni-tag/index.js';
+export * from './atoms/baroni-segment/index.js';
 
 // Molecules
 export * from './molecules/baroni-radio-group/index.js';
@@ -37,6 +38,7 @@ export * from './molecules/baroni-avatar-group/index.js';
 export * from './molecules/baroni-empty-state/index.js';
 export * from './molecules/baroni-accordion/index.js';
 export * from './molecules/baroni-pagination/index.js';
+export * from './molecules/baroni-segmented-control/index.js';
 
 // Organisms
 export * from './organisms/baroni-modal/index.js';

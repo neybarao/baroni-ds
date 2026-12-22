@@ -166,6 +166,14 @@
       "types": "./dist/atoms/baroni-tag/index.d.ts",
       "default": "./dist/atoms/baroni-tag/index.js"
     },
+    "./segment": {
+      "types": "./dist/atoms/baroni-segment/index.d.ts",
+      "default": "./dist/atoms/baroni-segment/index.js"
+    },
+    "./segmented-control": {
+      "types": "./dist/molecules/baroni-segmented-control/index.d.ts",
+      "default": "./dist/molecules/baroni-segmented-control/index.js"
+    },
     "./package.json": "./package.json"
   },
   "sideEffects": [
