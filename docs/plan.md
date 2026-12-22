@@ -70,7 +70,7 @@ Order: stepper (done 2026-12-22, D111), time field (done 2026-12-22, D112), tree
 
 ## Step 12. Milestone 10 (in progress, D115)
 
-Order: command menu (done 2026-12-22, D116), layout primitives (stack, grid, container; done 2026-12-22, D117), app header, context menu. Each one is delivered in code, tests, Figma and the docs website.
+Order: command menu (done 2026-12-22, D116), layout primitives (stack, grid, container; done 2026-12-22, D117), app header (done 2026-12-22, D118), context menu. Each one is delivered in code, tests, Figma and the docs website.
 
 ## Step 13. Docs and distribution
 

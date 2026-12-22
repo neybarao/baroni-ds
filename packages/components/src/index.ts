@@ -69,3 +69,4 @@ export * from './organisms/baroni-drawer/index.js';
 export * from './organisms/baroni-data-grid/index.js';
 export * from './organisms/baroni-side-nav/index.js';
 export * from './organisms/baroni-command-menu/index.js';
+export * from './organisms/baroni-app-header/index.js';

@@ -1,0 +1,45 @@
+{
+  "app-header": {
+    "$description": "baroni-app-header component tokens: the top bar of an app, with brand, navigation links and actions. The row follows the density mode through control.height.",
+    "background": {
+      "$type": "color",
+      "default": { "$value": "{color.background.surface}", "$description": "The bar." }
+    },
+    "border": {
+      "$type": "color",
+      "default": { "$value": "{color.border.subtle}", "$description": "Line under the bar." }
+    },
+    "border-width": { "$type": "dimension", "$value": "{border-width.sm}" },
+    "row-height": { "$type": "dimension", "$value": "{control.height.lg}", "$description": "Height of the content row. Follows density: 40/48/56px." },
+    "padding-block": { "$type": "dimension", "$value": "{space.xs}" },
+    "padding-inline": { "$type": "dimension", "$value": "{space.md}" },
+    "gap": { "$type": "dimension", "$value": "{space.md}", "$description": "Between the brand, the navigation and the actions." },
+    "link": {
+      "text": {
+        "$type": "color",
+        "default": { "$value": "{color.text.secondary}" },
+        "hover": { "$value": "{color.text.primary}" },
+        "current": { "$value": "{color.text.primary}", "$description": "Link of the current page." }
+      },
+      "background": {
+        "$type": "color",
+        "default": { "$value": "{color.background.none}" },
+        "hover": { "$value": "{color.background.hover}" },
+        "current": { "$value": "{color.background.none}" }
+      },
+      "indicator": {
+        "$type": "color",
+        "current": { "$value": "{color.border.brand}", "$description": "Bar under the link of the current page." }
+      },
+      "indicator-width": { "$type": "dimension", "$value": "{border-width.md}" },
+      "height": { "$type": "dimension", "$value": "{control.height.sm}", "$description": "Follows density: 28/32/40px." },
+      "padding-inline": { "$type": "dimension", "$value": "{space.sm}" },
+      "gap": { "$type": "dimension", "$value": "{space.3xs}", "$description": "Between links." },
+      "radius": { "$type": "dimension", "$value": "{radius.md}" },
+      "font-size": { "$type": "dimension", "$value": "{text.sm.size}" },
+      "line-height": { "$type": "dimension", "$value": "{text.sm.line-height}" },
+      "current-font-weight": { "$type": "fontWeight", "$value": "{text.weight.medium}" }
+    },
+    "z-index": { "$type": "number", "$value": "{z-index.sticky}", "$description": "Stacking layer when sticky." }
+  }
+}

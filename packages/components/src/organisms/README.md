@@ -11,3 +11,4 @@ Larger sections built from molecules and atoms, for example a header or a form.
 | [`baroni-data-grid`](baroni-data-grid/component.json) | beta |
 | [`baroni-side-nav`](baroni-side-nav/component.json) | beta |
 | [`baroni-command-menu`](baroni-command-menu/component.json) | beta |
+| [`baroni-app-header`](baroni-app-header/component.json) | beta |

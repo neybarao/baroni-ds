@@ -270,6 +270,10 @@
     "./container": {
       "types": "./dist/atoms/baroni-container/index.d.ts",
       "default": "./dist/atoms/baroni-container/index.js"
+    },
+    "./app-header": {
+      "types": "./dist/organisms/baroni-app-header/index.d.ts",
+      "default": "./dist/organisms/baroni-app-header/index.js"
     }
   },
   "sideEffects": [

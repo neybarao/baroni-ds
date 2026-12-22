@@ -1,0 +1,94 @@
+{
+  "name": "baroni-app-header",
+  "class": "BaroniAppHeader",
+  "level": "organism",
+  "status": "beta",
+  "summary": "App top bar (banner landmark): brand, navigation links with the current page, actions, optional menu button for small screens.",
+  "import": "@neybarao/baroni-components/app-header",
+  "attributes": {
+    "nav-label": {
+      "type": "string",
+      "default": "Main",
+      "description": "Accessible name of the navigation landmark around the links (translate it; give each navigation landmark its own)."
+    },
+    "sticky": {
+      "type": "boolean",
+      "default": false,
+      "description": "The bar stays at the top of the screen while the page scrolls."
+    },
+    "menu-button": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a menu button at the start that fires baroni-menu-toggle. Below 48em wide the links are hidden and only the menu button shows."
+    },
+    "menu-label": {
+      "type": "string",
+      "default": "Menu",
+      "description": "Accessible name of the menu button (translate it)."
+    },
+    "menu-expanded": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the menu the button opens is open (aria-expanded). The button toggles it; set it back when the drawer closes."
+    }
+  },
+  "slots": {
+    "brand": "Logo or product name, usually a link to the home page",
+    "": "Navigation links: plain <a> elements; mark the current page with aria-current=\"page\"",
+    "actions": "Actions at the end, such as search, notifications and the account menu"
+  },
+  "parts": {
+    "header": "The <header> (banner landmark)",
+    "menu-button": "The menu button",
+    "brand": "Wrapper of the brand slot",
+    "nav": "The <nav> around the links",
+    "actions": "Wrapper of the actions slot"
+  },
+  "events": {
+    "baroni-menu-toggle": "The menu button was pressed. detail = { expanded } (the new state)."
+  },
+  "methods": {},
+  "tokens": [
+    "app-header.background.default",
+    "app-header.border.default",
+    "app-header.border-width",
+    "app-header.row-height",
+    "app-header.padding-block",
+    "app-header.padding-inline",
+    "app-header.gap",
+    "app-header.link.text.default",
+    "app-header.link.text.hover",
+    "app-header.link.text.current",
+    "app-header.link.background.default",
+    "app-header.link.background.hover",
+    "app-header.link.background.current",
+    "app-header.link.indicator.current",
+    "app-header.link.indicator-width",
+    "app-header.link.height",
+    "app-header.link.padding-inline",
+    "app-header.link.gap",
+    "app-header.link.radius",
+    "app-header.link.font-size",
+    "app-header.link.line-height",
+    "app-header.link.current-font-weight",
+    "app-header.z-index"
+  ],
+  "accessibility": [
+    "A <header> (a banner landmark when it is not inside main, article, aside, nav or section, so place it at the top of the body) holding a <nav> landmark named by nav-label; the nav is left out when there are no links.",
+    "Links are native links reached with Tab; the current page has aria-current=\"page\" and is shown with a heavier weight and a bar under it, not by color alone.",
+    "The menu button is a native button with aria-expanded; open a baroni-drawer holding the side navigation on baroni-menu-toggle and set menu-expanded back to false when the drawer closes.",
+    "On narrow bars the links scroll sideways instead of wrapping; with menu-button they are hidden below 48em and reached through the menu."
+  ],
+  "figma": {
+    "component": "App header",
+    "properties": {
+      "Size": "Desktop, Mobile"
+    },
+    "notes": "Header link is a separate set (State Default, Hover, Current).",
+    "page": "App header",
+    "script": "packages/components/scripts/figma/app-header.plugin.js"
+  },
+  "examples": [
+    "<baroni-app-header sticky menu-button>\n  <a slot=\"brand\" href=\"/\">Acme</a>\n  <a href=\"/\" aria-current=\"page\">Overview</a>\n  <a href=\"/projects\">Projects</a>\n  <baroni-button slot=\"actions\" variant=\"ghost\" icon-only icon-start=\"search\" label=\"Search\"></baroni-button>\n</baroni-app-header>"
+  ]
+}
