@@ -18,6 +18,8 @@ export * from './atoms/baroni-tab/index.js';
 export * from './atoms/baroni-tab-panel/index.js';
 export * from './atoms/baroni-breadcrumb-item/index.js';
 export * from './atoms/baroni-avatar/index.js';
+export * from './atoms/baroni-progress/index.js';
+export * from './atoms/baroni-spinner/index.js';
 
 // Molecules
 export * from './molecules/baroni-radio-group/index.js';

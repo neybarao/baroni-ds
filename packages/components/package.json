@@ -122,6 +122,14 @@
       "types": "./dist/molecules/baroni-avatar-group/index.d.ts",
       "default": "./dist/molecules/baroni-avatar-group/index.js"
     },
+    "./progress": {
+      "types": "./dist/atoms/baroni-progress/index.d.ts",
+      "default": "./dist/atoms/baroni-progress/index.js"
+    },
+    "./spinner": {
+      "types": "./dist/atoms/baroni-spinner/index.d.ts",
+      "default": "./dist/atoms/baroni-spinner/index.js"
+    },
     "./package.json": "./package.json"
   },
   "sideEffects": [

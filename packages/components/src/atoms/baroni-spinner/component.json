@@ -1,0 +1,33 @@
+{
+  "name": "baroni-spinner",
+  "class": "BaroniSpinner",
+  "level": "atom",
+  "status": "beta",
+  "summary": "Turning circle for a wait of unknown length, in five sizes.",
+  "import": "@neybarao/baroni-components/spinner",
+  "attributes": {
+    "label": { "type": "string", "default": "Loading", "description": "Accessible name. Translate it, or say what loads (\"Loading comments\")." },
+    "size": { "type": "string", "enum": ["xs", "sm", "md", "lg", "xl"], "default": "md", "description": "16, 20, 24, 32 or 40px, like icons." }
+  },
+  "slots": {},
+  "parts": { "base": "The circle (role=progressbar)" },
+  "events": {},
+  "methods": {},
+  "tokens": ["progress.spinner.size.*", "progress.spinner.width", "progress.color.track", "progress.color.brand", "progress.duration", "progress.duration-reduced"],
+  "accessibility": [
+    "An indeterminate progressbar named by label (default \"Loading\").",
+    "It keeps turning with reduced motion, only slower: it is essential motion.",
+    "The arc is 3:1 against the track and the page surfaces in both themes. In forced colors the arc uses Highlight.",
+    "Inside a button, use the button's loading attribute instead. For a region that is loading, also set aria-busy=\"true\" on the region."
+  ],
+  "figma": {
+    "component": "Spinner",
+    "page": "Progress",
+    "properties": { "Size": "xs | sm | md | lg | xl" },
+    "script": "packages/components/scripts/figma/progress.plugin.js"
+  },
+  "examples": [
+    "<baroni-spinner></baroni-spinner>",
+    "<baroni-spinner size=\"lg\" label=\"Loading comments\"></baroni-spinner>"
+  ]
+}

@@ -43,6 +43,7 @@ export const nav = [
       { slug: 'components/breadcrumb', title: 'Breadcrumb' },
       { slug: 'components/card', title: 'Card' },
       { slug: 'components/avatar', title: 'Avatar' },
+      { slug: 'components/progress', title: 'Progress and spinner' },
     ],
   },
 ];

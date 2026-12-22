@@ -1,0 +1,40 @@
+{
+  "name": "baroni-progress",
+  "class": "BaroniProgress",
+  "level": "atom",
+  "status": "beta",
+  "summary": "Horizontal progress bar, determinate or indeterminate, with a label and an optional percentage.",
+  "import": "@neybarao/baroni-components/progress",
+  "attributes": {
+    "value": { "type": "number", "default": null, "description": "Current progress from 0 to max. Leave it out while the amount is unknown: the bar becomes indeterminate." },
+    "max": { "type": "number", "default": 100, "description": "Value of a finished task." },
+    "label": { "type": "string", "default": "", "description": "What is in progress. Always give it: it names the progress bar." },
+    "hide-label": { "type": "boolean", "default": false, "description": "Keeps the label for screen readers but hides it." },
+    "show-value": { "type": "boolean", "default": false, "description": "Shows the percentage next to the label." },
+    "variant": { "type": "string", "enum": ["brand", "success", "warning", "danger"], "default": "brand", "description": "Color of the fill. Say the status in text too (for example in the label)." },
+    "size": { "type": "string", "enum": ["sm", "md"], "default": "md", "description": "Bar height: 4 or 8px." }
+  },
+  "slots": {},
+  "parts": { "label": "The visible label", "value": "The visible percentage", "track": "The bar (role=progressbar)", "fill": "The filled part" },
+  "events": {},
+  "methods": { "fraction": "Read-only getter: progress from 0 to 1, or null when indeterminate" },
+  "tokens": ["progress.height.sm", "progress.height.md", "progress.radius", "progress.gap", "progress.font-size", "progress.line-height", "progress.font-weight", "progress.text.default", "progress.text.value", "progress.color.{track|brand|success|warning|danger}", "progress.duration", "progress.duration-reduced", "progress.transition-duration", "motion.easing.standard"],
+  "accessibility": [
+    "The bar is a progressbar named by label, with aria-valuemin, aria-valuemax, aria-valuenow and aria-valuetext (\"40%\").",
+    "Without value it is indeterminate: no aria-valuenow, and the fill slides from the start edge (right to left in RTL).",
+    "The indeterminate animation is essential, so it keeps moving with reduced motion, only slower.",
+    "Every fill is at least 3:1 against the track and the page surfaces (WCAG 1.4.11), in both themes. In forced colors the fill uses Highlight.",
+    "Screen readers do not announce each change. For a long task, announce the start and the end in a live region (for example with a toast)."
+  ],
+  "figma": {
+    "component": "Progress",
+    "page": "Progress",
+    "properties": { "Variant": "Brand | Success | Warning | Danger", "Size": "sm | md", "Value": "0 | 25 | 50 | 75 | 100 | Indeterminate", "Label": "text", "Show label": "boolean", "Show value": "boolean" },
+    "script": "packages/components/scripts/figma/progress.plugin.js"
+  },
+  "examples": [
+    "<baroni-progress label=\"Uploading report.pdf\" value=\"40\" show-value></baroni-progress>",
+    "<baroni-progress label=\"Preparing export\"></baroni-progress>",
+    "<baroni-progress label=\"Storage used\" value=\"9.1\" max=\"10\" variant=\"warning\" size=\"sm\"></baroni-progress>"
+  ]
+}

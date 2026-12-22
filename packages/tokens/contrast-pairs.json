@@ -402,6 +402,30 @@
       "background": "color.brand.subtle-hover",
       "min": 4.5,
       "use": "text"
+    },
+    {
+      "foreground": "color.border.brand",
+      "background": "color.border.subtle",
+      "min": 3,
+      "use": "non-text"
+    },
+    {
+      "foreground": "color.feedback.success.border",
+      "background": "color.border.subtle",
+      "min": 3,
+      "use": "non-text"
+    },
+    {
+      "foreground": "color.feedback.warning.border",
+      "background": "color.border.subtle",
+      "min": 3,
+      "use": "non-text"
+    },
+    {
+      "foreground": "color.feedback.danger.border",
+      "background": "color.border.subtle",
+      "min": 3,
+      "use": "non-text"
     }
   ]
 }
