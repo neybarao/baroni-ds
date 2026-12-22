@@ -94,6 +94,26 @@ test('an icon-only trigger names the menu and bottom-end aligns the end edges', 
   expect(Math.abs(g.m - g.a)).toBeLessThan(2);
 });
 
+test('the default menu aligns to the right edge of its trigger in RTL', async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 1200 });
+  await page.evaluate(() => { document.documentElement.dir = 'rtl'; });
+  const menu = page.locator('baroni-dropdown-menu[data-default]');
+  await menu.evaluate((el) => {
+    // Leave enough room for the menu on either side of the trigger.
+    el.style.position = 'fixed';
+    el.style.insetBlockStart = '25%';
+    el.style.insetInlineStart = '50%';
+  });
+  await menu.getByRole('button', { name: 'Actions', exact: true }).focus();
+  await page.keyboard.press('ArrowDown');
+  await expect.poll(() => isOpen(menu)).toBe(true);
+  const g = await menu.evaluate((el) => ({
+    m: el.shadowRoot.querySelector('[part="menu"]').getBoundingClientRect().right,
+    a: el.shadowRoot.querySelector('[part="anchor"]').getBoundingClientRect().right,
+  }));
+  expect(Math.abs(g.m - g.a)).toBeLessThan(2);
+});
+
 test('checkbox items toggle aria-checked and keep the menu open', async ({ page }) => {
   const menu = page.locator('baroni-dropdown-menu[data-check]');
   const events = [];
@@ -173,6 +193,45 @@ test.describe('submenus', () => {
     expect(await isOpen(sub(page))).toBe(false);
     expect(await isOpen(root(page))).toBe(true);
     await expect(page.getByRole('menuitem', { name: 'Share' })).toBeFocused();
+  });
+
+  test('Arrow Left opens the submenu and Arrow Right closes it in RTL', async ({ page }) => {
+    await page.evaluate(() => { document.documentElement.dir = 'rtl'; });
+    await page.getByRole('button', { name: 'File' }).focus();
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('ArrowDown');
+    const share = page.getByRole('menuitem', { name: 'Share' });
+    await expect(share).toBeFocused();
+    await page.keyboard.press('ArrowLeft');
+    await expect.poll(() => isOpen(sub(page))).toBe(true);
+    await expect(share).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.getByRole('menuitem', { name: 'Email' })).toBeFocused();
+    await page.keyboard.press('ArrowRight');
+    await expect.poll(() => isOpen(sub(page))).toBe(false);
+    expect(await isOpen(root(page))).toBe(true);
+    await expect(share).toHaveAttribute('aria-expanded', 'false');
+    await expect(share).toBeFocused();
+  });
+
+  test('the submenu opens to the left in RTL', async ({ page }) => {
+    await page.setViewportSize({ width: 1400, height: 1200 });
+    await page.evaluate(() => { document.documentElement.dir = 'rtl'; });
+    await root(page).evaluate((el) => {
+      // Leave room to open the root menu and submenu without flipping.
+      el.style.position = 'fixed';
+      el.style.insetBlockStart = '25%';
+      el.style.insetInlineStart = '40%';
+    });
+    await page.getByRole('button', { name: 'File' }).focus();
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
+    await expect.poll(() => isOpen(sub(page))).toBe(true);
+    const g = await sub(page).evaluate((el) => ({
+      m: el.shadowRoot.querySelector('[part="menu"]').getBoundingClientRect().right,
+      a: el.shadowRoot.querySelector('[part="anchor"]').getBoundingClientRect().left,
+    }));
+    expect(g.m).toBeLessThanOrEqual(g.a);
   });
 
   test('Escape in a submenu closes only that level', async ({ page }) => {

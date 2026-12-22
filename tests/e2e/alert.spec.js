@@ -46,6 +46,17 @@ test('heading, message and default icon render; static alerts are not live regio
   expect(plain).toBe(true);
 });
 
+test('the status icon is on the right and the close button on the left in RTL', async ({ page }) => {
+  const el = page.locator('baroni-alert[data-dismissible]');
+  await el.evaluate((n) => { n.dir = 'rtl'; });
+  const g = await el.evaluate((n) => {
+    const rect = (part) => n.shadowRoot.querySelector(`[part="${part}"]`).getBoundingClientRect();
+    return { icon: rect('icon').left, content: rect('content').toJSON(), close: rect('close').right };
+  });
+  expect(g.icon).toBeGreaterThan(g.content.right);
+  expect(g.close).toBeLessThan(g.content.left);
+});
+
 test('actions slot shows its buttons', async ({ page }) => {
   const el = page.locator('baroni-alert[data-actions]');
   await expect(el.getByRole('button', { name: 'Add payment method' })).toBeVisible();

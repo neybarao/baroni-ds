@@ -46,6 +46,26 @@ test('each placement sits on its side of the trigger, centered', async ({ page }
   }
 });
 
+test('start and end are mirrored in RTL', async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 1200 });
+  await page.evaluate(() => { document.documentElement.dir = 'rtl'; });
+  for (const p of ['start', 'end']) {
+    const tip = page.locator(`baroni-tooltip[data-placement="${p}"]`);
+    await tip.evaluate((el) => {
+      // Leave room on both sides so the viewport fallback does not affect placement.
+      el.style.position = 'fixed';
+      el.style.insetBlockStart = '25%';
+      el.style.insetInlineStart = '50%';
+      el.show();
+    });
+    const b = await bubble(tip);
+    expect(b.open, p).toBe(true);
+    if (p === 'start') expect(b.left, p).toBeGreaterThanOrEqual(b.a.right);
+    else expect(b.right, p).toBeLessThanOrEqual(b.a.left);
+    await tip.evaluate((el) => el.hide());
+  }
+});
+
 test('it flips below when there is no room above', async ({ page }) => {
   const tip = page.locator('baroni-tooltip[data-placement="top"]');
   await tip.evaluate((el) => {

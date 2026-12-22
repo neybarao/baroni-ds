@@ -70,3 +70,24 @@ test('placements align to the trigger', async ({ page }) => {
     await pop.evaluate((el) => el.hide());
   }
 });
+
+test('bottom-start and bottom-end align to the mirrored edges in RTL', async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 1200 });
+  await page.evaluate(() => { document.documentElement.dir = 'rtl'; });
+  for (const p of ['bottom-start', 'bottom-end']) {
+    const pop = page.locator(`baroni-popover[data-placement="${p}"]`);
+    await pop.evaluate((el) => {
+      // Leave room on both sides and below for the intended placement.
+      el.style.position = 'fixed';
+      el.style.insetBlockStart = '25%';
+      el.style.insetInlineStart = '50%';
+      el.show();
+    });
+    await expect.poll(async () => (await geo(pop)).open).toBe(true);
+    const g = await geo(pop);
+    expect(g.top, p).toBeGreaterThanOrEqual(g.a.bottom);
+    if (p === 'bottom-start') expect(Math.abs(g.right - g.a.right), p).toBeLessThan(2);
+    else expect(Math.abs(g.left - g.a.left), p).toBeLessThan(2);
+    await pop.evaluate((el) => el.hide());
+  }
+});

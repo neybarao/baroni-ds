@@ -17,6 +17,17 @@ test('each variant shows its icon', async ({ page }) => {
   expect(icons).toEqual({ neutral: 'info', info: 'info', success: 'check-circle', warning: 'warning', danger: 'error' });
 });
 
+test('the status icon is on the right and the close button on the left in RTL', async ({ page }) => {
+  const t = page.locator('baroni-toast[data-variant="success"]');
+  await t.evaluate((el) => { el.dir = 'rtl'; });
+  const g = await t.evaluate((el) => {
+    const rect = (part) => el.shadowRoot.querySelector(`[part="${part}"]`).getBoundingClientRect();
+    return { icon: rect('icon').left, content: rect('content').toJSON(), close: rect('close').right };
+  });
+  expect(g.icon).toBeGreaterThan(g.content.right);
+  expect(g.close).toBeLessThan(g.content.left);
+});
+
 test('the close button fires baroni-close and removes the toast', async ({ page }) => {
   const t = page.locator('baroni-toast[data-variant="success"]');
   await t.evaluate((el) => el.addEventListener('baroni-close', (e) => { window.__reason = e.detail.reason; }));
