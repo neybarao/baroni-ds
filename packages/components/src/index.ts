@@ -25,6 +25,7 @@ export * from './molecules/baroni-dropdown-menu/index.js';
 export * from './molecules/baroni-toast/index.js';
 export * from './molecules/baroni-tabs/index.js';
 export * from './molecules/baroni-breadcrumb/index.js';
+export * from './molecules/baroni-card/index.js';
 
 // Organisms
 export * from './organisms/baroni-modal/index.js';

@@ -110,6 +110,10 @@
       "types": "./dist/molecules/baroni-breadcrumb/index.d.ts",
       "default": "./dist/molecules/baroni-breadcrumb/index.js"
     },
+    "./card": {
+      "types": "./dist/molecules/baroni-card/index.d.ts",
+      "default": "./dist/molecules/baroni-card/index.js"
+    },
     "./package.json": "./package.json"
   },
   "sideEffects": [

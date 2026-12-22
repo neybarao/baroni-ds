@@ -41,6 +41,7 @@ export const nav = [
       { slug: 'components/toast', title: 'Toast' },
       { slug: 'components/tabs', title: 'Tabs' },
       { slug: 'components/breadcrumb', title: 'Breadcrumb' },
+      { slug: 'components/card', title: 'Card' },
     ],
   },
 ];

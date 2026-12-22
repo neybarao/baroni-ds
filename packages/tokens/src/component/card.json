@@ -1,0 +1,90 @@
+{
+  "card": {
+    "$description": "baroni-card component tokens. Three surfaces: outlined (default), elevated and filled.",
+    "text": {
+      "$type": "color",
+      "default": {
+        "$value": "{color.text.primary}"
+      },
+      "body": {
+        "$value": "{color.text.secondary}",
+        "$description": "Body copy under the heading."
+      }
+    },
+    "background": {
+      "$type": "color",
+      "default": {
+        "$value": "{color.background.surface}",
+        "$description": "Outlined card."
+      },
+      "elevated": {
+        "$value": "{color.background.surface-raised}"
+      },
+      "filled": {
+        "$value": "{color.background.surface-sunken}"
+      }
+    },
+    "border": {
+      "$type": "color",
+      "default": {
+        "$value": "{color.border.subtle}"
+      },
+      "hover": {
+        "$value": "{color.border.default}",
+        "$description": "Border of a linked card on hover."
+      }
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.sm}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.lg}"
+    },
+    "padding": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{space.sm}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{space.md}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{space.lg}"
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Between the header, the body and the footer."
+    },
+    "footer-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Between footer actions."
+    },
+    "heading-font-size": {
+      "$type": "dimension",
+      "$value": "{text.md.size}"
+    },
+    "heading-line-height": {
+      "$type": "dimension",
+      "$value": "{text.md.line-height}"
+    },
+    "heading-font-weight": {
+      "$type": "fontWeight",
+      "$value": "{text.weight.semibold}"
+    },
+    "font-size": {
+      "$type": "dimension",
+      "$value": "{text.sm.size}"
+    },
+    "line-height": {
+      "$type": "dimension",
+      "$value": "{text.sm.line-height}"
+    }
+  }
+}

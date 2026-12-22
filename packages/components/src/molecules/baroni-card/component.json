@@ -1,0 +1,37 @@
+{
+  "name": "baroni-card",
+  "class": "BaroniCard",
+  "level": "molecule",
+  "status": "beta",
+  "summary": "Surface that groups related content: optional media, heading, body and footer actions. Can link to a page.",
+  "import": "@neybarao/baroni-components/card",
+  "attributes": {
+    "variant": { "type": "string", "enum": ["outlined", "elevated", "filled"], "default": "outlined", "description": "outlined: border on the page surface. elevated: raised with a shadow. filled: sunken surface, no border." },
+    "padding": { "type": "string", "enum": ["none", "sm", "md", "lg"], "default": "md", "description": "Inner spacing of the content. Media always reaches the edges." },
+    "heading": { "type": "string", "default": "", "description": "Title of the card." },
+    "heading-level": { "type": "number", "default": 3, "description": "Heading level of the title, 2 to 6. Match the page outline." },
+    "href": { "type": "string", "default": "", "description": "Makes the whole card a link. The heading is the link text, so give the card a heading." }
+  },
+  "slots": { "": "Body content", "media": "Image or video at the top, edge to edge", "heading": "Rich heading (replaces heading)", "footer": "Actions or meta information at the bottom" },
+  "parts": { "base": "The card surface", "media": "Wrapper of the media slot", "content": "Heading, body and footer", "heading": "The heading (role=heading)", "link": "The link in the heading when href is set", "body": "Wrapper of the default slot", "footer": "Wrapper of the footer slot" },
+  "events": {},
+  "methods": {},
+  "tokens": ["card.text.default", "card.text.body", "card.background.default", "card.background.elevated", "card.background.filled", "card.border.default", "card.border.hover", "card.border-width", "card.radius", "card.padding.sm", "card.padding.md", "card.padding.lg", "card.gap", "card.footer-gap", "card.heading-font-size", "card.heading-line-height", "card.heading-font-weight", "card.font-size", "card.line-height", "elevation.sm", "elevation.md", "focus-ring.width", "focus-ring.color", "focus-ring.offset", "motion.duration.md", "motion.easing.standard"],
+  "accessibility": [
+    "The heading is a real heading (role=heading, aria-level from heading-level), so cards show up in the page outline.",
+    "With href, only the heading is a link (named by its text); a stretched pseudo-element makes the whole card clickable. Footer buttons stay separate controls above it, so there is no link inside a link.",
+    "The focus ring is drawn around the whole card when its link has keyboard focus.",
+    "Give media images a meaningful alt, or alt=\"\" when they only decorate."
+  ],
+  "figma": {
+    "component": "Card",
+    "page": "Card",
+    "properties": { "Variant": "Outlined, Elevated, Filled", "Heading": "text", "Body": "text", "Show media": "boolean", "Show footer": "boolean" },
+    "notes": "Media is a placeholder rectangle; replace it with an image fill. Padding md only in Figma.",
+    "script": "packages/components/scripts/figma/card.plugin.js"
+  },
+  "examples": [
+    "<baroni-card heading=\"Baroni DS\"><p>Web components and tokens for every product.</p><baroni-button slot=\"footer\" variant=\"secondary\" size=\"sm\" type=\"button\">Open</baroni-button></baroni-card>",
+    "<baroni-card variant=\"elevated\" heading=\"Pricing\" href=\"/pricing\"><img slot=\"media\" src=\"cover.jpg\" alt=\"\"><p>See plans and limits.</p></baroni-card>"
+  ]
+}
