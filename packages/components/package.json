@@ -130,6 +130,10 @@
       "types": "./dist/atoms/baroni-spinner/index.d.ts",
       "default": "./dist/atoms/baroni-spinner/index.js"
     },
+    "./skeleton": {
+      "types": "./dist/atoms/baroni-skeleton/index.d.ts",
+      "default": "./dist/atoms/baroni-skeleton/index.js"
+    },
     "./package.json": "./package.json"
   },
   "sideEffects": [

@@ -23,3 +23,4 @@ One folder per component: `baroni-<name>/` with the element, an `index.ts` and a
 | [`baroni-avatar`](baroni-avatar/component.json) | beta |
 | [`baroni-progress`](baroni-progress/component.json) | beta |
 | [`baroni-spinner`](baroni-spinner/component.json) | beta |
+| [`baroni-skeleton`](baroni-skeleton/component.json) | beta |

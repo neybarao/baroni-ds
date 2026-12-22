@@ -42,7 +42,7 @@ Order: badge (done 2026-12-18, D59), alert (done 2026-12-18, D60), tooltip (done
 
 ## Step 5. Milestone 3 components (in progress, D68)
 
-Order: card (done 2026-12-22, D69), avatar (done 2026-12-22, D70), progress (done 2026-12-22, D71), skeleton, empty state, accordion, pagination, table. Each one is delivered in code, tests, Figma and the docs website. Then the Milestone 2 variations listed as later work (drawer, pill and vertical tabs, collapsing breadcrumb, checkable menu items).
+Order: card (done 2026-12-22, D69), avatar (done 2026-12-22, D70), progress (done 2026-12-22, D71), skeleton (done 2026-12-22, D72), empty state, accordion, pagination, table. Each one is delivered in code, tests, Figma and the docs website. Then the Milestone 2 variations listed as later work (drawer, pill and vertical tabs, collapsing breadcrumb, checkable menu items).
 
 ## Step 6. Docs and distribution
 

@@ -20,6 +20,7 @@ export * from './atoms/baroni-breadcrumb-item/index.js';
 export * from './atoms/baroni-avatar/index.js';
 export * from './atoms/baroni-progress/index.js';
 export * from './atoms/baroni-spinner/index.js';
+export * from './atoms/baroni-skeleton/index.js';
 
 // Molecules
 export * from './molecules/baroni-radio-group/index.js';

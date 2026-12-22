@@ -1,0 +1,18 @@
+{
+  "skeleton": {
+    "$description": "baroni-skeleton component tokens.",
+    "background": {
+      "$type": "color",
+      "default": { "$value": "{color.border.subtle}", "$description": "Placeholder fill. Visible on the canvas and on every surface." }
+    },
+    "radius": {
+      "$type": "dimension",
+      "text": { "$value": "{radius.sm}" },
+      "rect": { "$value": "{radius.md}" },
+      "circle": { "$value": "{radius.full}" }
+    },
+    "circle-size": { "$type": "dimension", "$value": "{size.avatar.md}", "$description": "Default circle size, the medium avatar." },
+    "rect-height": { "$type": "dimension", "$value": "{space.3xl}", "$description": "Default rectangle height. Set block-size on the element for real content sizes." },
+    "duration": { "$type": "duration", "$value": "{motion.loop.reduced}", "$description": "One pulse. The pulse is decorative, so it stops with reduced motion." }
+  }
+}

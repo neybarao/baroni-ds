@@ -49,7 +49,7 @@ function scopesFor(t, collection) {
     if (/(\.size$|font-size)/.test(n)) return ['FONT_SIZE'];
     if (/radius/.test(n)) return ['CORNER_RADIUS'];
     if (/border-width|ring\.width|spinner\.width/.test(n)) return ['STROKE_FLOAT'];
-    if (/height|icon\.size|size\.(icon|avatar)|icon-size|avatar\.size|spinner\.size/.test(n)) return ['WIDTH_HEIGHT'];
+    if (/height|icon\.size|size\.(icon|avatar)|icon-size|avatar\.size|spinner\.size|circle-size|rect-height/.test(n)) return ['WIDTH_HEIGHT'];
     if (/^space\.|padding|gap|offset/.test(n)) return ['GAP'];
     return []; // breakpoints, letter-spacing: reference only
   }

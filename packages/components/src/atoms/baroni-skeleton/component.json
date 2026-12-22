@@ -1,0 +1,34 @@
+{
+  "name": "baroni-skeleton",
+  "class": "BaroniSkeleton",
+  "level": "atom",
+  "status": "beta",
+  "summary": "Pulsing placeholder for text lines, rectangles and circles while content loads.",
+  "import": "@neybarao/baroni-components/skeleton",
+  "attributes": {
+    "shape": { "type": "string", "enum": ["text", "rect", "circle"], "default": "text", "description": "text: lines that follow the surrounding font size. rect: images, cards, charts (set block-size). circle: avatars (40px unless you size it)." },
+    "lines": { "type": "number", "default": 1, "description": "Number of text lines. The last of several lines is 60% wide." }
+  },
+  "slots": {},
+  "parts": { "base": "The placeholder box, or each text line" },
+  "events": {},
+  "methods": {},
+  "tokens": ["skeleton.background.default", "skeleton.radius.text", "skeleton.radius.rect", "skeleton.radius.circle", "skeleton.circle-size", "skeleton.rect-height", "skeleton.duration", "motion.easing.standard"],
+  "accessibility": [
+    "Always aria-hidden: a placeholder has nothing to read.",
+    "Put aria-busy=\"true\" on the region that loads and remove it when the content arrives. If the wait is noticeable, also give a status message (a visually hidden \"Loading\" in a live region, or a spinner).",
+    "The pulse is decorative, so it stops with prefers-reduced-motion. In forced colors the placeholder uses GrayText.",
+    "Size it in CSS (inline-size, block-size) to match the content it stands for, so the layout does not jump when the content loads."
+  ],
+  "figma": {
+    "component": "Skeleton",
+    "page": "Skeleton",
+    "properties": { "Shape": "Text | Rect | Circle", "Lines": "1 | 3 (Text)" },
+    "script": "packages/components/scripts/figma/skeleton.plugin.js"
+  },
+  "examples": [
+    "<baroni-skeleton lines=\"3\"></baroni-skeleton>",
+    "<baroni-skeleton shape=\"circle\"></baroni-skeleton>",
+    "<baroni-skeleton shape=\"rect\" style=\"block-size: 10rem\"></baroni-skeleton>"
+  ]
+}
