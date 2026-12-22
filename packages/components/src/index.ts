@@ -39,3 +39,4 @@ export * from './molecules/baroni-pagination/index.js';
 // Organisms
 export * from './organisms/baroni-modal/index.js';
 export * from './organisms/baroni-toast-region/index.js';
+export * from './organisms/baroni-table/index.js';

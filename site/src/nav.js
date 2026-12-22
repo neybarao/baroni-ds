@@ -48,6 +48,7 @@ export const nav = [
       { slug: 'components/empty-state', title: 'Empty state' },
       { slug: 'components/accordion', title: 'Accordion' },
       { slug: 'components/pagination', title: 'Pagination' },
+      { slug: 'components/table', title: 'Table' },
     ],
   },
 ];

@@ -1,0 +1,44 @@
+{
+  "table": {
+    "$description": "baroni-table component tokens. Rows are separated by dividers; the header sits on a sunken surface.",
+    "text": {
+      "$type": "color",
+      "default": { "$value": "{color.text.primary}", "$description": "Cells." },
+      "header": { "$value": "{color.text.secondary}", "$description": "Column headers." },
+      "sorted": { "$value": "{color.text.primary}", "$description": "Header of the sorted column." },
+      "caption": { "$value": "{color.text.primary}" },
+      "empty": { "$value": "{color.text.secondary}" }
+    },
+    "background": {
+      "$type": "color",
+      "default": { "$value": "{color.background.surface}" },
+      "header": { "$value": "{color.background.surface-sunken}" },
+      "hover": { "$value": "{color.background.hover}", "$description": "Row under the pointer, and header buttons on hover." },
+      "striped": { "$value": "{color.background.surface-sunken}", "$description": "Every other row with striped." }
+    },
+    "border": {
+      "$type": "color",
+      "default": { "$value": "{color.border.subtle}" }
+    },
+    "border-width": { "$type": "dimension", "$value": "{border-width.sm}" },
+    "radius": { "$type": "dimension", "$value": "{radius.lg}", "$description": "Corners of the bordered frame." },
+    "cell": {
+      "padding-inline": { "$type": "dimension", "$value": "{space.sm}" },
+      "padding-block": {
+        "$type": "dimension",
+        "sm": { "$value": "{space.2xs}" },
+        "md": { "$value": "{space.xs}" },
+        "lg": { "$value": "{space.sm}" }
+      }
+    },
+    "font-size": { "$type": "dimension", "$value": "{text.sm.size}" },
+    "line-height": { "$type": "dimension", "$value": "{text.sm.line-height}" },
+    "header-font-weight": { "$type": "fontWeight", "$value": "{text.weight.semibold}" },
+    "caption-font-size": { "$type": "dimension", "$value": "{text.md.size}" },
+    "caption-line-height": { "$type": "dimension", "$value": "{text.md.line-height}" },
+    "caption-font-weight": { "$type": "fontWeight", "$value": "{text.weight.semibold}" },
+    "caption-gap": { "$type": "dimension", "$value": "{space.sm}" },
+    "sort-icon-size": { "$type": "dimension", "$value": "{size.icon.xs}" },
+    "sort-gap": { "$type": "dimension", "$value": "{space.2xs}" }
+  }
+}

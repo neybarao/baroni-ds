@@ -6,3 +6,4 @@ Larger sections built from molecules and atoms, for example a header or a form.
 | --- | --- |
 | [`baroni-modal`](baroni-modal/component.json) | beta |
 | [`baroni-toast-region`](baroni-toast-region/component.json) | beta |
+| [`baroni-table`](baroni-table/component.json) | beta |

@@ -1,0 +1,42 @@
+{
+  "name": "baroni-table",
+  "class": "BaroniTable",
+  "level": "organism",
+  "status": "beta",
+  "summary": "Native table built from columns and rows, with a caption, sortable columns, three row sizes, stripes, a frame, a sticky header and an empty state.",
+  "import": "@neybarao/baroni-components/table",
+  "attributes": {
+    "caption": { "type": "string", "default": "", "description": "Title of the table. It names the table; give it even when hidden." },
+    "hide-caption": { "type": "boolean", "default": false, "description": "Keeps the caption for screen readers but hides it (when a heading right above already names the table)." },
+    "size": { "type": "string", "enum": ["sm", "md", "lg"], "default": "md", "description": "Row height through the cell padding." },
+    "striped": { "type": "boolean", "default": false, "description": "Tints every other row, for wide tables." },
+    "bordered": { "type": "boolean", "default": false, "description": "Frame with rounded corners around the table." },
+    "sticky-header": { "type": "boolean", "default": false, "description": "Keeps the header visible while the page scrolls. Turns off the horizontal scroll container, so use it for tables that fit the width." },
+    "sort-key": { "type": "string", "default": "", "description": "Key of the sorted column." },
+    "sort-direction": { "type": "string", "enum": ["ascending", "descending"], "default": "ascending", "description": "Direction of the sort." },
+    "manual-sort": { "type": "boolean", "default": false, "description": "Does not reorder rows; only fires baroni-sort (sort on the server, then set rows)." },
+    "empty-label": { "type": "string", "default": "No data", "description": "Text shown when there are no rows. Translate it." }
+  },
+  "slots": { "empty": "Content shown when there are no rows (replaces empty-label), for example a baroni-empty-state" },
+  "parts": { "scroller": "The horizontal scroll container", "table": "The table", "caption": "The caption", "header": "Each column header cell", "sort-button": "The button in a sortable header", "row": "Each body row", "cell": "Each body cell" },
+  "events": { "baroni-sort": "The person sorted a column. detail = { key, direction }. Rows are already sorted unless manual-sort. Cancelable (keeps the old order)." },
+  "methods": { "columns": "Property (JS): array of { key, label, sortable?, align? ('start'|'center'|'end'), rowHeader?, width?, render?(row), sortValue?(row) }", "rows": "Property (JS): array of row objects", "sortedRows": "Read-only getter: rows in display order" },
+  "tokens": ["table.text.{default|header|sorted|caption|empty}", "table.background.{default|header|hover|striped}", "table.border.default", "table.border-width", "table.radius", "table.cell.padding-inline", "table.cell.padding-block.*", "table.font-size", "table.line-height", "table.header-font-weight", "table.caption-font-size", "table.caption-line-height", "table.caption-font-weight", "table.caption-gap", "table.sort-icon-size", "table.sort-gap", "focus-ring.width", "focus-ring.color", "focus-ring.offset", "radius.sm", "motion.duration.sm", "motion.easing.standard"],
+  "accessibility": [
+    "A native table: caption names it, column headers are th scope=col, and rowHeader columns render th scope=row, so screen readers announce headers with every cell.",
+    "Sortable headers contain a button named by the column label; the sorted column has aria-sort (ascending or descending). Pressing again reverses the order.",
+    "When the table is wider than its container, the scroll container becomes a focusable region named by the caption, so keyboard users can scroll it.",
+    "Sort icons are decorative. Empty values sort last in both directions. Numbers use tabular figures; align them to the end.",
+    "This is a display table, not a data grid: cells are not focusable one by one. Put buttons or links in cells (render) when rows have actions."
+  ],
+  "figma": {
+    "component": "Table",
+    "page": "Table",
+    "properties": { "Size": "sm | md | lg", "Style": "Plain | Striped | Bordered" },
+    "notes": "Built from Table header cell (Sort None/Ascending/Descending × Align Start/End, Label) and Table cell (Align, Text) instances. Detach to change columns.",
+    "script": "packages/components/scripts/figma/table.plugin.js"
+  },
+  "examples": [
+    "<baroni-table caption=\"Invoices\" sort-key=\"date\" sort-direction=\"descending\"></baroni-table>\n<script type=\"module\">\n  const table = document.querySelector('baroni-table');\n  table.columns = [\n    { key: 'number', label: 'Invoice', rowHeader: true },\n    { key: 'client', label: 'Client', sortable: true },\n    { key: 'date', label: 'Date', sortable: true },\n    { key: 'amount', label: 'Amount', sortable: true, align: 'end', render: (r) => r.amount.toLocaleString('en', { style: 'currency', currency: 'USD' }) },\n  ];\n  table.rows = [{ number: 'INV-001', client: 'Acme', date: '2026-12-01', amount: 1200 }];\n</script>"
+  ]
+}
