@@ -1,0 +1,124 @@
+{
+  "name": "baroni-drawer",
+  "class": "BaroniDrawer",
+  "level": "organism",
+  "status": "beta",
+  "summary": "Modal side panel or bottom sheet on the native <dialog>: same behavior as baroni-modal, attached to an edge of the screen.",
+  "import": "@neybarao/baroni-components/drawer",
+  "attributes": {
+    "open": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the dialog is open. Reflects; set it to open or close the dialog from code."
+    },
+    "heading": {
+      "type": "string",
+      "default": "",
+      "description": "Title of the drawer. It also names the dialog for screen readers."
+    },
+    "label": {
+      "type": "string",
+      "default": "",
+      "description": "Accessible name when there is no visible heading."
+    },
+    "placement": {
+      "type": "string",
+      "enum": [
+        "end",
+        "start",
+        "bottom"
+      ],
+      "default": "end",
+      "description": "Edge it comes from. end and start follow the writing direction (end is on the left in right-to-left pages); bottom is a sheet for small screens."
+    },
+    "size": {
+      "type": "string",
+      "enum": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md",
+      "description": "Side drawers: widths of 20, 25 or 35em (never wider than the screen). Bottom sheets: maximum heights of 40, 60 or 90% of the screen."
+    },
+    "hide-close": {
+      "type": "boolean",
+      "default": false,
+      "description": "Hides the close button in the header. Escape still closes the drawer."
+    },
+    "close-label": {
+      "type": "string",
+      "default": "Close",
+      "description": "Accessible name of the close button (translate it)."
+    },
+    "static-backdrop": {
+      "type": "boolean",
+      "default": false,
+      "description": "A click on the backdrop does not close the drawer (for forms that would lose input)."
+    }
+  },
+  "slots": {
+    "": "Body content",
+    "heading": "Rich heading (replaces heading)",
+    "footer": "Actions, usually buttons, aligned to the end. Put the primary action last."
+  },
+  "parts": {
+    "dialog": "The native <dialog> (the panel)",
+    "header": "Heading and close button",
+    "heading": "The heading (h2)",
+    "close": "The close button",
+    "body": "Wrapper of the default slot, scrolls when the content is tall",
+    "footer": "Wrapper of the footer slot"
+  },
+  "events": {
+    "baroni-request-close": "Before the dialog closes from Escape, the backdrop, the close button or hide(). detail: { source: 'escape' | 'backdrop' | 'close-button' | 'method' }. Cancelable: preventDefault() keeps it open.",
+    "baroni-show": "After the dialog opens",
+    "baroni-hide": "After the dialog closes"
+  },
+  "methods": {
+    "show()": "Opens",
+    "hide()": "Asks to close (fires baroni-request-close with source method)"
+  },
+  "tokens": [
+    "modal.text.default",
+    "modal.text.body",
+    "modal.background.default",
+    "modal.border.default",
+    "modal.backdrop",
+    "modal.border-width",
+    "modal.radius",
+    "modal.padding",
+    "modal.gap",
+    "modal.footer-gap",
+    "modal.viewport-margin",
+    "modal.heading-font-size",
+    "modal.heading-line-height",
+    "modal.heading-font-weight",
+    "modal.font-size",
+    "modal.line-height",
+    "elevation.xl",
+    "motion.duration.lg",
+    "motion.easing.enter",
+    "focus-ring.width"
+  ],
+  "accessibility": [
+    "Same as baroni-modal: <dialog> with showModal(), the page behind is inert, focus is trapped and returns to the opener, Escape closes it unless baroni-request-close is canceled, page scroll is locked while open.",
+    "Named by the heading (aria-labelledby) or by label.",
+    "start and end follow the writing direction, so the drawer comes from the correct side in right-to-left pages.",
+    "The slide-in respects reduced motion (motion tokens are shortened).",
+    "For content that should stay visible while people work on the page, use a layout column instead of a modal drawer."
+  ],
+  "figma": {
+    "component": "Drawer",
+    "page": "Drawer",
+    "properties": {
+      "Placement": "End, Start, Bottom"
+    },
+    "notes": "Shown over a page frame with the backdrop. The body is a placeholder; detach to change it.",
+    "script": "packages/components/scripts/figma/drawer.plugin.js"
+  },
+  "examples": [
+    "<baroni-button id=\"filters-open\" variant=\"secondary\">Filters</baroni-button>\n<baroni-drawer id=\"filters\" heading=\"Filters\"><baroni-checkbox label=\"In stock\"></baroni-checkbox><baroni-button slot=\"footer\" variant=\"secondary\">Reset</baroni-button><baroni-button slot=\"footer\">Apply</baroni-button></baroni-drawer>\n<script>document.getElementById('filters-open').onclick = () => document.getElementById('filters').show();</script>",
+    "<baroni-drawer placement=\"bottom\" heading=\"Share\" size=\"sm\">...</baroni-drawer>"
+  ]
+}

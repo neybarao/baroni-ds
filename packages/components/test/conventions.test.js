@@ -65,7 +65,13 @@ describe('component folders', () => {
       expect(existsSync(c.path + f), `src/${c.dir}/${c.folder}/${f} is missing`).toBe(true);
     }
     expect(read(`${c.path}${short}.ts`), 'registers its tag').toContain(`defineElement('${c.folder}'`);
-    expect(read(`${c.path}${short}.ts`), 'extends BaroniElement').toMatch(/extends BaroniElement\b/);
+    // Extends BaroniElement directly, or another Baroni component class that does (baroni-drawer extends BaroniModal).
+    const base = read(`${c.path}${short}.ts`).match(/extends (Baroni[A-Za-z]*)\b/)?.[1];
+    expect(base, 'extends BaroniElement or a Baroni component').toBeTruthy();
+    if (base !== 'BaroniElement') {
+      const parent = components.find((o) => o !== c && read(`${o.path}${o.folder.replace(/^baroni-/, '')}.ts`).includes(`class ${base} extends BaroniElement`));
+      expect(parent, `${base} must be a component class that extends BaroniElement`).toBeTruthy();
+    }
   });
 
   it.each(components.map((c) => [c.folder, c]))('%s is exported, documented, tested and has a story', (_, c) => {

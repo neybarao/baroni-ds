@@ -154,6 +154,10 @@
       "types": "./dist/organisms/baroni-table/index.d.ts",
       "default": "./dist/organisms/baroni-table/index.js"
     },
+    "./drawer": {
+      "types": "./dist/organisms/baroni-drawer/index.d.ts",
+      "default": "./dist/organisms/baroni-drawer/index.js"
+    },
     "./package.json": "./package.json"
   },
   "sideEffects": [
