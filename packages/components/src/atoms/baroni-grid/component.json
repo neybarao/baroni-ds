@@ -1,0 +1,70 @@
+{
+  "name": "baroni-grid",
+  "class": "BaroniGrid",
+  "level": "atom",
+  "status": "beta",
+  "summary": "Layout primitive: equal-width columns (1 to 12) or responsive columns with a minimum width, spaced by a space token.",
+  "import": "@neybarao/baroni-components/grid",
+  "attributes": {
+    "columns": {
+      "type": "number",
+      "default": 1,
+      "description": "Number of equal columns, 1 to 12. Ignored when min-column is set."
+    },
+    "min-column": {
+      "type": "string",
+      "default": "",
+      "description": "Minimum column width as a CSS length, such as 15rem: the grid fits as many columns as the width allows."
+    },
+    "gap": {
+      "type": "string",
+      "enum": [
+        "none",
+        "3xs",
+        "2xs",
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl",
+        "2xl",
+        "3xl"
+      ],
+      "default": "md",
+      "description": "Space between cells, from the space scale."
+    },
+    "align": {
+      "type": "string",
+      "enum": [
+        "stretch",
+        "start",
+        "center",
+        "end"
+      ],
+      "default": "stretch",
+      "description": "Vertical alignment of cells in a row."
+    }
+  },
+  "slots": {
+    "": "The cells. A child can span columns with the CSS grid-column property."
+  },
+  "parts": {},
+  "events": {},
+  "methods": {},
+  "tokens": [
+    "layout.grid.gap"
+  ],
+  "accessibility": [
+    "Layout only: no role, and it does not change the reading or Tab order. Do not use it for tabular data: use baroni-table."
+  ],
+  "figma": {
+    "component": "Auto layout",
+    "properties": {},
+    "notes": "In Figma a grid is a frame with auto layout set to wrap, its gaps bound to space variables (see the Layout page).",
+    "page": "Layout",
+    "script": "packages/components/scripts/figma/layout.plugin.js"
+  },
+  "examples": [
+    "<baroni-grid min-column=\"15rem\">\n  <baroni-card>…</baroni-card>\n  <baroni-card>…</baroni-card>\n  <baroni-card>…</baroni-card>\n</baroni-grid>"
+  ]
+}

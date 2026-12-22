@@ -1,0 +1,87 @@
+{
+  "name": "baroni-stack",
+  "class": "BaroniStack",
+  "level": "atom",
+  "status": "beta",
+  "summary": "Layout primitive: children in a column (default) or a row, spaced by a space token, with alignment and wrapping.",
+  "import": "@neybarao/baroni-components/stack",
+  "attributes": {
+    "direction": {
+      "type": "string",
+      "enum": [
+        "vertical",
+        "horizontal"
+      ],
+      "default": "vertical",
+      "description": "vertical (a column) or horizontal (a row; follows the page direction)."
+    },
+    "gap": {
+      "type": "string",
+      "enum": [
+        "none",
+        "3xs",
+        "2xs",
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl",
+        "2xl",
+        "3xl"
+      ],
+      "default": "md",
+      "description": "Space between children, from the space scale."
+    },
+    "align": {
+      "type": "string",
+      "enum": [
+        "stretch",
+        "start",
+        "center",
+        "end",
+        "baseline"
+      ],
+      "default": "stretch",
+      "description": "Cross-axis alignment (baseline for rows)."
+    },
+    "justify": {
+      "type": "string",
+      "enum": [
+        "start",
+        "center",
+        "end",
+        "between"
+      ],
+      "default": "start",
+      "description": "Main-axis distribution."
+    },
+    "wrap": {
+      "type": "boolean",
+      "default": false,
+      "description": "Children move to a new line when they do not fit (rows)."
+    }
+  },
+  "slots": {
+    "": "The children"
+  },
+  "parts": {},
+  "events": {},
+  "methods": {},
+  "tokens": [
+    "layout.stack.gap"
+  ],
+  "accessibility": [
+    "Layout only: no role, and it does not change the reading or Tab order (children keep their source order)."
+  ],
+  "figma": {
+    "component": "Auto layout",
+    "properties": {},
+    "notes": "In Figma a stack is a frame with auto layout, its gap bound to a space variable (see the Layout page).",
+    "page": "Layout",
+    "script": "packages/components/scripts/figma/layout.plugin.js"
+  },
+  "examples": [
+    "<baroni-stack gap=\"sm\">\n  <baroni-text-field label=\"Name\"></baroni-text-field>\n  <baroni-text-field label=\"Email\" type=\"email\"></baroni-text-field>\n</baroni-stack>",
+    "<baroni-stack direction=\"horizontal\" gap=\"xs\" justify=\"end\">\n  <baroni-button variant=\"secondary\">Cancel</baroni-button>\n  <baroni-button>Save</baroni-button>\n</baroni-stack>"
+  ]
+}

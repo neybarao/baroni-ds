@@ -1,0 +1,15 @@
+{
+  "layout": {
+    "$description": "baroni-stack, baroni-grid and baroni-container defaults. Gaps take the space scale through their gap attribute; these are the values used when it is not set.",
+    "stack": {
+      "gap": { "$type": "dimension", "$value": "{space.md}", "$description": "Default gap between stack children." }
+    },
+    "grid": {
+      "gap": { "$type": "dimension", "$value": "{space.md}", "$description": "Default gap between grid cells." }
+    },
+    "container": {
+      "max-width": { "$type": "dimension", "$value": "{breakpoint.lg}", "$description": "Default maximum width (size lg)." },
+      "padding-inline": { "$type": "dimension", "$value": "{space.md}", "$description": "Space between the content and the screen edges." }
+    }
+  }
+}

@@ -258,6 +258,18 @@
     "./command-menu": {
       "types": "./dist/organisms/baroni-command-menu/index.d.ts",
       "default": "./dist/organisms/baroni-command-menu/index.js"
+    },
+    "./stack": {
+      "types": "./dist/atoms/baroni-stack/index.d.ts",
+      "default": "./dist/atoms/baroni-stack/index.js"
+    },
+    "./grid": {
+      "types": "./dist/atoms/baroni-grid/index.d.ts",
+      "default": "./dist/atoms/baroni-grid/index.js"
+    },
+    "./container": {
+      "types": "./dist/atoms/baroni-container/index.d.ts",
+      "default": "./dist/atoms/baroni-container/index.js"
     }
   },
   "sideEffects": [

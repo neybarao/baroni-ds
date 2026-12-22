@@ -1,0 +1,51 @@
+{
+  "name": "baroni-container",
+  "class": "BaroniContainer",
+  "level": "atom",
+  "status": "beta",
+  "summary": "Layout primitive: centered content with a maximum width from the breakpoint scale and inline padding.",
+  "import": "@neybarao/baroni-components/container",
+  "attributes": {
+    "size": {
+      "type": "string",
+      "enum": [
+        "sm",
+        "md",
+        "lg",
+        "xl",
+        "2xl",
+        "full"
+      ],
+      "default": "lg",
+      "description": "Maximum width: the breakpoint of the same name (sm 40rem, md 48rem, lg 64rem, xl 80rem, 2xl 96rem), or full for no limit."
+    },
+    "flush": {
+      "type": "boolean",
+      "default": false,
+      "description": "Removes the inline padding."
+    }
+  },
+  "slots": {
+    "": "The content"
+  },
+  "parts": {},
+  "events": {},
+  "methods": {},
+  "tokens": [
+    "layout.container.max-width",
+    "layout.container.padding-inline"
+  ],
+  "accessibility": [
+    "Layout only: no role. Put landmarks (main, nav) inside or around it as usual."
+  ],
+  "figma": {
+    "component": "Auto layout",
+    "properties": {},
+    "notes": "In Figma a container is a fixed-width frame with inline padding bound to layout/container/padding-inline (see the Layout page).",
+    "page": "Layout",
+    "script": "packages/components/scripts/figma/layout.plugin.js"
+  },
+  "examples": [
+    "<baroni-container size=\"md\">\n  <h1>Settings</h1>\n</baroni-container>"
+  ]
+}
