@@ -35,6 +35,23 @@
       "type": "string",
       "default": "Next month",
       "description": "Name of the next month button (translate it)."
+    },
+    "selection": {
+      "type": "string",
+      "enum": [
+        "single",
+        "range"
+      ],
+      "default": "single",
+      "description": "single picks one date into value; range picks a start and an end (first pick, second pick, in either order) into range-start and range-end."
+    },
+    "range-start": {
+      "type": "string",
+      "description": "Start of the selected range, ISO (selection=\"range\")."
+    },
+    "range-end": {
+      "type": "string",
+      "description": "End of the selected range, ISO. Empty while the end is being picked."
     }
   },
   "slots": {},
@@ -47,7 +64,7 @@
     "day": "One day cell"
   },
   "events": {
-    "change": "A date was picked (click, Enter or Space). Read value."
+    "change": "A date was picked (click, Enter or Space). Read value. In range mode it fires on both picks; read rangeStart and rangeEnd (rangeEnd is empty after the first)."
   },
   "methods": {
     "focusActiveDay()": "Focuses the day that has the tab stop (the selected day, or today).",
@@ -61,13 +78,15 @@
     "calendar.day.background.{hover|active|selected|selected-hover}",
     "calendar.day.border.today",
     "calendar.nav.icon.{default|disabled}",
-    "focus-ring.*"
+    "focus-ring.*",
+    "calendar.day.{text|background}.range"
   ],
   "accessibility": [
     "WAI-ARIA date grid: a table with role=grid named by the month title; one day is in the tab order (roving tabindex). Each day's name is the full date in the page language (\"Tuesday, December 22, 2026\"); column headers carry the full weekday name.",
     "Arrow keys move by day and week (left and right swap in right-to-left pages), Home and End go to the start and end of the week, Page Up and Page Down change month, with Shift change year. Enter or Space picks the day.",
     "The selected day has aria-selected=true and a brand fill with on-brand text; today has aria-current=date and a 3:1 brand ring; days outside min/max have aria-disabled=true and are struck through, so none of these depend on color alone.",
-    "The month title is a polite live region, so changing month with the buttons is announced. Day cells are 40px squares by default (density-aware)."
+    "The month title is a polite live region, so changing month with the buttons is announced. Day cells are 40px squares by default (density-aware).",
+    "In range mode every day from the start to the end has aria-selected; days between them are tinted (calendar.day.background.range) and the endpoints keep the brand fill. While the end is picked, the range previews up to the focused or hovered day."
   ],
   "figma": {
     "component": "Calendar",

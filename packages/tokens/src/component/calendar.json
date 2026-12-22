@@ -1,49 +1,127 @@
 {
   "calendar": {
     "$description": "baroni-calendar tokens (also used inside baroni-date-picker). A month grid of day buttons with a header to change month.",
-    "padding": { "$type": "dimension", "$value": "{space.sm}" },
-    "gap": { "$type": "dimension", "$value": "{space.xs}", "$description": "Between the header and the grid." },
-    "cell-size": { "$type": "dimension", "$value": "{control.height.md}", "$description": "Square day button; at least the 24px target size, 40px by default." },
-    "radius": { "$type": "dimension", "$value": "{radius.md}" },
-    "nav-size": { "$type": "dimension", "$value": "{control.height.sm}", "$description": "Square previous and next month buttons." },
-    "icon-size": { "$type": "dimension", "$value": "{size.icon.sm}" },
-    "title-font-size": { "$type": "dimension", "$value": "{text.sm.size}" },
-    "title-line-height": { "$type": "dimension", "$value": "{text.sm.line-height}" },
-    "title-font-weight": { "$type": "fontWeight", "$value": "{text.weight.semibold}" },
-    "weekday-font-size": { "$type": "dimension", "$value": "{text.xs.size}" },
-    "weekday-line-height": { "$type": "dimension", "$value": "{text.xs.line-height}" },
-    "day-font-size": { "$type": "dimension", "$value": "{text.sm.size}" },
-    "day-line-height": { "$type": "dimension", "$value": "{text.sm.line-height}" },
-    "today-border-width": { "$type": "dimension", "$value": "{border-width.sm}" },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.sm}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Between the header and the grid."
+    },
+    "cell-size": {
+      "$type": "dimension",
+      "$value": "{control.height.md}",
+      "$description": "Square day button; at least the 24px target size, 40px by default."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.md}"
+    },
+    "nav-size": {
+      "$type": "dimension",
+      "$value": "{control.height.sm}",
+      "$description": "Square previous and next month buttons."
+    },
+    "icon-size": {
+      "$type": "dimension",
+      "$value": "{size.icon.sm}"
+    },
+    "title-font-size": {
+      "$type": "dimension",
+      "$value": "{text.sm.size}"
+    },
+    "title-line-height": {
+      "$type": "dimension",
+      "$value": "{text.sm.line-height}"
+    },
+    "title-font-weight": {
+      "$type": "fontWeight",
+      "$value": "{text.weight.semibold}"
+    },
+    "weekday-font-size": {
+      "$type": "dimension",
+      "$value": "{text.xs.size}"
+    },
+    "weekday-line-height": {
+      "$type": "dimension",
+      "$value": "{text.xs.line-height}"
+    },
+    "day-font-size": {
+      "$type": "dimension",
+      "$value": "{text.sm.size}"
+    },
+    "day-line-height": {
+      "$type": "dimension",
+      "$value": "{text.sm.line-height}"
+    },
+    "today-border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.sm}"
+    },
     "text": {
       "$type": "color",
-      "title": { "$value": "{color.text.primary}" },
-      "weekday": { "$value": "{color.text.secondary}" }
+      "title": {
+        "$value": "{color.text.primary}"
+      },
+      "weekday": {
+        "$value": "{color.text.secondary}"
+      }
     },
     "day": {
       "text": {
         "$type": "color",
-        "default": { "$value": "{color.text.primary}" },
-        "selected": { "$value": "{color.text.on-brand}" },
-        "disabled": { "$value": "{color.text.disabled}" }
+        "default": {
+          "$value": "{color.text.primary}"
+        },
+        "selected": {
+          "$value": "{color.text.on-brand}"
+        },
+        "disabled": {
+          "$value": "{color.text.disabled}"
+        },
+        "range": {
+          "$value": "{color.text.primary}",
+          "$description": "Days between the start and the end of a range."
+        }
       },
       "background": {
         "$type": "color",
-        "hover": { "$value": "{color.background.hover}" },
-        "active": { "$value": "{color.background.active}" },
-        "selected": { "$value": "{color.brand.default}" },
-        "selected-hover": { "$value": "{color.brand.hover}" }
+        "hover": {
+          "$value": "{color.background.hover}"
+        },
+        "active": {
+          "$value": "{color.background.active}"
+        },
+        "selected": {
+          "$value": "{color.brand.default}"
+        },
+        "selected-hover": {
+          "$value": "{color.brand.hover}"
+        },
+        "range": {
+          "$value": "{color.brand.subtle-hover}",
+          "$description": "Days between the start and the end of a range (selection=\"range\"), and the preview while the end is picked."
+        }
       },
       "border": {
         "$type": "color",
-        "today": { "$value": "{color.border.brand}", "$description": "Ring around today's date, 3:1." }
+        "today": {
+          "$value": "{color.border.brand}",
+          "$description": "Ring around today's date, 3:1."
+        }
       }
     },
     "nav": {
       "icon": {
         "$type": "color",
-        "default": { "$value": "{color.text.secondary}" },
-        "disabled": { "$value": "{color.text.disabled}" }
+        "default": {
+          "$value": "{color.text.secondary}"
+        },
+        "disabled": {
+          "$value": "{color.text.disabled}"
+        }
       }
     }
   }

@@ -210,6 +210,10 @@
       "types": "./dist/molecules/baroni-multi-select/index.d.ts",
       "default": "./dist/molecules/baroni-multi-select/index.js"
     },
+    "./date-range-picker": {
+      "types": "./dist/molecules/baroni-date-range-picker/index.d.ts",
+      "default": "./dist/molecules/baroni-date-range-picker/index.js"
+    },
     "./package.json": "./package.json"
   },
   "sideEffects": [

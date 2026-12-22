@@ -19,6 +19,9 @@ let nextId = 0;
  * @attr label - Accessible name of the calendar. Default: the month and year shown.
  * @attr prev-label - Name of the previous month button. Default "Previous month" (translate it).
  * @attr next-label - Name of the next month button. Default "Next month" (translate it).
+ * @attr selection - `single` (default) picks one date into `value`; `range` picks a start and an end into `range-start` and `range-end`.
+ * @attr range-start - Start of the selected range, ISO (with selection="range").
+ * @attr range-end - End of the selected range, ISO (with selection="range"). Empty while the end is being picked.
  *
  * @csspart header - Row with the month buttons and the title.
  * @csspart title - Month and year shown (announced when it changes).
@@ -27,7 +30,7 @@ let nextId = 0;
  * @csspart grid - The day grid (`<table role="grid">`).
  * @csspart day - One day cell.
  *
- * @fires change - A date was picked (click, Enter or Space). Read `value`.
+ * @fires change - A date was picked (click, Enter or Space). Read `value`, or `rangeStart` and `rangeEnd` in range mode.
  */
 export class BaroniCalendar extends BaroniElement {
   static override properties = {
@@ -38,7 +41,11 @@ export class BaroniCalendar extends BaroniElement {
     label: {},
     prevLabel: { attribute: 'prev-label' },
     nextLabel: { attribute: 'next-label' },
+    selection: { reflect: true },
+    rangeStart: { attribute: 'range-start' },
+    rangeEnd: { attribute: 'range-end' },
     active: { state: true },
+    _hover: { state: true },
   };
 
   declare value: string;
@@ -48,6 +55,11 @@ export class BaroniCalendar extends BaroniElement {
   declare label: string;
   declare prevLabel: string;
   declare nextLabel: string;
+  declare selection: 'single' | 'range';
+  declare rangeStart: string;
+  declare rangeEnd: string;
+  /** Day under the pointer while the end of a range is being picked (preview). */
+  declare _hover: Date | null;
   /** The day that has the tab stop; the month shown is its month. */
   declare active: Date;
 
@@ -149,6 +161,14 @@ export class BaroniCalendar extends BaroniElement {
       [part='day'][aria-selected='true']:hover {
         background: var(--baroni-calendar-day-background-selected-hover);
       }
+      [part='day'][data-in-range] {
+        background: var(--baroni-calendar-day-background-range);
+        color: var(--baroni-calendar-day-text-range);
+        font-weight: inherit;
+      }
+      [part='day'][data-in-range]:hover {
+        background: var(--baroni-calendar-day-background-active);
+      }
       [part='day'][aria-disabled='true'] {
         background: none;
         color: var(--baroni-calendar-day-text-disabled);
@@ -181,6 +201,10 @@ export class BaroniCalendar extends BaroniElement {
     this.label = '';
     this.prevLabel = 'Previous month';
     this.nextLabel = 'Next month';
+    this.selection = 'single';
+    this.rangeStart = '';
+    this.rangeEnd = '';
+    this._hover = null;
     this.active = this.#today();
   }
 
@@ -221,17 +245,39 @@ export class BaroniCalendar extends BaroniElement {
     if (changed.has('value') || changed.has('min') || changed.has('max')) {
       const selected = parseISODate(this.value);
       if (changed.has('value') && selected) this.active = selected;
+    }
+    if (changed.has('rangeStart') && this.selection === 'range') {
+      const start = parseISODate(this.rangeStart);
+      if (start && !changed.has('active')) this.active = start;
+    }
+    if (changed.has('value') || changed.has('min') || changed.has('max') || changed.has('rangeStart')) {
       this.active = clampDate(this.active, this.#minDate, this.#maxDate);
     }
   }
 
   #move(to: Date, focus = true): void {
     this.active = clampDate(to, this.#minDate, this.#maxDate);
+    if (this.selection === 'range' && this.rangeStart && !this.rangeEnd) this._hover = this.active;
     if (focus) this.focusActiveDay();
   }
 
   #pick(d: Date): void {
     if (this.#outOfRange(d)) return;
+    if (this.selection === 'range') {
+      // First pick (or a pick after a full range) starts a new range; the second ends it, in either order.
+      const start = parseISODate(this.rangeStart);
+      if (!start || this.rangeEnd) {
+        this.rangeStart = toISODate(d);
+        this.rangeEnd = '';
+      } else if (d < start) {
+        this.rangeEnd = this.rangeStart;
+        this.rangeStart = toISODate(d);
+      } else this.rangeEnd = toISODate(d);
+      this._hover = null;
+      this.active = d;
+      this.dispatchEvent(new Event('change', { bubbles: true }));
+      return;
+    }
     this.value = toISODate(d);
     this.active = d;
     this.dispatchEvent(new Event('change', { bubbles: true }));
@@ -271,7 +317,14 @@ export class BaroniCalendar extends BaroniElement {
     const y = a.getFullYear();
     const m = a.getMonth();
     const first = this.#weekStart();
-    const selected = parseISODate(this.value);
+    const range = this.selection === 'range';
+    const selected = range ? null : parseISODate(this.value);
+    const rs = range ? parseISODate(this.rangeStart) : null;
+    // While the end is being picked, the range previews up to the day under the pointer or the focused day.
+    const re = range ? (parseISODate(this.rangeEnd) ?? (rs ? this._hover ?? null : null)) : null;
+    const [lo, hi] = rs && re ? (re < rs ? [re, rs] : [rs, re]) : [rs, rs];
+    const isEnd = (d: Date) => !!rs && (sameDay(d, rs) || (!!this.rangeEnd && sameDay(d, parseISODate(this.rangeEnd))));
+    const inRange = (d: Date) => !!lo && !!hi && d > lo && d < hi;
     const today = this.#today();
     const min = this.#minDate;
     const max = this.#maxDate;
@@ -315,12 +368,16 @@ export class BaroniCalendar extends BaroniElement {
                       tabindex=${sameDay(d, a) ? '0' : '-1'}
                       data-date=${toISODate(d)}
                       aria-label=${fullFmt.format(d)}
-                      aria-selected=${sameDay(d, selected) ? 'true' : 'false'}
+                      aria-selected=${sameDay(d, selected) || isEnd(d) || (inRange(d) && !!this.rangeEnd) ? 'true' : 'false'}
+                      ?data-in-range=${inRange(d) && !isEnd(d)}
                       aria-current=${sameDay(d, today) ? 'date' : nothing}
                       aria-disabled=${this.#outOfRange(d) ? 'true' : nothing}
                       @click=${() => {
                         this.active = d;
                         this.#pick(d);
+                      }}
+                      @pointerenter=${() => {
+                        if (range && rs && !this.rangeEnd) this._hover = d;
                       }}
                     >
                       ${d.getDate()}
