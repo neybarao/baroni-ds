@@ -6,19 +6,75 @@
   "summary": "Pick a range (start and end) with two thumbs on one track. Two native range inputs with a group label, range display, help and error text. Form-associated.",
   "import": "@neybarao/baroni-components/range-slider",
   "attributes": {
-    "label": { "type": "string", "description": "Visible label of the group. Required." },
-    "value-start": { "type": "number", "description": "Start of the range, clamped and snapped, never after the end. Default: the minimum." },
-    "value-end": { "type": "number", "description": "End of the range, clamped and snapped. Default: the maximum." },
-    "min": { "type": "number", "default": 0, "description": "Minimum." },
-    "max": { "type": "number", "default": 100, "description": "Maximum." },
-    "step": { "type": "number", "default": 1, "description": "Step between values." },
-    "name": { "type": "string", "description": "Form field name. The start and the end are submitted as two entries with this name (FormData.getAll(name))." },
-    "show-value": { "type": "boolean", "default": false, "description": "Shows 'start – end' at the end of the label row (formatted with valueFormatter)." },
-    "start-label": { "type": "string", "default": "Minimum", "description": "Accessible name of the start thumb. Translate it." },
-    "end-label": { "type": "string", "default": "Maximum", "description": "Accessible name of the end thumb. Translate it." },
-    "help-text": { "type": "string", "description": "Hint under the slider, linked with aria-describedby." },
-    "error-text": { "type": "string", "description": "Error message; marks the slider invalid and shows the message with an icon." },
-    "disabled": { "type": "boolean", "default": false, "description": "Not changeable, not focusable, not submitted." }
+    "label": {
+      "type": "string",
+      "description": "Visible label of the group. Required."
+    },
+    "value-start": {
+      "type": "number",
+      "description": "Start of the range, clamped and snapped, never after the end. Default: the minimum."
+    },
+    "value-end": {
+      "type": "number",
+      "description": "End of the range, clamped and snapped. Default: the maximum."
+    },
+    "min": {
+      "type": "number",
+      "default": 0,
+      "description": "Minimum."
+    },
+    "max": {
+      "type": "number",
+      "default": 100,
+      "description": "Maximum."
+    },
+    "step": {
+      "type": "number",
+      "default": 1,
+      "description": "Step between values."
+    },
+    "name": {
+      "type": "string",
+      "description": "Form field name. The start and the end are submitted as two entries with this name (FormData.getAll(name))."
+    },
+    "show-value": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows 'start – end' at the end of the label row (formatted with valueFormatter)."
+    },
+    "start-label": {
+      "type": "string",
+      "default": "Minimum",
+      "description": "Accessible name of the start thumb. Translate it."
+    },
+    "end-label": {
+      "type": "string",
+      "default": "Maximum",
+      "description": "Accessible name of the end thumb. Translate it."
+    },
+    "help-text": {
+      "type": "string",
+      "description": "Hint under the slider, linked with aria-describedby."
+    },
+    "error-text": {
+      "type": "string",
+      "description": "Error message; marks the slider invalid and shows the message with an icon."
+    },
+    "tick-step": {
+      "type": "number",
+      "default": 0,
+      "description": "Draws a tick mark every this many units, from min to max. Decorative (aria-hidden); at most 101 marks, a finer step draws none."
+    },
+    "tick-labels": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows the value, formatted with valueFormatter, under each tick mark."
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Not changeable, not focusable, not submitted."
+    }
   },
   "slots": {},
   "parts": {
@@ -26,6 +82,7 @@
     "value": "The range display (output)",
     "track": "The track and filled part drawn under both inputs",
     "control": "Each native input type=range",
+    "ticks": "The row of tick marks, with tick-step",
     "help": "Help text",
     "error": "Error text"
   },
@@ -52,19 +109,29 @@
     "input.help-line-height",
     "input.field-gap",
     "input.gap",
-    "focus-ring.*"
+    "focus-ring.*",
+    "slider.tick.default",
+    "slider.tick.disabled",
+    "slider.tick-width",
+    "slider.tick-height",
+    "slider.tick-gap"
   ],
   "accessibility": [
     "Two native input type=range in a group named by the label: each thumb is a real slider with its own name (start-label, end-label), value attributes, arrows, Page Up/Down, Home, End and touch from the browser.",
     "A thumb stops at the other one, so the start is never after the end; the keyboard and the pointer follow the same rule.",
     "When both thumbs meet at an end of the range, the one that can still move is drawn on top so the pointer can grab it.",
     "Set valueFormatter when the number alone is unclear; it also sets aria-valuetext on both thumbs. The visible range (show-value) is aria-hidden.",
-    "Same visuals as baroni-slider: brand ring on the thumbs and brand fill between them (3:1); mirrored in right-to-left pages."
+    "Same visuals as baroni-slider: brand ring on the thumbs and brand fill between them (3:1); mirrored in right-to-left pages.",
+    "Tick marks and their labels are decorative (aria-hidden): the input announces the value, formatted by valueFormatter."
   ],
   "figma": {
     "component": "Range slider",
     "page": "Slider",
-    "properties": { "State": "Default | Disabled | Error", "Show value": "boolean", "Label": "text" },
+    "properties": {
+      "State": "Default | Disabled | Error",
+      "Show value": "boolean",
+      "Label": "text"
+    },
     "script": "packages/components/scripts/figma/range-slider.plugin.js"
   },
   "examples": [

@@ -1,5 +1,6 @@
 import { css, html, nothing, type PropertyValues } from 'lit';
 import { BaroniElement, defineElement } from '../../shared/baroni-element.js';
+import { renderTicks, tickStyles } from '../../shared/slider-ticks.js';
 import '../baroni-icon/icon.js'; // error icon
 
 let nextId = 0;
@@ -23,12 +24,15 @@ let nextId = 0;
  * @attr end-label - Name of the end thumb. Default "Maximum".
  * @attr help-text - Hint shown under the slider and linked with aria-describedby.
  * @attr error-text - Error message. When set, the slider is invalid and the message is shown with an icon.
+ * @attr tick-step - Draws a tick mark every this many units, from min to max (decorative; at most 101 marks). Default 0 (none).
+ * @attr tick-labels - Shows the value (formatted with valueFormatter) under each tick mark.
  * @attr disabled - Not changeable, not focusable, not submitted.
  *
  * @csspart label - The group label.
  * @csspart value - The range display, with show-value.
  * @csspart track - The track drawn under both inputs.
  * @csspart control - Each native `<input type="range">`.
+ * @csspart ticks - The row of tick marks, with tick-step.
  * @csspart help - Help text.
  * @csspart error - Error text.
  *
@@ -52,6 +56,8 @@ export class BaroniRangeSlider extends BaroniElement {
     endLabel: { attribute: 'end-label' },
     helpText: { attribute: 'help-text' },
     errorText: { attribute: 'error-text', reflect: true },
+    tickStep: { type: Number, attribute: 'tick-step' },
+    tickLabels: { type: Boolean, attribute: 'tick-labels' },
     disabled: { type: Boolean, reflect: true },
     formDisabled: { state: true },
     _top: { state: true },
@@ -69,6 +75,8 @@ export class BaroniRangeSlider extends BaroniElement {
   declare endLabel: string;
   declare helpText: string;
   declare errorText: string;
+  declare tickStep: number;
+  declare tickLabels: boolean;
   declare disabled: boolean;
   declare formDisabled: boolean;
   /** Thumb drawn on top when both sit on the same value. */
@@ -83,6 +91,7 @@ export class BaroniRangeSlider extends BaroniElement {
 
   static override styles = [
     BaroniElement.baseStyles,
+    tickStyles,
     css`
       :host {
         --_fill: var(--baroni-slider-track-fill);
@@ -252,6 +261,8 @@ export class BaroniRangeSlider extends BaroniElement {
     this.endLabel = 'Maximum';
     this.helpText = '';
     this.errorText = '';
+    this.tickStep = 0;
+    this.tickLabels = false;
     this.disabled = false;
     this.formDisabled = false;
     this._top = 'end';
@@ -395,6 +406,7 @@ export class BaroniRangeSlider extends BaroniElement {
           <div part="track" style="--_a: ${pct(a)}%; --_b: ${pct(b)}%"></div>
           ${input('start', a, this.startLabel)} ${input('end', b, this.endLabel)}
         </div>
+        ${renderTicks(this.#lo, this.#hi, this.tickStep, this.tickLabels, (n) => this.#text(n))}
       </div>
       ${this.helpText ? html`<p part="help" id="${id}-help">${this.helpText}</p>` : nothing}
       ${invalid

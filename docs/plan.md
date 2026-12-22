@@ -56,7 +56,11 @@ Order: number field (done 2026-12-22, D89), nested submenus (done 2026-12-22, D9
 
 Order: range slider (done 2026-12-22, D94), multi-select combobox (done 2026-12-22, D95), date range picker (done 2026-12-22, D96), data grid range selection (done 2026-12-22, D97). Each one is delivered in code, tests, Figma and the docs website.
 
-## Step 9. Docs and distribution
+## Step 9. Milestone 7 follow-ups (in progress, D98)
+
+Order: slider tick marks (done 2026-12-22, D99), combobox option groups, file upload per-file progress, data grid column resizing, two months in the date range picker. Each one is delivered in code, tests, Figma (where it changes the look) and the docs website.
+
+## Step 10. Docs and distribution
 
 - Documentation in this GitHub repository.
 - Private, versioned package on GitHub Packages (D31).

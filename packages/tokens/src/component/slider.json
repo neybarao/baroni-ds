@@ -1,22 +1,76 @@
 {
   "slider": {
     "$description": "baroni-slider tokens. A native range input: a thin track, the filled part from the minimum to the value, and a round thumb. Label, help and error text use the input.* tokens.",
-    "height": { "$type": "dimension", "$value": "{control.height.sm}", "$description": "Height of the input box, so the pointer target is taller than the track." },
-    "track-height": { "$type": "dimension", "$value": "{space.2xs}" },
-    "thumb-size": { "$type": "dimension", "$value": "{size.icon.sm}" },
-    "thumb-border-width": { "$type": "dimension", "$value": "{border-width.md}" },
-    "radius": { "$type": "dimension", "$value": "{radius.full}" },
+    "height": {
+      "$type": "dimension",
+      "$value": "{control.height.sm}",
+      "$description": "Height of the input box, so the pointer target is taller than the track."
+    },
+    "track-height": {
+      "$type": "dimension",
+      "$value": "{space.2xs}"
+    },
+    "thumb-size": {
+      "$type": "dimension",
+      "$value": "{size.icon.sm}"
+    },
+    "thumb-border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.md}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.full}"
+    },
     "track": {
       "$type": "color",
-      "default": { "$value": "{color.border.default}", "$description": "The part above the value." },
-      "fill": { "$value": "{color.border.brand}", "$description": "From the minimum to the value. 3:1 against the surfaces." },
-      "disabled": { "$value": "{color.border.subtle}" }
+      "default": {
+        "$value": "{color.border.default}",
+        "$description": "The part above the value."
+      },
+      "fill": {
+        "$value": "{color.border.brand}",
+        "$description": "From the minimum to the value. 3:1 against the surfaces."
+      },
+      "disabled": {
+        "$value": "{color.border.subtle}"
+      }
     },
     "thumb": {
       "$type": "color",
-      "background": { "$value": "{color.background.surface}" },
-      "border": { "$value": "{color.border.brand}", "$description": "3:1, so the thumb is found without relying on its fill." },
-      "border-disabled": { "$value": "{color.text.disabled}" }
+      "background": {
+        "$value": "{color.background.surface}"
+      },
+      "border": {
+        "$value": "{color.border.brand}",
+        "$description": "3:1, so the thumb is found without relying on its fill."
+      },
+      "border-disabled": {
+        "$value": "{color.text.disabled}"
+      }
+    },
+    "tick": {
+      "$type": "color",
+      "default": {
+        "$value": "{color.border.strong}",
+        "$description": "Tick marks under the track (tick-step). Decorative."
+      },
+      "disabled": {
+        "$value": "{color.border.subtle}"
+      }
+    },
+    "tick-width": {
+      "$type": "dimension",
+      "$value": "{border-width.md}"
+    },
+    "tick-height": {
+      "$type": "dimension",
+      "$value": "{space.xs}"
+    },
+    "tick-gap": {
+      "$type": "dimension",
+      "$value": "{space.2xs}",
+      "$description": "Between the track and the tick marks, and between a tick and its label."
     }
   }
 }

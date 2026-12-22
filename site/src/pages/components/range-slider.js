@@ -31,6 +31,14 @@ ${section(
   'Translate the thumb names with <code>start-label</code> and <code>end-label</code>. The form receives the start and the end as two entries with the same <code>name</code> (<code>formData.getAll(\'nights\')</code>).',
 )}
 ${section(
+  'Tick marks',
+  example({
+    html: `
+<baroni-range-slider label="Score" min="0" max="100" step="25" value-start="25" value-end="75" tick-step="25" tick-labels></baroni-range-slider>`,
+  }),
+  'Same as the slider: <code>tick-step</code> draws decorative marks and <code>tick-labels</code> writes the values under them.',
+)}
+${section(
   'Best practices',
   doDont(
     'Use it for filters where a rough range is enough, such as price or distance, and show the values with show-value.',

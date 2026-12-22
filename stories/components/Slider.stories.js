@@ -37,6 +37,14 @@ export const Overview = {
           </div>`,
         )}
         ${section(
+          'Tick marks',
+          html`${code('tick-step')} draws a mark every so many units; ${code('tick-labels')} writes the value under each mark. They are decorative: the value is still announced by the input.`,
+          html`<div style="display:grid;gap:var(--baroni-space-xl);max-inline-size:24rem">
+            <baroni-slider data-case="ticks" label="Rating" min="0" max="10" value="6" tick-step="1"></baroni-slider>
+            <baroni-slider data-case="tick-labels" label="Opacity" value="50" step="25" tick-step="25" tick-labels .valueFormatter=${percent}></baroni-slider>
+          </div>`,
+        )}
+        ${section(
           'States',
           '',
           html`<div style="display:grid;gap:var(--baroni-space-xl);max-inline-size:24rem">
@@ -55,7 +63,7 @@ export const Overview = {
         ${section(
           'Right to left',
           'The fill starts on the right and the arrow keys follow the native input.',
-          html`<div dir="rtl" style="max-inline-size:24rem"><baroni-slider data-case="rtl" label="Volume" value="25"></baroni-slider></div>`,
+          html`<div dir="rtl" style="max-inline-size:24rem"><baroni-slider data-case="rtl" label="Volume" value="25" tick-step="25" tick-labels></baroni-slider></div>`,
         )}
       `,
       'Components',

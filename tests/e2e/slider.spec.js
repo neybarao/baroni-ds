@@ -84,3 +84,26 @@ test('the fill starts on the right in RTL', async ({ page }) => {
   const dir = await host(page, 'rtl').evaluate((el) => getComputedStyle(el.shadowRoot.querySelector('input')).getPropertyValue('--_dir').trim());
   expect(dir).toBe('to left');
 });
+
+test('tick-step draws decorative marks that line up with the thumb at each value', async ({ page }) => {
+  const ticks = host(page, 'ticks').locator('[part="ticks"]');
+  await expect(ticks).toHaveAttribute('aria-hidden', 'true');
+  await expect(ticks.locator('.tick')).toHaveCount(11);
+  await expect(host(page, 'ticks').locator('[part="ticks"] .tick').first()).toHaveText('');
+  const labelled = host(page, 'tick-labels').locator('[part="ticks"] .tick');
+  await expect(labelled).toHaveText(['0%', '25%', '50%', '75%', '100%']);
+  // The middle mark sits under the thumb centre when the value is in the middle.
+  const s = page.getByRole('slider', { name: 'Opacity' });
+  const box = await s.boundingBox();
+  const mid = await labelled.nth(2).boundingBox();
+  expect(Math.abs(mid.x + mid.width / 2 - (box.x + box.width / 2))).toBeLessThan(1.5);
+  // Ticks sit just under the track, not under the whole input box.
+  expect(mid.y - (box.y + box.height / 2)).toBeLessThan(box.height / 2);
+});
+
+test('tick marks run from the right in RTL', async ({ page }) => {
+  const t = host(page, 'rtl').locator('[part="ticks"] .tick');
+  const first = await t.first().boundingBox();
+  const last = await t.last().boundingBox();
+  expect(first.x).toBeGreaterThan(last.x);
+});

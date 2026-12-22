@@ -88,3 +88,10 @@ test('fills from the right in right-to-left pages', async ({ page }) => {
   const dir = await host(page, 'rtl').evaluate((el) => getComputedStyle(el.shadowRoot.querySelector('[part="track"]')).getPropertyValue('--_dir').trim());
   expect(dir).toBe('to left');
 });
+
+test('tick-step draws a decorative mark for each value', async ({ page }) => {
+  const ticks = host(page, 'nights').locator('[part="ticks"]');
+  await expect(ticks).toHaveAttribute('aria-hidden', 'true');
+  await expect(ticks.locator('.tick')).toHaveCount(14);
+  await expect(host(page, 'rtl').locator('[part="ticks"] .tick')).toHaveText(['0', '25', '50', '75', '100']);
+});

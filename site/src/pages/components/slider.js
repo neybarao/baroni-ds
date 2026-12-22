@@ -30,6 +30,16 @@ ${section(
   '<code>valueFormatter</code> formats the visible value and sets <code>aria-valuetext</code>, so screen readers say "80%" instead of "80".',
 )}
 ${section(
+  'Tick marks',
+  example({
+    html: `
+<baroni-slider label="Rating" min="0" max="10" value="6" tick-step="1"></baroni-slider>
+<baroni-slider label="Size" min="0" max="100" step="25" value="50" tick-step="25" tick-labels></baroni-slider>`,
+    stack: true,
+  }),
+  '<code>tick-step</code> draws a mark every so many units, from <code>min</code> to <code>max</code>; <code>tick-labels</code> writes the value under each mark (formatted by <code>valueFormatter</code>). Marks are decorative and hidden from screen readers, which announce the value itself. Use marks when the steps mean something, such as a rating; leave them off for a smooth range like volume.',
+)}
+${section(
   'States',
   example({
     html: `

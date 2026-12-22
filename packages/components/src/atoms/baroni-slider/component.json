@@ -46,6 +46,16 @@
       "type": "string",
       "description": "Error message; marks the slider invalid and shows the message with an icon."
     },
+    "tick-step": {
+      "type": "number",
+      "default": 0,
+      "description": "Draws a tick mark every this many units, from min to max. Decorative (aria-hidden); at most 101 marks, a finer step draws none."
+    },
+    "tick-labels": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows the value, formatted with valueFormatter, under each tick mark."
+    },
     "disabled": {
       "type": "boolean",
       "default": false,
@@ -57,6 +67,7 @@
     "label": "The label",
     "value": "The value display (output)",
     "control": "The native input type=range",
+    "ticks": "The row of tick marks, with tick-step",
     "help": "Help text",
     "error": "Error text"
   },
@@ -83,14 +94,20 @@
     "input.help-line-height",
     "input.field-gap",
     "input.gap",
-    "focus-ring.*"
+    "focus-ring.*",
+    "slider.tick.default",
+    "slider.tick.disabled",
+    "slider.tick-width",
+    "slider.tick-height",
+    "slider.tick-gap"
   ],
   "accessibility": [
     "A native input type=range inside the shadow root: role slider with aria-valuemin/max/now from the browser; arrows, Page Up/Down, Home and End work, and touch dragging too. The label is a real <label>.",
     "Set valueFormatter when the number alone is unclear (\"40%\", \"3 days\"); it also sets aria-valuetext, so screen readers say the same thing as the display.",
     "The visible value (show-value) is aria-hidden because the slider already announces its value.",
     "The thumb has a brand border at 3:1 and the filled track uses the brand border color (3:1), so position and value don't depend on the light fill. In right-to-left pages the fill starts on the right, like the native input. CanvasText track in forced colors.",
-    "For a precise value, pair it with a number field; dragging is hard for some people, but the keyboard always works."
+    "For a precise value, pair it with a number field; dragging is hard for some people, but the keyboard always works.",
+    "Tick marks and their labels are decorative (aria-hidden): the input announces the value, formatted by valueFormatter."
   ],
   "figma": {
     "component": "Slider",
