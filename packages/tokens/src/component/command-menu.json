@@ -1,0 +1,47 @@
+{
+  "command-menu": {
+    "$description": "baroni-command-menu, baroni-command-group and baroni-command-item component tokens. The dialog itself uses the modal tokens; items follow the density mode through control.height.",
+    "text": {
+      "$type": "color",
+      "default": { "$value": "{color.text.primary}", "$description": "Item label and search text." },
+      "active": { "$value": "{color.text.primary}", "$description": "Label of the active item." },
+      "group": { "$value": "{color.text.secondary}", "$description": "Group label." },
+      "shortcut": { "$value": "{color.text.secondary}", "$description": "Keyboard shortcut shown at the end of an item." },
+      "empty": { "$value": "{color.text.secondary}", "$description": "Message shown when nothing matches." },
+      "placeholder": { "$value": "{color.text.secondary}" },
+      "disabled": { "$value": "{color.text.disabled}" }
+    },
+    "background": {
+      "$type": "color",
+      "default": { "$value": "{color.background.none}" },
+      "active": { "$value": "{color.background.active}", "$description": "Item under the keyboard or the pointer." }
+    },
+    "icon": {
+      "$type": "color",
+      "default": { "$value": "{color.text.secondary}" }
+    },
+    "border": {
+      "$type": "color",
+      "default": { "$value": "{color.border.subtle}", "$description": "Line between the search field and the list." }
+    },
+    "border-width": { "$type": "dimension", "$value": "{border-width.sm}" },
+    "input-height": { "$type": "dimension", "$value": "{control.height.lg}", "$description": "Follows density: 40/48/56px." },
+    "input-padding-inline": { "$type": "dimension", "$value": "{space.md}" },
+    "input-font-size": { "$type": "dimension", "$value": "{text.md.size}" },
+    "input-line-height": { "$type": "dimension", "$value": "{text.md.line-height}" },
+    "list-padding": { "$type": "dimension", "$value": "{space.2xs}" },
+    "item-height": { "$type": "dimension", "$value": "{control.height.md}", "$description": "Follows density: 32/40/48px." },
+    "item-padding-inline": { "$type": "dimension", "$value": "{space.sm}" },
+    "item-gap": { "$type": "dimension", "$value": "{space.sm}", "$description": "Between the icon, the label and the shortcut." },
+    "item-radius": { "$type": "dimension", "$value": "{radius.md}" },
+    "icon-size": { "$type": "dimension", "$value": "{size.icon.sm}" },
+    "font-size": { "$type": "dimension", "$value": "{text.sm.size}" },
+    "line-height": { "$type": "dimension", "$value": "{text.sm.line-height}" },
+    "group-font-size": { "$type": "dimension", "$value": "{text.xs.size}" },
+    "group-line-height": { "$type": "dimension", "$value": "{text.xs.line-height}" },
+    "group-font-weight": { "$type": "fontWeight", "$value": "{text.weight.medium}" },
+    "group-padding-block": { "$type": "dimension", "$value": "{space.xs}" },
+    "shortcut-font-size": { "$type": "dimension", "$value": "{text.xs.size}" },
+    "empty-padding": { "$type": "dimension", "$value": "{space.xl}" }
+  }
+}

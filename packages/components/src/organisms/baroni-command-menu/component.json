@@ -1,0 +1,112 @@
+{
+  "name": "baroni-command-menu",
+  "class": "BaroniCommandMenu",
+  "level": "organism",
+  "status": "beta",
+  "summary": "Command menu (command palette): a modal dialog with a search field (combobox) that filters a list of actions (listbox).",
+  "import": "@neybarao/baroni-components/command-menu",
+  "attributes": {
+    "open": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the menu is open. Set it to open or close the menu from code."
+    },
+    "label": {
+      "type": "string",
+      "default": "Command menu",
+      "description": "Accessible name of the dialog, the search field and the list (translate it)."
+    },
+    "placeholder": {
+      "type": "string",
+      "default": "Type a command or search…",
+      "description": "Placeholder of the search field (translate it)."
+    },
+    "empty-text": {
+      "type": "string",
+      "default": "No results",
+      "description": "Message shown when nothing matches (translate it)."
+    },
+    "shortcut": {
+      "type": "string",
+      "default": "",
+      "description": "Letter that opens and closes the menu with Ctrl (⌘ on Mac), such as k. Empty adds no shortcut."
+    },
+    "no-filter": {
+      "type": "boolean",
+      "default": false,
+      "description": "The menu does not filter its items: listen to baroni-input and replace the items yourself (server search)."
+    }
+  },
+  "slots": {
+    "": "baroni-command-item and baroni-command-group elements"
+  },
+  "parts": {
+    "dialog": "The modal dialog",
+    "search": "The row with the search icon and the field",
+    "input": "The search field",
+    "list": "The list of items (scrolls when tall)",
+    "empty": "The message shown when nothing matches"
+  },
+  "events": {
+    "baroni-input": "The search text changed. detail = { query }.",
+    "baroni-select": "An item was chosen with Enter or a click. detail = { value, item }. Cancelable: preventDefault keeps the menu open and skips href.",
+    "baroni-request-close": "Before the menu closes from Escape or the backdrop. detail = { source }. Cancelable.",
+    "baroni-show": "After the menu opens.",
+    "baroni-hide": "After the menu closes."
+  },
+  "methods": {
+    "show()": "Opens the menu.",
+    "hide()": "Closes the menu.",
+    "query": "Property (JS): the search text; setting it filters the items.",
+    "items": "Property (JS, read-only): every item, in groups or not."
+  },
+  "tokens": [
+    "command-menu.text.default",
+    "command-menu.text.active",
+    "command-menu.text.group",
+    "command-menu.text.shortcut",
+    "command-menu.text.empty",
+    "command-menu.text.placeholder",
+    "command-menu.text.disabled",
+    "command-menu.background.default",
+    "command-menu.background.active",
+    "command-menu.icon.default",
+    "command-menu.border.default",
+    "command-menu.border-width",
+    "command-menu.input-height",
+    "command-menu.input-padding-inline",
+    "command-menu.input-font-size",
+    "command-menu.input-line-height",
+    "command-menu.list-padding",
+    "command-menu.item-height",
+    "command-menu.item-padding-inline",
+    "command-menu.item-gap",
+    "command-menu.item-radius",
+    "command-menu.icon-size",
+    "command-menu.font-size",
+    "command-menu.line-height",
+    "command-menu.group-font-size",
+    "command-menu.group-line-height",
+    "command-menu.group-font-weight",
+    "command-menu.group-padding-block",
+    "command-menu.shortcut-font-size",
+    "command-menu.empty-padding"
+  ],
+  "accessibility": [
+    "A modal dialog (native <dialog>, focus trapped, Escape closes, focus returns to where it was).",
+    "The search field is a combobox (aria-expanded=true, aria-controls) over a listbox; focus stays in the field and the active item is set with aria-activedescendant, so typing never stops.",
+    "Up and Down move through the items that match, wrapping at the ends; Enter chooses the active item; disabled items are skipped.",
+    "The search matches every word typed, in any order, against the label, value and keywords; groups with no match are hidden.",
+    "When nothing matches, the empty message is announced (role=status)."
+  ],
+  "figma": {
+    "component": "Example: command menu",
+    "properties": {},
+    "notes": "Built from Command item instances in a modal frame.",
+    "page": "Command menu",
+    "script": "packages/components/scripts/figma/command-menu.plugin.js"
+  },
+  "examples": [
+    "<baroni-command-menu shortcut=\"k\">\n  <baroni-command-group label=\"Navigation\">\n    <baroni-command-item icon=\"home\" value=\"home\">Go to home</baroni-command-item>\n  </baroni-command-group>\n</baroni-command-menu>"
+  ]
+}

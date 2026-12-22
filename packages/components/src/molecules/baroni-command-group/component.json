@@ -1,0 +1,40 @@
+{
+  "name": "baroni-command-group",
+  "class": "BaroniCommandGroup",
+  "level": "molecule",
+  "status": "beta",
+  "summary": "Labeled group of command menu items (role=group); hidden while none of its items match the search.",
+  "import": "@neybarao/baroni-components/command-group",
+  "attributes": {
+    "label": {
+      "type": "string",
+      "default": "",
+      "description": "The group's label. It also names the group for screen readers.",
+      "required": true
+    }
+  },
+  "slots": {
+    "": "baroni-command-item elements"
+  },
+  "parts": {
+    "label": "The visible label"
+  },
+  "events": {},
+  "methods": {
+    "items": "Property (JS, read-only): the items of the group."
+  },
+  "tokens": [],
+  "accessibility": [
+    "role=group named by label (aria-label); the visible label is hidden from screen readers so it is not read twice."
+  ],
+  "figma": {
+    "component": "Command menu",
+    "properties": {},
+    "notes": "Group labels are text layers in the Command menu example.",
+    "page": "Command menu",
+    "script": "packages/components/scripts/figma/command-menu.plugin.js"
+  },
+  "examples": [
+    "<baroni-command-group label=\"Navigation\">\n  <baroni-command-item icon=\"home\">Go to home</baroni-command-item>\n</baroni-command-group>"
+  ]
+}

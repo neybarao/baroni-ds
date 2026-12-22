@@ -1,0 +1,90 @@
+{
+  "name": "baroni-command-item",
+  "class": "BaroniCommandItem",
+  "level": "atom",
+  "status": "beta",
+  "summary": "One command menu option: icon, label and keyboard shortcut; filtered by its text, value and keywords.",
+  "import": "@neybarao/baroni-components/command-item",
+  "attributes": {
+    "value": {
+      "type": "string",
+      "default": "",
+      "description": "Value sent in baroni-select. Defaults to the label text."
+    },
+    "keywords": {
+      "type": "string",
+      "default": "",
+      "description": "Extra words that match the search (space-separated), such as synonyms."
+    },
+    "shortcut": {
+      "type": "string",
+      "default": "",
+      "description": "Keyboard shortcut shown at the end, such as ⌘ P. Shown only; the app handles the keys."
+    },
+    "icon": {
+      "type": "string",
+      "default": "",
+      "description": "Icon name shown before the label, such as settings."
+    },
+    "href": {
+      "type": "string",
+      "default": "",
+      "description": "When set, choosing the item goes to this address."
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "The item is shown but cannot be chosen."
+    }
+  },
+  "slots": {
+    "": "The label"
+  },
+  "parts": {
+    "option": "The row",
+    "icon": "The icon",
+    "label": "The label",
+    "shortcut": "The shortcut"
+  },
+  "events": {},
+  "methods": {
+    "active": "Property (JS): set by the command menu on the item under the keyboard or the pointer."
+  },
+  "tokens": [
+    "command-menu.text.default",
+    "command-menu.text.active",
+    "command-menu.text.shortcut",
+    "command-menu.text.disabled",
+    "command-menu.background.default",
+    "command-menu.background.active",
+    "command-menu.icon.default",
+    "command-menu.item-height",
+    "command-menu.item-padding-inline",
+    "command-menu.item-gap",
+    "command-menu.item-radius",
+    "command-menu.icon-size",
+    "command-menu.font-size",
+    "command-menu.line-height",
+    "command-menu.shortcut-font-size"
+  ],
+  "accessibility": [
+    "role=option, with aria-selected=true on the active item; aria-disabled when disabled.",
+    "The shortcut is visual only (aria-hidden), so it is not read as part of the name.",
+    "The icon is decorative."
+  ],
+  "figma": {
+    "component": "Command item",
+    "properties": {
+      "State": "Default, Active, Disabled",
+      "Icon": "boolean",
+      "Shortcut": "boolean",
+      "Label": "text"
+    },
+    "notes": "The Command menu example is built from Command item instances.",
+    "page": "Command menu",
+    "script": "packages/components/scripts/figma/command-menu.plugin.js"
+  },
+  "examples": [
+    "<baroni-command-item icon=\"settings\" shortcut=\"⌘ ,\">Settings</baroni-command-item>"
+  ]
+}
