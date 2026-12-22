@@ -87,6 +87,25 @@ export const Overview = {
           </baroni-dropdown-menu>`),
         )}
         ${section(
+          'Submenus',
+          html`Nest a ${code('baroni-dropdown-menu')} whose trigger is a ${code('<baroni-menu-item slot="trigger">')}. It opens to the side with Arrow Right, Enter, a click or hovering its item; Arrow Left or Escape goes back.`,
+          row(html`<baroni-dropdown-menu data-sub>
+            <baroni-button slot="trigger" variant="secondary" type="button">File</baroni-button>
+            <baroni-menu-item value="new">New</baroni-menu-item>
+            <baroni-dropdown-menu>
+              <baroni-menu-item slot="trigger" icon="share">Share</baroni-menu-item>
+              <baroni-menu-item value="email">Email</baroni-menu-item>
+              <baroni-menu-item value="link">Copy link</baroni-menu-item>
+              <baroni-dropdown-menu>
+                <baroni-menu-item slot="trigger">More apps</baroni-menu-item>
+                <baroni-menu-item value="chat">Chat</baroni-menu-item>
+                <baroni-menu-item value="notes">Notes</baroni-menu-item>
+              </baroni-dropdown-menu>
+            </baroni-dropdown-menu>
+            <baroni-menu-item value="rename">Rename</baroni-menu-item>
+          </baroni-dropdown-menu>`),
+        )}
+        ${section(
           'Links',
           html`Items with ${code('href')} open the address when chosen.`,
           row(html`<baroni-dropdown-menu data-links>

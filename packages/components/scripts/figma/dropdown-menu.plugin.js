@@ -2,7 +2,8 @@
 // Builds the "Dropdown menu" page: the Menu item set (Variant x State x Type: Normal for both variants, and
 // Checkbox off/on, Radio off/on for Default = 18 variants) and two Dropdown menu panels (actions, checkable
 // options) built from Menu item instances, all bound to the menu/* variables, so theme
-// and density modes apply. Plus an example under a button. Re-running rebuilds the page.
+// and density modes apply. Plus an example under a button and a submenu example (a submenu item, highlighted, with
+// its chevron, and the submenu panel beside it). Re-running rebuilds the page.
 // Requires the Icon and Button pages and the synced variables.
 const cols = await figma.variables.getLocalVariableCollectionsAsync();
 const colName = Object.fromEntries(cols.map((c) => [c.id, c.name]));
@@ -167,10 +168,51 @@ opts.description = '<baroni-dropdown-menu> with type="checkbox" and type="radio"
 page.appendChild(opts);
 opts.x = ex.x + ex.width + 64; opts.y = menu.y;
 
+// Submenu example: the submenu item is highlighted while its submenu is open and ends with a chevron (detached
+// instance, because instances cannot take children); the submenu panel opens beside it, top items aligned.
+const subEx = figma.createAutoLayout('HORIZONTAL', { name: 'Example: submenu' });
+subEx.counterAxisAlignItems = 'MIN';
+subEx.paddingLeft = subEx.paddingRight = subEx.paddingTop = subEx.paddingBottom = 32;
+subEx.setBoundVariable('itemSpacing', V('menu/padding'));
+subEx.fills = [paint(V('color/background/canvas', 'Theme'))];
+subEx.cornerRadius = 16;
+const panelOf = (name, list) => {
+  const m = menu.createInstance().detachInstance();
+  m.name = name;
+  for (const n of [...m.children]) n.remove();
+  for (const [state, label, icon, chevron] of list) {
+    let i = pick('Default', state).createInstance();
+    i.setProperties({ [pLabel]: label, [pIcon]: !!icon, ...(icon ? { [pGlyph]: glyph(icon).id } : {}) });
+    if (chevron) {
+      i = i.detachInstance();
+      i.name = `${label} (submenu item)`;
+      const chev = glyph('chevron-right').createInstance();
+      chev.name = 'Chevron';
+      chev.rescale(16 / 24);
+      tint(chev, V('menu/item/icon/default'));
+      i.appendChild(chev);
+    }
+    m.appendChild(i);
+    i.layoutSizingHorizontal = 'FILL';
+  }
+  return m;
+};
+subEx.appendChild(panelOf('Dropdown menu', [['Default', 'New', 'add'], ['Hover', 'Share', 'share', true], ['Default', 'Rename', 'edit']]));
+const subPanel = panelOf('Submenu', [['Default', 'Email'], ['Default', 'Copy link']]);
+subEx.appendChild(subPanel);
+page.appendChild(subEx);
+subEx.x = opts.x + opts.width + 64; subEx.y = menu.y;
+// Align the submenu's first item with the submenu item (second row of the main panel).
+subPanel.layoutPositioning = 'ABSOLUTE';
+subPanel.x = subEx.children[0].x + subEx.children[0].width + subEx.itemSpacing;
+subPanel.y = subEx.paddingTop + subEx.children[0].children[1].y - subPanel.paddingTop;
+subEx.resize(subPanel.x + subPanel.width + subEx.paddingRight, subEx.height + 40);
+
 const title = figma.createText();
 title.name = 'Dropdown menu';
 title.fontName = { family: 'Geist', style: 'Regular' };
 title.characters = 'Dropdown menu';
 title.fontSize = 40;
 page.appendChild(title);
-return { page: page.id, itemSet: itemSet.id, menu: menu.id, checkable: opts.id, example: ex.id, variants: itemSet.children.length };
+await subEx.screenshot({ scale: 1 });
+return { page: page.id, itemSet: itemSet.id, menu: menu.id, checkable: opts.id, example: ex.id, submenu: subEx.id, variants: itemSet.children.length };

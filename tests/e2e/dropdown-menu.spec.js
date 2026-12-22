@@ -142,3 +142,90 @@ test('link items navigate after choosing', async ({ page }) => {
   await page.getByRole('menuitem', { name: 'Keyboard shortcuts' }).click();
   await expect(page).toHaveURL(/#shortcuts$/);
 });
+
+test.describe('submenus', () => {
+  const root = (page) => page.locator('baroni-dropdown-menu[data-sub]');
+  const sub = (page) => root(page).locator(':scope > baroni-dropdown-menu');
+  const subsub = (page) => sub(page).locator(':scope > baroni-dropdown-menu');
+
+  test('the submenu item announces its popup and the parent keyboard reaches it', async ({ page }) => {
+    await page.getByRole('button', { name: 'File' }).click();
+    const share = page.getByRole('menuitem', { name: 'Share' });
+    await expect(share).toHaveAttribute('aria-haspopup', 'menu');
+    await expect(share).toHaveAttribute('aria-expanded', 'false');
+    await page.keyboard.press('ArrowDown');
+    await expect(share).toBeFocused();
+    await page.keyboard.press('ArrowDown');
+    await expect(page.getByRole('menuitem', { name: 'Rename' })).toBeFocused();
+  });
+
+  test('Arrow Right opens the submenu on its first item, Arrow Left closes it and returns to its item', async ({ page }) => {
+    await page.getByRole('button', { name: 'File' }).click();
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('ArrowRight');
+    expect(await isOpen(sub(page))).toBe(true);
+    expect(await isOpen(root(page))).toBe(true);
+    await expect(page.getByRole('menuitem', { name: 'Share' })).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.getByRole('menuitem', { name: 'Email' })).toBeFocused();
+    await page.keyboard.press('ArrowDown');
+    await expect(page.getByRole('menuitem', { name: 'Copy link' })).toBeFocused();
+    await page.keyboard.press('ArrowLeft');
+    expect(await isOpen(sub(page))).toBe(false);
+    expect(await isOpen(root(page))).toBe(true);
+    await expect(page.getByRole('menuitem', { name: 'Share' })).toBeFocused();
+  });
+
+  test('Escape in a submenu closes only that level', async ({ page }) => {
+    await page.getByRole('button', { name: 'File' }).click();
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('menuitem', { name: 'Email' })).toBeFocused();
+    await page.keyboard.press('Escape');
+    expect(await isOpen(sub(page))).toBe(false);
+    expect(await isOpen(root(page))).toBe(true);
+    await page.keyboard.press('Escape');
+    expect(await isOpen(root(page))).toBe(false);
+    await expect(page.getByRole('button', { name: 'File' })).toBeFocused();
+  });
+
+  test('choosing an item two levels deep fires baroni-select once and closes every level', async ({ page }) => {
+    await root(page).evaluate((el) => {
+      el.dataset.selected = '';
+      el.addEventListener('baroni-select', (e) => (el.dataset.selected += e.detail.value + ';'));
+    });
+    await page.getByRole('button', { name: 'File' }).click();
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('End');
+    await expect(page.getByRole('menuitem', { name: 'More apps' })).toBeFocused();
+    await page.keyboard.press('ArrowRight');
+    await expect(page.getByRole('menuitem', { name: 'Chat' })).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(root(page)).toHaveAttribute('data-selected', 'chat;');
+    for (const m of [root(page), sub(page), subsub(page)]) await expect.poll(() => isOpen(m)).toBe(false);
+    await expect(page.getByRole('button', { name: 'File' })).toBeFocused();
+  });
+
+  test('hovering the submenu item opens it, hovering a sibling closes it, clicking a nested item chooses it', async ({ page }) => {
+    await page.getByRole('button', { name: 'File' }).click();
+    await page.getByRole('menuitem', { name: 'Share' }).hover();
+    await expect.poll(() => isOpen(sub(page))).toBe(true);
+    await expect(page.getByRole('menuitem', { name: 'Share' })).toBeFocused();
+    await page.getByRole('menuitem', { name: 'Rename' }).hover();
+    await expect.poll(() => isOpen(sub(page))).toBe(false);
+    await page.getByRole('menuitem', { name: 'Share' }).hover();
+    await expect.poll(() => isOpen(sub(page))).toBe(true);
+    await page.getByRole('menuitem', { name: 'Copy link' }).click();
+    await expect.poll(() => isOpen(root(page))).toBe(false);
+  });
+
+  test('a click outside closes every level', async ({ page }) => {
+    await page.getByRole('button', { name: 'File' }).click();
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('ArrowRight');
+    expect(await isOpen(sub(page))).toBe(true);
+    await page.mouse.click(5, 5);
+    await expect.poll(() => isOpen(sub(page))).toBe(false);
+    await expect.poll(() => isOpen(root(page))).toBe(false);
+  });
+});

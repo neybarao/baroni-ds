@@ -39,6 +39,7 @@ export class BaroniMenuItem extends BaroniElement {
     name: { reflect: true },
     href: {},
     target: {},
+    submenu: { type: Boolean, attribute: false },
   };
 
   declare value: string;
@@ -50,6 +51,8 @@ export class BaroniMenuItem extends BaroniElement {
   declare name: string;
   declare href: string;
   declare target: string;
+  /** Set by a nested `baroni-dropdown-menu` when this item is its trigger: shows a chevron after the text. */
+  declare submenu: boolean;
 
   static override styles = [
     BaroniElement.baseStyles,
@@ -87,7 +90,9 @@ export class BaroniMenuItem extends BaroniElement {
         transition-property: background-color, color;
         transition-duration: var(--baroni-motion-duration-xs);
       }
-      :host(:focus) [part='base'] {
+      /* A submenu item stays highlighted while its submenu is open. */
+      :host(:focus) [part='base'],
+      :host([aria-expanded='true']) [part='base'] {
         background: var(--_bg-hover);
         color: var(--_fg-hover);
       }
@@ -112,6 +117,15 @@ export class BaroniMenuItem extends BaroniElement {
       :host([checked]) [part='indicator'] {
         color: var(--baroni-menu-item-indicator-checked);
       }
+      .chevron {
+        display: inline-flex;
+        margin-inline-end: calc(var(--baroni-menu-item-gap) / -2);
+        color: var(--_icon);
+        font-size: var(--baroni-menu-item-icon-size);
+      }
+      :host(:dir(rtl)) .chevron {
+        transform: scaleX(-1);
+      }
       ::slotted([slot='end']) {
         color: var(--baroni-color-text-tertiary);
       }
@@ -134,6 +148,7 @@ export class BaroniMenuItem extends BaroniElement {
     this.name = '';
     this.href = '';
     this.target = '';
+    this.submenu = false;
   }
 
   override connectedCallback() {
@@ -172,7 +187,10 @@ export class BaroniMenuItem extends BaroniElement {
     return html`<span part="base"
       ><slot name="start">${start}</slot
       ><span part="label"><slot></slot></span><slot name="end"></slot
-    ></span>`;
+      >${this.submenu
+        ? html`<span class="chevron" aria-hidden="true"><baroni-icon name="chevron-right" size="inherit"></baroni-icon></span>`
+        : nothing}</span
+    >`;
   }
 }
 

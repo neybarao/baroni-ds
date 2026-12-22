@@ -15,8 +15,10 @@ export type DropdownMenuPlacement = 'bottom-start' | 'bottom' | 'bottom-end' | '
  * @attr label - Accessible name of the menu. Defaults to the trigger's name.
  * @attr disabled - The trigger does not open the menu.
  *
- * @slot trigger - The button that opens the menu, such as a `baroni-button`.
- * @slot - `<baroni-menu-item>` elements, and `<hr>` between groups.
+ * @slot trigger - The button that opens the menu, such as a `baroni-button`. In a submenu, a `<baroni-menu-item>`.
+ * @slot - `<baroni-menu-item>` elements, `<hr>` between groups, and nested `<baroni-dropdown-menu>` elements for submenus
+ *   (each with a `<baroni-menu-item slot="trigger">`). A submenu opens to the side with Arrow Right (Arrow Left in
+ *   right-to-left pages), Enter, Space, a click or hovering its item; Arrow Left or Escape closes it.
  *
  * @csspart anchor - Wrapper around the trigger; the menu is anchored to it.
  * @csspart menu - The floating list (a `popover` with `role="menu"`).
@@ -40,7 +42,8 @@ export class BaroniDropdownMenu extends BaroniElement {
 
   #closedAt = -Infinity;
   #target: HTMLElement | null = null;
-  #focusOnOpen: 'first' | 'last' = 'first';
+  #focusOnOpen: 'first' | 'last' | 'none' = 'first';
+  #hoverTimer = 0;
   #typed = '';
   #typedAt = 0;
 
@@ -95,6 +98,20 @@ export class BaroniDropdownMenu extends BaroniElement {
         border: 0;
         border-block-start: var(--baroni-menu-border-width) solid var(--baroni-menu-separator-default);
       }
+      /* Submenu: opens beside its item, top edges aligned (the menu padding is pulled back so items line up). */
+      :host([data-submenu]) {
+        display: block;
+      }
+      :host([data-submenu]) [part='anchor'] {
+        display: block;
+      }
+      :host([data-submenu]) [part='menu'] {
+        position-area: inline-end span-block-end;
+        position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline;
+        margin-block: calc(-1 * (var(--baroni-menu-padding) + var(--baroni-menu-border-width)));
+        margin-inline: var(--baroni-menu-padding);
+        min-inline-size: 12em;
+      }
       :host([placement='bottom']) [part='menu'] {
         position-area: block-end;
       }
@@ -139,9 +156,38 @@ export class BaroniDropdownMenu extends BaroniElement {
     return this.renderRoot.querySelector('[part="menu"]');
   }
 
-  /** Enabled items, in order. */
+  /** Enabled items, in order, including the trigger items of nested submenus. */
   get #items(): BaroniMenuItem[] {
-    return [...this.querySelectorAll<BaroniMenuItem>(':scope > baroni-menu-item')].filter((i) => !i.disabled);
+    return [...this.querySelectorAll<BaroniMenuItem>(':scope > baroni-menu-item:not([slot]), :scope > baroni-dropdown-menu > baroni-menu-item[slot="trigger"]')].filter(
+      (i) => !i.disabled,
+    );
+  }
+
+  /** Submenus directly inside this menu. */
+  get #submenus(): BaroniDropdownMenu[] {
+    return [...this.querySelectorAll<BaroniDropdownMenu>(':scope > baroni-dropdown-menu')];
+  }
+
+  /** The menu this one is nested in, when its trigger is a menu item. */
+  get #parentMenu(): BaroniDropdownMenu | null {
+    const parent = this.parentElement;
+    return parent instanceof BaroniDropdownMenu && slotted(this.renderRoot, 'trigger') instanceof BaroniMenuItem ? parent : null;
+  }
+
+  /** Arrow key that opens a submenu: toward the side it opens on. */
+  get #openKey(): string {
+    return this.matches(':dir(rtl)') ? 'ArrowLeft' : 'ArrowRight';
+  }
+  get #closeKey(): string {
+    return this.matches(':dir(rtl)') ? 'ArrowRight' : 'ArrowLeft';
+  }
+
+  /** Closes this menu and every menu it is nested in, then focuses the outermost trigger. */
+  #closeChain() {
+    const parent = this.#parentMenu;
+    this.open = false;
+    if (parent) parent.#closeChain();
+    else this.#target?.focus();
   }
 
   /** Opens the menu and focuses its first item. */
@@ -162,10 +208,11 @@ export class BaroniDropdownMenu extends BaroniElement {
     if (this.open && !isOpen) {
       menu.showPopover();
       const items = this.#items;
-      (this.#focusOnOpen === 'last' ? items.at(-1) : items[0])?.focus();
+      if (this.#focusOnOpen !== 'none') (this.#focusOnOpen === 'last' ? items.at(-1) : items[0])?.focus();
       this.#focusOnOpen = 'first';
       this.dispatchEvent(new CustomEvent('baroni-show', { bubbles: true, composed: true }));
     } else if (!this.open && isOpen) {
+      for (const sub of this.#submenus) sub.open = false;
       menu.hidePopover();
     }
     this.#target?.setAttribute('aria-expanded', String(this.open));
@@ -189,12 +236,18 @@ export class BaroniDropdownMenu extends BaroniElement {
   }
 
   #itemFrom(e: Event): BaroniMenuItem | undefined {
-    return e.composedPath().find((n): n is BaroniMenuItem => n instanceof BaroniMenuItem && n.parentElement === this);
+    return e.composedPath().find((n): n is BaroniMenuItem => n instanceof BaroniMenuItem && n.parentElement === this && n.slot !== 'trigger');
   }
 
   #onClick = (e: MouseEvent) => {
     if (this.#isTrigger(e)) {
       if (this.disabled) return;
+      if (this.#parentMenu) {
+        // A submenu item opens its submenu (it is not an action) and stays open on a second click.
+        if (!this.open) this.open = true;
+        else this.#items[0]?.focus();
+        return;
+      }
       if (!this.open && performance.now() - this.#closedAt < 300) return;
       this.open = !this.open;
       return;
@@ -204,8 +257,30 @@ export class BaroniDropdownMenu extends BaroniElement {
   };
 
   #onPointerMove = (e: PointerEvent) => {
+    if (this.#parentMenu && this.#isTrigger(e)) {
+      // Hovering a submenu item focuses it and opens the submenu after a short pause, keeping focus on the item.
+      e.stopPropagation();
+      const trigger = slotted(this.renderRoot, 'trigger') as BaroniMenuItem;
+      if (trigger.disabled) return;
+      for (const sib of this.#parentMenu.#submenus) if (sib !== this) sib.open = false;
+      if (document.activeElement !== trigger) trigger.focus({ preventScroll: true });
+      if (!this.open && !this.#hoverTimer) {
+        this.#hoverTimer = window.setTimeout(() => {
+          this.#hoverTimer = 0;
+          if (document.activeElement === trigger && !this.open) {
+            this.#focusOnOpen = 'none';
+            this.open = true;
+          }
+        }, 150);
+      }
+      return;
+    }
     const item = this.#itemFrom(e);
-    if (item && !item.disabled && document.activeElement !== item) item.focus({ preventScroll: true });
+    if (item && !item.disabled && document.activeElement !== item) {
+      for (const sub of this.#submenus) sub.open = false;
+      item.focus({ preventScroll: true });
+    }
+    if (item && this.#parentMenu) e.stopPropagation();
   };
 
   #choose(item: BaroniMenuItem) {
@@ -234,8 +309,7 @@ export class BaroniDropdownMenu extends BaroniElement {
     }
     // Checkbox items keep the menu open so people can turn several options on or off.
     if (item.type === 'checkbox') return;
-    this.open = false;
-    this.#target?.focus();
+    this.#closeChain();
     if (item.href) {
       if (item.target === '_blank') window.open(item.href, '_blank', 'noopener');
       else window.location.assign(item.href);
@@ -262,6 +336,32 @@ export class BaroniDropdownMenu extends BaroniElement {
   }
 
   #onKeyDown = (e: KeyboardEvent) => {
+    if (this.#parentMenu && this.#isTrigger(e)) {
+      // The submenu item lives in the parent menu: only the opening keys belong to the submenu.
+      if (this.disabled) return;
+      if (e.key === this.#openKey || e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        e.stopPropagation();
+        if (this.open) this.#items[0]?.focus();
+        else this.open = true;
+      }
+      return;
+    }
+    if (this.#parentMenu && this.open) {
+      // Keys pressed inside an open submenu stay in it; closing returns to its item in the parent menu.
+      if (e.key === 'Tab') {
+        this.#closeChain();
+        return;
+      }
+      if (e.key === 'Escape' || e.key === this.#closeKey) {
+        e.preventDefault();
+        e.stopPropagation();
+        this.open = false;
+        this.#target?.focus();
+        return;
+      }
+      e.stopPropagation();
+    }
     if (this.#isTrigger(e)) {
       if (this.disabled) return;
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
@@ -318,6 +418,9 @@ export class BaroniDropdownMenu extends BaroniElement {
       this.#target.removeAttribute('aria-haspopup');
     }
     this.#target = target;
+    const nested = host instanceof BaroniMenuItem && this.parentElement instanceof BaroniDropdownMenu;
+    this.toggleAttribute('data-submenu', nested);
+    if (host instanceof BaroniMenuItem) host.submenu = nested;
     target?.setAttribute('aria-haspopup', 'menu');
     target?.setAttribute('aria-expanded', String(this.open));
     this.requestUpdate();

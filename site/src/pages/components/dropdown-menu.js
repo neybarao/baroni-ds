@@ -61,6 +61,23 @@ ${section(
   '<code>type="checkbox"</code> items turn an option on or off and keep the menu open, so people can change several. <code>type="radio"</code> items with the same <code>name</code> pick one choice and close the menu. <code>baroni-select</code> reports the new <code>detail.checked</code>; cancel it to undo the change. Separate groups with <code>&lt;hr&gt;</code>.',
 )}
 ${section(
+  'Submenus',
+  example({
+    html: `
+<baroni-dropdown-menu>
+  <baroni-button slot="trigger" variant="secondary" type="button">File</baroni-button>
+  <baroni-menu-item>New</baroni-menu-item>
+  <baroni-dropdown-menu>
+    <baroni-menu-item slot="trigger" icon="share">Share</baroni-menu-item>
+    <baroni-menu-item>Email</baroni-menu-item>
+    <baroni-menu-item>Copy link</baroni-menu-item>
+  </baroni-dropdown-menu>
+  <baroni-menu-item>Rename</baroni-menu-item>
+</baroni-dropdown-menu>`,
+  }),
+  'Nest a <code>baroni-dropdown-menu</code> whose trigger is a <code>&lt;baroni-menu-item slot="trigger"&gt;</code>. The item gets a chevron and opens the submenu beside it; choosing an item at any level fires one <code>baroni-select</code> and closes every level. Keep it to one or two levels.',
+)}
+${section(
   'Links',
   example({
     html: `
@@ -81,8 +98,10 @@ ${section(
 <tr><td>Home, End</td><td>First or last item</td></tr>
 <tr><td>A letter</td><td>Next item that starts with it</td></tr>
 <tr><td>Enter, Space</td><td>Choose the item</td></tr>
-<tr><td>Escape</td><td>Close and return to the button</td></tr>
-<tr><td>Tab</td><td>Close and move on</td></tr>
+<tr><td>ArrowRight, Enter, Space</td><td>On a submenu item: open the submenu on its first item (ArrowLeft in right-to-left pages)</td></tr>
+<tr><td>ArrowLeft</td><td>In a submenu: close it and return to its item</td></tr>
+<tr><td>Escape</td><td>Close the current level and return to its button or item</td></tr>
+<tr><td>Tab</td><td>Close every level and move on</td></tr>
 </tbody></table>`,
 )}
 ${section(

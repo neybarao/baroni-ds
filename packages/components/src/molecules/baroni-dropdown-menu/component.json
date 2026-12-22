@@ -36,8 +36,8 @@
     }
   },
   "slots": {
-    "trigger": "The button that opens the menu (baroni-button or native button)",
-    "": "baroni-menu-item elements, with <hr> between groups"
+    "trigger": "The button that opens the menu (baroni-button or native button). In a submenu: a baroni-menu-item with slot=\"trigger\"",
+    "": "baroni-menu-item elements, <hr> between groups, and nested baroni-dropdown-menu elements for submenus"
   },
   "parts": {
     "anchor": "Wrapper around the trigger",
@@ -70,7 +70,10 @@
     "Click, Enter or Space on the trigger opens the menu and focuses the first item; ArrowDown opens on the first item, ArrowUp on the last.",
     "ArrowDown/ArrowUp move between items (wrapping), Home/End jump, typing letters jumps to a matching item, Enter or Space chooses, Escape closes and returns focus to the trigger, Tab closes and moves on.",
     "A click outside closes it. Choosing an item closes the menu and returns focus to the trigger.",
-    "Every item is at least 28px high (control.height.sm in compact density)."
+    "Every item is at least 28px high (control.height.sm in compact density).",
+    "Submenus: nest a baroni-dropdown-menu whose trigger is a baroni-menu-item. That item gets aria-haspopup=menu, aria-expanded and a chevron, and stays in the parent's arrow-key order.",
+    "Arrow Right (Arrow Left in right-to-left pages), Enter, Space or a click opens a submenu on its first item; Arrow Left or Escape closes only that level and returns to its item; Tab closes every level. Hovering the item opens the submenu after a short pause without moving focus into it.",
+    "Choosing an item in a submenu fires one baroni-select (it bubbles through every level), closes all levels and returns focus to the outer trigger. Keep submenus to one or two levels: deep menus are hard to use, especially on touch screens."
   ],
   "figma": {
     "component": "Dropdown menu",
@@ -83,6 +86,7 @@
   },
   "examples": [
     "<baroni-dropdown-menu><baroni-button slot=\"trigger\" variant=\"secondary\" icon-end=\"chevron-down\" type=\"button\">Actions</baroni-button><baroni-menu-item icon=\"edit\">Edit</baroni-menu-item><baroni-menu-item icon=\"share\">Share</baroni-menu-item><hr><baroni-menu-item variant=\"danger\" icon=\"delete\">Delete</baroni-menu-item></baroni-dropdown-menu>",
-    "<baroni-dropdown-menu placement=\"bottom-end\" label=\"More actions\"><baroni-button slot=\"trigger\" variant=\"ghost\" icon-only icon-start=\"more-horizontal\" label=\"More actions\" type=\"button\"></baroni-button><baroni-menu-item>Rename</baroni-menu-item></baroni-dropdown-menu>"
+    "<baroni-dropdown-menu placement=\"bottom-end\" label=\"More actions\"><baroni-button slot=\"trigger\" variant=\"ghost\" icon-only icon-start=\"more-horizontal\" label=\"More actions\" type=\"button\"></baroni-button><baroni-menu-item>Rename</baroni-menu-item></baroni-dropdown-menu>",
+    "<baroni-dropdown-menu><baroni-button slot=\"trigger\">File</baroni-button><baroni-menu-item>New</baroni-menu-item><baroni-dropdown-menu><baroni-menu-item slot=\"trigger\">Share</baroni-menu-item><baroni-menu-item>Email</baroni-menu-item></baroni-dropdown-menu></baroni-dropdown-menu>"
   ]
 }

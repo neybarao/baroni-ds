@@ -109,5 +109,8 @@
   "examples": [
     "<baroni-menu-item icon=\"edit\">Edit</baroni-menu-item>",
     "<baroni-menu-item variant=\"danger\" icon=\"delete\" value=\"delete\">Delete</baroni-menu-item>"
-  ]
+  ],
+  "methods": {
+    "submenu": "Property (JS): boolean. Set by a nested baroni-dropdown-menu when the item is its trigger; shows a chevron (mirrored in right-to-left pages). Don't set it yourself."
+  }
 }
