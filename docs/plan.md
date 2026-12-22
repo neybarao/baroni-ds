@@ -27,8 +27,8 @@ Status: **approved 2026-12-17, in development.** Steps 1 and 2 are done, includi
 
 ## Step 3. Milestone 1 atoms
 
-- `<baroni-icon>` (done 2026-12-17, D47, D48): Baroni Icons font from a pinned jsDelivr version (v38), ligature names, accessibility handling, token-driven size, color and weight (D28, D29). Tested in Chromium only; Safari and Firefox still to check.
-- Buttons (done 2026-12-17, D49, D50): primary, secondary, tertiary, ghost and link, with all states. Tested in Chromium only.
+- `<baroni-icon>` (done 2026-12-17, D47, D48): Baroni Icons font from a pinned jsDelivr version (v38), ligature names, accessibility handling, token-driven size, color and weight (D28, D29). Tested in Chromium, Firefox and WebKit on every push to main.
+- Buttons (done 2026-12-17, D49, D50): primary, secondary, tertiary, ghost and link, with all states. Tested in Chromium, Firefox and WebKit on every push to main.
 - All form elements, as form-associated custom elements (D36, D53). Done (code, docs, tests and Figma pages): text field, textarea, checkbox, switch, radio group, select (2026-12-17).
 - Shadow DOM; customization through tokens, then slots, then CSS parts (D36).
 - CSS logical properties, translatable strings with English default, mirrored directional icons in RTL (D42).
@@ -82,4 +82,4 @@ Order: stepper (done 2026-12-22, D111), time field (done 2026-12-22, D112), tree
 
 - Code Connect availability on the Figma Professional plan (D27).
 - ~~Geist and Geist Mono licenses for commercial use (D10, D12, D30).~~ Verified: SIL Open Font License 1.1.
-- Baroni Icons font rendering in Safari and Firefox (D29).
+- ~~Baroni Icons font rendering in Safari and Firefox (D29).~~ Verified: Playwright tests load the Baroni Icons fonts and check glyph rendering in Chromium, Firefox and WebKit (Safari's engine).
