@@ -206,6 +206,10 @@
       "types": "./dist/atoms/baroni-range-slider/index.d.ts",
       "default": "./dist/atoms/baroni-range-slider/index.js"
     },
+    "./multi-select": {
+      "types": "./dist/molecules/baroni-multi-select/index.d.ts",
+      "default": "./dist/molecules/baroni-multi-select/index.js"
+    },
     "./package.json": "./package.json"
   },
   "sideEffects": [

@@ -60,6 +60,7 @@ export const nav = [
       { slug: 'components/date-picker', title: 'Date picker' },
       { slug: 'components/data-grid', title: 'Data grid' },
       { slug: 'components/range-slider', title: 'Range slider' },
+      { slug: 'components/multi-select', title: 'Multi-select' },
     ],
   },
 ];

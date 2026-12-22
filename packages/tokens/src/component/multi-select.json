@@ -1,0 +1,15 @@
+{
+  "multi-select": {
+    "$description": "baroni-multi-select tokens. The field, label, help and error use input.*, the list uses menu.* and combobox.*; these cover the chosen-value tags that wrap inside the field.",
+    "padding-block": {
+      "$type": "dimension",
+      "$value": "{space.2xs}",
+      "$description": "Space above and below the rows of tags inside the field."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.2xs}",
+      "$description": "Between tags, and between the last tag and the text input."
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "name": "baroni-multi-select",
+  "class": "BaroniMultiSelect",
+  "level": "molecule",
+  "status": "beta",
+  "summary": "Pick several options from a list that filters as you type; chosen options show as removable tags inside the field. WAI-ARIA combobox with a multiselectable listbox. Form-associated.",
+  "import": "@neybarao/baroni-components/multi-select",
+  "attributes": {
+    "label": { "type": "string", "description": "Visible label. Required." },
+    "name": { "type": "string", "description": "Form field name. Each chosen value is submitted as one entry with this name (FormData.getAll(name))." },
+    "size": { "type": "string", "enum": ["sm", "md", "lg"], "default": "md", "description": "Field height, following density. The field grows when the tags wrap to more rows." },
+    "placeholder": { "type": "string", "description": "Hint shown while nothing is chosen. Never the label." },
+    "help-text": { "type": "string", "description": "Hint under the field, linked with aria-describedby." },
+    "error-text": { "type": "string", "description": "Error message; marks the field invalid and shows the message with an icon." },
+    "required": { "type": "boolean", "default": false, "description": "At least one option must be chosen. Adds a marker to the label." },
+    "disabled": { "type": "boolean", "default": false, "description": "Not changeable, not focusable, not submitted." },
+    "empty-label": { "type": "string", "default": "No results", "description": "Message when nothing matches. Translate it." },
+    "toggle-label": { "type": "string", "default": "Show options", "description": "Accessible name of the list button. Translate it." },
+    "required-label": { "type": "string", "default": "required", "description": "Text announced for the required marker. Translate it." },
+    "results-label": { "type": "string", "default": "{count} results", "description": "Announced after typing; {count} is replaced. Translate it." },
+    "selected-label": { "type": "string", "default": "Selected:", "description": "Start of the field description listing the chosen options. Translate it." },
+    "added-label": { "type": "string", "default": "{option} added", "description": "Announced when an option is chosen. Translate it." },
+    "removed-label": { "type": "string", "default": "{option} removed", "description": "Announced when an option is removed. Translate it." },
+    "remove-label": { "type": "string", "default": "Remove", "description": "Start of each tag's remove button name (\"Remove Design\"). Translate it." }
+  },
+  "slots": { "": "<option> elements (value, text, disabled, selected). Read, not rendered; selected ones start chosen and come back on form reset." },
+  "parts": {
+    "label": "The label",
+    "field": "The box around tags, input and toggle",
+    "tags": "The list of chosen-option tags",
+    "tag": "Each tag (baroni-tag)",
+    "control": "The native input (role=combobox)",
+    "toggle": "The list button",
+    "listbox": "The list of options (top layer)",
+    "option": "Each option",
+    "empty": "The no-results message",
+    "help": "Help text",
+    "error": "Error text"
+  },
+  "events": {
+    "input": "While typing (native, composed)",
+    "change": "When the chosen options change"
+  },
+  "methods": {
+    "values": "Property (JS): string[] of the chosen values, in the order they were chosen"
+  },
+  "tokens": ["multi-select.padding-block", "multi-select.gap", "input.*", "menu.*", "combobox.*", "tag.*", "focus-ring.*"],
+  "accessibility": [
+    "WAI-ARIA combobox: the input has role combobox and points at the active option with aria-activedescendant; the listbox has aria-multiselectable and each option aria-selected.",
+    "The list stays open while choosing, so several options can be picked in a row: arrows move, Enter toggles the active option, Escape closes. Typing filters (accent and case insensitive) and the count is announced.",
+    "Chosen options are removable tags in a list; their remove buttons are in the tab order and named \"Remove {option}\". Backspace in the empty input removes the last one. Adding and removing are announced in a polite status.",
+    "The input is described by the list of chosen options (\"Selected: A, B\"), so the selection is heard without leaving the field.",
+    "Same surfaces and colors as baroni-combobox and baroni-tag (brand tags at 4.5:1 text, 3:1 border)."
+  ],
+  "figma": {
+    "component": "Multi-select",
+    "page": "Combobox",
+    "properties": { "State": "Default | Focus | Filled | Disabled | Error", "Label": "text" },
+    "script": "packages/components/scripts/figma/multi-select.plugin.js"
+  },
+  "examples": [
+    "<baroni-multi-select label=\"Skills\" name=\"skills\" placeholder=\"Search skills\">\n  <option value=\"design\" selected>Design</option>\n  <option value=\"research\">Research</option>\n  <option value=\"writing\">Writing</option>\n</baroni-multi-select>"
+  ]
+}

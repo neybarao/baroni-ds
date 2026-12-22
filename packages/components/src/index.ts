@@ -46,6 +46,7 @@ export * from './molecules/baroni-segmented-control/index.js';
 export * from './molecules/baroni-file-upload/index.js';
 export * from './molecules/baroni-calendar/index.js';
 export * from './molecules/baroni-date-picker/index.js';
+export * from './molecules/baroni-multi-select/index.js';
 
 // Organisms
 export * from './organisms/baroni-modal/index.js';
