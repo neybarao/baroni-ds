@@ -71,3 +71,21 @@ test('works in a form: required, submit and reset', async ({ page }) => {
   await form.getByRole('button', { name: 'Reset' }).click();
   expect(await form.locator('baroni-radio-group').evaluate((n) => n.value)).toBe('');
 });
+
+test('horizontal arrow keys move selection and focus in the mirrored direction in RTL', async ({ page }) => {
+  const g = group(page, 'default');
+  await g.evaluate(async (el) => {
+    el.dir = 'rtl';
+    el.orientation = 'horizontal';
+    await el.updateComplete;
+  });
+  const standard = g.getByRole('radio', { name: 'Standard' });
+  const express = g.getByRole('radio', { name: 'Express' });
+  await standard.focus();
+  await page.keyboard.press('ArrowLeft');
+  await expect(express).toBeChecked();
+  await expect(express).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await expect(standard).toBeChecked();
+  await expect(standard).toBeFocused();
+});

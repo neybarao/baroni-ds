@@ -102,3 +102,24 @@ test('months="2" shows two named grids; arrows cross months with one tab stop; m
   await expect(h.getByRole('grid', { name: 'March 2027' })).toBeVisible();
   await expect(h.getByRole('grid', { name: 'February 2027' })).toBeVisible();
 });
+
+test('horizontal arrow keys move by one day in the mirrored direction in RTL', async ({ page }) => {
+  await host(page, 'basic').evaluate((el) => (el.dir = 'rtl'));
+  await cell(page, 'basic', '2026-12-22').focus();
+  await page.keyboard.press('ArrowLeft');
+  await expect(cell(page, 'basic', '2026-12-23')).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await expect(cell(page, 'basic', '2026-12-22')).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await expect(cell(page, 'basic', '2026-12-21')).toBeFocused();
+});
+
+test('previous and next month icons mirror in RTL', async ({ page }) => {
+  const h = host(page, 'basic');
+  const transforms = () => h.evaluate((el) =>
+    ['prev', 'next'].map((part) => getComputedStyle(el.shadowRoot.querySelector(`[part="${part}"] baroni-icon`)).transform),
+  );
+  expect(await transforms()).toEqual(['none', 'none']);
+  await h.evaluate((el) => (el.dir = 'rtl'));
+  expect(await transforms()).toEqual(['matrix(-1, 0, 0, 1, 0, 0)', 'matrix(-1, 0, 0, 1, 0, 0)']);
+});

@@ -125,3 +125,13 @@ test('in a form: submits the plain number, required when empty, reset restores i
   await expect(s).toHaveValue('2');
   expect(await form.evaluate((f) => new FormData(f).get('tickets'))).toBe('2');
 });
+
+test('the decrease and increase buttons mirror their start and end positions in RTL', async ({ page }) => {
+  const h = host(page, 'qty');
+  await h.evaluate((el) => (el.dir = 'rtl'));
+  const decrease = await h.locator('[part="decrease"]').boundingBox();
+  const control = await h.locator('[part="control"]').boundingBox();
+  const increase = await h.locator('[part="increase"]').boundingBox();
+  expect(decrease.x).toBeGreaterThanOrEqual(control.x + control.width);
+  expect(increase.x + increase.width).toBeLessThanOrEqual(control.x);
+});

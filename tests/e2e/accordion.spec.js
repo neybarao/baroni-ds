@@ -79,3 +79,12 @@ test('closed content stays findable (hidden=until-found)', async ({ page }) => {
   await item.evaluate((el) => el.shadowRoot.querySelector('[part="panel"]').dispatchEvent(new Event('beforematch')));
   await expect(item).toHaveAttribute('open', '');
 });
+
+test('the expand chevron sits at the inline end, on the left in RTL', async ({ page }) => {
+  const a = acc(page, 'multi');
+  await a.evaluate((el) => (el.dir = 'rtl'));
+  const item = a.locator('baroni-accordion-item[heading="Returns"]');
+  const label = await item.locator('.label').boundingBox();
+  const icon = await item.locator('[part="icon"]').boundingBox();
+  expect(icon.x + icon.width).toBeLessThanOrEqual(label.x);
+});

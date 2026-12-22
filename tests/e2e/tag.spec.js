@@ -71,3 +71,11 @@ test('disabled tag cannot be removed', async ({ page }) => {
   expect(fired).toBe(0);
   await expect(d.getByRole('button', { name: 'Remove Archived' })).toBeDisabled();
 });
+
+test('the remove button sits at the inline end, on the left in RTL', async ({ page }) => {
+  const t = page.getByRole('list', { name: 'Active filters' }).locator('baroni-tag').filter({ hasText: 'Status: open' });
+  await t.evaluate((el) => (el.dir = 'rtl'));
+  const label = await t.locator('[part="label"]').boundingBox();
+  const remove = await t.getByRole('button', { name: 'Remove Status: open' }).boundingBox();
+  expect(remove.x + remove.width).toBeLessThanOrEqual(label.x);
+});

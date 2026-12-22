@@ -79,3 +79,45 @@ test('works in a form: validation, submit and reset', async ({ page }) => {
 test('slotted actions work', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Show password' })).toBeVisible();
 });
+
+test('label, help and error text start at the right edge in RTL', async ({ page }) => {
+  await page.evaluate(() => (document.documentElement.dir = 'rtl'));
+  const aligned = await field(page, 'default').evaluate((el) => {
+    const root = el.shadowRoot;
+    const right = root.querySelector('[part="field"]').getBoundingClientRect().right;
+    return ['label', 'help'].map((part) => {
+      const range = document.createRange();
+      range.selectNodeContents(root.querySelector(`[part="${part}"]`));
+      return Math.abs(range.getBoundingClientRect().right - right);
+    });
+  });
+  for (const distance of aligned) expect(distance).toBeLessThan(2);
+  const error = await field(page, 'error').evaluate((el) => {
+    const root = el.shadowRoot;
+    const icon = root.querySelector('[part="error"] baroni-icon').getBoundingClientRect();
+    const span = root.querySelector('[part="error"] span');
+    const range = document.createRange();
+    range.selectNodeContents(span);
+    return {
+      iconFromRight: Math.abs(icon.right - root.querySelector('[part="field"]').getBoundingClientRect().right),
+      textRight: range.getBoundingClientRect().right,
+      spanRight: span.getBoundingClientRect().right,
+      iconLeft: icon.left,
+    };
+  });
+  expect(error.iconFromRight).toBeLessThan(2);
+  expect(Math.abs(error.textRight - error.spanRight)).toBeLessThan(2);
+  expect(error.textRight).toBeLessThanOrEqual(error.iconLeft);
+});
+
+test('the start icon and slotted end action swap sides in RTL', async ({ page }) => {
+  await page.evaluate(() => (document.documentElement.dir = 'rtl'));
+  const search = page.locator('baroni-text-field[label="Search"]');
+  const icon = await search.locator('.icon').boundingBox();
+  const searchControl = await search.locator('[part="control"]').boundingBox();
+  expect(icon.x).toBeGreaterThanOrEqual(searchControl.x + searchControl.width);
+  const password = page.locator('baroni-text-field[label="Password"]');
+  const action = await password.getByRole('button', { name: 'Show password' }).boundingBox();
+  const passwordControl = await password.locator('input[part="control"]').boundingBox();
+  expect(action.x + action.width).toBeLessThanOrEqual(passwordControl.x);
+});

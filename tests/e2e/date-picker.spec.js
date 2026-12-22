@@ -126,3 +126,25 @@ test('in a form: submits the ISO date, required when empty, reset restores it', 
   await form.getByRole('button', { name: 'Reset' }).click();
   await expect(h.getByRole('textbox')).toHaveValue('12/31/2026');
 });
+
+test('the calendar mirrors horizontal arrow keys and month icons in RTL', async ({ page }) => {
+  const h = host(page, 'start');
+  await page.evaluate(() => (document.documentElement.dir = 'rtl'));
+  const b = h.getByRole('button', { name: /Choose date/ });
+  await b.click();
+  await expect(cell(h, '2026-12-22')).toBeFocused();
+  const transforms = await h.locator('baroni-calendar').evaluate((el) =>
+    ['prev', 'next'].map((part) => getComputedStyle(el.shadowRoot.querySelector(`[part="${part}"] baroni-icon`)).transform),
+  );
+  expect(transforms).toEqual(['matrix(-1, 0, 0, 1, 0, 0)', 'matrix(-1, 0, 0, 1, 0, 0)']);
+  await page.keyboard.press('ArrowRight');
+  await expect(cell(h, '2026-12-21')).toBeFocused();
+  await page.keyboard.press('ArrowLeft');
+  await expect(cell(h, '2026-12-22')).toBeFocused();
+  await page.keyboard.press('ArrowLeft');
+  await expect(cell(h, '2026-12-23')).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect.poll(() => isOpen(h)).toBe(false);
+  await expect(h.getByRole('textbox')).toHaveValue('12/23/2026');
+  await expect(b).toBeFocused();
+});
