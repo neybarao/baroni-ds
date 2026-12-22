@@ -138,6 +138,14 @@
       "types": "./dist/molecules/baroni-empty-state/index.d.ts",
       "default": "./dist/molecules/baroni-empty-state/index.js"
     },
+    "./accordion-item": {
+      "types": "./dist/atoms/baroni-accordion-item/index.d.ts",
+      "default": "./dist/atoms/baroni-accordion-item/index.js"
+    },
+    "./accordion": {
+      "types": "./dist/molecules/baroni-accordion/index.d.ts",
+      "default": "./dist/molecules/baroni-accordion/index.js"
+    },
     "./package.json": "./package.json"
   },
   "sideEffects": [

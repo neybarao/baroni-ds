@@ -1,0 +1,31 @@
+{
+  "name": "baroni-accordion",
+  "class": "BaroniAccordion",
+  "level": "molecule",
+  "status": "beta",
+  "summary": "Stack of collapsible sections. Several can be open, or one at a time with exclusive. Arrow keys move between headings.",
+  "import": "@neybarao/baroni-components/accordion",
+  "attributes": {
+    "exclusive": { "type": "boolean", "default": false, "description": "Opening a section closes the others. Leave it off when people may compare sections." }
+  },
+  "slots": { "": "baroni-accordion-item elements" },
+  "parts": { "base": "The stack" },
+  "events": {},
+  "methods": { "items": "Read-only getter: the items, in order" },
+  "tokens": ["accordion.border.default", "accordion.border-width"],
+  "accessibility": [
+    "Arrow Down and Arrow Up move focus to the next and previous heading button (wrapping); Home and End go to the first and last. Tab moves through the page as usual.",
+    "Each item is a heading, so the accordion shows up in the page outline. Set heading-level on the items to match the page.",
+    "exclusive closes other sections when one opens; nothing moves focus, and each closed section fires baroni-hide."
+  ],
+  "figma": {
+    "component": "Accordion",
+    "page": "Accordion",
+    "properties": {},
+    "notes": "An example frame of Accordion item instances.",
+    "script": "packages/components/scripts/figma/accordion.plugin.js"
+  },
+  "examples": [
+    "<baroni-accordion>\n  <baroni-accordion-item heading=\"Shipping\" open>Orders ship in 2 business days.</baroni-accordion-item>\n  <baroni-accordion-item heading=\"Returns\">Return any item within 30 days.</baroni-accordion-item>\n</baroni-accordion>"
+  ]
+}

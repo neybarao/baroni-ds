@@ -21,6 +21,7 @@ export * from './atoms/baroni-avatar/index.js';
 export * from './atoms/baroni-progress/index.js';
 export * from './atoms/baroni-spinner/index.js';
 export * from './atoms/baroni-skeleton/index.js';
+export * from './atoms/baroni-accordion-item/index.js';
 
 // Molecules
 export * from './molecules/baroni-radio-group/index.js';
@@ -32,6 +33,7 @@ export * from './molecules/baroni-breadcrumb/index.js';
 export * from './molecules/baroni-card/index.js';
 export * from './molecules/baroni-avatar-group/index.js';
 export * from './molecules/baroni-empty-state/index.js';
+export * from './molecules/baroni-accordion/index.js';
 
 // Organisms
 export * from './organisms/baroni-modal/index.js';

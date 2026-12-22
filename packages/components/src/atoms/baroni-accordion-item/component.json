@@ -1,0 +1,34 @@
+{
+  "name": "baroni-accordion-item",
+  "class": "BaroniAccordionItem",
+  "level": "atom",
+  "status": "beta",
+  "summary": "One collapsible section: a heading button that shows or hides its content. Closed content stays findable with find in page.",
+  "import": "@neybarao/baroni-components/accordion-item",
+  "attributes": {
+    "heading": { "type": "string", "default": "", "description": "Text of the heading button." },
+    "heading-level": { "type": "number", "default": 3, "description": "Heading level, 2 to 6. Match the page outline." },
+    "open": { "type": "boolean", "default": false, "description": "Shows the content." },
+    "disabled": { "type": "boolean", "default": false, "description": "The section cannot be opened or closed. Its closed content is not findable." }
+  },
+  "slots": { "": "The content", "heading": "Rich heading content (replaces heading)" },
+  "parts": { "heading": "The heading (role=heading)", "trigger": "The button", "icon": "The chevron", "panel": "The content region" },
+  "events": { "baroni-show": "The section opened, by the person or by find in page", "baroni-hide": "The section closed" },
+  "methods": { "focus()": "Focuses the heading button" },
+  "tokens": ["accordion.border.default", "accordion.border-width", "accordion.trigger.text.default", "accordion.trigger.text.disabled", "accordion.trigger.background.hover", "accordion.trigger.background.active", "accordion.trigger.icon.default", "accordion.trigger.min-height", "accordion.trigger.padding-block", "accordion.trigger.padding-inline", "accordion.trigger.gap", "accordion.trigger.icon-size", "accordion.trigger.radius", "accordion.trigger.font-size", "accordion.trigger.line-height", "accordion.trigger.font-weight", "accordion.panel.text.default", "accordion.panel.padding-inline", "accordion.panel.padding-block-end", "accordion.panel.font-size", "accordion.panel.line-height", "focus-ring.width", "focus-ring.color", "motion.duration.sm", "motion.duration.md", "motion.easing.standard"],
+  "accessibility": [
+    "Follows the WAI-ARIA accordion pattern: a heading (role=heading, aria-level) that contains a button with aria-expanded and aria-controls, and a region labelled by the button.",
+    "Enter and Space toggle the section (native button). Disabled sections keep focus and say aria-disabled, so people can still find them.",
+    "Closed content uses hidden=\"until-found\": find in page can reach it and opens the section (in browsers that support it; elsewhere it is plain hidden).",
+    "The chevron is decorative; the expanded state comes from aria-expanded."
+  ],
+  "figma": {
+    "component": "Accordion item",
+    "page": "Accordion",
+    "properties": { "State": "Default | Hover | Disabled", "Open": "boolean", "Heading": "text", "Content": "text" },
+    "script": "packages/components/scripts/figma/accordion.plugin.js"
+  },
+  "examples": [
+    "<baroni-accordion-item heading=\"Shipping\" open>Orders ship in 2 business days.</baroni-accordion-item>"
+  ]
+}
