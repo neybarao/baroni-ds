@@ -1,0 +1,21 @@
+{
+  "combobox": {
+    "$description": "baroni-combobox tokens. The field uses input.* and the list panel uses menu.* (same surface, border, radius and item sizes as the dropdown menu); these cover what is specific to the list of options.",
+    "option": {
+      "background": {
+        "$type": "color",
+        "active": { "$value": "{color.background.active}", "$description": "The option the arrow keys point at (aria-activedescendant), and the one under the pointer. Uses the pressed fill because background.hover equals the raised surface in dark mode." }
+      },
+      "indicator": {
+        "$type": "color",
+        "selected": { "$value": "{color.border.brand}", "$description": "Check mark of the selected option, 3:1." }
+      }
+    },
+    "text": {
+      "$type": "color",
+      "empty": { "$value": "{color.text.secondary}", "$description": "The no-results message." },
+      "match": { "$value": "{color.text.primary}" }
+    },
+    "match-font-weight": { "$type": "fontWeight", "$value": "{text.weight.semibold}", "$description": "The part of each option that matches the typed text." }
+  }
+}

@@ -178,6 +178,10 @@
       "types": "./dist/atoms/baroni-slider/index.d.ts",
       "default": "./dist/atoms/baroni-slider/index.js"
     },
+    "./combobox": {
+      "types": "./dist/atoms/baroni-combobox/index.d.ts",
+      "default": "./dist/atoms/baroni-combobox/index.js"
+    },
     "./package.json": "./package.json"
   },
   "sideEffects": [

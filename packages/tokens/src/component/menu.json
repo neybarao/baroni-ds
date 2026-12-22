@@ -88,7 +88,8 @@
           "$value": "{color.background.none}"
         },
         "hover": {
-          "$value": "{color.background.hover}"
+          "$value": "{color.background.active}",
+          "$description": "Pointer and keyboard highlight. The pressed fill, because background.hover equals the raised menu surface in dark mode."
         }
       },
       "icon": {
