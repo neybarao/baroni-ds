@@ -2,7 +2,8 @@
 import '@fontsource-variable/geist';
 import '@fontsource-variable/geist-mono';
 import '@neybarao/baroni-tokens/tokens.css';
-import { toast } from '../../../packages/components/src/index.ts';
+import '../../../packages/components/src/motion/motion.css';
+import { animate, revealOnScroll, toast } from '../../../packages/components/src/index.ts';
 import './site.css';
 
 // The toast page's examples call toast() from inline handlers. Apps import it from the package instead.
@@ -168,6 +169,26 @@ document.addEventListener('click', async (e) => {
     /* clipboard not allowed */
   }
 });
+
+// Ready-made animations: play on click, reveal on scroll.
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-animate-play]');
+  if (b) {
+    const target = b.closest('.animate-demo').querySelector('.animate-box');
+    const name = b.dataset.animatePlay;
+    await animate(target, name);
+    // An exit leaves the box hidden: bring it back.
+    if (name.endsWith('-out') && target.dataset.animate === name) setTimeout(() => target.dataset.animate === name && animate(target, 'fade'), 500);
+  }
+  const list = e.target.closest('[data-animate-replay]')?.closest('.example, .animate-stage')?.querySelector('[data-animate-children]');
+  if (list) {
+    const name = list.dataset.animateChildren;
+    list.dataset.animateChildren = 'none';
+    void list.offsetWidth;
+    list.dataset.animateChildren = name;
+  }
+});
+revealOnScroll();
 
 // Motion demos: replay on click.
 document.addEventListener('click', (e) => {

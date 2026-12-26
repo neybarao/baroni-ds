@@ -26,6 +26,9 @@ for (const level of ['atoms', 'molecules', 'organisms']) {
   }
 }
 
+/** The ready-made animations (motion.json). */
+export const motion = JSON.parse(readFileSync(join(repoRoot, 'packages/components/src/motion/motion.json'), 'utf8'));
+
 /** Icon names, read from the generated icon-names.ts. */
 export const iconNames = [
   ...readFileSync(join(repoRoot, 'packages/components/src/atoms/baroni-icon/icon-names.ts'), 'utf8')

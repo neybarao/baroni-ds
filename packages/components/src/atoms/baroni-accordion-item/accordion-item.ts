@@ -39,6 +39,11 @@ export class BaroniAccordionItem extends BaroniElement {
   declare open: boolean;
   declare disabled: boolean;
 
+  /** The height animation in progress, if any. */
+  private _running?: Animation;
+  /** Skips the next height animation. */
+  private _instant = false;
+
   static override styles = [
     BaroniElement.baseStyles,
     css`
@@ -109,6 +114,11 @@ export class BaroniAccordionItem extends BaroniElement {
         color: var(--baroni-accordion-panel-text-default);
         font-size: var(--baroni-accordion-panel-font-size);
         line-height: var(--baroni-accordion-panel-line-height);
+        /* Read by _animatePanel(): the height is animated in script, because it goes to and from auto. */
+        transition: block-size var(--baroni-motion-duration-lg) var(--baroni-motion-easing-standard);
+      }
+      [part='panel'][data-animating] {
+        overflow: clip;
       }
       [part='panel'][hidden] {
         display: none;
@@ -141,6 +151,8 @@ export class BaroniAccordionItem extends BaroniElement {
 
   private _beforeMatch = () => {
     if (this.open) return;
+    // Find in page scrolls to the match right away, so the content must have its full height at once.
+    this._instant = true;
     this.open = true;
     this._emit('baroni-show');
   };
@@ -151,12 +163,48 @@ export class BaroniAccordionItem extends BaroniElement {
   }
 
   override updated(changed: PropertyValues<this>) {
-    // Lit cannot set hidden="until-found" declaratively in every browser, so set it by hand.
     const panel = this.renderRoot.querySelector<HTMLElement>('[part="panel"]');
-    if (panel && (changed.has('open') || changed.has('disabled'))) {
-      if (this.open) panel.removeAttribute('hidden');
-      else panel.setAttribute('hidden', this.disabled || !UNTIL_FOUND ? '' : 'until-found');
-    }
+    if (!panel || !(changed.has('open') || changed.has('disabled'))) return;
+    // The first render shows the initial state as it is.
+    const toggled = changed.get('open') !== undefined;
+    if (toggled && !this._instant) this._animatePanel(panel);
+    else if (toggled || !this._running) this._settle(panel);
+    this._instant = false;
+  }
+
+  /** Ends any animation and shows or hides the panel. */
+  private _settle(panel: HTMLElement) {
+    this._running?.cancel();
+    this._running = undefined;
+    panel.removeAttribute('data-animating');
+    // Lit cannot set hidden="until-found" declaratively in every browser, so set it by hand.
+    if (this.open) panel.removeAttribute('hidden');
+    else panel.setAttribute('hidden', this.disabled || !UNTIL_FOUND ? '' : 'until-found');
+  }
+
+  /** Grows or shrinks the panel, from its current height if it was still moving. */
+  private _animatePanel(panel: HTMLElement) {
+    const size = () => {
+      const { blockSize, paddingBlockEnd } = getComputedStyle(panel);
+      return { blockSize, paddingBlockEnd };
+    };
+    const zero = { blockSize: '0px', paddingBlockEnd: '0px' };
+    const from = panel.hasAttribute('hidden') ? zero : size();
+    this._running?.cancel();
+    this._running = undefined;
+    panel.removeAttribute('hidden');
+
+    const { transitionDuration, transitionTimingFunction } = getComputedStyle(panel);
+    const duration = parseFloat(transitionDuration) * 1000; // computed times are always in seconds
+    // Reduced motion (0ms), or not on screen: nothing to animate.
+    if (!duration || !panel.getClientRects().length) return this._settle(panel);
+
+    panel.setAttribute('data-animating', '');
+    const run = panel.animate([from, this.open ? size() : zero], { duration, easing: transitionTimingFunction, fill: 'forwards' });
+    this._running = run;
+    run.onfinish = () => {
+      if (this._running === run) this._settle(panel);
+    };
   }
 
   override render() {

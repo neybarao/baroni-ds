@@ -26,7 +26,7 @@ CSS names follow the token path: `space.md` → `--baroni-space-md`.
 | Typography | `font.family.{sans,mono}`, `text.{xs..6xl}.{size,line-height}`, `text.weight.*`, `heading.{h1..h6}.*` | Geist, Geist Mono. Sizes 12 to 60px; line-heights multiples of 4. |
 | Control (density) | `control.height.{xs,sm,md,lg}`, `control.padding-inline.*`, `control.gap` | Compact, default, comfortable modes. |
 | Elevation | `elevation.{none,xs,sm,md,lg,xl}` | Stronger in dark mode. |
-| Motion | `motion.duration.{instant,xs..2xl}`, `motion.easing.{standard,enter,exit,linear}`, `motion.loop.{default,reduced}` | Durations become 0ms with `prefers-reduced-motion`. `motion.loop` (750 / 1500ms) is for essential progress loops such as spinners: it is not zeroed, components switch to `reduced` instead. |
+| Motion | `motion.duration.{instant,xs..2xl}`, `motion.easing.{standard,enter,exit,linear,spring}`, `motion.distance.{sm,md,lg}`, `motion.stagger.{sm,md}`, `motion.loop.{default,reduced}` | Durations and stagger become 0ms with `prefers-reduced-motion`. `motion.loop` (750 / 1500ms) is for essential progress loops such as spinners: it is not zeroed, components switch to `reduced` instead. |
 | Breakpoints | `breakpoint.{sm,md,lg,xl,2xl}` | 640, 768, 1024, 1280, 1536 px, mobile-first. |
 | Z-index | `z-index.{base,dropdown,sticky,overlay,modal,toast,tooltip}` | 0, 1000 to 1500. |
 

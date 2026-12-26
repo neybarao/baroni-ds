@@ -16,7 +16,21 @@
       "standard": { "$value": "{easing.standard}", "$description": "Elements that move or change within the screen." },
       "enter": { "$value": "{easing.decelerate}", "$description": "Elements entering the screen." },
       "exit": { "$value": "{easing.accelerate}", "$description": "Elements leaving the screen." },
-      "linear": { "$value": "{easing.linear}", "$description": "Progress and opacity loops." }
+      "linear": { "$value": "{easing.linear}", "$description": "Progress and opacity loops." },
+      "spring": { "$value": "{easing.spring}", "$description": "Playful entrances: passes the end point once, then settles. For position and scale only, never for color or opacity." }
+    },
+    "distance": {
+      "$type": "dimension",
+      "$description": "How far an element travels when it enters or leaves.",
+      "sm": { "$value": "{dimension.8}" },
+      "md": { "$value": "{dimension.16}" },
+      "lg": { "$value": "{dimension.32}" }
+    },
+    "stagger": {
+      "$type": "duration",
+      "$description": "Time between one item and the next when a list enters in sequence. Becomes 0ms when the user prefers reduced motion.",
+      "sm": { "$value": "{duration.50}" },
+      "md": { "$value": "{duration.100}" }
     },
     "loop": {
       "$type": "duration",

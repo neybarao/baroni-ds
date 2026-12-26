@@ -143,5 +143,6 @@ describe('CSS output', () => {
   it('removes motion for users who prefer reduced motion', () => {
     const block = out.slice(out.indexOf('@media (prefers-reduced-motion: reduce)'));
     expect(block).toContain('--baroni-motion-duration-md: 0ms');
+    expect(block).toContain('--baroni-motion-stagger-sm: 0ms');
   });
 });

@@ -279,6 +279,12 @@
       "types": "./dist/molecules/baroni-context-menu/index.d.ts",
       "default": "./dist/molecules/baroni-context-menu/index.js"
     },
+    "./motion": {
+      "types": "./dist/motion/index.d.ts",
+      "default": "./dist/motion/index.js"
+    },
+    "./motion.css": "./dist/motion/motion.css",
+    "./motion.json": "./dist/motion/motion.json",
     "./components.json": "./dist/components.json"
   },
   "sideEffects": [
@@ -286,10 +292,12 @@
     "./dist/atoms/*/*.js",
     "./dist/molecules/*/*.js",
     "./dist/organisms/*/*.js",
+    "./dist/motion/motion.css",
     "./src/index.ts",
     "./src/atoms/*/*.ts",
     "./src/molecules/*/*.ts",
-    "./src/organisms/*/*.ts"
+    "./src/organisms/*/*.ts",
+    "./src/motion/motion.css"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json && node scripts/copy-specs.js",

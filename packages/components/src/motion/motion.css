@@ -1,0 +1,149 @@
+/*
+ * Baroni ready-made animations, for any element. Needs tokens.css. Reference: motion.json in this folder.
+ *
+ *   data-animate="rise"            plays on the element
+ *   data-animate-children="rise"   plays on each child, one after the other
+ *   data-animate-when="visible"    waits until the element scrolls into view (needs revealOnScroll())
+ *
+ * Entrances only define where the element comes from, so it always ends in its own style. They use the
+ * translate and scale properties, so an element keeps its own transform.
+ */
+
+/* Shared settings. :where() keeps them easy to override. */
+:where([data-animate], [data-animate-children] > *) {
+  animation-duration: var(--baroni-animate-duration, var(--baroni-motion-duration-2xl));
+  animation-timing-function: var(--baroni-animate-easing, var(--baroni-motion-easing-enter));
+  animation-delay: var(--baroni-animate-delay, 0s); /* baroni-allow: a delay needs a unit, and 0 is not a duration token */
+  animation-fill-mode: backwards;
+}
+/* Inherited from the closest dir attribute. Not :dir(rtl): common build tools rewrite it into a :lang() list. */
+:where([dir='ltr']) { --_baroni-inline: 1; }
+:where([dir='rtl']) { --_baroni-inline: -1; }
+
+/* Sequence: each child starts a little later. From the 12th on they start together, so long lists do not drag. */
+:where([data-animate-children] > :not([data-animate])) {
+  animation-delay: calc(var(--baroni-animate-delay, 0s) + var(--_index, 11) * var(--baroni-animate-stagger, var(--baroni-motion-stagger-sm))); /* baroni-allow: a delay needs a unit, and 0 is not a duration token */
+}
+:where([data-animate-children] > :nth-child(1)) { --_index: 0; }
+:where([data-animate-children] > :nth-child(2)) { --_index: 1; }
+:where([data-animate-children] > :nth-child(3)) { --_index: 2; }
+:where([data-animate-children] > :nth-child(4)) { --_index: 3; }
+:where([data-animate-children] > :nth-child(5)) { --_index: 4; }
+:where([data-animate-children] > :nth-child(6)) { --_index: 5; }
+:where([data-animate-children] > :nth-child(7)) { --_index: 6; }
+:where([data-animate-children] > :nth-child(8)) { --_index: 7; }
+:where([data-animate-children] > :nth-child(9)) { --_index: 8; }
+:where([data-animate-children] > :nth-child(10)) { --_index: 9; }
+:where([data-animate-children] > :nth-child(11)) { --_index: 10; }
+:where([data-animate-children] > :nth-child(n + 12)) { --_index: 11; }
+
+/* Entrances, on children. Before the rules for the element itself, which win when a child has its own. */
+[data-animate-children='fade'] > * { animation-name: baroni-fade; }
+[data-animate-children='rise'] > * { animation-name: baroni-rise; }
+[data-animate-children='drop'] > * { animation-name: baroni-drop; }
+[data-animate-children='from-start'] > * { animation-name: baroni-from-start; }
+[data-animate-children='from-end'] > * { animation-name: baroni-from-end; }
+[data-animate-children='scale'] > * { animation-name: baroni-scale; }
+[data-animate-children='pop'] > * { animation-name: baroni-pop; }
+
+/* Entrances */
+[data-animate='fade'] { animation-name: baroni-fade; }
+[data-animate='rise'] { animation-name: baroni-rise; }
+[data-animate='drop'] { animation-name: baroni-drop; }
+[data-animate='from-start'] { animation-name: baroni-from-start; }
+[data-animate='from-end'] { animation-name: baroni-from-end; }
+[data-animate='scale'] { animation-name: baroni-scale; }
+[data-animate='pop'] { animation-name: baroni-pop; }
+
+/* Exits: quicker, and the element stays hidden at the end until the app removes it. */
+[data-animate='fade-out'] { animation-name: baroni-fade-out; }
+[data-animate='sink-out'] { animation-name: baroni-sink-out; }
+[data-animate='scale-out'] { animation-name: baroni-scale-out; }
+:where([data-animate$='-out']) {
+  animation-duration: var(--baroni-animate-duration, var(--baroni-motion-duration-lg));
+  animation-timing-function: var(--baroni-animate-easing, var(--baroni-motion-easing-exit));
+  animation-fill-mode: both;
+}
+
+/* Attention: play once, to point at something that changed. */
+[data-animate='pulse'] { animation-name: baroni-pulse; }
+[data-animate='bounce'] { animation-name: baroni-bounce; }
+[data-animate='shake'] { animation-name: baroni-shake; }
+:where([data-animate='pulse'], [data-animate='bounce'], [data-animate='shake']) {
+  animation-timing-function: var(--baroni-animate-easing, var(--baroni-motion-easing-standard));
+}
+
+[data-animate='none'] { animation-name: none; }
+
+/* Pop grows past its size and settles. */
+:where([data-animate='pop'], [data-animate-children='pop'] > *) {
+  animation-timing-function: var(--baroni-animate-easing, var(--baroni-motion-easing-spring));
+}
+
+/* Scroll: without revealOnScroll() nothing is hidden and nothing plays. It sets data-animate-state. */
+[data-animate-when='visible']:not([data-animate-state='visible']),
+[data-animate-when='visible']:not([data-animate-state='visible'])[data-animate-children] > * {
+  animation-name: none;
+}
+[data-animate-when='visible'][data-animate-state='waiting'][data-animate],
+[data-animate-when='visible'][data-animate-state='waiting'][data-animate-children] > * {
+  opacity: 0;
+}
+
+/* Reduced motion: everything is in its final state at once, even with a custom duration. */
+@media (prefers-reduced-motion: reduce) {
+  [data-animate],
+  [data-animate-children] > * {
+    animation-duration: 0s; /* baroni-allow: no motion at all */
+    animation-delay: 0s; /* baroni-allow: no motion at all */
+  }
+}
+@media (prefers-reduced-motion: reduce), print {
+  [data-animate-when='visible'][data-animate-state='waiting'][data-animate],
+  [data-animate-when='visible'][data-animate-state='waiting'][data-animate-children] > * {
+    opacity: 1;
+  }
+}
+
+@keyframes baroni-fade {
+  from { opacity: 0; }
+}
+@keyframes baroni-rise {
+  from { opacity: 0; translate: 0 var(--baroni-animate-distance, var(--baroni-motion-distance-md)); }
+}
+@keyframes baroni-drop {
+  from { opacity: 0; translate: 0 calc(-1 * var(--baroni-animate-distance, var(--baroni-motion-distance-md))); }
+}
+@keyframes baroni-from-start {
+  from { opacity: 0; translate: calc(-1 * var(--_baroni-inline, 1) * var(--baroni-animate-distance, var(--baroni-motion-distance-lg))) 0; }
+}
+@keyframes baroni-from-end {
+  from { opacity: 0; translate: calc(var(--_baroni-inline, 1) * var(--baroni-animate-distance, var(--baroni-motion-distance-lg))) 0; }
+}
+@keyframes baroni-scale {
+  from { opacity: 0; scale: 0.9; }
+}
+@keyframes baroni-pop {
+  from { opacity: 0; scale: 0.5; }
+}
+@keyframes baroni-fade-out {
+  to { opacity: 0; }
+}
+@keyframes baroni-sink-out {
+  to { opacity: 0; translate: 0 var(--baroni-animate-distance, var(--baroni-motion-distance-md)); }
+}
+@keyframes baroni-scale-out {
+  to { opacity: 0; scale: 0.9; }
+}
+@keyframes baroni-pulse {
+  50% { scale: 1.08; }
+}
+@keyframes baroni-bounce {
+  30% { translate: 0 calc(-1 * var(--baroni-animate-distance, var(--baroni-motion-distance-md))); }
+  60% { translate: 0 0; }
+  80% { translate: 0 calc(-0.25 * var(--baroni-animate-distance, var(--baroni-motion-distance-md))); }
+}
+@keyframes baroni-shake {
+  20%, 60% { translate: calc(-1 * var(--baroni-animate-distance, var(--baroni-motion-distance-sm))) 0; }
+  40%, 80% { translate: var(--baroni-animate-distance, var(--baroni-motion-distance-sm)) 0; }
+}

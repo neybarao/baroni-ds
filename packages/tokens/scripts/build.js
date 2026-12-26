@@ -107,7 +107,7 @@ StyleDictionary.registerFormat({
       out += `\n@media ${options.media} {\n  ${options.mediaSelector} {\n${indent(vars, 2)}\n  }\n}\n`;
     }
     if (options.reducedMotion) {
-      const durations = dictionary.allTokens.filter((t) => t.path[0] === 'motion' && t.path[1] === 'duration');
+      const durations = dictionary.allTokens.filter((t) => t.path[0] === 'motion' && ['duration', 'stagger'].includes(t.path[1]));
       out += `\n@media (prefers-reduced-motion: reduce) {\n  :root {\n${durations.map((t) => `    --${t.name}: 0ms;`).join('\n')}\n  }\n}\n`;
     }
     return out;

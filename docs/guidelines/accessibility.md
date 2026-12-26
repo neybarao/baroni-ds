@@ -37,6 +37,7 @@ Target: **WCAG 2.x level AA** for the whole system (D37). Internationalization a
 ## Motion
 
 - Transitions use `motion.duration.*`, which become 0ms with `prefers-reduced-motion: reduce`.
+- Entrances, exits and lists in sequence use the ready-made animations (`packages/components/src/motion/`): they already handle reduced motion, RTL and printing.
 - Essential progress indicators keep moving, slower, with `motion.loop.reduced`.
 - Nothing flashes more than 3 times per second.
 

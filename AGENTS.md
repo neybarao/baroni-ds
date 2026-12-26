@@ -43,6 +43,7 @@ packages/
     test/                 Vitest: grid, tiers, modes, contrast, palette, target size
   components/             @neybarao/baroni-components (Lit)
     src/shared/           BaroniElement base class (focus ring, .sr-only)
+    src/motion/           ready-made animations: motion.css, revealOnScroll(), animate(), motion.json (spec)
     src/atoms|molecules|organisms/baroni-<name>/
     test/                 Vitest: conventions (tokens only, logical CSS, component.json, contrast coverage)
     scripts/figma/        scripts that build each component page in Figma

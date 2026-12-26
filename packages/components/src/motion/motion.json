@@ -1,0 +1,47 @@
+{
+  "name": "motion",
+  "summary": "Ready-made animations for any element: entrances, exits, attention, lists in sequence and reveal on scroll. CSS with tokens, plus two small functions.",
+  "import": { "css": "@neybarao/baroni-components/motion.css", "js": "@neybarao/baroni-components/motion" },
+  "attributes": {
+    "data-animate": "Name of the animation to play on the element. none stops it.",
+    "data-animate-children": "Name of the entrance to play on each child, one after the other (up to 12 steps).",
+    "data-animate-when": "visible: wait until the element scrolls into view. Needs revealOnScroll(); without it the content is simply shown."
+  },
+  "animations": {
+    "fade": { "kind": "entrance", "description": "Appears in place." },
+    "rise": { "kind": "entrance", "description": "Appears while moving up. The default choice for content." },
+    "drop": { "kind": "entrance", "description": "Appears while moving down." },
+    "from-start": { "kind": "entrance", "description": "Comes in from the inline start (left in LTR, right in RTL)." },
+    "from-end": { "kind": "entrance", "description": "Comes in from the inline end (right in LTR, left in RTL)." },
+    "scale": { "kind": "entrance", "description": "Appears while growing a little." },
+    "pop": { "kind": "entrance", "description": "Grows past its size and settles, like a spring. For small things: a badge, an icon, a reward." },
+    "fade-out": { "kind": "exit", "description": "Disappears in place." },
+    "sink-out": { "kind": "exit", "description": "Disappears while moving down." },
+    "scale-out": { "kind": "exit", "description": "Disappears while shrinking a little." },
+    "pulse": { "kind": "attention", "description": "Grows and returns once. A value that changed." },
+    "bounce": { "kind": "attention", "description": "Jumps once. Something new that waits for the person." },
+    "shake": { "kind": "attention", "description": "Moves from side to side. A rejected action; always with an error text." }
+  },
+  "cssProperties": {
+    "--baroni-animate-duration": "Default motion.duration.2xl (exits motion.duration.lg)",
+    "--baroni-animate-easing": "Default motion.easing.enter (pop: spring, exits: exit, attention: standard)",
+    "--baroni-animate-delay": "Default no delay",
+    "--baroni-animate-distance": "Default motion.distance.md (from-start and from-end: lg, shake: sm)",
+    "--baroni-animate-stagger": "Default motion.stagger.sm"
+  },
+  "functions": {
+    "revealOnScroll(root = document)": "Turns on data-animate-when=\"visible\", for elements added later too. Returns a function that stops it.",
+    "animate(element, name)": "Plays an animation now. Resolves when it ends, so an element can be removed after an exit."
+  },
+  "tokens": ["motion.duration.2xl", "motion.duration.lg", "motion.easing.*", "motion.distance.*", "motion.stagger.sm"],
+  "accessibility": [
+    "With reduced motion nothing moves and nothing waits: every element is in its final state at once, also with a custom duration.",
+    "Content that waits for scrolling is only invisible: screen readers still read it. It is printed too.",
+    "Attention animations play once and are not announced: say the same thing in text."
+  ],
+  "examples": [
+    "<section data-animate=\"rise\" data-animate-when=\"visible\">…</section>",
+    "<ul data-animate-children=\"rise\" data-animate-when=\"visible\">…</ul>",
+    "<baroni-badge data-animate=\"pop\">New</baroni-badge>"
+  ]
+}

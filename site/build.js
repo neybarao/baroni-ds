@@ -15,7 +15,7 @@ import { render as renderLanding } from './src/landing/page.js';
 import { render as renderPlayground } from './src/playground/page.js';
 import { STYLES } from './src/landing/styles.js';
 import { DEFAULTS, designMd, themeCss, withStyle } from './src/landing/theme.js';
-import { components, repoRoot } from './src/lib/data.js';
+import { components, motion, repoRoot } from './src/lib/data.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const outDir = join(here, 'dist');
@@ -104,6 +104,7 @@ for (const [tag, spec] of Object.entries(components)) {
   await writeFile(join(outDir, 'api/components', `${tag}.json`), `${JSON.stringify(clean, null, 2)}\n`);
 }
 await copyFile(join(repoRoot, 'packages/tokens/dist/json/tokens.manifest.json'), join(outDir, 'api/tokens.manifest.json'));
+await writeFile(join(outDir, 'api/motion.json'), `${JSON.stringify(motion, null, 2)}\n`);
 const abs = (p) => `${siteUrl}${base}${p}`;
 const llms = [
   '# Baroni Design System',
@@ -115,6 +116,7 @@ const llms = [
   '## Machine-readable specs',
   '',
   `- [Token manifest](${abs('api/tokens.manifest.json')}): every token with CSS variable, tier, type and value per mode`,
+  `- [Ready-made animations](${abs('api/motion.json')}): ${motion.summary}`,
   ...Object.keys(components).map((tag) => `- [${tag}](${abs(`api/components/${tag}.json`)}): attributes, slots, parts, events, tokens, accessibility`),
   '',
   '## Ready-made themes',

@@ -7,7 +7,7 @@ const config = {
   },
   storySorts: [
     {
-      order: ['Foundations', ['Overview', 'Color', 'Typography', 'Spacing', 'Radius', 'Elevation', 'Motion', 'Density', 'Layout'], 'Components'],
+      order: ['Foundations', ['Overview', 'Color', 'Typography', 'Spacing', 'Radius', 'Elevation', 'Motion', 'Animations', 'Density', 'Layout'], 'Components'],
     },
   ],
   core: {

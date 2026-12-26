@@ -239,6 +239,12 @@ a.card:hover { color: var(--baroni-color-text-primary); border-color: var(--baro
 .motion-track { position: relative; block-size: 1.5rem; border-radius: var(--baroni-radius-full); background: var(--baroni-color-background-surface-sunken); }
 .motion-dot { position: absolute; inset-block-start: 0.25rem; inset-inline-start: 0.25rem; inline-size: 1rem; block-size: 1rem; border-radius: var(--baroni-radius-full); background: var(--baroni-color-brand-default); }
 .motion-demo.play .motion-dot { inset-inline-start: calc(100% - 1.25rem); transition-property: inset-inline-start; transition-duration: var(--demo-duration); transition-timing-function: var(--demo-easing); }
+.animate-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: var(--baroni-space-md); margin-block: var(--baroni-space-md); }
+.animate-demo { display: grid; gap: var(--baroni-space-sm); grid-template-rows: auto 1fr auto; justify-items: center; padding: var(--baroni-space-md); border: var(--baroni-border-width-sm) solid var(--baroni-color-border-subtle); border-radius: var(--baroni-radius-lg); font-size: var(--baroni-text-sm-size); line-height: var(--baroni-text-sm-line-height); text-align: center; overflow: clip; }
+.animate-box { inline-size: 3.5rem; block-size: 3.5rem; margin-block: var(--baroni-space-md); border-radius: var(--baroni-radius-md); background: var(--baroni-color-brand-default); }
+.animate-stage { display: grid; gap: var(--baroni-space-md); justify-items: start; margin-block: var(--baroni-space-md); }
+.animate-stage .animate-list { display: grid; gap: var(--baroni-space-xs); inline-size: 100%; margin: 0; padding: 0; list-style: none; }
+.animate-stage .animate-list > li { margin: 0; padding: var(--baroni-space-sm) var(--baroni-space-md); border: var(--baroni-border-width-sm) solid var(--baroni-color-border-default); border-radius: var(--baroni-radius-md); background: var(--baroni-color-background-surface); }
 .density-compare { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--baroni-space-md); }
 .density-pane { display: grid; gap: var(--baroni-space-sm); align-content: start; padding: var(--baroni-space-md); border: var(--baroni-border-width-sm) solid var(--baroni-color-border-default); border-radius: var(--baroni-radius-lg); background: var(--baroni-color-background-surface); }
 

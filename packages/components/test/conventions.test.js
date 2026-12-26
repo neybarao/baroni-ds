@@ -45,7 +45,11 @@ function cssLines(file, text) {
   return out;
 }
 
+const motionCss = read(`${PKG}src/motion/motion.css`);
+const motion = JSON.parse(read(`${PKG}src/motion/motion.json`));
+
 const allCss = [
+  ...motionCss.split('\n').map((line, i) => ({ where: `src/motion/motion.css:${i + 1}`, line })),
   ...cssLines('src/shared/baroni-element.ts', read(`${PKG}src/shared/baroni-element.ts`)),
   ...components.flatMap((c) => sources(c).flatMap((s) => cssLines(s.file, s.text))),
 ];
@@ -116,9 +120,10 @@ describe('component CSS', () => {
   });
 
   it('uses only existing semantic or component tokens, never primitives', () => {
-    const publicProps = new Set(
-      components.flatMap((c) => Object.keys(JSON.parse(read(`${c.path}component.json`)).cssProperties ?? {})),
-    );
+    const publicProps = new Set([
+      ...components.flatMap((c) => Object.keys(JSON.parse(read(`${c.path}component.json`)).cssProperties ?? {})),
+      ...Object.keys(motion.cssProperties),
+    ]);
     const bad = [];
     for (const l of checked) {
       for (const [, v] of code(l.line).matchAll(/var\((--baroni-[a-z0-9-]+)/g)) {
@@ -151,6 +156,23 @@ describe('component CSS', () => {
 
   it('never uses !important outside the shared [hidden] rule', () => {
     expect(violations(/!important/).filter((v) => !v.includes(':host([hidden])') && !v.includes('display: none'))).toEqual([]);
+  });
+});
+
+describe('ready-made animations', () => {
+  it('motion.json, motion.css and the AnimationName type list the same animations', () => {
+    const names = Object.keys(motion.animations).sort();
+    const unique = (re, text) => [...new Set([...text.matchAll(re)].map((m) => m[1]))].sort();
+    expect(unique(/@keyframes baroni-([a-z-]+)/g, motionCss)).toEqual(names);
+    expect(unique(/^\[data-animate='([a-z-]+)'\] \{ animation-name/gm, motionCss).filter((n) => n !== 'none')).toEqual(names);
+    expect(unique(/'([a-z-]+)'/g, read(`${PKG}src/motion/motion.ts`).match(/type AnimationName =([\s\S]*?);/)[1])).toEqual(names);
+    const entrances = names.filter((n) => motion.animations[n].kind === 'entrance');
+    expect(unique(/^\[data-animate-children='([a-z-]+)'\] > \* \{ animation-name/gm, motionCss)).toEqual(entrances);
+  });
+
+  it('documents every custom property it reads', () => {
+    const read = [...new Set([...motionCss.matchAll(/--baroni-animate-[a-z]+/g)].map((m) => m[0]))].sort();
+    expect(Object.keys(motion.cssProperties).sort()).toEqual(read);
   });
 });
 

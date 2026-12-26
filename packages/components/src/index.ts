@@ -71,3 +71,6 @@ export * from './organisms/baroni-data-grid/index.js';
 export * from './organisms/baroni-side-nav/index.js';
 export * from './organisms/baroni-command-menu/index.js';
 export * from './organisms/baroni-app-header/index.js';
+
+// Ready-made animations (the CSS is @neybarao/baroni-components/motion.css)
+export * from './motion/index.js';
