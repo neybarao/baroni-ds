@@ -110,6 +110,15 @@ describe.each(Object.keys(STYLES))('ready-made theme %s', (style) => {
     expect(css).not.toMatch(/undefined|NaN|url\((?!"data:)/);
   });
 
+  it('lays out native lists and tab bars, and the demo app uses both', () => {
+    const css = themeCss(theme);
+    const page = landingPage({ base: '/', siteUrl: '', docPages: {}, assets: { js: 'a.js', css: [] } });
+    const demo = page.slice(page.indexOf(`data-demo="${style}"`)).split('</article>')[0];
+    for (const hook of ['baroni-card[data-list]', 'baroni-app-header[data-tab-bar]']) expect(css).toContain(hook);
+    expect(demo).toMatch(/<baroni-card data-list/);
+    expect(demo).toMatch(/<baroni-app-header data-tab-bar/);
+  });
+
   it('can restyle one area only', () => {
     const css = themeCss(theme, undefined, '[data-demo]');
     expect(css).not.toContain(':root');

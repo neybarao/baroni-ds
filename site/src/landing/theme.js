@@ -84,7 +84,11 @@ const lookup = (tree, name) => name.split('.').reduce((node, key) => node?.[key]
 
 /** Hex of a color token in a theme, with the brand and neutral scales replaced by the visitor's and the changes of a style. */
 function resolve(name, semantic, palette, colors) {
-  if (colors?.[name]) return resolve(colors[name][semantic === light ? 0 : 1], semantic, palette);
+  if (colors && Object.hasOwn(colors, name)) return resolve(colors[name][semantic === light ? 0 : 1], semantic, palette);
+  if (Array.isArray(name)) {
+    const [a, b] = name.slice(0, 2).map((token) => toRgb(resolve(token, semantic, palette)));
+    return formatHex({ mode: 'rgb', ...Object.fromEntries(['r', 'g', 'b'].map((k) => [k, a[k] * (1 - name[2]) + b[k] * name[2]])) });
+  }
   const [, group, step] = name.split('.');
   if (palette[group]?.[step]) return palette[group][step].hex;
   const value = lookup(semantic, name) ?? lookup(primitives, name);
@@ -98,7 +102,7 @@ function glassPairs(palette, colors) {
     const fill = toRgb(resolve(GLASS.fill[i], semantic, palette));
     const over = (behind) => formatHex({ mode: 'rgb', ...Object.fromEntries(['r', 'g', 'b'].map((k) => [k, fill[k] * GLASS.opacity[i] + behind * (1 - GLASS.opacity[i])])) });
     const limits = [0.5 - GLASS.contrast / 2, 0.5 + GLASS.contrast / 2].map(over);
-    return ['color.text.primary', 'color.text.secondary', 'color.feedback.danger.text'].map((foreground) => {
+    return ['color.text.primary', 'color.text.secondary', 'color.text.brand', 'color.feedback.danger.text'].map((foreground) => {
       const fg = resolve(foreground, semantic, palette, colors);
       const bg = limits.toSorted((a, b) => wcagContrast(fg, a) - wcagContrast(fg, b))[0];
       const ratio = wcagContrast(fg, bg);
@@ -123,7 +127,9 @@ export function contrastReport(palette, style) {
 
 /** @returns {{ brand: object, neutral: object, exact: boolean }} exact: the chosen color itself is one of the steps */
 export function paletteFor(seed, tint = DEFAULTS.tint, style = DEFAULTS.style) {
-  const neutral = generatePalette(seed, { chroma: tint / 1000 });
+  const { l: seedL, c: seedC, h: seedH = 0 } = toOklch(seed);
+  const shift = STYLES[style]?.grayShift;
+  const neutral = generatePalette(shift ? `oklch(${seedL} ${seedC} ${(seedH + shift) % 360})` : seed, { chroma: tint / 1000 });
   const passes = (brand) => contrastReport({ brand, neutral }, style).every((p) => p.pass);
   const pinned = generatePalette(seed, { pinSeed: true });
   if (passes(pinned)) return { brand: pinned, neutral, exact: true };

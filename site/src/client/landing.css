@@ -213,7 +213,7 @@
 .landing .phone-cover h4 { margin: 0; color: var(--baroni-color-white); font-size: var(--baroni-text-3xl-size); line-height: var(--baroni-text-3xl-line-height); }
 .phone-cover > div { display: flex; gap: var(--baroni-space-xs); }
 /* iOS: the picture goes on behind the glass bar. Android: a rounded hero under the bar. */
-[data-demo="ios-glass"] .phone-cover { margin: -5.5rem calc(-1 * var(--baroni-space-md)) 0; padding-block-start: 5rem; }
+[data-demo="ios-glass"] .phone-cover { margin: -4rem calc(-1 * var(--baroni-space-md)) 0; padding-block-start: 4rem; block-size: 18rem; }
 [data-demo="android"] .phone-cover { border-radius: 1.75rem; background: linear-gradient(160deg, var(--baroni-color-brand-subtle-hover), var(--baroni-color-brand-subtle-active)); }
 .landing [data-demo="android"] .phone-cover h4 { color: var(--baroni-color-text-primary); font-weight: var(--baroni-text-weight-regular); }
 .theme-note { margin-block-start: var(--baroni-space-lg) !important; font-size: var(--baroni-text-sm-size); color: var(--baroni-color-text-secondary); text-align: center; }

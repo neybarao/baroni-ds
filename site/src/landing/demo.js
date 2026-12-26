@@ -1,11 +1,15 @@
-// The two ready-made themes, each on a small app of its own. The markup is the same: only the CSS around it changes.
+// The two ready-made themes, each on a small app of its own. The markup is the same but for the form: iOS puts fields
+// in the rows of a list, Material does not.
 import { STYLES } from './styles.js';
 import { DEFAULTS, themeCss, toQuery, withStyle } from './theme.js';
 
+const FORM = `<baroni-text-field label="Name" placeholder="Reading lamp"></baroni-text-field>
+      <baroni-select label="Room" value="living"><option value="living">Living room</option><option value="kitchen">Kitchen</option></baroni-select>
+      <baroni-switch label="Turn off at midnight" checked></baroni-switch>`;
+
 const app = (key) => `<div class="phone" data-demo="${key}" data-theme="light" data-density="default" role="group" aria-label="Example app, ${STYLES[key].label} theme" tabindex="0">
-  <baroni-app-header sticky nav-label="Example app, ${STYLES[key].label}">
-    <a href="#themes" aria-current="page">Home</a>
-    <a href="#themes">Rooms</a>
+  <baroni-app-header sticky>
+    <baroni-button slot="actions" type="button" variant="ghost" icon-only icon-start="add" label="Add device"></baroni-button>
     <baroni-dropdown-menu slot="actions" placement="bottom-end">
       <baroni-button slot="trigger" type="button" variant="ghost" icon-only icon-start="more-horizontal" label="More"></baroni-button>
       <baroni-menu-item icon="edit">Rename</baroni-menu-item>
@@ -21,24 +25,24 @@ const app = (key) => `<div class="phone" data-demo="${key}" data-theme="light" d
     <baroni-segmented-control label="Scene" value="day" full-width>
       <baroni-segment value="day">Day</baroni-segment><baroni-segment value="evening">Evening</baroni-segment><baroni-segment value="night">Night</baroni-segment>
     </baroni-segmented-control>
-    <baroni-card heading="Lights" heading-level="4">
-      <div class="stack">
-        <baroni-switch label="Ceiling" checked></baroni-switch>
-        <baroni-switch label="Floor lamp"></baroni-switch>
-        <baroni-slider label="Brightness" min="0" max="100" value="60" show-value></baroni-slider>
-        <baroni-progress label="Energy used today" value="42" show-value></baroni-progress>
-      </div>
+    <baroni-card data-list heading="Lights" heading-level="4">
+      <baroni-switch label="Ceiling" checked></baroni-switch>
+      <baroni-switch label="Floor lamp"></baroni-switch>
+      <baroni-slider label="Brightness" min="0" max="100" value="60" show-value></baroni-slider>
+      <baroni-progress label="Energy used today" value="42" show-value></baroni-progress>
     </baroni-card>
-    <baroni-card heading="New device" heading-level="4">
-      <div class="stack">
-        <baroni-text-field label="Name" placeholder="Reading lamp"></baroni-text-field>
-        <baroni-select label="Room" value="living"><option value="living">Living room</option><option value="kitchen">Kitchen</option></baroni-select>
-        <baroni-checkbox label="Turn off at midnight" checked></baroni-checkbox>
-      </div>
+    <baroni-card${key === 'ios-glass' ? ' data-list' : ''} heading="New device" heading-level="4">
+      ${key === 'ios-glass' ? FORM : `<div class="stack">${FORM}</div>`}
       <baroni-button slot="footer" type="button">Add</baroni-button>
       <baroni-button slot="footer" type="button" variant="ghost">Cancel</baroni-button>
     </baroni-card>
   </div>
+  <baroni-app-header data-tab-bar nav-label="Example app, ${STYLES[key].label}">
+    <a href="#themes" aria-current="page"><baroni-icon name="home" variant="filled"></baroni-icon>Home</a>
+    <a href="#themes"><baroni-icon name="grid"></baroni-icon>Rooms</a>
+    <a href="#themes"><baroni-icon name="clock"></baroni-icon>Routines</a>
+    <a href="#themes"><baroni-icon name="settings"></baroni-icon>Settings</a>
+  </baroni-app-header>
 </div>`;
 
 export const themesCss = () => Object.keys(STYLES).map((key) => themeCss(withStyle(DEFAULTS, key), undefined, `[data-demo="${key}"]`)).join('\n');
