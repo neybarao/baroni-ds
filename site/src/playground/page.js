@@ -1,6 +1,7 @@
 // The playground: build a theme, see it on real components, take it away as CSS or design.md.
 import { esc } from '../lib/html.js';
 import { commandMenu, pageDocument, seedPicker, segmented, siteHeader } from '../landing/chrome.js';
+import { STYLES } from '../landing/styles.js';
 import { FONTS } from '../landing/theme.js';
 
 export const title = 'Playground | Baroni Design System';
@@ -20,7 +21,12 @@ const preview = (theme) => `<div class="pane" data-pane="${theme}" data-theme="$
   <div class="pane-body">
     <div class="pane-title">
       <h3>Invoices</h3>
-      <baroni-button type="button" variant="secondary" icon-start="download">Export</baroni-button>
+      <baroni-dropdown-menu placement="bottom-end">
+        <baroni-button slot="trigger" type="button" variant="secondary" icon-end="chevron-down">Export</baroni-button>
+        <baroni-menu-item icon="document">PDF</baroni-menu-item>
+        <baroni-menu-item icon="grid">Spreadsheet</baroni-menu-item>
+        <baroni-menu-item icon="mail">Send by email</baroni-menu-item>
+      </baroni-dropdown-menu>
       <baroni-button type="button" icon-start="add">New invoice</baroni-button>
     </div>
     <baroni-alert variant="warning" heading="One invoice is overdue">Initech has not paid INV-1044.</baroni-alert>
@@ -62,6 +68,13 @@ ${siteHeader({ base, here: 'playground' })}
       <h1>Playground</h1>
       <p>Build a theme, then take it with you.</p>
     </header>
+
+    <section aria-labelledby="tools-style">
+      <h2 id="tools-style">Style</h2>
+      ${segmented('Start from', 'style', 'baroni', [['baroni', 'Baroni'], ['ios-glass', 'iOS glass'], ['android', 'Android']])}
+      <p class="seed-note" data-style-note aria-live="polite"></p>
+      ${Object.entries(STYLES).map(([key, s]) => `<template data-style-text="${key}">${s.summary} Inspired by ${s.basis}, not affiliated with ${s.owner}. Corners and shadows are part of it.</template>`).join('')}
+    </section>
 
     <section aria-labelledby="tools-color">
       <h2 id="tools-color">Color</h2>

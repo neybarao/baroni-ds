@@ -3,8 +3,9 @@
 import { isDark } from './chrome.js';
 import '@fontsource-variable/inter';
 import '@fontsource-variable/figtree';
+import '@fontsource-variable/google-sans-flex';
 import '@fontsource-variable/source-serif-4';
-import { contrastReport, DEFAULTS, designMd, FONTS, fromQuery, normalize, paletteFor, themeCss, toHex, toQuery } from '../landing/theme.js';
+import { contrastReport, DEFAULTS, designMd, FONTS, fromQuery, normalize, paletteFor, themeCss, toHex, toQuery, withStyle } from '../landing/theme.js';
 import { colorsIn } from '../playground/image-colors.js';
 import './landing.css';
 import './playground.css';
@@ -24,10 +25,16 @@ function set(change) {
 }
 
 function render() {
-  const palette = paletteFor(theme.seed, theme.tint);
+  const palette = paletteFor(theme.seed, theme.tint, theme.style);
   sheet.textContent = themeCss(theme, palette);
   document.documentElement.dataset.corners = theme.radius;
   $$('.pane').forEach((p) => (p.dataset.density = theme.density));
+
+  const styled = theme.style !== DEFAULTS.style;
+  document.documentElement.dataset.styled = theme.style;
+  control('style').value = theme.style;
+  $('[data-style-note]').textContent = styled ? $(`[data-style-text="${theme.style}"]`).content.textContent : 'The look of the system itself.';
+  for (const fixed of [control('radius'), $('[data-pill]'), $('[data-shadows]')]) fixed.disabled = styled;
 
   // Controls, so shuffle, reset, links and logos show their choice.
   $$('[data-seed]').forEach((i) => (i.checked = i.value === theme.seed));
@@ -47,7 +54,7 @@ function render() {
     ? `${theme.seed} is in the scale as is.`
     : `${theme.seed} sets the hue. The color itself is not in the scale, because text would be hard to read.`;
 
-  renderContrast(contrastReport(palette));
+  renderContrast(contrastReport(palette, theme.style));
   renderExport();
 }
 
@@ -89,6 +96,9 @@ $$('[data-download]').forEach((b) =>
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }),
 );
+
+// Style.
+control('style').addEventListener('change', (e) => set(withStyle(theme, e.currentTarget.value)));
 
 // Color.
 $$('[data-seed]').forEach((i) => i.addEventListener('change', () => set({ seed: i.value })));

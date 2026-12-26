@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { esc, codeBlock, highlightCode } from '../lib/html.js';
 import { logo } from '../lib/layout.js';
 import { commandMenu, pageDocument, seedPicker, segmented, siteHeader } from './chrome.js';
+import { themeCards, themesCss } from './demo.js';
 import { LANDING_TINT, themeCss } from './theme.js';
 import { byName, components, repoRoot, tokens } from '../lib/data.js';
 
@@ -95,7 +96,7 @@ ${siteHeader({ base })}
 <main id="content">
 <section class="hero" aria-labelledby="hero-title">
   <div class="frame">
-    <a class="news" href="${base}playground/"><span class="news-tag">New</span><span>Build your theme in the playground</span><baroni-icon name="chevron-right" size="xs"></baroni-icon></a>
+    <a class="news" href="#themes"><span class="news-tag">New</span><span>iOS Liquid Glass and Android themes</span><baroni-icon name="chevron-right" size="xs"></baroni-icon></a>
     <h1 id="hero-title">A design system that becomes <span class="mark">your brand</span></h1>
     <p class="lead">${count} accessible components for the web, documented for people and AI agents, and restyled from a single color.</p>
     <div class="actions">
@@ -273,6 +274,17 @@ ${siteHeader({ base })}
     <ol>${chain('button.primary.background.default').map((name) => `<li><code>${esc(name)}</code></li>`).join('')}<li><code data-brand-value></code></li></ol>
   </div>
   <div class="actions"><baroni-button class="ink" href="${base}playground/" data-playground-link>Continue in the playground</baroni-button></div>
+  </div>
+</section>
+
+<section id="themes" aria-labelledby="themes-title">
+  <div class="frame">
+  ${sectionHead('themes-title', 'Ready-made themes', 'Feels at home on the phone', 'Two themes that follow the current look of each system. Same components, same code: you only load one more CSS file.')}
+  <style>${themesCss()}</style>
+  <div class="theme-cards">
+    ${themeCards(base)}
+  </div>
+  <p class="theme-note">Inspired by iOS 27 and by Android 17 with Material 3 Expressive. Baroni is not affiliated with Apple or Google.</p>
   </div>
 </section>
 

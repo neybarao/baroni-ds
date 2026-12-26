@@ -10,7 +10,8 @@ const pageFile = (slug) => join(repoRoot, 'site/src/pages', `${slug}.js`);
 import { body as landing, render as landingPage } from '../src/landing/page.js';
 import { body as playground } from '../src/playground/page.js';
 import { dominantColors } from '../src/playground/image-colors.js';
-import { contrastReport, DEFAULTS, LANDING_TINT, designMd, fromQuery, paletteFor, themeCss, toHex, toQuery } from '../src/landing/theme.js';
+import { STYLES } from '../src/landing/styles.js';
+import { contrastReport, DEFAULTS, LANDING_TINT, designMd, fromQuery, paletteFor, themeCss, toHex, toQuery, withStyle } from '../src/landing/theme.js';
 
 describe('landing page', () => {
   it('links every component to a docs page', () => {
@@ -57,10 +58,10 @@ describe('themes built on the site', () => {
   });
 
   it('survives a round trip through a shared link, and ignores invalid values', () => {
-    const theme = { seed: '#0f766e', tint: 0, font: 'serif', radius: 'round', pill: true, shadows: false, density: 'compact' };
+    const theme = { style: 'baroni', seed: '#0f766e', tint: 0, font: 'serif', radius: 'round', pill: true, shadows: false, density: 'compact' };
     expect(fromQuery(toQuery(theme))).toEqual(theme);
     expect(toQuery(DEFAULTS)).toBe('');
-    expect(fromQuery('seed=red;}&font=constructor&radius=__proto__&tint=999&density=x')).toEqual(DEFAULTS);
+    expect(fromQuery('seed=red;}&font=constructor&radius=__proto__&tint=999&density=x&style=constructor')).toEqual(DEFAULTS);
   });
 
   it('reads typed colors', () => {
@@ -88,6 +89,41 @@ describe('themes built on the site', () => {
     const html = playground({ base: '/', docPages: {} });
     expect(html).toContain('aria-current="page">Playground');
     expect(html).not.toContain('undefined');
+  });
+});
+
+describe.each(Object.keys(STYLES))('ready-made theme %s', (style) => {
+  const theme = withStyle(DEFAULTS, style);
+
+  it('keeps every pair readable, on glass too, for its own color and any other', () => {
+    expect(paletteFor(theme.seed, theme.tint, style).exact).toBe(true);
+    const failing = [];
+    for (const seed of [theme.seed, '#000000', '#ffffff', '#ff0000', '#00ff00', '#0000ff', '#ffff00', '#00ffff', '#ff00ff', '#ff9900', '#339966', '#808080'])
+      for (const tint of [0, 12, 30]) for (const p of contrastReport(paletteFor(seed, tint, style), style)) if (!p.pass) failing.push(`${seed} ${tint} ${p.theme} ${p.foreground} on ${p.background}`);
+    expect(failing).toEqual([]);
+  });
+
+  it('sets only tokens that exist, and names no other site or font file', () => {
+    const known = new Set(tokens.map((t) => t.cssVar));
+    const css = themeCss(theme);
+    expect([...css.matchAll(/--baroni-[a-z0-9-]+/g)].map((m) => m[0]).filter((v) => !known.has(v))).toEqual([]);
+    expect(css).not.toMatch(/undefined|NaN|url\((?!"data:)/);
+  });
+
+  it('can restyle one area only', () => {
+    const css = themeCss(theme, undefined, '[data-demo]');
+    expect(css).not.toContain(':root');
+    // Every rule sits inside a block of that area.
+    let depth = 0;
+    const outside = css.replace(/\/\*.*?\*\//gs, '').split(/([{}])/).filter((part) => (part === '{' ? depth++ : part === '}' ? depth-- : depth === 0) && part.trim() && !'{}'.includes(part));
+    expect(new Set(outside.map((selector) => selector.trim()))).toEqual(new Set(['[data-demo]']));
+  });
+
+  it('keeps a color the visitor chose, has its own corners and survives a link', () => {
+    expect(withStyle({ ...DEFAULTS, seed: '#0f766e' }, style).seed).toBe('#0f766e');
+    expect(withStyle(theme, 'baroni')).toEqual(DEFAULTS);
+    expect(fromQuery(`${toQuery(theme)}&radius=sharp&pill=1`)).toEqual(theme);
+    expect(designMd(theme)).toContain(`not made or endorsed by ${STYLES[style].owner}`);
   });
 });
 

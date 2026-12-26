@@ -13,6 +13,8 @@ import { pages } from './src/nav.js';
 import { layout } from './src/lib/layout.js';
 import { render as renderLanding } from './src/landing/page.js';
 import { render as renderPlayground } from './src/playground/page.js';
+import { STYLES } from './src/landing/styles.js';
+import { DEFAULTS, designMd, themeCss, withStyle } from './src/landing/theme.js';
 import { components, repoRoot } from './src/lib/data.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -87,6 +89,14 @@ await writeFile(
 );
 await writeFile(join(outDir, '.nojekyll'), '');
 
+// The ready-made themes, as files.
+await mkdir(join(outDir, 'themes'), { recursive: true });
+for (const [key, { file, label }] of Object.entries(STYLES)) {
+  const theme = withStyle(DEFAULTS, key);
+  await writeFile(join(outDir, 'themes', `${file}.css`), themeCss(theme));
+  await writeFile(join(outDir, 'themes', `${file}.design.md`), designMd(theme, label));
+}
+
 // Agent-readable files.
 await mkdir(join(outDir, 'api/components'), { recursive: true });
 for (const [tag, spec] of Object.entries(components)) {
@@ -106,6 +116,10 @@ const llms = [
   '',
   `- [Token manifest](${abs('api/tokens.manifest.json')}): every token with CSS variable, tier, type and value per mode`,
   ...Object.keys(components).map((tag) => `- [${tag}](${abs(`api/components/${tag}.json`)}): attributes, slots, parts, events, tokens, accessibility`),
+  '',
+  '## Ready-made themes',
+  '',
+  ...Object.values(STYLES).map((s) => `- [${s.label}](${abs(`themes/${s.file}.design.md`)}): ${s.summary} CSS: ${abs(`themes/${s.file}.css`)}`),
   '',
   ...['Getting started', 'Foundations', 'Components'].flatMap((g) => [
     `## ${g}`,

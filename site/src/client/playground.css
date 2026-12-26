@@ -36,6 +36,10 @@
 .pane[data-theme="light"] { color-scheme: light; }
 .pane[data-theme="dark"] { color-scheme: dark; }
 .pane [slot="brand"] { font-weight: var(--baroni-text-weight-semibold); }
+.pane baroni-app-header { position: sticky; inset-block-start: 0; z-index: 1; }
+/* Glass needs something behind it: a soft picture of the brand color, only in the preview. */
+[data-styled="ios-glass"] .pane { background: radial-gradient(60rem 30rem at 85% -5%, var(--baroni-color-brand-300), transparent 70%), radial-gradient(40rem 24rem at 5% 5%, var(--baroni-color-warning-200), transparent 65%), var(--baroni-color-background-canvas); }
+[data-styled="ios-glass"] .pane[data-theme="dark"] { background: radial-gradient(60rem 30rem at 85% -5%, var(--baroni-color-brand-800), transparent 70%), var(--baroni-color-background-canvas); }
 .pane-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--baroni-space-lg); padding: var(--baroni-space-lg); }
 .pane-title { display: flex; flex-wrap: wrap; align-items: center; gap: var(--baroni-space-xs); }
 .pane-title h3 { flex: 1; font-size: var(--baroni-text-2xl-size); line-height: var(--baroni-text-2xl-line-height); letter-spacing: -0.02em; }

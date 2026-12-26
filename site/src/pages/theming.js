@@ -1,3 +1,4 @@
+import { STYLES } from '../landing/styles.js';
 import { section, codeBlock, example, note } from '../lib/html.js';
 
 export const description = 'Light and dark themes, three densities and a brand palette generated from one color.';
@@ -39,6 +40,24 @@ ${codeBlock(`{
 }`, 'js')}
 ${codeBlock('npm run palette && npm run build:tokens', 'shell')}
 ${note('After a token change, sync Figma with <code>npm run figma:export</code> so designers get the same values.')}`,
+)}
+${section(
+  'Ready-made themes',
+  `<p>Two themes follow the current look of a phone system. They change tokens and a few CSS parts, so the components and your code stay the same. Load one after <code>tokens.css</code>, or change its color and font first in the <a href="../playground/">playground</a>.</p>
+<table>
+  <thead><tr><th scope="col">Theme</th><th scope="col">Follows</th><th scope="col">Files</th></tr></thead>
+  <tbody>${Object.values(STYLES)
+    .map((s) => `<tr><td>${s.label}</td><td>${s.basis}</td><td><a href="../themes/${s.file}.css" download>${s.file}.css</a>, <a href="../themes/${s.file}.design.md" download>${s.file}.design.md</a></td></tr>`)
+    .join('')}</tbody>
+</table>
+${codeBlock(`import '@neybarao/baroni-tokens/tokens.css';
+import './ios-liquid-glass.css';`, 'js')}
+<ul>
+  <li><strong>Fonts.</strong> Apple's font shows only on Apple devices, because its license does not allow it on websites; other devices get Inter. The Android theme uses Google Sans Flex. Load <code>@fontsource-variable/inter</code> or <code>@fontsource-variable/google-sans-flex</code>.</li>
+  <li><strong>Glass.</strong> It blurs, tints and catches light at the edge. It does not bend what is behind it like the native one: browsers have no common way to do that.</li>
+  <li><strong>Contrast.</strong> Text meets WCAG AA, on glass too. As on the native system, the iOS theme draws fields without a border and the off switch in light gray, below the 3:1 the default theme keeps for control edges. They get a stronger edge when a person asks for more contrast in the system settings.</li>
+</ul>
+${note('These themes are inspired by those systems. Baroni is not affiliated with Apple or Google.')}`,
 )}
 ${section(
   'Override tokens',

@@ -1,7 +1,9 @@
 // Behavior of the landing page. main.js loads the fonts, tokens, components and the shared theme code.
-import { onThemeChange, setSiteTheme, siteTheme } from './chrome.js';
+import { isDark, onThemeChange, setSiteTheme, siteTheme } from './chrome.js';
 import { wcagContrast } from 'culori';
 import { DEFAULT_SEED, LANDING_TINT, paletteFor, themeCss, toQuery } from '../landing/theme.js';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/google-sans-flex';
 import './landing.css';
 
 const root = document.documentElement;
@@ -55,6 +57,7 @@ control('density').addEventListener('change', (e) => { root.dataset.density = e.
 control('theme').addEventListener('change', (e) => setSiteTheme(e.currentTarget.value));
 
 onThemeChange(() => {
+  $$('[data-demo]').forEach((d) => (d.dataset.theme = isDark() ? 'dark' : 'light'));
   control('theme').value = siteTheme();
   measure();
 });
@@ -108,6 +111,9 @@ $('[data-new-invoice]').addEventListener('click', () => {
   table.rows = [...table.rows, { number, client: 'New client', status: 'Open', date: '2026-12-22', amount: 0 }].slice(-6);
   window.toast(`${number} created`, { variant: 'success' });
 });
+
+// The example links inside the theme demos point to their own section: stay in place.
+$$('[data-demo]').forEach((d) => d.addEventListener('click', (e) => e.target.closest('a') && e.preventDefault()));
 
 // Component showcase.
 const grid = $('#show-grid');

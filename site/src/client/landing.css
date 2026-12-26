@@ -192,6 +192,32 @@
 .trace li:not(:last-child)::after { content: "\2192" / ""; margin-inline-start: var(--baroni-space-xs); color: var(--baroni-color-text-tertiary); }
 .trace li:not(:last-child):dir(rtl)::after { content: "\2190" / ""; }
 
+/* Ready-made themes: a phone-sized app for each. Its look comes from the theme CSS, the cover is a picture stand-in. */
+.landing .top::part(header) { margin: 0; }
+.theme-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--baroni-space-md); }
+.theme-card { justify-items: center; text-align: center; padding-block: var(--baroni-space-xl); }
+.theme-card > p { max-inline-size: 30rem; }
+.theme-card .actions { margin-block-start: var(--baroni-space-xs); font-size: var(--baroni-text-sm-size); }
+.phone {
+  box-sizing: border-box; inline-size: 24.5rem; max-inline-size: 100%; block-size: 44rem; margin-block-end: var(--baroni-space-md); overflow-y: auto; scrollbar-width: none;
+  border: var(--line); border-radius: 2.75rem; background: var(--baroni-color-background-canvas); color: var(--baroni-color-text-primary); font-family: var(--baroni-font-family-sans); text-align: start;
+}
+.phone:focus-visible { outline: var(--baroni-focus-ring-width) solid var(--baroni-focus-ring-color); outline-offset: var(--baroni-focus-ring-offset); }
+.phone baroni-app-header { z-index: 2; }
+.phone baroni-app-header::part(brand) { display: none; }
+.phone-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--baroni-space-md); padding: 0 var(--baroni-space-md) var(--baroni-space-lg); }
+.phone-cover {
+  display: grid; align-content: end; gap: var(--baroni-space-sm); block-size: 15rem; padding: var(--baroni-space-md);
+  background: radial-gradient(circle at 80% 15%, var(--baroni-color-warning-300), transparent 45%), radial-gradient(circle at 15% 60%, var(--baroni-color-brand-400), transparent 55%), linear-gradient(160deg, var(--baroni-color-brand-600), var(--baroni-color-brand-900));
+}
+.landing .phone-cover h4 { margin: 0; color: var(--baroni-color-white); font-size: var(--baroni-text-3xl-size); line-height: var(--baroni-text-3xl-line-height); }
+.phone-cover > div { display: flex; gap: var(--baroni-space-xs); }
+/* iOS: the picture goes on behind the glass bar. Android: a rounded hero under the bar. */
+[data-demo="ios-glass"] .phone-cover { margin: -5.5rem calc(-1 * var(--baroni-space-md)) 0; padding-block-start: 5rem; }
+[data-demo="android"] .phone-cover { border-radius: 1.75rem; background: linear-gradient(160deg, var(--baroni-color-brand-subtle-hover), var(--baroni-color-brand-subtle-active)); }
+.landing [data-demo="android"] .phone-cover h4 { color: var(--baroni-color-text-primary); font-weight: var(--baroni-text-weight-regular); }
+.theme-note { margin-block-start: var(--baroni-space-lg) !important; font-size: var(--baroni-text-sm-size); color: var(--baroni-color-text-secondary); text-align: center; }
+
 /* Accessibility */
 .ratios { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--baroni-space-md); margin: 0; padding: 0; list-style: none; }
 .ratios li { display: grid; justify-items: center; gap: var(--baroni-space-2xs); padding: var(--baroni-space-md); border-radius: var(--soft); background: var(--baroni-color-background-surface); font-size: var(--baroni-text-sm-size); line-height: var(--baroni-text-sm-line-height); text-align: center; }
@@ -231,6 +257,7 @@
   .seed-note { min-block-size: 0; }
   .cell-grid, .cell-fields, .cell-calendar { grid-column: 1 / -1; }
   .cell-command, .cell-tree { grid-column: span 6; }
+  .theme-cards { grid-template-columns: minmax(0, 1fr); }
   .trio, .flow { grid-template-columns: minmax(0, 1fr); }
   .trio { justify-content: center; grid-template-columns: minmax(0, 26rem); }
   .tile:first-child { rotate: -1.5deg; }

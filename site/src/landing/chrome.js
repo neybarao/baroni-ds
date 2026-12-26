@@ -31,6 +31,7 @@ const SECTIONS = [
   ['components', 'Components', 'grid'],
   ['ai-ready', 'AI ready', 'ai-agent'],
   ['customize', 'Customize', 'palette'],
+  ['themes', 'Themes', 'smartphone'],
   ['accessibility', 'Accessibility', 'accessibility'],
 ];
 
