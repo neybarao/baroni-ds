@@ -35,6 +35,7 @@ ${section(
   ${card('../foundations/colors/', 'palette', 'Foundations', `${tokens.length} tokens for color, type, spacing, density, elevation and motion.`)}
   ${card('../components/button/', 'grid', 'Components', `${Object.keys(components).length} components: buttons, form fields and icons.`)}
   ${card('../theming/', 'contrast', 'Theming', 'Light and dark themes, three densities and a brand color you can change.')}
+  ${card('../themes/', 'palette', 'Ready-made themes', 'Optional iOS Liquid Glass and Android themes, to download and add to your app.')}
   ${card('../ai-agents/', 'ai-agent', 'For AI agents', 'Specs, manifest and rules written for agents.')}
 </div>`,
 )}

@@ -66,6 +66,7 @@ export const commandMenu = ({ base, docPages, here = 'landing' }) => {
     <baroni-command-item icon="book" href="${docs('introduction')}">Introduction</baroni-command-item>
     <baroni-command-item icon="download" href="${docs('installation')}">Installation</baroni-command-item>
     <baroni-command-item icon="palette" href="${docs('theming')}">Theming guide</baroni-command-item>
+    <baroni-command-item icon="download" href="${docs('themes')}">Download a ready-made theme</baroni-command-item>
   </baroni-command-group>
   <baroni-command-group label="Components">
     ${[...new Set(Object.values(docPages))]

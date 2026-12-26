@@ -7,6 +7,7 @@ export const nav = [
       { slug: 'how-it-works', title: 'How it works' },
       { slug: 'installation', title: 'Installation' },
       { slug: 'theming', title: 'Theming' },
+      { slug: 'themes', title: 'Ready-made themes' },
       { slug: 'ai-agents', title: 'For AI agents' },
     ],
   },

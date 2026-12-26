@@ -279,10 +279,19 @@ ${siteHeader({ base })}
 
 <section id="themes" aria-labelledby="themes-title">
   <div class="frame">
-  ${sectionHead('themes-title', 'Ready-made themes', 'Feels at home on the phone', 'Two themes that follow the current look of each system. Same components, same code: you only load one more CSS file.')}
+  ${sectionHead('themes-title', 'Ready-made themes', 'Feels at home on the phone', 'Two optional themes that follow the current look of each system. Download one and add it to the design system: same components, same code, one more CSS file.')}
   <style>${themesCss()}</style>
   <div class="theme-cards">
     ${themeCards(base)}
+  </div>
+  <div class="cell theme-use">
+    <div>
+      <h3>Add it, or take it out</h3>
+      <p>The system does not load these themes by itself. Put the file in your project and load it after the tokens. Remove that line to go back to the default look.</p>
+      <p><a href="${docs('themes')}">How to use the themes</a></p>
+    </div>
+    ${codeBlock(`import '@neybarao/baroni-tokens/tokens.css';
+import './ios-liquid-glass.css'; // optional theme`, 'js')}
   </div>
   <p class="theme-note">Inspired by iOS 27 and by Android 17 with Material 3 Expressive. Baroni is not affiliated with Apple or Google.</p>
   </div>

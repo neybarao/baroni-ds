@@ -55,9 +55,8 @@ export const themeCards = (base) =>
       <h3>${s.label}</h3>
       <p>${s.summary}</p>
       <div class="actions">
-        <baroni-button class="ink" href="${base}playground/#${toQuery(withStyle(DEFAULTS, key))}">Open in the playground<span class="sr-only">: ${s.label}</span></baroni-button>
-        <a href="${base}themes/${s.file}.css" download>${s.file}.css</a>
-        <a href="${base}themes/${s.file}.design.md" download>${s.file}.design.md</a>
+        <baroni-button class="ink" icon-start="download" href="${base}themes/${s.file}.css" download="${s.file}.css">Download theme<span class="sr-only">: ${s.label}</span></baroni-button>
+        <baroni-button class="soft" variant="secondary" href="${base}playground/#${toQuery(withStyle(DEFAULTS, key))}">Customize it first<span class="sr-only">: ${s.label}</span></baroni-button>
       </div>
     </article>`,
     )

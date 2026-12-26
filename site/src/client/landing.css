@@ -216,6 +216,9 @@
 [data-demo="ios-glass"] .phone-cover { margin: -4rem calc(-1 * var(--baroni-space-md)) 0; padding-block-start: 4rem; block-size: 18rem; }
 [data-demo="android"] .phone-cover { border-radius: 1.75rem; background: linear-gradient(160deg, var(--baroni-color-brand-subtle-hover), var(--baroni-color-brand-subtle-active)); }
 .landing [data-demo="android"] .phone-cover h4 { color: var(--baroni-color-text-primary); font-weight: var(--baroni-text-weight-regular); }
+.theme-use { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: var(--baroni-space-xl); margin-block-start: var(--baroni-space-md); padding: var(--baroni-space-xl); }
+.theme-use > * { min-inline-size: 0; inline-size: 100%; }
+.theme-use p { margin-block: var(--baroni-space-xs) 0; }
 .theme-note { margin-block-start: var(--baroni-space-lg) !important; font-size: var(--baroni-text-sm-size); color: var(--baroni-color-text-secondary); text-align: center; }
 
 /* Accessibility */
@@ -257,7 +260,7 @@
   .seed-note { min-block-size: 0; }
   .cell-grid, .cell-fields, .cell-calendar { grid-column: 1 / -1; }
   .cell-command, .cell-tree { grid-column: span 6; }
-  .theme-cards { grid-template-columns: minmax(0, 1fr); }
+  .theme-cards, .theme-use { grid-template-columns: minmax(0, 1fr); }
   .trio, .flow { grid-template-columns: minmax(0, 1fr); }
   .trio { justify-content: center; grid-template-columns: minmax(0, 26rem); }
   .tile:first-child { rotate: -1.5deg; }

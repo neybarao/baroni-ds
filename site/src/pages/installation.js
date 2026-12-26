@@ -26,7 +26,8 @@ ${section(
 ${codeBlock(`import '@neybarao/baroni-tokens/tokens.css';`, 'js')}
 <p>The default typefaces are Geist and Geist Mono (SIL Open Font License). Load them with Fontsource or your own <code>@font-face</code>:</p>
 ${codeBlock(`import '@fontsource-variable/geist';
-import '@fontsource-variable/geist-mono';`, 'js')}`,
+import '@fontsource-variable/geist-mono';`, 'js')}
+<p>Optional: for an iOS or Android look, download a <a href="../themes/">ready-made theme</a> and load it after the tokens.</p>`,
 )}
 ${section(
   'Use components',

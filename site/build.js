@@ -93,7 +93,7 @@ await writeFile(join(outDir, '.nojekyll'), '');
 await mkdir(join(outDir, 'themes'), { recursive: true });
 for (const [key, { file, label }] of Object.entries(STYLES)) {
   const theme = withStyle(DEFAULTS, key);
-  await writeFile(join(outDir, 'themes', `${file}.css`), themeCss(theme));
+  await writeFile(join(outDir, 'themes', `${file}.css`), `/* Optional theme for the Baroni Design System. Load it after tokens.css; remove it to go back to the default look.\n   Guide: ${siteUrl}${base}themes/ */\n${themeCss(theme)}`);
   await writeFile(join(outDir, 'themes', `${file}.design.md`), designMd(theme, label));
 }
 
@@ -120,6 +120,8 @@ const llms = [
   ...Object.keys(components).map((tag) => `- [${tag}](${abs(`api/components/${tag}.json`)}): attributes, slots, parts, events, tokens, accessibility`),
   '',
   '## Ready-made themes',
+  '',
+  'Optional and not part of the packages: download one CSS file and load it after tokens.css.',
   '',
   ...Object.values(STYLES).map((s) => `- [${s.label}](${abs(`themes/${s.file}.design.md`)}): ${s.summary} CSS: ${abs(`themes/${s.file}.css`)}`),
   '',
