@@ -6,7 +6,7 @@
   --below-header: 6rem;
   position: sticky; inset-block-start: var(--below-header); align-self: start; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--baroni-space-xl);
   max-block-size: calc(100dvh - var(--below-header) - var(--baroni-space-md)); overflow-y: auto; padding: var(--baroni-space-lg);
-  border: var(--line); border-radius: var(--soft); background: var(--baroni-color-background-surface);
+  border-radius: var(--soft); background: var(--baroni-color-background-surface);
 }
 .landing .tools h1 { font-size: var(--baroni-text-2xl-size); line-height: var(--baroni-text-2xl-line-height); letter-spacing: -0.02em; }
 .tools header p { color: var(--baroni-color-text-secondary); }
