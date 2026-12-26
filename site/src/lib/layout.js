@@ -10,6 +10,9 @@ export const logo = `<svg class="logo-mark" viewBox="0 0 138 138" aria-hidden="t
 /** Inline script in <head>: applies the saved theme and density before first paint. */
 export const bootScript = `(function(){try{var d=document.documentElement,t=localStorage.getItem('baroni-docs-theme'),n=localStorage.getItem('baroni-docs-density');if(t&&t!=='system')d.dataset.theme=t;d.dataset.density=n||'default';}catch(e){}})();`;
 
+/** The browser's own background follows the theme until the stylesheets arrive, so dark pages do not flash white. */
+export const bootStyle = '<style>html{color-scheme:light dark}html[data-theme="light"]{color-scheme:light}html[data-theme="dark"]{color-scheme:dark}</style>';
+
 export function layout({ page, body, toc, assets, base }) {
   const href = (slug) => `${base}${slug}/`;
   const index = pages.findIndex((p) => p.slug === page.slug);
@@ -38,6 +41,7 @@ export function layout({ page, body, toc, assets, base }) {
 <meta name="description" content="${esc(page.description)}">
 <link rel="icon" href="${base}favicon.svg" type="image/svg+xml">
 <script>${bootScript}</script>
+${bootStyle}
 ${assets.css.map((c) => `<link rel="stylesheet" href="${base}${c}">`).join('\n')}
 <script type="module" src="${base}${assets.js}"></script>
 </head>

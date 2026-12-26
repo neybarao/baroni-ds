@@ -30,11 +30,18 @@ const store = {
 // Theme: light, dark or follow the OS (no data-theme).
 export const currentTheme = () => store.get('baroni-docs-theme') ?? root.dataset.theme ?? 'system';
 export function applyTheme(choice) {
+  if (choice !== (root.dataset.theme ?? 'system')) withoutTransitions();
   if (choice === 'system') delete root.dataset.theme;
   else root.dataset.theme = choice;
   store.set('baroni-docs-theme', choice);
   document.querySelectorAll('[data-theme-choice]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.themeChoice === choice)));
   syncExplainer(choice);
+  document.dispatchEvent(new Event('site-theme'));
+}
+/** Colors change at once in the next frame. Otherwise the parts with a transition lag behind the rest of the page, and light and dark mix. */
+export function withoutTransitions() {
+  root.dataset.switching = '';
+  requestAnimationFrame(() => requestAnimationFrame(() => delete root.dataset.switching));
 }
 // The embedded explainer (How it works) has its own theme buttons: press the matching one.
 function syncExplainer(choice) {
@@ -48,9 +55,16 @@ function applyDensity(choice) {
   store.set('baroni-docs-density', choice);
   document.querySelectorAll('[data-density-choice]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.densityChoice === choice)));
 }
-applyTheme(store.get('baroni-docs-theme') ?? 'system');
-// The landing page has its own density control, which does not change the reader's choice for the docs.
-if (!document.body.classList.contains('landing')) applyDensity(store.get('baroni-docs-density') ?? 'default');
+function applySaved() {
+  applyTheme(currentTheme());
+  // The landing page has its own density control, which does not change the reader's choice for the docs.
+  if (!document.body.classList.contains('landing')) applyDensity(store.get('baroni-docs-density') ?? 'default');
+}
+applySaved();
+// The choice may change while this page is not running: the browser keeps pages in memory for Back and Forward (bfcache)
+// and brings them back as they were, and another tab may be open.
+addEventListener('pageshow', (e) => e.persisted && applySaved());
+addEventListener('storage', (e) => e.key?.startsWith('baroni-docs-') && applySaved());
 document.addEventListener('click', (e) => {
   const t = e.target.closest('[data-theme-choice]');
   if (t) applyTheme(t.dataset.themeChoice);

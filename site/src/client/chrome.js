@@ -7,10 +7,7 @@ const listeners = [];
 
 export const siteTheme = currentTheme; // 'light' | 'dark' | 'system'
 export const isDark = () => (currentTheme() === 'system' ? prefersDark.matches : currentTheme() === 'dark');
-export function setSiteTheme(choice) {
-  applyTheme(choice);
-  sync();
-}
+export const setSiteTheme = applyTheme;
 /** Runs now and after every change of the site theme, by the visitor or the operating system. */
 export function onThemeChange(fn) {
   listeners.push(fn);
@@ -24,6 +21,7 @@ function sync() {
 }
 toggle.addEventListener('click', () => setSiteTheme(isDark() ? 'light' : 'dark'));
 prefersDark.addEventListener('change', sync);
+document.addEventListener('site-theme', sync);
 sync();
 
 const header = document.querySelector('.top');

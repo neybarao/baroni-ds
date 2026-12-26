@@ -1,6 +1,7 @@
 // Behavior of the playground. The theme lives in one object; every change renders it again and keeps it in the
 // address, so a link (or a reload) brings the same theme back.
-import { isDark } from './chrome.js';
+import { isDark, onThemeChange } from './chrome.js';
+import { withoutTransitions } from './main.js';
 import '@fontsource-variable/inter';
 import '@fontsource-variable/figtree';
 import '@fontsource-variable/google-sans-flex';
@@ -18,7 +19,9 @@ const sheet = document.head.appendChild(document.createElement('style'));
 let theme = fromQuery(location.hash.slice(1));
 
 function set(change) {
+  const { style } = theme;
   theme = normalize({ ...theme, ...change });
+  if (theme.style !== style) withoutTransitions();
   render();
   const query = toQuery(theme);
   history.replaceState(null, '', query ? `#${query}` : location.pathname);
@@ -177,9 +180,18 @@ addEventListener('hashchange', () => {
 
 // Preview.
 const panes = $('.panes');
-control('preview').value = isDark() ? 'dark' : 'light';
-panes.dataset.show = control('preview').value;
-control('preview').addEventListener('change', (e) => (panes.dataset.show = e.currentTarget.value));
+function showPreview(value) {
+  control('preview').value = value;
+  panes.dataset.show = value;
+}
+control('preview').addEventListener('change', (e) => showPreview(e.currentTarget.value));
+// The preview follows the site between light and dark. A choice made here stays until the site changes, and "Both" always stays.
+let siteDark;
+onThemeChange(() => {
+  if (siteDark === isDark()) return;
+  siteDark = isDark();
+  if (panes.dataset.show !== 'both') showPreview(siteDark ? 'dark' : 'light');
+});
 panes.addEventListener('click', (e) => {
   if (e.target.closest('a[href="#preview"]')) e.preventDefault();
 });

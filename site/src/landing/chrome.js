@@ -1,6 +1,6 @@
 // Parts shared by the landing page and the playground: document, header, command menu and theme controls.
 import { esc } from '../lib/html.js';
-import { bootScript, logo } from '../lib/layout.js';
+import { bootScript, bootStyle, logo } from '../lib/layout.js';
 
 /** Seed colors offered on the page. The first one is the Baroni brand. */
 const SEEDS = [
@@ -98,6 +98,7 @@ export const pageDocument = ({ base, siteUrl, assets, path, title, description, 
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${base}favicon.svg" type="image/svg+xml">
 <script>${bootScript}document.documentElement.dataset.density='default';</script>
+${bootStyle}
 ${assets.css.map((c) => `<link rel="stylesheet" href="${base}${c}">`).join('\n')}
 ${style && `<style data-theme-css>${style}</style>`}
 <script type="module" src="${base}${assets.js}"></script>

@@ -3,7 +3,7 @@
 The public website of the Baroni Design System: a landing page at the root and the documentation, published to GitHub Pages by `.github/workflows/docs.yml` on every push to `main`.
 
 - No framework: page modules in `src/pages/` return HTML strings; `build.js` wraps them in the layout (`src/lib/layout.js`) and writes static files to `site/dist`.
-- Vite bundles one client script (`src/client/main.js`): fonts, `tokens.css`, the real components from `packages/components/src` and the page behaviors (theme, density, search, copy buttons).
+- Vite bundles one client script (`src/client/main.js`): fonts, `tokens.css`, the real components from `packages/components/src` and the page behaviors (theme, density, search, copy buttons). The light or dark choice is saved in the browser; every page reads it when it loads, when Back or Forward brings it back, and when another tab changes it.
 - Live examples use the real components, so they always match the code. API tables, token tables, color scales and the icon list are generated from `component.json`, the token manifest and `icon-names.ts`.
 - The site is styled only with Baroni semantic tokens.
 - Agent files: `llms.txt`, `api/tokens.manifest.json` and `api/components/<tag>.json`.
