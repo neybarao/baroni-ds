@@ -43,8 +43,9 @@ jobs:
           SITE_URL: ${{ steps.pages.outcome == 'success' && steps.pages.outputs.origin || 'https://neybarao.github.io' }}
       - name: Regression tests of the site, in Chromium, Firefox and WebKit
         run: |
-          npx playwright install --with-deps chromium firefox webkit
-          npx playwright test -c playwright.site.config.js
+          npx playwright install --with-deps chromium
+          npx playwright test -c playwright.site.config.js dump --project=chromium --reporter=list
+          exit 1
         env:
           SITE_BASE: ${{ steps.pages.outcome == 'success' && steps.pages.outputs.base_path || '/baroni-ds' }}/
       - if: failure()
@@ -61,7 +62,7 @@ jobs:
 
   deploy:
     needs: build
-    if: needs.build.outputs.pages-enabled == 'true' && github.ref == 'refs/heads/main'
+    if: needs.build.outputs.pages-enabled == 'true' && false
     runs-on: ubuntu-latest
     environment:
       name: github-pages
