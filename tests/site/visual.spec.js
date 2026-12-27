@@ -27,6 +27,8 @@ for (const theme of ['light', 'dark']) {
     for (const style of ['baroni', 'ios-glass', 'android']) {
       test(`playground, ${style}`, async ({ page }) => {
         await open(page, `playground/#style=${style}`);
+        // On whole pixels: its place in the page can end on half a pixel, which changes every edge.
+        await page.addStyleTag({ content: '.top { display: none; } .panes { position: absolute; inset: 0 auto auto 0; inline-size: 800px; z-index: 9999; }' });
         await shoot(page.locator('.panes'), `playground-${style}-${theme}`);
       });
     }
