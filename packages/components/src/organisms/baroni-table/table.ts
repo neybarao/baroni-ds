@@ -189,6 +189,8 @@ export class BaroniTable extends BaroniElement {
         all: unset;
         box-sizing: border-box;
         display: inline-flex;
+        /* Not on the text baseline: that adds a pixel or two to the row, depending on the font settings of the computer. */
+        vertical-align: top;
         align-items: center;
         gap: var(--baroni-table-sort-gap);
         cursor: pointer;

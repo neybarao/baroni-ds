@@ -102,3 +102,16 @@ test('the transition is instant with reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(control).toHaveCSS('transition-duration', '0s');
 });
+
+test('the labels of sortable and plain headers line up', async ({ page }) => {
+  const tops = await tb(page, 'sort').evaluate((el) =>
+    [...el.shadowRoot.querySelectorAll('thead th')].map((th) => {
+      const text = document.createTreeWalker(th, NodeFilter.SHOW_TEXT, (n) => (n.data.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP)).nextNode();
+      const range = document.createRange();
+      range.selectNode(text);
+      return range.getBoundingClientRect().top;
+    }),
+  );
+  expect(tops).toHaveLength(5);
+  for (const top of tops) expect(Math.abs(top - tops[0])).toBeLessThanOrEqual(0.5);
+});
