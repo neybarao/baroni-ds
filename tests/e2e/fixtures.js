@@ -10,16 +10,24 @@ let api; // shared APIRequestContext for this worker
 
 const CDN = /^https:\/\/cdn\.jsdelivr\.net\/gh\/neybarao\/baroni-icons@([0-9a-f]{40})\/(.+)$/;
 
+/** GitHub sometimes answers 429 or 5xx for a moment: tries again for a few seconds before it gives up. */
+async function download(url) {
+  api ??= await request.newContext();
+  for (let wait = 500; ; wait *= 2) {
+    const res = await api.get(url);
+    if (res.ok()) return res.body();
+    if (wait > 8000 || (res.status() < 500 && res.status() !== 429)) throw new Error(`${res.status()} ${url}`);
+    await new Promise((done) => setTimeout(done, wait));
+  }
+}
+
 /** Serves the icon fonts to a page or a whole browser context. */
 export async function serveIcons(target) {
   await target.route(CDN, async (route) => {
     const [, commit, path] = route.request().url().match(CDN);
     const url = `https://raw.githubusercontent.com/neybarao/baroni-icons/${commit}/${path}`;
     if (!cache.has(url)) {
-      api ??= await request.newContext();
-      const res = await api.get(url);
-      if (!res.ok()) throw new Error(`${res.status()} ${url}`);
-      cache.set(url, await res.body());
+      cache.set(url, await download(url));
     }
     await route.fulfill({
       status: 200,
