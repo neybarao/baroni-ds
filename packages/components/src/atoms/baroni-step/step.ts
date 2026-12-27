@@ -51,7 +51,6 @@ export class BaroniStep extends BaroniElement {
       :host {
         display: flex;
         flex: 1 1 0;
-        min-inline-size: 0;
         font-size: var(--baroni-stepper-font-size);
         line-height: var(--baroni-stepper-line-height);
       }
@@ -59,6 +58,7 @@ export class BaroniStep extends BaroniElement {
         flex: 0 0 auto;
       }
       [part='step'] {
+        position: relative; /* keeps the visually hidden text inside, so it can't widen the page */
         display: flex;
         flex: 0 1 auto;
         align-items: flex-start;

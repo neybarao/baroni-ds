@@ -10,6 +10,7 @@ ${section('Import', importSnippet(tag))}
 ${section(
   'Default',
   example({
+    layout: 'column',
     html: `<baroni-app-header>
   <a slot="brand" href="#">Acme</a>
   <a href="#overview" aria-current="page">Overview</a>
@@ -24,6 +25,7 @@ ${section(
 ${section(
   'With a side navigation on small screens',
   example({
+    layout: 'column',
     html: `<baroni-app-header id="app-header" menu-button>
   <a slot="brand" href="#">Acme</a>
   <a href="#overview" aria-current="page">Overview</a>

@@ -47,7 +47,7 @@ Set `SITE_BASE=/baroni-ds/` to build for a sub-path (the workflow sets it from G
 | `theme.spec.js` | Light and dark: switching, changing page, Back and Forward, other tabs, the operating system. Right after a switch, every element must have the colors of a page opened in that mode |
 | `playground.spec.js` | Styles, preview, shared links, contrast and export |
 | `behavior.spec.js` | Customizing the landing page, search, density, command menu and phone navigation |
-| `pages.spec.js` | Every page in `src/nav.js`: no errors, light and dark, nothing wider than a phone. Every internal link exists |
+| `pages.spec.js` | Every page in `src/nav.js`: no errors, light and dark, nothing wider than a phone or cut off at its edge (390px and 320px). Every internal link exists |
 | `visual.spec.js` | Reference images in `tests/site/screenshots/`, Chromium only |
 
 New pages are covered as soon as they are in `src/nav.js`. When a bug is fixed, add a test that fails without the fix.

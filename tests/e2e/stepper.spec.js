@@ -75,3 +75,26 @@ test('horizontal steps run from right to left in RTL', async ({ page }) => {
     expect(Math.round(boxes[i].y)).toBe(Math.round(boxes[i - 1].y));
   }
 });
+
+test('a horizontal stepper that does not fit stacks, and goes back to one row when there is room', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  const rows = () => steps(page, 'narrow').evaluateAll((els) => new Set(els.map((e) => Math.round(e.getBoundingClientRect().y))).size);
+  const box = stepper(page, 'narrow').locator('..');
+  await expect.poll(rows).toBe(4);
+  await box.evaluate((el) => (el.style.maxInlineSize = '48rem'));
+  await expect.poll(rows).toBe(1);
+  await box.evaluate((el) => (el.style.maxInlineSize = '18rem'));
+  await expect.poll(rows).toBe(4);
+  // Nothing sticks out of the container.
+  expect(await box.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(0);
+  // The same inside a flex row, where items are as wide as their content.
+  await box.evaluate((el) => (el.style.display = 'flex'));
+  await expect.poll(rows).toBe(4);
+  await box.evaluate((el) => (el.style.maxInlineSize = '48rem'));
+  await expect.poll(rows).toBe(1);
+  // A longer label that no longer fits.
+  await steps(page, 'narrow').nth(0).evaluate((el) => (el.textContent = 'Donaudampfschifffahrtsgesellschaft'.repeat(3)));
+  await expect.poll(rows).toBe(4);
+  expect(errors).toEqual([]);
+});

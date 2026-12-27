@@ -33,7 +33,7 @@ ${section(
 ${section(
   'Vertical',
   example({ html: steps(' current="2" orientation="vertical"', true) }),
-  'Use <code>orientation="vertical"</code> on narrow screens, with many steps or with long descriptions. A horizontal stepper with more than four or five steps gets crowded on phones.',
+  'Use <code>orientation="vertical"</code> with many steps or long descriptions. A horizontal stepper that does not fit its container, for example on a phone, stacks its steps like this by itself, and goes back to one row when there is room.',
 )}
 ${section(
   'Moving between steps',

@@ -30,7 +30,8 @@ export const Overview = {
         ${section('Default', html`Set ${code('current')} to the number of the step the person is on. Steps before it show a check mark.`, box(checkout('default', { links: true })))}
         ${section('Descriptions', html`Add ${code('description')} for a short hint under each label.`, box(checkout('desc', { desc: true, current: 3 })))}
         ${section('Error', html`${code('error')} marks a step with a problem.`, box(checkout('error', { error: true, current: 3 })))}
-        ${section('Vertical', html`${code('orientation="vertical"')} for narrow screens or long descriptions.`, box(checkout('vertical', { orientation: 'vertical', desc: true }), '24rem'))}
+        ${section('Vertical', html`${code('orientation="vertical"')} for long descriptions.`, box(checkout('vertical', { orientation: 'vertical', desc: true }), '24rem'))}
+        ${section('Narrow', html`A horizontal stepper that does not fit stacks its steps.`, box(checkout('narrow', { links: true }), '18rem'))}
         ${section('Done', html`A ${code('current')} past the last step shows every step as completed.`, box(checkout('done', { current: 5 })))}
       `,
       'Components',

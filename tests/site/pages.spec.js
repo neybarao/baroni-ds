@@ -22,9 +22,34 @@ for (const path of paths) {
     await page.emulateMedia({ colorScheme: 'dark' });
     await expectLook(page, 'dark');
 
-    await page.setViewportSize({ width: 390, height: 844 });
-    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth), 'nothing wider than the screen').toBeLessThanOrEqual(390);
+    // A common phone, and the narrowest screen WCAG asks for (1.4.10 Reflow).
+    for (const width of [390, 320]) {
+      await page.setViewportSize({ width, height: 844 });
+      await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth), `nothing wider than a ${width}px screen`).toBeLessThanOrEqual(width);
+      await expect.poll(() => page.evaluate(cutOff), `nothing cut off at the edge of a ${width}px screen`).toEqual([]);
+    }
   });
+}
+
+/** Visible elements that go past the edge of the screen and cannot be scrolled to, inside components too. */
+function cutOff() {
+  const parent = (node) => node.assignedSlot ?? node.parentElement ?? node.getRootNode().host;
+  const scrolls = (node) => {
+    for (let n = node; n; n = parent(n)) if (['auto', 'scroll'].includes(getComputedStyle(n).overflowX)) return true;
+    return false;
+  };
+  const found = [];
+  const walk = (node) => {
+    if (!node.checkVisibility()) return;
+    const { width, height, right } = node.getBoundingClientRect();
+    if (width > 2 && height > 2 && right > innerWidth + 1 && getComputedStyle(node).position !== 'fixed' && !scrolls(node)) {
+      found.push(`${node.localName}#${node.id} in ${node.getRootNode().host?.localName ?? 'the page'} ends at ${Math.round(right)}px`);
+      return;
+    }
+    [...(node.shadowRoot?.children ?? []), ...node.children].forEach(walk);
+  };
+  walk(document.body);
+  return found;
 }
 
 test('every internal link, file and #section exists', async ({}, info) => {

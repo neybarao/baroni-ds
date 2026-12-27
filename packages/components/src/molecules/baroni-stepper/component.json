@@ -14,7 +14,7 @@
     "orientation": {
       "type": "'horizontal' | 'vertical'",
       "default": "horizontal",
-      "description": "Use vertical on narrow screens or with long descriptions."
+      "description": "horizontal stacks by itself when the steps do not fit; vertical is always stacked. Use vertical with long descriptions."
     },
     "label": {
       "type": "string",
@@ -49,6 +49,7 @@
   },
   "tokens": [],
   "accessibility": [
+    "On narrow containers a horizontal stepper stacks its steps, so every label stays readable (reflow).",
     "An ordered list (role=list) named by label; each step is a listitem.",
     "The stepper only shows progress: it does not move between steps or manage focus. When the page moves to the next step, move focus to that step's heading or form.",
     "Steps with href are links, for going back to a completed step; leave upcoming steps without links."

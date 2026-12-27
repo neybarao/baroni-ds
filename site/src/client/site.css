@@ -157,8 +157,9 @@ kbd { font-size: var(--baroni-text-xs-size); line-height: var(--baroni-text-xs-l
   padding: var(--baroni-space-xl); background: var(--baroni-color-background-surface);
   color: var(--baroni-color-text-primary);
 }
-.example-preview[data-layout="stack"] { flex-direction: column; align-items: stretch; }
-.example-preview[data-layout="stack"] > * { max-inline-size: 24rem; }
+.example-preview > * { max-inline-size: 100%; }
+.example-preview:is([data-layout="stack"], [data-layout="column"]) { flex-flow: column nowrap; align-items: stretch; }
+.example-preview[data-layout="stack"] > * { max-inline-size: min(24rem, 100%); }
 .example-preview[data-layout="center"] { justify-content: center; }
 .example-preview[data-layout="grid"] { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); align-items: start; }
 .example-preview[data-layout="free"] { display: block; }
@@ -309,6 +310,10 @@ a.card:hover { color: var(--baroni-color-text-primary); border-color: var(--baro
   .scale { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .pager-link { min-inline-size: 0; }
   .explainer-frame { display: none; }
+}
+@media (max-width: 22rem) {
+  /* Only the mark; the name stays for screen readers. */
+  .brand > span:not(.brand-sub) { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 @media (prefers-reduced-motion: reduce) {
   .motion-demo.play .motion-dot { transition-duration: 0ms; }
