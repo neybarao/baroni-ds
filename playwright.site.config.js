@@ -4,6 +4,8 @@ import { defineConfig, devices } from '@playwright/test';
 
 const executablePath = process.env.CHROME_PATH || undefined;
 const base = process.env.SITE_BASE ?? '/';
+// Text looks the same on every Linux, whatever its font settings, so the reference images match.
+const args = ['--font-render-hinting=none', '--disable-lcd-text', '--disable-font-subpixel-positioning'];
 const visual = /visual\.spec\.js/;
 
 export default defineConfig({
@@ -19,7 +21,7 @@ export default defineConfig({
   },
   projects: [
     // Playwright turns off the browser's Back/Forward memory (bfcache) by default. Visitors have it, so the tests do too.
-    { name: 'chromium', use: { ...devices['Desktop Chrome'], launchOptions: { executablePath, ignoreDefaultArgs: ['--disable-back-forward-cache'] } } },
+    { name: 'chromium', use: { ...devices['Desktop Chrome'], launchOptions: { executablePath, args, ignoreDefaultArgs: ['--disable-back-forward-cache'] } } },
     ...(process.env.CI || process.env.ALL_BROWSERS
       ? [
           { name: 'firefox', testIgnore: visual, use: { ...devices['Desktop Firefox'] } },
