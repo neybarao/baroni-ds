@@ -2,6 +2,7 @@ name: Docs site
 
 # Builds the documentation site (site/) and publishes it to GitHub Pages.
 # One-time setup: repository Settings > Pages > Source: GitHub Actions.
+# The regression tests (tests/site) run on the built files first: if one fails, the published site stays as it was.
 # Until Pages is enabled, the site is still built (so broken pages are caught) but not deployed.
 
 on:
@@ -40,13 +41,27 @@ jobs:
         env:
           SITE_BASE: ${{ steps.pages.outcome == 'success' && steps.pages.outputs.base_path || '/baroni-ds' }}/
           SITE_URL: ${{ steps.pages.outcome == 'success' && steps.pages.outputs.origin || 'https://neybarao.github.io' }}
+      - name: Regression tests of the site, in Chromium, Firefox and WebKit
+        run: |
+          npx playwright install --with-deps chromium firefox webkit
+          npx playwright test -c playwright.site.config.js
+        env:
+          SITE_BASE: ${{ steps.pages.outcome == 'success' && steps.pages.outputs.base_path || '/baroni-ds' }}/
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: site-test-report
+          path: |
+            playwright-report
+            test-results
+          retention-days: 14
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site/dist
 
   deploy:
     needs: build
-    if: needs.build.outputs.pages-enabled == 'true'
+    if: needs.build.outputs.pages-enabled == 'true' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

@@ -51,6 +51,7 @@ stories/foundations/      Storybook foundations pages
 stories/components/       one story file per component
 docs/guidelines/          how-to guides and the list of automated checks
 tests/e2e/                Playwright: CSS behavior in a real browser + Storybook smoke test
+tests/site/               Playwright: regression tests of the public website, run before every deploy
 site/                     public docs website (GitHub Pages); pages in site/src/pages, see site/README.md
 ```
 
@@ -63,6 +64,7 @@ site/                     public docs website (GitHub Pages); pages in site/src/
 | `npm run figma:export` | Writes the Figma sync scripts to `packages/tokens/dist/figma` (see docs/tokens.md) |
 | `npm test` | Builds tokens and runs the unit tests |
 | `npm run test:e2e` | Builds Storybook and runs the Playwright tests (set `CHROME_PATH` to use an installed Chrome) |
+| `npm run test:site` | Builds the docs website and runs its regression tests (`tests/site/`, see `site/README.md`) |
 | `npm run storybook` | Opens Storybook on http://localhost:6006 |
 | `npm run typecheck` | Type-checks the components |
 | `npm run docs:build` | Builds the docs website into `site/dist` (`npm run docs:preview` serves it) |
@@ -79,6 +81,7 @@ site/                     public docs website (GitHub Pages); pages in site/src/
 A change is done only when:
 
 - `npm test`, `npm run typecheck` and `npm run test:e2e` pass (CI runs them on every push to `main`);
+- `npm run test:site` passes if the site or a component changed (it runs before every deploy);
 - docs, `component.json` and the decision log match the code;
 - Figma is synced if tokens or components changed;
 - the docs website page exists for a new component (`site/src/pages/components/`, listed in `site/src/nav.js`);

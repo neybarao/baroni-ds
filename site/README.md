@@ -33,9 +33,30 @@ The root of the site presents the system and lets visitors restyle it live.
 | Command | What it does |
 |---|---|
 | `npm run docs:build` | Builds tokens and the site into `site/dist` |
+| `npm run test:site` | Builds the site and runs its regression tests |
 | `npm run docs:preview` | Serves `site/dist` on http://localhost:4173 |
 
 Set `SITE_BASE=/baroni-ds/` to build for a sub-path (the workflow sets it from GitHub Pages).
+
+## Regression tests
+
+`tests/site/` tests the built site in a real browser. The Docs site workflow runs it in Chromium, Firefox and WebKit before every deploy; if a test fails, the published site stays as it was.
+
+| File | What it protects |
+|---|---|
+| `theme.spec.js` | Light and dark: switching, changing page, Back and Forward, other tabs, the operating system. Right after a switch, every element must have the colors of a page opened in that mode |
+| `playground.spec.js` | Styles, preview, shared links, contrast and export |
+| `behavior.spec.js` | Customizing the landing page, search, density, command menu and phone navigation |
+| `pages.spec.js` | Every page in `src/nav.js`: no errors, light and dark, nothing wider than a phone. Every internal link exists |
+| `visual.spec.js` | Reference images in `tests/site/screenshots/`, Chromium only |
+
+New pages are covered as soon as they are in `src/nav.js`. When a bug is fixed, add a test that fails without the fix.
+
+When the look changes on purpose, make the images again on Linux, look at each one and commit them with the change:
+
+```sh
+npm run docs:build && npx playwright test -c playwright.site.config.js visual --update-snapshots
+```
 
 ## The "How it works" explainer
 

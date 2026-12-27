@@ -151,7 +151,7 @@ kbd { font-size: var(--baroni-text-xs-size); line-height: var(--baroni-text-xs-l
 .badge[data-tone="warning"] { background: var(--baroni-color-feedback-warning-subtle); color: var(--baroni-color-feedback-warning-text); border-color: transparent; }
 
 /* Examples */
-.example { margin-block: var(--baroni-space-md) var(--baroni-space-lg); border: var(--baroni-border-width-sm) solid var(--baroni-color-border-default); border-radius: var(--baroni-radius-lg); overflow: hidden; }
+.example { position: relative; margin-block: var(--baroni-space-md) var(--baroni-space-lg); border: var(--baroni-border-width-sm) solid var(--baroni-color-border-default); border-radius: var(--baroni-radius-lg); overflow: hidden; }
 .example-preview {
   display: flex; flex-wrap: wrap; align-items: center; gap: var(--baroni-space-md);
   padding: var(--baroni-space-xl); background: var(--baroni-color-background-surface);
@@ -291,7 +291,7 @@ a.card:hover { color: var(--baroni-color-text-primary); border-color: var(--baro
   .shell { grid-template-columns: minmax(0, 1fr); }
   .menu-button { display: inline-flex; }
   .sidebar {
-    display: none; position: fixed; inset: 4rem 0 0 0; z-index: var(--baroni-z-index-overlay); block-size: auto;
+    display: none; position: fixed; inset: 4rem 0 0 0; align-self: stretch; z-index: var(--baroni-z-index-overlay); block-size: auto;
     background: var(--baroni-color-background-canvas); border: 0;
   }
   .sidebar.open { display: block; }

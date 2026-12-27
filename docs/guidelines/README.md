@@ -34,6 +34,7 @@ Text can be ignored; a failing test cannot. These checks run in CI on every push
 | `component.json` is complete and matches the JSDoc (`@attr`, `@cssprop`) and the token list | `packages/components/test/conventions.test.js` |
 | Component is exported (`src/index.ts`, `package.json` exports), listed in its level README, has a story and a Playwright test | `packages/components/test/conventions.test.js` |
 | Real browser behavior: themes, density, reduced motion, keyboard, forms | `tests/e2e/*.spec.js` |
+| Public website: light and dark, playground, navigation, links, reference images | `tests/site/*.spec.js` |
 
 ### The escape hatch
 

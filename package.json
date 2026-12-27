@@ -16,6 +16,7 @@
     "palette": "npm run palette -w @neybarao/baroni-tokens",
     "test": "npm run build:tokens && vitest run",
     "test:e2e": "npm run build-storybook && playwright test",
+    "test:site": "npm run docs:build && playwright test -c playwright.site.config.js",
     "typecheck": "npm run typecheck -w @neybarao/baroni-components",
     "storybook": "npm run build:tokens && storybook dev -p 6006",
     "build-storybook": "npm run build:tokens && storybook build -o storybook-static",

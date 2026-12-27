@@ -10,23 +10,28 @@ let api; // shared APIRequestContext for this worker
 
 const CDN = /^https:\/\/cdn\.jsdelivr\.net\/gh\/neybarao\/baroni-icons@([0-9a-f]{40})\/(.+)$/;
 
+/** Serves the icon fonts to a page or a whole browser context. */
+export async function serveIcons(target) {
+  await target.route(CDN, async (route) => {
+    const [, commit, path] = route.request().url().match(CDN);
+    const url = `https://raw.githubusercontent.com/neybarao/baroni-icons/${commit}/${path}`;
+    if (!cache.has(url)) {
+      api ??= await request.newContext();
+      const res = await api.get(url);
+      if (!res.ok()) throw new Error(`${res.status()} ${url}`);
+      cache.set(url, await res.body());
+    }
+    await route.fulfill({
+      status: 200,
+      body: cache.get(url),
+      headers: { 'content-type': path.endsWith('.woff2') ? 'font/woff2' : 'text/css', 'access-control-allow-origin': '*' },
+    });
+  });
+}
+
 export const test = base.extend({
   page: async ({ page }, use) => {
-    await page.route(CDN, async (route) => {
-      const [, commit, path] = route.request().url().match(CDN);
-      const url = `https://raw.githubusercontent.com/neybarao/baroni-icons/${commit}/${path}`;
-      if (!cache.has(url)) {
-        api ??= await request.newContext();
-        const res = await api.get(url);
-        if (!res.ok()) throw new Error(`${res.status()} ${url}`);
-        cache.set(url, await res.body());
-      }
-      await route.fulfill({
-        status: 200,
-        body: cache.get(url),
-        headers: { 'content-type': path.endsWith('.woff2') ? 'font/woff2' : 'text/css', 'access-control-allow-origin': '*' },
-      });
-    });
+    await serveIcons(page);
     await use(page);
     await page.unrouteAll({ behavior: 'ignoreErrors' });
   },
