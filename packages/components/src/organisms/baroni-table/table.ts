@@ -177,6 +177,11 @@ export class BaroniTable extends BaroniElement {
       tbody th {
         font-weight: inherit;
       }
+      /* A badge as tall as the line, centered on the text, would push the line open by a pixel. This keeps the row on the grid. */
+      td > :is(baroni-badge, baroni-tag),
+      tbody th > :is(baroni-badge, baroni-tag) {
+        margin-block: calc(-1 * var(--baroni-space-3xs));
+      }
       .align-center { text-align: center; }
       .align-end { text-align: end; }
       :host([striped]) tbody tr:nth-child(even) {

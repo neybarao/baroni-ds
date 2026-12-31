@@ -19,6 +19,13 @@ test('is a table named by its caption, with column and row headers', async ({ pa
   await expect(t.getByRole('row')).toHaveCount(6);
 });
 
+test('a badge does not make its row taller than the grid', async ({ page }) => {
+  const heights = await tb(page, 'sort').evaluate((el) => [...el.shadowRoot.querySelectorAll('tbody tr')].map((tr) => tr.getBoundingClientRect().height));
+  expect(heights).toHaveLength(5);
+  // 24px line + 2 x 8px padding, plus the 1px line, of which a row may hold only half.
+  for (const h of heights) expect([40, 40.5, 41]).toContain(h);
+});
+
 test('sorts ascending, then descending, with aria-sort and empty values last', async ({ page }) => {
   const t = tb(page, 'sort');
   await t.evaluate((el) => el.addEventListener('baroni-sort', (e) => (window.__sorts = [...(window.__sorts || []), e.detail])));
