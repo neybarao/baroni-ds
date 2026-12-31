@@ -12,7 +12,7 @@
     }
   },
   "text": {
-    "$description": "Type scale. Each size pairs a font size with a line-height on the 4px grid.",
+    "$description": "Type scale. Each size pairs a font size with a line-height on the 8pt grid.",
     "weight": {
       "$type": "fontWeight",
       "regular": {
@@ -45,7 +45,7 @@
       },
       "line-height": {
         "$type": "dimension",
-        "$value": "{font.line-height.20}"
+        "$value": "{font.line-height.24}"
       }
     },
     "md": {
@@ -65,7 +65,7 @@
       },
       "line-height": {
         "$type": "dimension",
-        "$value": "{font.line-height.28}"
+        "$value": "{font.line-height.24}"
       }
     },
     "xl": {
@@ -75,7 +75,7 @@
       },
       "line-height": {
         "$type": "dimension",
-        "$value": "{font.line-height.28}"
+        "$value": "{font.line-height.24}"
       }
     },
     "2xl": {
@@ -95,7 +95,7 @@
       },
       "line-height": {
         "$type": "dimension",
-        "$value": "{font.line-height.36}"
+        "$value": "{font.line-height.40}"
       }
     },
     "4xl": {
@@ -105,7 +105,7 @@
       },
       "line-height": {
         "$type": "dimension",
-        "$value": "{font.line-height.44}"
+        "$value": "{font.line-height.40}"
       }
     },
     "5xl": {
@@ -125,7 +125,7 @@
       },
       "line-height": {
         "$type": "dimension",
-        "$value": "{font.line-height.68}"
+        "$value": "{font.line-height.72}"
       }
     }
   },

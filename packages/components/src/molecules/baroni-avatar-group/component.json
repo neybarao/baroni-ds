@@ -17,7 +17,7 @@
   "cssProperties": { "--baroni-avatar-ring-color": "Ring that separates overlapping avatars; set it to the surface behind the group (default: canvas)" },
   "events": {},
   "methods": {},
-  "tokens": ["avatar.ring.color", "avatar.ring.width", "avatar.size.*", "avatar.radius.circle", "avatar.radius.square"],
+  "tokens": ["avatar.ring.color", "avatar.ring.width", "avatar.size.*", "avatar.overlap.*", "avatar.radius.circle", "avatar.radius.square"],
   "accessibility": [
     "The row is a group (role=group) named by label.",
     "Each avatar keeps its own name, so a screen reader lists the people in order. The \"+N\" avatar is named by more-label (\"5 more\").",

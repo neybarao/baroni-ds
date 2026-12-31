@@ -89,7 +89,7 @@ export const Contrast = {
           ${rows.map(
             (r) => html`<tr>
               <td>
-                <div style="background:var(${r.bg.cssVar});color:var(${r.fg.cssVar});padding:var(--baroni-space-xs) var(--baroni-space-sm);border-radius:var(--baroni-radius-sm);${r.use === 'non-text' ? `box-shadow: inset 0 0 0 2px var(${r.fg.cssVar});color:var(--baroni-color-text-primary)` : ''}">
+                <div style="background:var(${r.bg.cssVar});color:var(${r.fg.cssVar});padding:var(--baroni-space-xs) var(--baroni-space-md);border-radius:var(--baroni-radius-sm);${r.use === 'non-text' ? `box-shadow: inset 0 0 0 2px var(${r.fg.cssVar});color:var(--baroni-color-text-primary)` : ''}">
                   ${r.use === 'text' ? 'Aa Sample' : 'Border'}
                 </div>
               </td>

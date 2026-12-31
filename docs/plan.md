@@ -20,7 +20,7 @@ Status: **approved 2026-12-17, in development.** Steps 1 and 2 are done, includi
 - Brand theming: editable primitives and an OKLCH generator that builds a 50 to 950 scale from one brand color (D32).
 - Typography (Geist, Geist Mono; D10, D30), spacing, radius, elevation `xs` to `xl` (D40), breakpoints (D38), motion (D39) and named z-index layers (D41).
 - Three tiers: primitive, semantic and component tokens; components use only semantic and component tokens (D19).
-- T-shirt size scales (`2xs` to `2xl`) on a base-4 grid; line-heights always multiples of 4 (D20 to D22).
+- T-shirt size scales (`2xs` to `2xl`) on an 8pt grid with 4 and 2 as smaller steps, line-heights included (D20, D22, D134).
 - Build step (Style Dictionary) that converts px token values to rem for code (D23).
 - Density modes: compact, default, comfortable (D24).
 - Sync from the repository to Figma Variables and styles with `npm run figma:export` plus the Figma MCP (D26). First sync done 2026-12-17.

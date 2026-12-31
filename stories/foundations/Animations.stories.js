@@ -11,7 +11,7 @@ export default {
 };
 
 const box = 'inline-size:4rem;block-size:4rem;border-radius:var(--baroni-radius-md);background:var(--baroni-color-brand-default)';
-const demo = (name) => html`<div style="display:grid;gap:var(--baroni-space-sm);justify-items:center">
+const demo = (name) => html`<div style="display:grid;gap:var(--baroni-space-md);justify-items:center">
   <div data-box=${name} style=${box}></div>
   <baroni-button size="sm" variant="secondary" type="button" @click=${(e) => animate(e.currentTarget.previousElementSibling, name)}>${name}</baroni-button>
 </div>`;

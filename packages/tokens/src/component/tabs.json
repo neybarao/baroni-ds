@@ -60,7 +60,7 @@
       },
       "padding-inline": {
         "$type": "dimension",
-        "$value": "{space.sm}"
+        "$value": "{space.md}"
       },
       "icon-gap": {
         "$type": "dimension",
@@ -68,7 +68,7 @@
       },
       "icon-size": {
         "$type": "dimension",
-        "$value": "{size.icon.sm}"
+        "$value": "{size.icon.xs}"
       },
       "radius": {
         "$type": "dimension",

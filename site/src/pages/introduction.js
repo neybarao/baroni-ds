@@ -5,7 +5,7 @@ export const description =
   'A design system for web apps on desktop, mobile web and PWA: design tokens, Web Components and Figma, kept in sync from one source of truth.';
 
 const card = (href, icon, title, text) =>
-  `<a class="card" href="${href}"><span class="card-title"><baroni-icon name="${icon}" size="sm"></baroni-icon>${title}</span><p>${text}</p></a>`;
+  `<a class="card" href="${href}"><span class="card-title"><baroni-icon name="${icon}" size="xs"></baroni-icon>${title}</span><p>${text}</p></a>`;
 
 export const body = () => `
 ${section(

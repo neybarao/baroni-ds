@@ -10,7 +10,7 @@ const opener = (label, variant = 'secondary') =>
   html`<baroni-button variant=${variant} type="button" @click=${(e) => e.currentTarget.nextElementSibling.show()}>${label}</baroni-button>`;
 const closeFrom = (e) => e.currentTarget.closest('baroni-drawer').hide();
 const filters = (attrs = {}) => html`<baroni-drawer data-d=${attrs.id ?? 'filters'} heading="Filters" placement=${attrs.placement ?? 'end'} size=${attrs.size ?? 'md'}>
-  <div style="display:grid;gap:var(--baroni-space-sm)">
+  <div style="display:grid;gap:var(--baroni-space-md)">
     <baroni-checkbox label="In stock"></baroni-checkbox>
     <baroni-checkbox label="Free shipping"></baroni-checkbox>
     <baroni-checkbox label="On sale"></baroni-checkbox>

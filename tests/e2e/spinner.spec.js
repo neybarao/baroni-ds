@@ -14,7 +14,7 @@ test('is a progressbar named "Loading" by default', async ({ page }) => {
 });
 
 test('sizes match the icon sizes and it turns', async ({ page }) => {
-  const want = { xs: 16, sm: 20, md: 24, lg: 32, xl: 40 };
+  const want = { xs: 16, sm: 16, md: 24, lg: 32, xl: 40 };
   for (const [s, px] of Object.entries(want)) {
     const r = await page.locator(`baroni-spinner[data-size="${s}"]`).evaluate((el) => {
       const b = el.shadowRoot.querySelector('[part="base"]');

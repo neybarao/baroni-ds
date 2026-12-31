@@ -70,7 +70,7 @@ export class BaroniSwitch extends BaroniElement {
     BaroniElement.baseStyles,
     css`
       :host {
-        --_box: var(--baroni-choice-size-md);
+        --_box: var(--baroni-choice-switch-size-md);
         --_track: var(--baroni-choice-switch-track-width-md);
         --_font-size: var(--baroni-choice-label-font-size-md);
         --_line-height: var(--baroni-choice-label-line-height-md);
@@ -81,13 +81,13 @@ export class BaroniSwitch extends BaroniElement {
         min-inline-size: 0;
       }
       :host([size='sm']) {
-        --_box: var(--baroni-choice-size-sm);
+        --_box: var(--baroni-choice-switch-size-sm);
         --_track: var(--baroni-choice-switch-track-width-sm);
         --_font-size: var(--baroni-choice-label-font-size-sm);
         --_line-height: var(--baroni-choice-label-line-height-sm);
       }
       :host([size='lg']) {
-        --_box: var(--baroni-choice-size-lg);
+        --_box: var(--baroni-choice-switch-size-lg);
         --_track: var(--baroni-choice-switch-track-width-lg);
         --_font-size: var(--baroni-choice-label-font-size-lg);
         --_line-height: var(--baroni-choice-label-line-height-lg);
@@ -180,7 +180,7 @@ export class BaroniSwitch extends BaroniElement {
         gap: var(--baroni-input-gap);
         color: var(--baroni-input-color-error);
       }
-      [part='error'] baroni-icon { font-size: var(--baroni-input-help-line-height); }
+      [part='error'] baroni-icon { font-size: var(--baroni-input-icon-size-sm); margin-block: calc((var(--baroni-input-help-line-height) - var(--baroni-input-icon-size-sm)) / 2); }
     `,
   ];
 

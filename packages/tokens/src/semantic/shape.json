@@ -5,9 +5,9 @@
     "xs": { "$value": "{dimension.2}" },
     "sm": { "$value": "{dimension.4}" },
     "md": { "$value": "{dimension.8}" },
-    "lg": { "$value": "{dimension.12}" },
-    "xl": { "$value": "{dimension.16}" },
-    "2xl": { "$value": "{dimension.24}" },
+    "lg": { "$value": "{dimension.16}" },
+    "xl": { "$value": "{dimension.24}" },
+    "2xl": { "$value": "{dimension.32}" },
     "full": { "$value": "{dimension.9999}" }
   },
   "border-width": {

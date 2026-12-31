@@ -67,7 +67,7 @@ export const Overview = {
         ${section(
           'In a form',
           html`Submits the ISO date and returns to its initial value on reset.`,
-          html`<form data-form lang="en-US" style="display:grid;gap:var(--baroni-space-sm);max-inline-size:20rem;padding-block-end:24rem">
+          html`<form data-form lang="en-US" style="display:grid;gap:var(--baroni-space-md);max-inline-size:20rem;padding-block-end:24rem">
             <baroni-date-picker label="Due date" name="due" value="2026-12-31" required></baroni-date-picker>
             <div><button type="reset">Reset</button></div>
           </form>`,

@@ -1,12 +1,12 @@
 {
   "space": {
     "$type": "dimension",
-    "$description": "Gaps, margins and paddings between and inside elements. T-shirt sizes on the base-4 grid.",
+    "$description": "Gaps, margins and paddings between and inside elements. T-shirt sizes on the 8pt grid (4 and 2 for fine details).",
     "none": { "$value": "{dimension.0}" },
     "3xs": { "$value": "{dimension.2}" },
     "2xs": { "$value": "{dimension.4}" },
     "xs": { "$value": "{dimension.8}" },
-    "sm": { "$value": "{dimension.12}" },
+    "sm": { "$value": "{dimension.8}", "$description": "Deprecated: same as space.xs since the 8pt grid (it was 12px). Use space.xs or space.md." },
     "md": { "$value": "{dimension.16}" },
     "lg": { "$value": "{dimension.24}" },
     "xl": { "$value": "{dimension.32}" },

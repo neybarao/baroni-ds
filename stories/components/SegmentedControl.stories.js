@@ -61,7 +61,7 @@ export const Overview = {
         ${section(
           'In a form',
           html`Form-associated: submits ${code('name=value')} and restores the initial value on reset.`,
-          html`<form data-form style="display:flex;gap:var(--baroni-space-sm);align-items:center">
+          html`<form data-form style="display:flex;gap:var(--baroni-space-xs);align-items:center">
             <baroni-segmented-control label="Theme" name="theme" value="light" full-width style="inline-size:20rem">
               <baroni-segment value="light">Light</baroni-segment>
               <baroni-segment value="dark">Dark</baroni-segment>

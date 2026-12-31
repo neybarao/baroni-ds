@@ -18,20 +18,20 @@
     },
     "padding-inline": {
       "xs": {
-        "$value": "{dimension.12}"
+        "$value": "{dimension.8}"
       },
       "sm": {
         "$value": "{dimension.16}"
       },
       "md": {
-        "$value": "{dimension.20}"
+        "$value": "{dimension.24}"
       },
       "lg": {
         "$value": "{dimension.24}"
       }
     },
     "gap": {
-      "$value": "{dimension.12}"
+      "$value": "{dimension.8}"
     }
   }
 }

@@ -10,7 +10,7 @@ export const Spacing = {
   render: (_, { globals }) =>
     page(
       'Spacing',
-      'Gaps, margins and paddings in t-shirt sizes on the base-4 grid. Designers see px in Figma; code uses rem, so spacing grows with the user’s font size.',
+      'Gaps, margins and paddings in t-shirt sizes on the 8pt grid (4 and 2 for fine details). Designers see px in Figma; code uses rem, so spacing grows with the user’s font size.',
       html`<table class="bf-table">
         <thead><tr><th>Token</th><th>px</th><th>rem</th><th></th></tr></thead>
         <tbody>

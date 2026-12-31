@@ -29,7 +29,7 @@ export const Overview = {
       'Avatar group overview',
       intro,
       html`
-        ${section('All avatars', 'Each avatar overlaps the previous one by a quarter of its size.', html`<baroni-avatar-group data-group="all" label="Project members">${people(4)}</baroni-avatar-group>`)}
+        ${section('All avatars', 'Each avatar overlaps the previous one by a fixed step of the grid.', html`<baroni-avatar-group data-group="all" label="Project members">${people(4)}</baroni-avatar-group>`)}
         ${section(
           'Overflow',
           html`With ${code('max="3"')}, three avatars show and the other three are counted in "+3".`,

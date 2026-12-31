@@ -4,7 +4,7 @@
       "$type": "dimension",
       "$description": "Icon sizes. Baroni Icons are drawn on a 24px grid, so md (24px) is the native size.",
       "xs": { "$value": "{dimension.16}" },
-      "sm": { "$value": "{dimension.20}" },
+      "sm": { "$value": "{dimension.16}", "$description": "Deprecated: same as xs since the 8pt grid (it was 20px). Use xs or md." },
       "md": { "$value": "{dimension.24}" },
       "lg": { "$value": "{dimension.32}" },
       "xl": { "$value": "{dimension.40}" }

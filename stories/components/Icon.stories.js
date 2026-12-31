@@ -112,11 +112,11 @@ export const Catalog = {
           placeholder="Search icons"
           aria-label="Search icons"
           @input=${filter}
-          style="inline-size:100%;max-inline-size:24rem;margin-block-end:var(--baroni-space-lg);padding:var(--baroni-space-xs) var(--baroni-space-sm);font:inherit;color:inherit;background:var(--baroni-color-background-surface);border:var(--baroni-border-width-sm) solid var(--baroni-color-border-default);border-radius:var(--baroni-radius-md)"
+          style="inline-size:100%;max-inline-size:24rem;margin-block-end:var(--baroni-space-lg);padding:var(--baroni-space-xs) var(--baroni-space-md);font:inherit;color:inherit;background:var(--baroni-color-background-surface);border:var(--baroni-border-width-sm) solid var(--baroni-color-border-default);border-radius:var(--baroni-radius-md)"
         />
         <div style="display:grid;gap:var(--baroni-space-xs);grid-template-columns:repeat(auto-fill,minmax(8rem,1fr))">
           ${ICON_NAMES.map(
-            (n) => html`<div data-icon=${n} class="bf-card" style="display:grid;justify-items:center;gap:var(--baroni-space-xs);padding:var(--baroni-space-sm)">
+            (n) => html`<div data-icon=${n} class="bf-card" style="display:grid;justify-items:center;gap:var(--baroni-space-xs);padding:var(--baroni-space-md)">
               <baroni-icon name=${n}></baroni-icon><span class="bf-muted" style="text-align:center;overflow-wrap:anywhere">${n}</span>
             </div>`,
           )}

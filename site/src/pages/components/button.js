@@ -70,7 +70,7 @@ ${section(
     html: `
 <form onsubmit="event.preventDefault(); this.querySelector('output').value = 'Submitted'">
   <baroni-text-field label="Email" type="email" name="email" required></baroni-text-field>
-  <p style="display:flex;gap:var(--baroni-space-sm);align-items:center">
+  <p style="display:flex;gap:var(--baroni-space-xs);align-items:center">
     <baroni-button>Subscribe</baroni-button>
     <baroni-button variant="ghost" type="reset">Reset</baroni-button>
     <output></output>

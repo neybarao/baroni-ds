@@ -54,7 +54,7 @@ test('tracks follow the size tokens and rows are at least 24px high', async ({ p
       return [t.width, t.height, el.shadowRoot.querySelector('.row').getBoundingClientRect().height];
     }),
   );
-  expect(sizes.map(([w, h]) => [w, h])).toEqual([[32, 16], [40, 20], [48, 24]]);
+  expect(sizes.map(([w, h]) => [w, h])).toEqual([[32, 16], [48, 24], [48, 24]]);
   for (const [, , row] of sizes) expect(row).toBeGreaterThanOrEqual(24);
 });
 

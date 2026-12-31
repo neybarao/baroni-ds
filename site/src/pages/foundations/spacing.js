@@ -1,15 +1,15 @@
 import { section, table, code, esc } from '../../lib/html.js';
 import { group, px } from '../../lib/data.js';
 
-export const description = 'Everything sits on a base-4 grid. Spacing, sizes and radius use T-shirt names so values can change without renaming.';
+export const description = 'Everything sits on an 8pt grid. Spacing, sizes and radius use T-shirt names so values can change without renaming.';
 
 export const body = () => `
 ${section(
-  'Base-4 grid',
+  '8pt grid',
   `<ul class="checklist">
-  <li>Spacing, heights and radius are multiples of 4px: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64.</li>
-  <li><code>2px</code> is the only half-step, for borders and fine details. <code>1px</code> is only for hairlines.</li>
-  <li>Line-heights are always multiples of 4, even when font sizes are not.</li>
+  <li>Spacing, heights and radius are multiples of 8px: 8, 16, 24, 32, 40, 48, 56, 64.</li>
+  <li><code>4px</code> and <code>2px</code> are the only smaller steps, for tight gaps, small corners and fine details. <code>1px</code> is only for hairlines.</li>
+  <li>Line-heights are always multiples of 8, even when font sizes are not.</li>
   <li>Figma uses px; code uses rem (px / 16), converted at build time.</li>
 </ul>`,
 )}

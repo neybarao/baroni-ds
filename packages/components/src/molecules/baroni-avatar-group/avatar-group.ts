@@ -41,23 +41,23 @@ export class BaroniAvatarGroup extends BaroniElement {
   static override styles = [
     BaroniElement.baseStyles,
     css`
-      /* Each avatar overlaps the previous one by a quarter of its size (D70). */
+      /* Each avatar overlaps the previous one by a set amount per size (D70, D134). */
       :host {
         display: inline-flex;
         vertical-align: middle;
-        --_overlap: calc(var(--baroni-avatar-size-md) / -4);
+        --_overlap: calc(-1 * var(--baroni-avatar-overlap-md));
       }
       :host([size='xs']) {
-        --_overlap: calc(var(--baroni-avatar-size-xs) / -4);
+        --_overlap: calc(-1 * var(--baroni-avatar-overlap-xs));
       }
       :host([size='sm']) {
-        --_overlap: calc(var(--baroni-avatar-size-sm) / -4);
+        --_overlap: calc(-1 * var(--baroni-avatar-overlap-sm));
       }
       :host([size='lg']) {
-        --_overlap: calc(var(--baroni-avatar-size-lg) / -4);
+        --_overlap: calc(-1 * var(--baroni-avatar-overlap-lg));
       }
       :host([size='xl']) {
-        --_overlap: calc(var(--baroni-avatar-size-xl) / -4);
+        --_overlap: calc(-1 * var(--baroni-avatar-overlap-xl));
       }
       [part='base'] {
         display: inline-flex;

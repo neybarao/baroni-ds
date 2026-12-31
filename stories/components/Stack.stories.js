@@ -4,7 +4,7 @@ import '../../packages/components/src/atoms/baroni-button/index.ts';
 import { page, section, code } from '../foundations/_shared.js';
 
 const intro = 'Lays children out in a column or a row with a gap from the space scale.';
-const box = (label) => html`<div style="padding:var(--baroni-space-sm);border-radius:var(--baroni-radius-md);background:var(--baroni-color-brand-subtle);color:var(--baroni-color-text-primary)">${label}</div>`;
+const box = (label) => html`<div style="padding:var(--baroni-space-md);border-radius:var(--baroni-radius-md);background:var(--baroni-color-brand-subtle);color:var(--baroni-color-text-primary)">${label}</div>`;
 
 export default { title: 'Components/Stack', parameters: { layout: 'fullscreen' } };
 
@@ -27,7 +27,7 @@ export const Overview = {
         ${section(
           'Wrap and align',
           html`${code('wrap')} moves children to new lines; ${code('align="center"')} centers them across the row.`,
-          html`<baroni-stack data-s="wrap" direction="horizontal" wrap align="center" gap="sm" style="max-inline-size:16rem">${box('Alpha')}${box('Beta')}${box('Gamma')}${box('Delta')}</baroni-stack>`,
+          html`<baroni-stack data-s="wrap" direction="horizontal" wrap align="center" gap="md" style="max-inline-size:16rem">${box('Alpha')}${box('Beta')}${box('Gamma')}${box('Delta')}</baroni-stack>`,
         )}
       `,
       'Components',

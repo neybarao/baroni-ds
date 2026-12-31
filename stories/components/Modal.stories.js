@@ -58,7 +58,7 @@ export const Overview = {
           'Forms',
           html`Use ${code('static-backdrop')} when a stray click would lose input, and ${code('autofocus')} on the first field. Listen to the cancelable ${code('baroni-request-close')} to ask before discarding changes.`,
           row(html`${opener('Invite people')}<baroni-modal data-form heading="Invite people" static-backdrop>
-            <form id="invite" style="display:grid;gap:var(--baroni-space-sm)" @submit=${(e) => { e.preventDefault(); closeFrom(e); }}>
+            <form id="invite" style="display:grid;gap:var(--baroni-space-md)" @submit=${(e) => { e.preventDefault(); closeFrom(e); }}>
               <baroni-text-field label="Email" type="email" autofocus></baroni-text-field>
             </form>
             <baroni-button slot="footer" variant="secondary" type="button" @click=${closeFrom}>Cancel</baroni-button>

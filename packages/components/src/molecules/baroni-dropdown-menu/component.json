@@ -70,7 +70,7 @@
     "Click, Enter or Space on the trigger opens the menu and focuses the first item; ArrowDown opens on the first item, ArrowUp on the last.",
     "ArrowDown/ArrowUp move between items (wrapping), Home/End jump, typing letters jumps to a matching item, Enter or Space chooses, Escape closes and returns focus to the trigger, Tab closes and moves on.",
     "A click outside closes it. Choosing an item closes the menu and returns focus to the trigger.",
-    "Every item is at least 28px high (control.height.sm in compact density).",
+    "Every item is at least 24px high (control.height.sm in compact density).",
     "Submenus: nest a baroni-dropdown-menu whose trigger is a baroni-menu-item. That item gets aria-haspopup=menu, aria-expanded and a chevron, and stays in the parent's arrow-key order.",
     "Arrow Right (Arrow Left in right-to-left pages), Enter, Space or a click opens a submenu on its first item; Arrow Left or Escape closes only that level and returns to its item; Tab closes every level. Hovering the item opens the submenu after a short pause without moving focus into it.",
     "Choosing an item in a submenu fires one baroni-select (it bubbles through every level), closes all levels and returns focus to the outer trigger. Keep submenus to one or two levels: deep menus are hard to use, especially on touch screens."

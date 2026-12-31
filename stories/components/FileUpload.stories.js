@@ -108,7 +108,7 @@ export const Overview = {
         ${section(
           'In a form',
           html`Each accepted file is submitted under ${code('name')}. Reset empties the list.`,
-          html`<form data-form style="display:grid;gap:var(--baroni-space-sm);max-inline-size:28rem">
+          html`<form data-form style="display:grid;gap:var(--baroni-space-md);max-inline-size:28rem">
             <baroni-file-upload label="Receipts" name="receipts" multiple required accept="image/*,.pdf"></baroni-file-upload>
             <div><button type="reset">Reset</button></div>
           </form>`,

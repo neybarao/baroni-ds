@@ -20,7 +20,7 @@ ${section(
   `${example({
     html: `
 <baroni-icon name="star" size="xs"></baroni-icon>
-<baroni-icon name="star" size="sm"></baroni-icon>
+<baroni-icon name="star" size="xs"></baroni-icon>
 <baroni-icon name="star" size="md"></baroni-icon>
 <baroni-icon name="star" size="lg"></baroni-icon>
 <baroni-icon name="star" size="xl"></baroni-icon>
@@ -32,7 +32,7 @@ ${table(['Size', 'px'], ['xs 16', 'sm 20', 'md 24', 'lg 32', 'xl 40'].map((s) =>
 ${section(
   'All icons',
   `<div class="icon-tools">
-  <label class="search" style="inline-size:100%"><baroni-icon name="search" size="sm"></baroni-icon><span class="sr-only">Filter icons</span><input type="search" placeholder="Filter ${iconNames.length} icons" data-filter="icons" autocomplete="off"></label>
+  <label class="search" style="inline-size:100%"><baroni-icon name="search" size="xs"></baroni-icon><span class="sr-only">Filter icons</span><input type="search" placeholder="Filter ${iconNames.length} icons" data-filter="icons" autocomplete="off"></label>
   <span class="muted" data-filter-count="icons" aria-live="polite">${iconNames.length} icons</span>
 </div>
 <p class="muted" data-copy-status aria-live="polite">Click an icon to copy its tag.</p>

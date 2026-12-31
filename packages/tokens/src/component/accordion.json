@@ -22,10 +22,10 @@
         "default": { "$value": "{color.text.secondary}", "$description": "Chevron." }
       },
       "min-height": { "$type": "dimension", "$value": "{control.height.lg}", "$description": "Follows density." },
-      "padding-block": { "$type": "dimension", "$value": "{space.sm}" },
-      "padding-inline": { "$type": "dimension", "$value": "{space.sm}" },
-      "gap": { "$type": "dimension", "$value": "{space.sm}" },
-      "icon-size": { "$type": "dimension", "$value": "{size.icon.sm}" },
+      "padding-block": { "$type": "dimension", "$value": "{space.xs}" },
+      "padding-inline": { "$type": "dimension", "$value": "{space.md}" },
+      "gap": { "$type": "dimension", "$value": "{space.xs}" },
+      "icon-size": { "$type": "dimension", "$value": "{size.icon.xs}" },
       "radius": { "$type": "dimension", "$value": "{radius.sm}" },
       "font-size": { "$type": "dimension", "$value": "{text.md.size}" },
       "line-height": { "$type": "dimension", "$value": "{text.md.line-height}" },
@@ -36,7 +36,7 @@
         "$type": "color",
         "default": { "$value": "{color.text.secondary}" }
       },
-      "padding-inline": { "$type": "dimension", "$value": "{space.sm}" },
+      "padding-inline": { "$type": "dimension", "$value": "{space.md}" },
       "padding-block-end": { "$type": "dimension", "$value": "{space.md}" },
       "font-size": { "$type": "dimension", "$value": "{text.sm.size}" },
       "line-height": { "$type": "dimension", "$value": "{text.sm.line-height}" }

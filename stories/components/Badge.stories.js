@@ -6,7 +6,7 @@ const intro = 'A short, static label for a status, a category or a count. The te
 const VARIANTS = ['neutral', 'brand', 'info', 'success', 'warning', 'danger'];
 const ICONS = { neutral: 'clock', brand: 'tag', info: 'info', success: 'check-circle', warning: 'warning', danger: 'error' };
 const LABELS = { neutral: 'Draft', brand: 'New', info: 'In review', success: 'Paid', warning: 'Expiring', danger: 'Failed' };
-const row = (content) => html`<div style="display:flex;flex-wrap:wrap;gap:var(--baroni-space-sm);align-items:center">${content}</div>`;
+const row = (content) => html`<div style="display:flex;flex-wrap:wrap;gap:var(--baroni-space-xs);align-items:center">${content}</div>`;
 
 export default { title: 'Components/Badge', parameters: { layout: 'fullscreen' } };
 
@@ -50,7 +50,7 @@ export const Overview = {
         )}
         ${section(
           'Sizes',
-          html`${code('sm')} is 20px high and ${code('md')} 24px. Badges are labels, not controls, so they do not follow density.`,
+          html`${code('sm')} is 16px high and ${code('md')} 24px. Badges are labels, not controls, so they do not follow density.`,
           row(['sm', 'md'].map((s) => html`<baroni-badge data-size=${s} size=${s} variant="brand" icon="tag">Size ${s}</baroni-badge>`)),
         )}
         ${section(

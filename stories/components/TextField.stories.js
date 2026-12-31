@@ -78,7 +78,7 @@ export const Overview = {
             @submit=${(e) => { e.preventDefault(); e.target.querySelector('output').value = JSON.stringify(Object.fromEntries(new FormData(e.target))); }}>
             <baroni-text-field label="Name" name="name" required></baroni-text-field>
             <baroni-text-field label="Email" name="email" type="email" value="ada@example.com"></baroni-text-field>
-            <div style="display:flex;gap:var(--baroni-space-sm)"><baroni-button>Submit</baroni-button><baroni-button type="reset" variant="secondary">Reset</baroni-button></div>
+            <div style="display:flex;gap:var(--baroni-space-xs)"><baroni-button>Submit</baroni-button><baroni-button type="reset" variant="secondary">Reset</baroni-button></div>
             <output class="bf-code"></output>
           </form>`,
         )}

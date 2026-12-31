@@ -15,12 +15,12 @@ test('is a named group that lists each avatar', async ({ page }) => {
   await expect(g.getByRole('img')).toHaveCount(4);
 });
 
-test('avatars overlap by a quarter of their size', async ({ page }) => {
+test('avatars overlap by the set amount', async ({ page }) => {
   const boxes = await group(page, '[data-group="all"]').evaluate((el) =>
     [...el.querySelectorAll('baroni-avatar')].map((a) => a.getBoundingClientRect()),
   );
   for (let i = 1; i < boxes.length; i++) {
-    expect(Math.round(boxes[i - 1].right - boxes[i].left)).toBe(Math.round(boxes[i].width / 4));
+    expect(Math.round(boxes[i - 1].right - boxes[i].left)).toBe(8);
   }
 });
 
@@ -50,13 +50,13 @@ test('the ring takes the color of the surface behind the group', async ({ page }
   expect(s.shadow.startsWith(s.want)).toBe(true);
 });
 
-test('avatars overlap by a quarter of their size from right to left in RTL', async ({ page }) => {
+test('avatars overlap by the set amount from right to left in RTL', async ({ page }) => {
   const g = group(page, '[data-group="all"]');
   await g.evaluate((el) => (el.dir = 'rtl'));
   const boxes = await g.locator('baroni-avatar').evaluateAll((els) => els.map((el) => el.getBoundingClientRect().toJSON()));
   expect(boxes).toHaveLength(4);
   for (let i = 1; i < boxes.length; i++) {
     expect(boxes[i].x).toBeLessThan(boxes[i - 1].x);
-    expect(Math.round(boxes[i].right - boxes[i - 1].left)).toBe(Math.round(boxes[i].width / 4));
+    expect(Math.round(boxes[i].right - boxes[i - 1].left)).toBe(8);
   }
 });

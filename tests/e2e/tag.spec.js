@@ -17,7 +17,7 @@ test.beforeEach(async ({ page }) => {
 
 test('heights follow the control sizes', async ({ page }) => {
   expect(Math.round((await baseStyle(tag(page, 'neutral'))).h)).toBe(32);
-  expect(Math.round((await baseStyle(tag(page, 'sm'))).h)).toBe(28);
+  expect(Math.round((await baseStyle(tag(page, 'sm'))).h)).toBe(24);
 });
 
 test('brand differs from neutral in fill, text and border', async ({ page }) => {

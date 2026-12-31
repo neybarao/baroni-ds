@@ -9,7 +9,7 @@
     "padding-inline": {
       "$type": "dimension",
       "sm": { "$value": "{space.xs}" },
-      "md": { "$value": "{space.sm}" }
+      "md": { "$value": "{space.xs}" }
     },
     "font-size": {
       "$type": "dimension",

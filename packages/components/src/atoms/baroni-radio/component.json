@@ -43,6 +43,7 @@
   },
   "tokens": [
     "choice.size.*",
+    "choice.radio-dot-size",
     "choice.min-height",
     "choice.label-font-size.*",
     "choice.label-line-height.*",

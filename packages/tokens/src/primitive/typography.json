@@ -27,8 +27,6 @@
       }
     },
     "size": {
-      "$type": "dimension",
-      "$description": "Font sizes in px (rem in code). Line-heights live in font.line-height and are always multiples of 4.",
       "12": {
         "$value": {
           "value": 12,
@@ -88,19 +86,14 @@
           "value": 60,
           "unit": "px"
         }
-      }
+      },
+      "$type": "dimension",
+      "$description": "Font sizes in px (rem in code). Line-heights live in font.line-height and are always multiples of 8."
     },
     "line-height": {
-      "$type": "dimension",
       "16": {
         "$value": {
           "value": 16,
-          "unit": "px"
-        }
-      },
-      "20": {
-        "$value": {
-          "value": 20,
           "unit": "px"
         }
       },
@@ -110,21 +103,9 @@
           "unit": "px"
         }
       },
-      "28": {
-        "$value": {
-          "value": 28,
-          "unit": "px"
-        }
-      },
       "32": {
         "$value": {
           "value": 32,
-          "unit": "px"
-        }
-      },
-      "36": {
-        "$value": {
-          "value": 36,
           "unit": "px"
         }
       },
@@ -134,27 +115,21 @@
           "unit": "px"
         }
       },
-      "44": {
-        "$value": {
-          "value": 44,
-          "unit": "px"
-        }
-      },
       "56": {
         "$value": {
           "value": 56,
           "unit": "px"
         }
       },
-      "68": {
+      "72": {
         "$value": {
-          "value": 68,
+          "value": 72,
           "unit": "px"
         }
-      }
+      },
+      "$type": "dimension"
     },
     "weight": {
-      "$type": "fontWeight",
       "400": {
         "$value": 400
       },
@@ -166,7 +141,8 @@
       },
       "700": {
         "$value": 700
-      }
+      },
+      "$type": "fontWeight"
     },
     "letter-spacing": {
       "$type": "dimension",

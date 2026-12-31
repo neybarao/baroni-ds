@@ -6,7 +6,7 @@ import '../../packages/components/src/atoms/baroni-button/index.ts';
 import { page, section, code } from '../foundations/_shared.js';
 
 const intro = 'Stacks toasts in a corner of the screen, above everything else, and announces them to screen readers. toast() creates one when the page has none.';
-const row = (content) => html`<div style="display:flex;flex-wrap:wrap;gap:var(--baroni-space-sm);align-items:center;padding-block:var(--baroni-space-lg)">${content}</div>`;
+const row = (content) => html`<div style="display:flex;flex-wrap:wrap;gap:var(--baroni-space-xs);align-items:center;padding-block:var(--baroni-space-lg)">${content}</div>`;
 const region = () => document.querySelector('baroni-toast-region[data-demo]');
 
 export default { title: 'Components/Toast region', parameters: { layout: 'fullscreen' } };

@@ -1,7 +1,7 @@
 import { section, table, code, example, codeBlock } from '../../lib/html.js';
 import { group, px } from '../../lib/data.js';
 
-export const description = 'Three densities change how much space controls take. Every value stays on the base-4 grid.';
+export const description = 'Three densities change how much space controls take. Every value stays on the 8pt grid.';
 
 const pane = (d) => `<div class="density-pane" data-density="${d}">
     <strong>${d}</strong>
@@ -24,7 +24,7 @@ ${section(
 )}
 ${section(
   'How it works',
-  `<p>Density does not multiply sizes by a factor. Each mode swaps a control's height, padding and gap to another step of the base-4 scale, so a medium control is 32, 40 or 48px, never 37.5px.</p>
+  `<p>Density does not multiply sizes by a factor. Each mode swaps a control's height, padding and gap to another step of the 8pt scale, so a medium control is 32, 40 or 48px, never 37.5px.</p>
 ${table(
   ['Token', 'Compact', 'Default', 'Comfortable'],
   group('control').map((t) => [code(t.cssVar), px(t, 'compact'), px(t, 'default'), px(t, 'comfortable')]),

@@ -47,7 +47,7 @@ ${section(
 <baroni-badge size="sm" variant="brand">Small</baroni-badge>
 <baroni-badge size="md" variant="brand">Medium</baroni-badge>`,
   }),
-  'Small is 20px high and medium 24px. Badges are labels, not controls, so they keep their size in every density.',
+  'Small is 16px high and medium 24px. Badges are labels, not controls, so they keep their size in every density.',
 )}
 ${section(
   'Best practices',

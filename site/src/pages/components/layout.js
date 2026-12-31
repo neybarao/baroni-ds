@@ -5,14 +5,14 @@ const tag = 'baroni-stack';
 export const description = 'Layout primitives: baroni-stack, baroni-grid and baroni-container space and size content with tokens, so apps do not write layout CSS by hand.';
 export const meta = specMeta(tag);
 
-const box = (label, style = '') => `<div style="padding: var(--baroni-space-sm); border-radius: var(--baroni-radius-md); background: var(--baroni-color-brand-subtle);${style}">${label}</div>`;
+const box = (label, style = '') => `<div style="padding: var(--baroni-space-md); border-radius: var(--baroni-radius-md); background: var(--baroni-color-brand-subtle);${style}">${label}</div>`;
 
 export const body = () => `
 ${section('Import', `${importSnippet('baroni-stack')}${importSnippet('baroni-grid')}${importSnippet('baroni-container')}`)}
 ${section(
   'Stack',
   example({
-    html: `<baroni-stack gap="sm" style="max-inline-size: 20rem">
+    html: `<baroni-stack gap="md" style="max-inline-size: 20rem">
   <baroni-text-field label="Name"></baroni-text-field>
   <baroni-text-field label="Email" type="email"></baroni-text-field>
   <baroni-stack direction="horizontal" gap="xs" justify="end">

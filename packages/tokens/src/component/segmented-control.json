@@ -29,7 +29,7 @@
     "track-padding": { "$type": "dimension", "$value": "{space.3xs}", "$description": "Inset of the segments inside the track. Segment height = height - 2 × (track-padding + border-width)." },
     "gap": { "$type": "dimension", "$value": "{space.3xs}" },
     "icon-gap": { "$type": "dimension", "$value": "{space.xs}" },
-    "icon-size": { "$type": "dimension", "$value": "{size.icon.sm}" },
+    "icon-size": { "$type": "dimension", "$value": "{size.icon.xs}" },
     "radius": { "$type": "dimension", "$value": "{radius.md}", "$description": "Track corners." },
     "segment-radius": { "$type": "dimension", "$value": "{radius.sm}" },
     "border-width": { "$type": "dimension", "$value": "{border-width.sm}" },

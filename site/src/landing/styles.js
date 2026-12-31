@@ -1,6 +1,6 @@
 // Ready-made themes that follow the look of a phone system. A style sits on top of a theme (color, grays, font,
 // density): it sets tokens first and uses CSS parts only for what no token covers. Not made or endorsed by Apple
-// or Google. Sizes are the native ones, so they can be off the base-4 grid of the system (D127).
+// or Google. Sizes are the native ones, so they can be off the 8pt grid of the system (D127, D134).
 
 const cssVar = (token) => `var(--baroni-${token.replaceAll('.', '-')})`;
 const rem = (px) => `${px / 16}rem`;
@@ -71,6 +71,7 @@ const iosTokens = `
   --baroni-button-radius: var(--baroni-radius-full);
   --baroni-button-height-md: calc(var(--baroni-control-height-md) + ${rem(4)});
   --baroni-button-height-lg: calc(var(--baroni-control-height-lg) + ${rem(2)});
+  --baroni-button-icon-size-md: ${rem(20)};
   --baroni-button-font-size-md: ${rem(17)};
   --baroni-button-font-size-lg: ${rem(17)};
   --baroni-button-line-height-md: ${rem(22)};
@@ -91,6 +92,7 @@ const iosTokens = `
 
   --baroni-input-height-md: calc(var(--baroni-control-height-md) + ${rem(4)});
   --baroni-input-radius: ${rem(14)};
+  --baroni-input-icon-size-md: ${rem(20)};
   --baroni-input-font-size-md: ${rem(17)};
   --baroni-input-line-height-md: ${rem(22)};
   --baroni-input-color-background: var(--control-fill);
@@ -103,7 +105,7 @@ const iosTokens = `
   --baroni-choice-size-md: ${rem(22)};
   --baroni-choice-border-width: ${rem(1.5)};
   --baroni-choice-label-font-size-md: ${rem(17)};
-  --baroni-choice-gap: var(--baroni-space-sm);
+  --baroni-choice-gap: ${rem(12)};
 
   --baroni-slider-height: ${rem(28)};
   --baroni-slider-track-height: ${rem(6)};
@@ -134,7 +136,7 @@ const iosTokens = `
   --baroni-table-background-header: transparent;
   --baroni-table-header-font-weight: var(--baroni-text-weight-regular);
   --baroni-table-cell-padding-inline: var(--baroni-space-md);
-  --baroni-table-cell-padding-block-md: var(--baroni-space-sm);
+  --baroni-table-cell-padding-block-md: ${rem(12)};
   --baroni-table-font-size: ${rem(15)};
   --baroni-tag-radius: var(--baroni-radius-full);
 
@@ -207,7 +209,7 @@ ${TABS} > a[aria-current="page"] { color: var(--baroni-color-text-brand); }
 ${list('var(--baroni-space-xs)')}
 ${LIST}::part(heading) { padding-inline: var(--baroni-space-md); }
 ${LIST}::part(body) { overflow: hidden; border-radius: ${rem(26)}; background: var(--baroni-card-background-default); }
-${LIST}::part(footer) { padding-block-start: var(--baroni-space-sm); }
+${LIST}::part(footer) { padding-block-start: ${rem(12)}; }
 ${LIST} > :not([slot]) {
   --baroni-input-color-background: transparent;
   --baroni-input-padding-inline-md: var(--baroni-space-md);
@@ -260,7 +262,7 @@ baroni-file-upload { --baroni-button-secondary-background-default: var(--control
 /* Switch: 63 x 28 with an oval thumb, green when on. */
 baroni-switch {
   --baroni-choice-switch-track-width-md: ${rem(63)};
-  --baroni-choice-size-md: ${rem(28)};
+  --baroni-choice-switch-size-md: ${rem(28)};
   --baroni-choice-min-height: ${rem(28)};
   --baroni-choice-color-switch-track: light-dark(var(--baroni-color-neutral-300), var(--baroni-color-neutral-700));
   --baroni-choice-color-switch-thumb: var(--baroni-color-white);
@@ -329,6 +331,7 @@ const androidTokens = `
   --spring: cubic-bezier(0.42, 1.67, 0.21, 0.9);
 
   --baroni-button-radius: var(--baroni-radius-full);
+  --baroni-button-icon-size-md: ${rem(20)};
   --baroni-button-secondary-background-default: transparent;
   --baroni-button-secondary-text-default: var(--baroni-color-text-secondary);
   --baroni-button-tertiary-background-default: var(--baroni-color-brand-subtle-hover);
@@ -387,7 +390,7 @@ const androidTokens = `
   --baroni-table-radius: ${rem(16)};
   --baroni-table-header-font-weight: var(--baroni-text-weight-medium);
   --baroni-table-cell-padding-inline: var(--baroni-space-md);
-  --baroni-table-cell-padding-block-md: var(--baroni-space-sm);
+  --baroni-table-cell-padding-block-md: ${rem(12)};
   --baroni-tag-radius: ${rem(8)};
 
   --baroni-app-header-row-height: var(--baroni-control-height-lg);
@@ -447,7 +450,7 @@ baroni-textarea::part(field) {
 /* Switch: 52 x 32. The thumb is small when off and grows when on. */
 baroni-switch {
   --baroni-choice-switch-track-width-md: ${rem(52)};
-  --baroni-choice-size-md: ${rem(32)};
+  --baroni-choice-switch-size-md: ${rem(32)};
   --baroni-choice-min-height: ${rem(32)};
   --baroni-choice-switch-thumb-inset: ${rem(4)};
   --baroni-choice-color-switch-track: var(--baroni-color-background-surface-sunken);

@@ -59,7 +59,7 @@ export const Overview = {
         ${section(
           'In a form',
           html`Each chosen value is one entry with the same ${code('name')}; reset brings back the ${code('selected')} options.`,
-          html`<form data-form style="display:grid;gap:var(--baroni-space-sm);max-inline-size:24rem;padding-block-end:20rem">
+          html`<form data-form style="display:grid;gap:var(--baroni-space-md);max-inline-size:24rem;padding-block-end:20rem">
             <baroni-multi-select label="Tags" name="tags" required>${skills(['Typography'])}</baroni-multi-select>
             <div><button type="reset">Reset</button></div>
           </form>`,

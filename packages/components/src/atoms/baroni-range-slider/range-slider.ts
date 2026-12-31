@@ -194,7 +194,7 @@ export class BaroniRangeSlider extends BaroniElement {
         color: var(--baroni-input-color-error);
       }
       [part='error'] baroni-icon {
-        font-size: var(--baroni-input-help-line-height);
+        font-size: var(--baroni-input-icon-size-sm); margin-block: calc((var(--baroni-input-help-line-height) - var(--baroni-input-icon-size-sm)) / 2);
       }
       .range {
         position: relative;

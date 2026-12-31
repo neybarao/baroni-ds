@@ -13,7 +13,7 @@ export type BadgeSize = 'sm' | 'md';
  *
  * @attr variant - `neutral` (default), `brand`, `info`, `success`, `warning` or `danger`.
  * @attr appearance - `subtle` (default, tinted background) or `solid` (strong fill, for more emphasis).
- * @attr size - `sm` or `md` (default). Heights 20 and 24px.
+ * @attr size - `sm` or `md` (default). Heights 16 and 24px.
  * @attr icon - Icon name shown before the text.
  *
  * @slot - Badge text. Keep it to one or two words.

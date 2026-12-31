@@ -21,8 +21,8 @@
     },
     "padding-block": {
       "$type": "dimension",
-      "$value": "{space.3xs}",
-      "$description": "Height = line-height + 2 \u00d7 padding-block: sm 20px, md 24px."
+      "$value": "{space.none}",
+      "$description": "Height = line-height + 2 \u00d7 padding-block: sm 16px, md 24px."
     },
     "padding-inline": {
       "$type": "dimension",

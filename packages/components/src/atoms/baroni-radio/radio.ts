@@ -119,8 +119,8 @@ export class BaroniRadio extends BaroniElement {
       }
       [part='dot'] {
         position: absolute;
-        inline-size: calc(var(--_box) / 2);
-        block-size: calc(var(--_box) / 2);
+        inline-size: var(--baroni-choice-radio-dot-size);
+        block-size: var(--baroni-choice-radio-dot-size);
         border-radius: var(--baroni-radius-full);
         background: var(--baroni-choice-color-mark);
         pointer-events: none;

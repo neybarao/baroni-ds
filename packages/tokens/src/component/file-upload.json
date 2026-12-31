@@ -83,7 +83,7 @@
     "item": {
       "gap": {
         "$type": "dimension",
-        "$value": "{space.sm}"
+        "$value": "{space.xs}"
       },
       "padding-block": {
         "$type": "dimension",
@@ -91,7 +91,7 @@
       },
       "padding-inline": {
         "$type": "dimension",
-        "$value": "{space.sm}"
+        "$value": "{space.md}"
       },
       "radius": {
         "$type": "dimension",

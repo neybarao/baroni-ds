@@ -41,7 +41,7 @@ export const Overview = {
         ${section(
           'Variants and sizes',
           html`${code('neutral')} for keywords, ${code('brand')} for active filters and chosen values.`,
-          html`<div style="display:flex;flex-wrap:wrap;gap:var(--baroni-space-sm);align-items:center">
+          html`<div style="display:flex;flex-wrap:wrap;gap:var(--baroni-space-xs);align-items:center">
             <baroni-tag data-case="neutral">Design</baroni-tag>
             <baroni-tag data-case="brand" variant="brand">Research</baroni-tag>
             <baroni-tag data-case="sm" size="sm">Small</baroni-tag>
@@ -58,7 +58,7 @@ export const Overview = {
               <li><baroni-tag variant="brand" removable>Owner: me</baroni-tag></li>
               <li><baroni-tag variant="brand" removable>Label: bug</baroni-tag></li>
             </ul>
-            <button data-empty type="button" style="margin-block-start:var(--baroni-space-sm)">Add filter</button>
+            <button data-empty type="button" style="margin-block-start:var(--baroni-space-md)">Add filter</button>
           </div>`,
         )}
       `,

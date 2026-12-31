@@ -72,7 +72,7 @@ export const Overview = {
         )}
         ${section(
           'Sizes',
-          'The box is 16, 20 or 24px and the label grows with it. Every row is at least 24px high so it is easy to hit.',
+          'The box is 16px, or 24px in the large size and the label grows with it. Every row is at least 24px high so it is easy to hit.',
           stack(['sm', 'md', 'lg'].map((s) => html`<baroni-checkbox data-size=${s} size=${s} label="Size ${s}" checked></baroni-checkbox>`)),
         )}
         ${section(
@@ -94,7 +94,7 @@ export const Overview = {
             @submit=${(e) => { e.preventDefault(); e.target.querySelector('output').value = JSON.stringify(Object.fromEntries(new FormData(e.target))); }}>
             <baroni-checkbox label="I accept the terms" name="terms" value="yes" required></baroni-checkbox>
             <baroni-checkbox label="Newsletter" name="newsletter" checked></baroni-checkbox>
-            <div style="display:flex;gap:var(--baroni-space-sm)"><baroni-button>Submit</baroni-button><baroni-button type="reset" variant="secondary">Reset</baroni-button></div>
+            <div style="display:flex;gap:var(--baroni-space-xs)"><baroni-button>Submit</baroni-button><baroni-button type="reset" variant="secondary">Reset</baroni-button></div>
             <output class="bf-code"></output>
           </form>`,
         )}

@@ -24,7 +24,7 @@ test('columns="3" makes three equal columns and a cell can span two', async ({ p
 test('min-column fits as many columns as the width allows', async ({ page }) => {
   const g = grid(page, 'auto');
   const n = () => g.evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length);
-  // 36rem wide, 10rem minimum and an 0.75rem gap: three columns.
+  // 36rem wide, 10rem minimum and an 0.5rem gap: three columns.
   expect(await n()).toBe(3);
   await g.evaluate((el) => (el.style.maxInlineSize = '20rem'));
   await expect.poll(n).toBe(1);

@@ -34,7 +34,7 @@ const area = (id) => html`<baroni-context-menu
   <hr />
   <baroni-menu-item icon="delete" value="delete" variant="danger">Delete</baroni-menu-item>
 </baroni-context-menu>
-<p data-out=${id} style="margin-block:var(--baroni-space-sm)">Chosen: none</p>`;
+<p data-out=${id} style="margin-block:var(--baroni-space-md)">Chosen: none</p>`;
 
 export const Overview = {
   parameters: { controls: { disable: true } },

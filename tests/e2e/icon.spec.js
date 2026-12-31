@@ -35,7 +35,7 @@ test('every variant draws the icon as a single 1em glyph', async ({ page }) => {
 test('sizes follow the icon size tokens', async ({ page }) => {
   await open(page, 'overview');
   const sizes = await page.$$eval('baroni-icon[name="home"]', (els) => els.slice(0, 5).map((el) => [el.size, el.getBoundingClientRect().width]));
-  expect(sizes).toEqual([['xs', 16], ['sm', 20], ['md', 24], ['lg', 32], ['xl', 40]]);
+  expect(sizes).toEqual([['xs', 16], ['sm', 16], ['md', 24], ['lg', 32], ['xl', 40]]);
   const inherit = await page.$eval('baroni-icon[size="inherit"]', (el) => [el.getBoundingClientRect().width, parseFloat(getComputedStyle(el.parentElement).fontSize)]);
   expect(inherit[0]).toBe(inherit[1]);
 });

@@ -8,7 +8,7 @@ Reference: [docs/tokens.md](../tokens.md) lists every family. Decisions: D19 to 
 2. **Three tiers, one direction.** Primitive → semantic → component. Semantic tokens reference primitives. Component tokens reference semantic or component tokens. Components and apps never use primitives.
 3. **Name by meaning, not by value.** `color.text.secondary`, not `color.gray.600-text`. `space.md`, not `space.16`.
 4. **T-shirt sizes** for every scale: `3xs 2xs xs sm md lg xl 2xl 3xl`. Use roles (`default`, `hover`, `active`, `subtle`, `strong`, `none`, `full`) where a size makes no sense.
-5. **Base-4 grid.** Spacing, heights, widths and radius are multiples of 4; 2 is the only half-step; avoid 6. Line-heights are always multiples of 4. Font sizes may be 12, 14, 18...
+5. **8pt grid (D134).** Spacing, heights, widths, radius and line-heights are multiples of 8. 4 and 2 are the only smaller steps, for tight gaps, small corners and fine details; 1 is for hairlines. Never 6, 12, 20, 28, 36 or 44. Font sizes may be 12, 14, 18... What is left inside a box after its borders and insets (a switch thumb, a centered icon) is a result, not a size to pick, so it is not checked. `space.sm` and `size.icon.sm` are deprecated: they now equal `xs`.
 6. **Units.** Write px in the source; the build converts to rem for code. Figma shows px. Durations in ms.
 7. **Colors in OKLCH**, inside the sRGB gamut.
 8. **Modes live in files.** Theme: `*.light.json` / `*.dark.json`. Density: `density.{compact,default,comfortable}.json`. Every mode file of a family defines exactly the same tokens.

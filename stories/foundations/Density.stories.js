@@ -10,7 +10,7 @@ export const Density = {
   render: (_, { globals }) =>
     page(
       'Density',
-      html`Compact, default and comfortable. Switch with the Density menu in the toolbar, or with ${code('data-density')} on any element. Density changes control heights, paddings and gaps, always on the 4px grid; buttons and inputs read them through their component tokens.`,
+      html`Compact, default and comfortable. Switch with the Density menu in the toolbar, or with ${code('data-density')} on any element. Density changes control heights, paddings and gaps, always on the 8pt grid; buttons and inputs read them through their component tokens.`,
       html`
         ${section(
           `Controls · ${globals.density}`,

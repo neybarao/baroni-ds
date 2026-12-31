@@ -19,7 +19,7 @@ A complete, scalable and customizable design system for the web (desktop, mobile
 - **Commercial use.** Every third-party asset (fonts, libraries) must be cleared for commercial use, because the system will be sold under a private license.
 - **Free tools only.** Tooling must be free and open-source; no paid services.
 - **Accessibility.** WCAG AA for the whole system, with automated contrast checks.
-- **Token discipline.** The repository's DTCG JSON files are the source of truth, synced to Figma Variables. Components consume only semantic and component tokens, never primitives. Sizes use t-shirt names on a base-4 grid. Figma in px, code in rem.
+- **Token discipline.** The repository's DTCG JSON files are the source of truth, synced to Figma Variables. Components consume only semantic and component tokens, never primitives. Sizes use t-shirt names on an 8pt grid (4 and 2 as smaller steps). Figma in px, code in rem.
 - **RTL-ready.** CSS logical properties from day one.
 - **Figma and code stay linked.** Every component exists in both. Each Figma component links to its docs and names its code tag; the system does not depend on Code Connect.
 - **Git workflow.** Push directly to `main`; no pull requests.

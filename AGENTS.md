@@ -14,7 +14,7 @@ Instructions for AI agents (and humans) changing or consuming this repository. T
 - **Free and open-source tools only.** No paid services.
 - **Tokens are the source of truth.** Edit DTCG JSON in `packages/tokens/src/`, never the generated `dist/` files or `src/primitive/color.json` (generated from `baroni.config.json`).
 - **Three tiers.** Primitive → semantic → component. Components and component tokens use only semantic or component tokens, never primitives (a test enforces this).
-- **Base-4 grid.** Spacing, sizes and radius are multiples of 4 (2 is the only half-step, 1px only for hairlines). Line-heights are always multiples of 4. Tests enforce this.
+- **8pt grid.** Spacing, sizes, radius and line-heights are multiples of 8. 4 and 2 are the only smaller steps (1px only for hairlines), so 12, 20, 28, 36 and 44 are off the grid. Font sizes are free. Tests enforce this (D134).
 - **T-shirt names** for semantic sizes: `3xs 2xs xs sm md lg xl 2xl 3xl`.
 - **Colors in OKLCH**, inside the sRGB gamut. Any new foreground/background pair goes into `packages/tokens/contrast-pairs.json`; the tests check WCAG AA (4.5:1 text, 3:1 UI).
 - **Web Components** with Lit and Shadow DOM, extending `BaroniElement`. Customization order: tokens, then slots, then CSS parts. Form fields are form-associated custom elements.

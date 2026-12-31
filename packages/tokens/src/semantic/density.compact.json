@@ -7,7 +7,7 @@
         "$value": "{dimension.24}"
       },
       "sm": {
-        "$value": "{dimension.28}"
+        "$value": "{dimension.24}"
       },
       "md": {
         "$value": "{dimension.32}"
@@ -24,7 +24,7 @@
         "$value": "{dimension.8}"
       },
       "md": {
-        "$value": "{dimension.12}"
+        "$value": "{dimension.8}"
       },
       "lg": {
         "$value": "{dimension.16}"

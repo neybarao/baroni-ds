@@ -185,7 +185,7 @@ export class BaroniSelect extends BaroniElement {
         gap: var(--baroni-input-gap);
         color: var(--baroni-input-color-error);
       }
-      [part='error'] baroni-icon { font-size: var(--baroni-input-help-line-height); }
+      [part='error'] baroni-icon { font-size: var(--baroni-input-icon-size-sm); margin-block: calc((var(--baroni-input-help-line-height) - var(--baroni-input-icon-size-sm)) / 2); }
     `,
   ];
 

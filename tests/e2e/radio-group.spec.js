@@ -57,7 +57,7 @@ test('sizes apply to every option and rows are at least 24px high', async ({ pag
   const boxes = await page.$$eval('baroni-radio-group[data-size] baroni-radio:first-child', (els) =>
     els.map((el) => [el.shadowRoot.querySelector('input').getBoundingClientRect().height, el.shadowRoot.querySelector('.row').getBoundingClientRect().height]),
   );
-  expect(boxes.map(([b]) => b)).toEqual([16, 20, 24]);
+  expect(boxes.map(([b]) => b)).toEqual([16, 16, 24]);
   for (const [, row] of boxes) expect(row).toBeGreaterThanOrEqual(24);
 });
 

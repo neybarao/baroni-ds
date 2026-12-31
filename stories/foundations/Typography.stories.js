@@ -13,7 +13,7 @@ export const Typography = {
   render: (_, { globals }) =>
     page(
       'Typography',
-      html`Geist for interface text and Geist Mono for code, both under the SIL Open Font License 1.1. Font sizes follow 12, 14, 16, 18, 20, 24 and up; every line-height is a multiple of 4.`,
+      html`Geist for interface text and Geist Mono for code, both under the SIL Open Font License 1.1. Font sizes follow 12, 14, 16, 18, 20, 24 and up; every line-height is a multiple of 8.`,
       html`
         ${section(
           'Families',

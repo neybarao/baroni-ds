@@ -13,7 +13,7 @@ ${section(
     html: `
 <baroni-popover label="Filters">
   <baroni-button slot="trigger" variant="secondary" icon-start="filter" type="button">Filters</baroni-button>
-  <div style="display:grid;gap:var(--baroni-space-sm)">
+  <div style="display:grid;gap:var(--baroni-space-md)">
     <baroni-checkbox label="Only open issues" checked></baroni-checkbox>
     <baroni-checkbox label="Assigned to me"></baroni-checkbox>
   </div>

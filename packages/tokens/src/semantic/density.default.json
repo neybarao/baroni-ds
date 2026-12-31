@@ -4,7 +4,7 @@
     "$description": "Interactive control sizing, default density. Buttons, inputs and selects read these through their component tokens.",
     "height": {
       "xs": {
-        "$value": "{dimension.28}"
+        "$value": "{dimension.24}"
       },
       "sm": {
         "$value": "{dimension.32}"
@@ -21,13 +21,13 @@
         "$value": "{dimension.8}"
       },
       "sm": {
-        "$value": "{dimension.12}"
+        "$value": "{dimension.8}"
       },
       "md": {
         "$value": "{dimension.16}"
       },
       "lg": {
-        "$value": "{dimension.20}"
+        "$value": "{dimension.24}"
       }
     },
     "gap": {

@@ -37,7 +37,7 @@ ${section(
 <baroni-checkbox size="md" label="Medium" checked></baroni-checkbox>
 <baroni-checkbox size="lg" label="Large" checked></baroni-checkbox>`,
   }),
-  'The box is 16, 20 or 24px. Every row is at least 24px high so it is easy to hit.',
+  'The box is 16px, or 24px in the large size. Every row is at least 24px high so it is easy to hit.',
 )}
 ${section(
   'Best practices',

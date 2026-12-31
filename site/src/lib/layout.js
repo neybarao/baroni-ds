@@ -54,7 +54,7 @@ ${assets.css.map((c) => `<link rel="stylesheet" href="${base}${c}">`).join('\n')
   <a class="brand" href="${base}">${logo}<span>Baroni</span><span class="brand-sub">Design System</span></a>
   <div class="header-tools">
     <label class="search">
-      <baroni-icon name="search" size="sm"></baroni-icon>
+      <baroni-icon name="search" size="xs"></baroni-icon>
       <span class="sr-only">Search pages</span>
       <input type="search" id="search" placeholder="Search" autocomplete="off" aria-controls="sidebar">
       <kbd>/</kbd>
@@ -69,7 +69,7 @@ ${assets.css.map((c) => `<link rel="stylesheet" href="${base}${c}">`).join('\n')
       <button type="button" data-theme-choice="system" title="Follow the system"><baroni-icon name="monitor" size="xs" label="System"></baroni-icon></button>
       <button type="button" data-theme-choice="dark" title="Dark theme"><baroni-icon name="dark-mode" size="xs" label="Dark"></baroni-icon></button>
     </div>
-    <a class="icon-link" href="${REPO}" aria-label="GitHub repository"><baroni-icon name="github" size="sm"></baroni-icon></a>
+    <a class="icon-link" href="${REPO}" aria-label="GitHub repository"><baroni-icon name="github" size="xs"></baroni-icon></a>
   </div>
 </header>
 <div class="shell">

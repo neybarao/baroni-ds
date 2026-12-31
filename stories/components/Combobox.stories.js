@@ -85,7 +85,7 @@ export const Overview = {
         ${section(
           'In a form',
           html`Submits the option value and restores the initial value on reset.`,
-          html`<form data-form style="display:grid;gap:var(--baroni-space-sm);max-inline-size:24rem">
+          html`<form data-form style="display:grid;gap:var(--baroni-space-md);max-inline-size:24rem">
             <baroni-combobox label="Office" name="office" value="lisbon"><option value="lisbon">Lisbon</option><option value="sp">São Paulo</option><option value="luanda">Luanda</option></baroni-combobox>
             <div><button type="reset">Reset</button> <button type="submit">Submit</button></div>
           </form>

@@ -22,7 +22,7 @@
       "$type": "dimension",
       "$description": "Fallback icon size per avatar size.",
       "xs": { "$value": "{size.icon.xs}" },
-      "sm": { "$value": "{size.icon.sm}" },
+      "sm": { "$value": "{size.icon.xs}" },
       "md": { "$value": "{size.icon.md}" },
       "lg": { "$value": "{size.icon.lg}" },
       "xl": { "$value": "{size.icon.xl}" }
@@ -40,6 +40,15 @@
     "background": {
       "$type": "color",
       "default": { "$value": "{color.brand.subtle-hover}", "$description": "One step stronger than brand.subtle so the avatar stands out on the canvas." }
+    },
+    "overlap": {
+      "$type": "dimension",
+      "$description": "How much each avatar of a group covers the previous one, per avatar size.",
+      "xs": { "$value": "{space.2xs}" },
+      "sm": { "$value": "{space.xs}" },
+      "md": { "$value": "{space.xs}" },
+      "lg": { "$value": "{space.md}" },
+      "xl": { "$value": "{space.md}" }
     },
     "ring": {
       "color": { "$type": "color", "$value": "{color.background.canvas}", "$description": "Ring that separates overlapping avatars in a group. Set --baroni-avatar-ring-color to the surface the group sits on." },

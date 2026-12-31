@@ -20,10 +20,10 @@ CSS names follow the token path: `space.md` → `--baroni-space-md`.
 |---|---|---|
 | Color | `color.background.*`, `color.text.*`, `color.border.*`, `color.brand.*`, `color.feedback.{danger,success,warning,info}.*` | Light and dark modes. OKLCH, inside sRGB. |
 | Palettes | `color.{brand,neutral,danger,success,warning,info}.{50..950}` | Generated from seed colors in `baroni.config.json`. |
-| Spacing | `space.{none,3xs,2xs,xs,sm,md,lg,xl,2xl,3xl}` | 0, 2, 4, 8, 12, 16, 24, 32, 48, 64 px |
-| Radius | `radius.{none,xs,sm,md,lg,xl,2xl,full}` | 0, 2, 4, 8, 12, 16, 24 px, pill |
+| Spacing | `space.{none,3xs,2xs,xs,sm,md,lg,xl,2xl,3xl}` | 0, 2, 4, 8, 8, 16, 24, 32, 48, 64 px. `sm` is deprecated (same as `xs`, D134). |
+| Radius | `radius.{none,xs,sm,md,lg,xl,2xl,full}` | 0, 2, 4, 8, 16, 24, 32 px, pill |
 | Border width | `border-width.{sm,md}` | 1px (kept in px), 2px |
-| Typography | `font.family.{sans,mono}`, `text.{xs..6xl}.{size,line-height}`, `text.weight.*`, `heading.{h1..h6}.*` | Geist, Geist Mono. Sizes 12 to 60px; line-heights multiples of 4. |
+| Typography | `font.family.{sans,mono}`, `text.{xs..6xl}.{size,line-height}`, `text.weight.*`, `heading.{h1..h6}.*` | Geist, Geist Mono. Sizes 12 to 60px; line-heights multiples of 8. |
 | Control (density) | `control.height.{xs,sm,md,lg}`, `control.padding-inline.*`, `control.gap` | Compact, default, comfortable modes. |
 | Elevation | `elevation.{none,xs,sm,md,lg,xl}` | Stronger in dark mode. |
 | Motion | `motion.duration.{instant,xs..2xl}`, `motion.easing.{standard,enter,exit,linear,spring}`, `motion.distance.{sm,md,lg}`, `motion.stagger.{sm,md}`, `motion.loop.{default,reduced}` | Durations and stagger become 0ms with `prefers-reduced-motion`. `motion.loop` (750 / 1500ms) is for essential progress loops such as spinners: it is not zeroed, components switch to `reduced` instead. |
@@ -33,7 +33,7 @@ CSS names follow the token path: `space.md` → `--baroni-space-md`.
 ## Modes
 
 - **Theme:** `color.*.light.json` / `color.*.dark.json` and `elevation.*`. Selected with `data-theme` or the OS setting.
-- **Density:** `density.{compact,default,comfortable}.json`. Selected with `data-density`. Density swaps control heights, paddings and gaps to other steps of the base-4 scale instead of multiplying them by a factor, so every size stays on the grid. Figma gets the same three modes as variable modes.
+- **Density:** `density.{compact,default,comfortable}.json`. Selected with `data-density`. Density swaps control heights, paddings and gaps to other steps of the 8pt scale instead of multiplying them by a factor, so every size stays on the grid. Figma gets the same three modes as variable modes.
 - Component tokens are re-declared on every element with `data-theme` or `data-density`, so a nested section updates its components too.
 
 ## Brand theming

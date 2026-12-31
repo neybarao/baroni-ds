@@ -12,7 +12,7 @@
     },
     "thumb-size": {
       "$type": "dimension",
-      "$value": "{size.icon.sm}"
+      "$value": "{size.icon.md}"
     },
     "thumb-border-width": {
       "$type": "dimension",

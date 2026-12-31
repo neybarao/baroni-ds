@@ -51,7 +51,7 @@ ${section(
   <baroni-avatar name="Eva Nunes"></baroni-avatar>
 </baroni-avatar-group>`,
   }),
-  'Avatars overlap by a quarter of their size. Past <code>max</code>, the rest are counted in a "+N" avatar. Translate its accessible text with <code>more-label</code>. On a surface other than the page, set <code>--baroni-avatar-ring-color</code> to that surface.',
+  'Avatars overlap by a fixed step of the grid, 4 to 16px by size. Past <code>max</code>, the rest are counted in a "+N" avatar. Translate its accessible text with <code>more-label</code>. On a surface other than the page, set <code>--baroni-avatar-ring-color</code> to that surface.',
 )}
 ${section(
   'Best practices',

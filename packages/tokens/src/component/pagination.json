@@ -24,7 +24,7 @@
     "padding-inline": { "$type": "dimension", "$value": "{space.xs}" },
     "gap": { "$type": "dimension", "$value": "{space.2xs}" },
     "icon-gap": { "$type": "dimension", "$value": "{space.2xs}" },
-    "icon-size": { "$type": "dimension", "$value": "{size.icon.sm}" },
+    "icon-size": { "$type": "dimension", "$value": "{size.icon.xs}" },
     "radius": { "$type": "dimension", "$value": "{radius.md}" },
     "font-size": { "$type": "dimension", "$value": "{text.sm.size}" },
     "line-height": { "$type": "dimension", "$value": "{text.sm.line-height}" },

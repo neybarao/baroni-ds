@@ -7,7 +7,7 @@ import { page, section, code } from '../foundations/_shared.js';
 
 const intro = 'A floating panel next to its trigger, opened by a click. Escape or a click outside closes it.';
 const row = (content) => html`<div style="display:flex;flex-wrap:wrap;gap:var(--baroni-space-lg);align-items:center;padding-block:var(--baroni-space-lg)">${content}</div>`;
-const filters = html`<div style="display:grid;gap:var(--baroni-space-sm);min-inline-size:14rem">
+const filters = html`<div style="display:grid;gap:var(--baroni-space-md);min-inline-size:14rem">
   <baroni-checkbox label="Only open issues" checked></baroni-checkbox>
   <baroni-checkbox label="Assigned to me"></baroni-checkbox>
   <baroni-checkbox label="Has a pull request"></baroni-checkbox>
@@ -58,7 +58,7 @@ export const Overview = {
           html`On open, focus moves to the element with ${code('autofocus')}, or to the panel. Closing returns focus to the trigger.`,
           row(html`<baroni-popover data-form label="Invite people" placement="bottom-start">
             <baroni-button slot="trigger" type="button">Invite</baroni-button>
-            <form style="display:grid;gap:var(--baroni-space-sm);inline-size:18rem" @submit=${(e) => { e.preventDefault(); e.target.closest('baroni-popover').hide(); }}>
+            <form style="display:grid;gap:var(--baroni-space-md);inline-size:18rem" @submit=${(e) => { e.preventDefault(); e.target.closest('baroni-popover').hide(); }}>
               <baroni-text-field label="Email" type="email" autofocus></baroni-text-field>
               <baroni-button size="sm">Send invite</baroni-button>
             </form>

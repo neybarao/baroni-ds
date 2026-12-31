@@ -32,7 +32,7 @@
 /* Preview panes */
 .panes { display: grid; gap: var(--baroni-space-lg); container-type: inline-size; }
 .panes[data-show="light"] [data-pane="dark"], .panes[data-show="dark"] [data-pane="light"] { display: none; }
-.pane { min-inline-size: 0; overflow: hidden; container-type: inline-size; border: var(--baroni-border-width-sm) solid var(--baroni-color-border-default); border-radius: var(--baroni-radius-xl); background: var(--baroni-color-background-canvas); color: var(--baroni-color-text-primary); }
+.pane { min-inline-size: 0; overflow: hidden; container-type: inline-size; border: var(--baroni-border-width-sm) solid var(--baroni-color-border-default); border-radius: var(--baroni-radius-lg); background: var(--baroni-color-background-canvas); color: var(--baroni-color-text-primary); }
 .pane[data-theme="light"] { color-scheme: light; }
 .pane[data-theme="dark"] { color-scheme: dark; }
 .pane [slot="brand"] { font-weight: var(--baroni-text-weight-semibold); }
@@ -51,10 +51,10 @@
 /* Contrast and export */
 .contrast-wrap { max-block-size: 42rem; overflow: auto; }
 .playground .pairs { font-size: var(--baroni-text-sm-size); }
-.playground .pairs th, .playground .pairs td { padding-block: var(--baroni-space-xs); padding-inline-end: var(--baroni-space-sm); white-space: nowrap; }
+.playground .pairs th, .playground .pairs td { padding-block: var(--baroni-space-xs); padding-inline-end: var(--baroni-space-md); white-space: nowrap; }
 .playground .pairs thead th { position: sticky; inset-block-start: 0; z-index: 1; background: var(--baroni-color-background-canvas); }
 .playground .pairs td:last-child { font-weight: var(--baroni-text-weight-semibold); }
-.pair-ring::before { content: ""; inline-size: 1.25rem; block-size: 1.25rem; border: var(--baroni-border-width-md) solid currentColor; border-radius: var(--baroni-radius-full); }
+.pair-ring::before { content: ""; inline-size: 1rem; block-size: 1rem; border: var(--baroni-border-width-md) solid currentColor; border-radius: var(--baroni-radius-full); }
 .export-block { margin-block-start: var(--baroni-space-lg); }
 .export-block pre { max-block-size: 24rem; overflow: auto; }
 .landing .export-block h3 { font-size: var(--baroni-text-sm-size); }

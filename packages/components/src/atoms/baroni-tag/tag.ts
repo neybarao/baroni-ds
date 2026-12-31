@@ -11,7 +11,7 @@ export type TagSize = 'sm' | 'md';
  * @summary Compact keyword or chosen value, optionally removable.
  *
  * @attr variant - `neutral` (default) or `brand`.
- * @attr size - `sm` or `md` (default). Follows the control heights and density (28 and 32px by default).
+ * @attr size - `sm` or `md` (default). Follows the control heights and density (24 and 32px by default).
  * @attr icon - Icon name shown before the text.
  * @attr removable - Shows a remove button at the end.
  * @attr remove-label - Start of the remove button's accessible name; the tag text is added to it. Default "Remove" (translate it).

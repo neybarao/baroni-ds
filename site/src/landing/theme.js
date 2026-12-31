@@ -25,11 +25,11 @@ export const FONTS = {
   system: { label: 'System font', stack: 'system-ui, sans-serif' },
 };
 
-// Corner styles as primitive steps of the base-4 grid.
+// Corner styles as primitive steps of the 8pt grid.
 const RADII = {
   sharp: { xs: 0, sm: 0, md: 0, lg: 0, xl: 0, '2xl': 0 },
-  default: { xs: 2, sm: 4, md: 8, lg: 12, xl: 16, '2xl': 24 },
-  round: { xs: 4, sm: 8, md: 16, lg: 20, xl: 24, '2xl': 32 },
+  default: { xs: 2, sm: 4, md: 8, lg: 16, xl: 24, '2xl': 32 },
+  round: { xs: 4, sm: 8, md: 16, lg: 24, xl: 32, '2xl': 40 },
 };
 const toOklch = converter('oklch');
 const toRgb = converter('rgb');
@@ -172,7 +172,7 @@ export function designMd(input, name = 'My brand') {
   const style = STYLES[theme.style];
   const font = FONTS[theme.font];
   const css = themeCss(theme, palette);
-  const corners = { sharp: 'Square corners everywhere.', default: 'Slightly rounded corners (8px on controls, 12px on cards).', round: 'Generous corners (16px on controls, 20px on cards).' };
+  const corners = { sharp: 'Square corners everywhere.', default: 'Slightly rounded corners (8px on controls, 16px on cards).', round: 'Generous corners (16px on controls, 24px on cards).' };
   const spacing = { compact: 'Compact: dense, for tools people use all day.', default: 'Default.', comfortable: 'Comfortable: larger controls and more space.' };
   const attribute = theme.density === 'default' ? '<html>' : `<html data-density="${theme.density}">`;
   return `# ${name.replace(/[\r\n]+/g, ' ').trim() || 'My brand'}: design.md

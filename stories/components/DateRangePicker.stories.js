@@ -53,7 +53,7 @@ export const Overview = {
         ${section(
           'In a form',
           html`Submits the start and the end as two entries with the same ${code('name')}.`,
-          html`<form data-form lang="en-US" style="display:grid;gap:var(--baroni-space-sm);max-inline-size:24rem;padding-block-end:24rem">
+          html`<form data-form lang="en-US" style="display:grid;gap:var(--baroni-space-md);max-inline-size:24rem;padding-block-end:24rem">
             <baroni-date-range-picker label="Leave" name="leave" start="2026-12-24" end="2026-12-31" required></baroni-date-range-picker>
             <div><button type="reset">Reset</button></div>
           </form>`,

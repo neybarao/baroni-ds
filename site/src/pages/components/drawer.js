@@ -13,7 +13,7 @@ ${section(
     html: `
 <baroni-button variant="secondary" type="button" onclick="document.getElementById('filters').show()">Filters</baroni-button>
 <baroni-drawer id="filters" heading="Filters">
-  <div style="display:grid;gap:var(--baroni-space-sm)">
+  <div style="display:grid;gap:var(--baroni-space-md)">
     <baroni-checkbox label="In stock"></baroni-checkbox>
     <baroni-checkbox label="Free shipping"></baroni-checkbox>
   </div>

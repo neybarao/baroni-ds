@@ -4,9 +4,9 @@
     "gap": {
       "$type": "dimension",
       "sm": { "$value": "{space.xs}" },
-      "md": { "$value": "{space.sm}" }
+      "md": { "$value": "{space.md}" }
     },
-    "actions-gap": { "$type": "dimension", "$value": "{space.sm}" },
+    "actions-gap": { "$type": "dimension", "$value": "{space.xs}" },
     "actions-margin": { "$type": "dimension", "$value": "{space.xs}", "$description": "Extra space above the actions." },
     "padding": {
       "$type": "dimension",

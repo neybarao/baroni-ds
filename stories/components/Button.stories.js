@@ -88,7 +88,7 @@ export const Overview = {
           html`With ${code('href')} the button renders a link. Inside a form, ${code('type')} works like on a native button (submit is the default).`,
           row([
             html`<baroni-button href="#" variant="secondary">Go to page</baroni-button>`,
-            html`<form data-demo @submit=${(e) => { e.preventDefault(); e.target.querySelector('output').value = 'Submitted'; }} style="display:flex;gap:var(--baroni-space-sm);align-items:center">
+            html`<form data-demo @submit=${(e) => { e.preventDefault(); e.target.querySelector('output').value = 'Submitted'; }} style="display:flex;gap:var(--baroni-space-xs);align-items:center">
               <baroni-button>Submit form</baroni-button><baroni-button type="reset" variant="ghost">Reset</baroni-button><output class="bf-muted"></output>
             </form>`,
           ]),

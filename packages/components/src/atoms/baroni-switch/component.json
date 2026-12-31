@@ -68,7 +68,7 @@
     "change": "User toggled the switch (re-dispatched on the host)"
   },
   "tokens": [
-    "choice.size.*",
+    "choice.switch-size.*",
     "choice.switch-track-width.*",
     "choice.switch-thumb-inset",
     "choice.min-height",

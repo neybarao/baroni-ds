@@ -20,7 +20,7 @@ export const Overview = {
           html`<div class="bf-grid">
             <div class="bf-card">
               <h3 class="bf-h3">Primitive · ${count('primitive')}</h3>
-              <p class="bf-text">Raw values: the OKLCH color scales, the base-4 size scale, font sizes, durations. ${code('--baroni-color-brand-600')}</p>
+              <p class="bf-text">Raw values: the OKLCH color scales, the 8pt size scale, font sizes, durations. ${code('--baroni-color-brand-600')}</p>
             </div>
             <div class="bf-card">
               <h3 class="bf-h3">Semantic · ${count('semantic')}</h3>

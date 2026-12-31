@@ -3,7 +3,7 @@
     "$description": "baroni-calendar tokens (also used inside baroni-date-picker). A month grid of day buttons with a header to change month.",
     "padding": {
       "$type": "dimension",
-      "$value": "{space.sm}"
+      "$value": "{space.xs}"
     },
     "gap": {
       "$type": "dimension",
@@ -26,7 +26,7 @@
     },
     "icon-size": {
       "$type": "dimension",
-      "$value": "{size.icon.sm}"
+      "$value": "{size.icon.xs}"
     },
     "title-font-size": {
       "$type": "dimension",

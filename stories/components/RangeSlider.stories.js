@@ -58,7 +58,7 @@ export const Overview = {
         ${section(
           'In a form',
           html`Submits the start and the end as two entries with the same ${code('name')}.`,
-          html`<form data-form style="display:grid;gap:var(--baroni-space-sm);max-inline-size:24rem">
+          html`<form data-form style="display:grid;gap:var(--baroni-space-md);max-inline-size:24rem">
             <baroni-range-slider data-case="nights" label="Nights" name="nights" min="1" max="14" value-start="3" value-end="7" show-value tick-step="1"></baroni-range-slider>
             <div><button type="reset">Reset</button></div>
           </form>`,

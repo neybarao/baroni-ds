@@ -67,7 +67,7 @@ test('rows are at least 24px high and boxes follow the size tokens', async ({ pa
   const sizes = await page.$$eval('baroni-checkbox[data-size]', (els) =>
     els.map((el) => [el.shadowRoot.querySelector('[part="control"]').getBoundingClientRect().height, el.shadowRoot.querySelector('.row').getBoundingClientRect().height]),
   );
-  expect(sizes.map(([b]) => b)).toEqual([16, 20, 24]);
+  expect(sizes.map(([b]) => b)).toEqual([16, 16, 24]);
   for (const [, row] of sizes) expect(row).toBeGreaterThanOrEqual(24);
 });
 

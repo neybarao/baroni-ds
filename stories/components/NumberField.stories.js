@@ -71,7 +71,7 @@ export const Overview = {
         ${section(
           'In a form',
           html`Submits the plain number and returns to its initial value on reset.`,
-          html`<form data-form style="display:grid;gap:var(--baroni-space-sm);max-inline-size:20rem">
+          html`<form data-form style="display:grid;gap:var(--baroni-space-md);max-inline-size:20rem">
             <baroni-number-field label="Tickets" name="tickets" value="2" min="1" max="8" required></baroni-number-field>
             <div><button type="reset">Reset</button></div>
           </form>`,

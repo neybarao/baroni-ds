@@ -39,10 +39,10 @@ for (const theme of ['light', 'dark']) {
   });
 }
 
-test('sizes are 20 and 24px high and the badge is static text', async ({ page }) => {
+test('sizes are 16 and 24px high and the badge is static text', async ({ page }) => {
   await page.goto(overview('light'));
   await page.locator('baroni-badge').first().waitFor();
-  expect((await base(page.locator('baroni-badge[data-size="sm"]'))).height).toBe(20);
+  expect((await base(page.locator('baroni-badge[data-size="sm"]'))).height).toBe(16);
   expect((await base(page.locator('baroni-badge[data-size="md"]'))).height).toBe(24);
   await expect(page.locator('baroni-badge[data-variant="danger"][data-appearance="solid"]')).toHaveText('Failed');
   const focusable = await page.locator('baroni-badge').first().evaluate((el) => el.shadowRoot.querySelector('[tabindex], button, a') !== null);

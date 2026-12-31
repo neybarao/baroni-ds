@@ -55,7 +55,7 @@ export const Overview = {
         ${section(
           'In a form',
           html`Submits ${code('name=value')} and returns to its initial value on reset.`,
-          html`<form data-form style="display:grid;gap:var(--baroni-space-sm);max-inline-size:24rem">
+          html`<form data-form style="display:grid;gap:var(--baroni-space-md);max-inline-size:24rem">
             <baroni-slider label="Brightness" name="brightness" value="70" show-value></baroni-slider>
             <div><button type="reset">Reset</button></div>
           </form>`,

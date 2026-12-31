@@ -21,7 +21,7 @@ Text can be ignored; a failing test cannot. These checks run in CI on every push
 | Rule | Check |
 | --- | --- |
 | Tokens use the DTCG format, one definition per token, the same tokens in every mode | `packages/tokens/test/tokens.test.js` |
-| Base-4 grid for spacing, sizes, radius; line-heights multiples of 4; px → rem | `packages/tokens/test/tokens.test.js` |
+| 8pt grid (4 and 2 as smaller steps) for spacing, sizes, radius and line-heights, in every token and density; px → rem | `packages/tokens/test/tokens.test.js`; website CSS: `site/test/site.test.js` |
 | Component tokens reference semantic or component tokens, never primitives | `packages/tokens/test/tokens.test.js` |
 | Control heights are at least 24px in every density (target size) | `packages/tokens/test/tokens.test.js` |
 | Every color pair in `contrast-pairs.json` meets WCAG AA in light and dark | `packages/tokens/test/contrast.test.js` |

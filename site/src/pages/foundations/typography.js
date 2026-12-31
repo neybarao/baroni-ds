@@ -1,7 +1,7 @@
 import { section, table, code, esc, codeBlock } from '../../lib/html.js';
 import { byName, group, px } from '../../lib/data.js';
 
-export const description = 'Geist for text and Geist Mono for code. Sizes use T-shirt names; line-heights are always multiples of 4.';
+export const description = 'Geist for text and Geist Mono for code. Sizes use T-shirt names; line-heights are always multiples of 8.';
 
 const sizes = ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl', '5xl', '6xl'];
 const headings = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'];

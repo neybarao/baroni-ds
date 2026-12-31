@@ -8,7 +8,7 @@
         "$value": "{size.icon.xs}"
       },
       "md": {
-        "$value": "{size.icon.sm}"
+        "$value": "{size.icon.xs}"
       },
       "lg": {
         "$value": "{size.icon.md}"
@@ -111,14 +111,32 @@
         "$value": "{color.text.on-brand}"
       }
     },
+    "radio-dot-size": {
+      "$type": "dimension",
+      "$description": "Dot of a checked radio, in every size.",
+      "$value": "{space.xs}"
+    },
+    "switch-size": {
+      "$type": "dimension",
+      "$description": "Switch track height.",
+      "sm": {
+        "$value": "{size.icon.xs}"
+      },
+      "md": {
+        "$value": "{size.icon.md}"
+      },
+      "lg": {
+        "$value": "{size.icon.md}"
+      }
+    },
     "switch-track-width": {
       "$type": "dimension",
-      "$description": "Switch track width: twice the box size.",
+      "$description": "Switch track width: twice the track height.",
       "sm": {
         "$value": "{size.icon.lg}"
       },
       "md": {
-        "$value": "{size.icon.xl}"
+        "$value": "{space.2xl}"
       },
       "lg": {
         "$value": "{space.2xl}"

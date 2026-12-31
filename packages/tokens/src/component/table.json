@@ -23,12 +23,12 @@
     "border-width": { "$type": "dimension", "$value": "{border-width.sm}" },
     "radius": { "$type": "dimension", "$value": "{radius.lg}", "$description": "Corners of the bordered frame." },
     "cell": {
-      "padding-inline": { "$type": "dimension", "$value": "{space.sm}" },
+      "padding-inline": { "$type": "dimension", "$value": "{space.md}" },
       "padding-block": {
         "$type": "dimension",
         "sm": { "$value": "{space.2xs}" },
         "md": { "$value": "{space.xs}" },
-        "lg": { "$value": "{space.sm}" }
+        "lg": { "$value": "{space.md}" }
       }
     },
     "font-size": { "$type": "dimension", "$value": "{text.sm.size}" },
@@ -37,7 +37,7 @@
     "caption-font-size": { "$type": "dimension", "$value": "{text.md.size}" },
     "caption-line-height": { "$type": "dimension", "$value": "{text.md.line-height}" },
     "caption-font-weight": { "$type": "fontWeight", "$value": "{text.weight.semibold}" },
-    "caption-gap": { "$type": "dimension", "$value": "{space.sm}" },
+    "caption-gap": { "$type": "dimension", "$value": "{space.xs}" },
     "sort-icon-size": { "$type": "dimension", "$value": "{size.icon.xs}" },
     "sort-gap": { "$type": "dimension", "$value": "{space.2xs}" }
   }

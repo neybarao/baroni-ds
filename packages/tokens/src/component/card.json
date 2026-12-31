@@ -45,7 +45,7 @@
     "padding": {
       "sm": {
         "$type": "dimension",
-        "$value": "{space.sm}"
+        "$value": "{space.xs}"
       },
       "md": {
         "$type": "dimension",
@@ -63,7 +63,7 @@
     },
     "footer-gap": {
       "$type": "dimension",
-      "$value": "{space.sm}",
+      "$value": "{space.xs}",
       "$description": "Between footer actions."
     },
     "heading-font-size": {

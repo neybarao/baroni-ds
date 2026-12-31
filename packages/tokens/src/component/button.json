@@ -35,7 +35,7 @@
         "$value": "{size.icon.xs}"
       },
       "md": {
-        "$value": "{size.icon.sm}"
+        "$value": "{size.icon.xs}"
       },
       "lg": {
         "$value": "{size.icon.md}"

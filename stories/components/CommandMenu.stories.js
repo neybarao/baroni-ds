@@ -35,7 +35,7 @@ const demo = (id, shortcut = '') => html`
   >
     ${items()}
   </baroni-command-menu>
-  <p data-out=${id} style="margin-block:var(--baroni-space-sm)">Chosen: none</p>
+  <p data-out=${id} style="margin-block:var(--baroni-space-md)">Chosen: none</p>
 `;
 
 export const Playground = {

@@ -33,7 +33,7 @@
     },
     "radius": {
       "$type": "dimension",
-      "$value": "{radius.xl}"
+      "$value": "{radius.lg}"
     },
     "padding": {
       "$type": "dimension",
@@ -46,7 +46,7 @@
     },
     "footer-gap": {
       "$type": "dimension",
-      "$value": "{space.sm}",
+      "$value": "{space.xs}",
       "$description": "Between the footer buttons."
     },
     "viewport-margin": {

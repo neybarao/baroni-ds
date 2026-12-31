@@ -76,7 +76,7 @@ export const Overview = {
           html`<form data-demo style="display:grid;gap:var(--baroni-space-md);max-inline-size:24rem"
             @submit=${(e) => { e.preventDefault(); e.target.querySelector('output').value = JSON.stringify(Object.fromEntries(new FormData(e.target))); }}>
             <baroni-radio-group label="Shipping" name="shipping" required>${options()}</baroni-radio-group>
-            <div style="display:flex;gap:var(--baroni-space-sm)"><baroni-button>Submit</baroni-button><baroni-button type="reset" variant="secondary">Reset</baroni-button></div>
+            <div style="display:flex;gap:var(--baroni-space-xs)"><baroni-button>Submit</baroni-button><baroni-button type="reset" variant="secondary">Reset</baroni-button></div>
             <output class="bf-code"></output>
           </form>`,
         )}

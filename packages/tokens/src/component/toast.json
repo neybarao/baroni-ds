@@ -47,7 +47,7 @@
     },
     "gap": {
       "$type": "dimension",
-      "$value": "{space.sm}",
+      "$value": "{space.xs}",
       "$description": "Between the icon, the content and the close button."
     },
     "content-gap": {
@@ -65,7 +65,7 @@
     },
     "icon-size": {
       "$type": "dimension",
-      "$value": "{size.icon.sm}"
+      "$value": "{size.icon.md}"
     },
     "font-size": {
       "$type": "dimension",
@@ -81,7 +81,7 @@
     },
     "stack-gap": {
       "$type": "dimension",
-      "$value": "{space.sm}",
+      "$value": "{space.xs}",
       "$description": "Between stacked toasts in a region."
     },
     "viewport-margin": {

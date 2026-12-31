@@ -43,7 +43,7 @@ export const Overview = {
         ${section(
           'Vertical',
           'Takes the height of its flex row.',
-          html`<div data-row style="display:flex;align-items:center;gap:var(--baroni-space-sm)">
+          html`<div data-row style="display:flex;align-items:center;gap:var(--baroni-space-xs)">
             <span>Edit</span><baroni-divider data-case="vertical" orientation="vertical"></baroni-divider><span>Share</span><baroni-divider orientation="vertical"></baroni-divider><span>Delete</span>
           </div>`,
         )}

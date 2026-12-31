@@ -1,7 +1,7 @@
 // Keeps the docs website in step with the system: every page in the nav exists and renders,
 // and every component has a page that shows its API from component.json.
 import { describe, it, expect } from 'vitest';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pages } from '../src/nav.js';
 import { components, repoRoot, tokens } from '../src/lib/data.js';
@@ -151,5 +151,18 @@ describe('docs site', () => {
       if (html.includes(`${tag}-attributes`)) found = true;
     }
     expect(found, `Add a page in site/src/pages/components/ that calls referenceSections('${tag}')`).toBe(true);
+  });
+});
+
+describe('8pt grid (D134)', () => {
+  // Sizes written by hand in the CSS of the site. Font sizes, media queries, blur and offsets inside calc() are not grid sizes.
+  it.each(['site.css', 'landing.css', 'playground.css'])('%s uses multiples of 8, or 4 and 2', (file) => {
+    const off = readFileSync(join(repoRoot, 'site/src/client', file), 'utf8').split('\n').flatMap((line, i) => {
+      const checked = line.replace(/(font-size|font|letter-spacing|text-underline-offset|calc\(|blur\(|@media|@container)[^;{]*/g, '');
+      return [...checked.matchAll(/(?<![\w.-])-?(\d*\.?\d+)(rem|px)\b/g)]
+        .filter(([, n, unit]) => { const px = n * (unit === 'rem' ? 16 : 1); return ![1, 2, 4].includes(px) && px % 8 !== 0; })
+        .map(([size]) => `${file}:${i + 1} ${size}`);
+    });
+    expect(off).toEqual([]);
   });
 });

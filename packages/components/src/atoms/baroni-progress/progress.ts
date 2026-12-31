@@ -56,7 +56,7 @@ export class BaroniProgress extends BaroniElement {
       .header {
         display: flex;
         justify-content: space-between;
-        gap: var(--baroni-space-sm);
+        gap: var(--baroni-space-xs);
         margin-block-end: var(--baroni-progress-gap);
         font-size: var(--baroni-progress-font-size);
         line-height: var(--baroni-progress-line-height);

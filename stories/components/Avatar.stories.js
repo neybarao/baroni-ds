@@ -53,7 +53,7 @@ export const Overview = {
         ${section(
           'Decorative',
           html`When the name is written next to it, mark the avatar ${code('decorative')} so it is not read twice.`,
-          html`<div style="display:flex;gap:var(--baroni-space-sm);align-items:center">
+          html`<div style="display:flex;gap:var(--baroni-space-xs);align-items:center">
             <baroni-avatar data-decorative decorative size="sm" name="Ana Souza"></baroni-avatar><span>Ana Souza</span>
           </div>`,
         )}

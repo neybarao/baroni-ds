@@ -47,11 +47,24 @@ describe('source files', () => {
   });
 });
 
-describe('base-4 grid', () => {
-  it('keeps spacing, radius and control sizes on the grid (2 is the only half-step)', () => {
+describe('8pt grid (D134)', () => {
+  const onGrid = (px) => px === 2 || px === 4 || px % 8 === 0;
+
+  it('keeps the raw size scale on the grid (4 and 2 are the only smaller steps)', () => {
     const values = pxValues((n) => n.startsWith('dimension.') && !['dimension.1', 'dimension.9999'].includes(n));
     expect(values.length).toBeGreaterThan(10);
-    for (const [where, v] of values) expect(v === 2 || v % 4 === 0, `${where} = ${v}px`).toBe(true);
+    for (const [where, v] of values) expect(onGrid(v), `${where} = ${v}px`).toBe(true);
+  });
+
+  it('keeps every size of every tier on the grid, in every density (font sizes are free)', () => {
+    const px = (value) => (value.endsWith('rem') ? parseFloat(value) * 16 : parseFloat(value));
+    const values = m.tokens
+      .filter((t) => t.type === 'dimension' && !/font-size|^font\.size\.|^(text|heading)\..*size$|letter-spacing/.test(t.name))
+      .flatMap((t) => (t.modes ? Object.entries(t.modes).map(([mode, x]) => [`${t.name} (${mode})`, x.value]) : [[t.name, t.value]]))
+      .map(([where, value]) => [where, px(String(value))]);
+    expect(values.length).toBeGreaterThan(300);
+    const off = values.filter(([, v]) => v !== 1 && v !== 9999 && !onGrid(v)).map(([where, v]) => `${where} = ${v}px`);
+    expect(off).toEqual([]);
   });
 
   it('keeps every control at least 24px high in every density (WCAG 2.5.8 target size)', () => {
@@ -62,9 +75,9 @@ describe('base-4 grid', () => {
     for (const [where, v] of heights) expect(parseFloat(v) * 16, where).toBeGreaterThanOrEqual(24);
   });
 
-  it('keeps every line-height a multiple of 4', () => {
+  it('keeps every line-height a multiple of 8', () => {
     const values = pxValues((n) => n.startsWith('font.line-height.'));
-    for (const [where, v] of values) expect(v % 4, `${where} = ${v}px`).toBe(0);
+    for (const [where, v] of values) expect(v % 8, `${where} = ${v}px`).toBe(0);
   });
 
   it('builds px to rem for code', () => {

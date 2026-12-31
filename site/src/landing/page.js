@@ -120,8 +120,8 @@ ${siteHeader({ base })}
     <article class="tile">
       <div class="tile-art art-agent" aria-hidden="true">
         <p class="bubble">Add a payment form</p>
-        <p class="read"><baroni-icon name="sparkles" size="sm"></baroni-icon>Reading <code>baroni-text-field</code></p>
-        <p class="read read-2"><baroni-icon name="sparkles" size="sm"></baroni-icon>Reading <code>baroni-select</code></p>
+        <p class="read"><baroni-icon name="sparkles" size="xs"></baroni-icon>Reading <code>baroni-text-field</code></p>
+        <p class="read read-2"><baroni-icon name="sparkles" size="xs"></baroni-icon>Reading <code>baroni-select</code></p>
       </div>
       <h2>AI ready</h2>
       <p>Every component has a <strong>spec your AI agent can read</strong>, so it does not have to guess.</p>
