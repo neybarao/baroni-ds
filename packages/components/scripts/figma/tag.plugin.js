@@ -33,7 +33,7 @@ if (!page) { page = figma.createPage(); page.name = 'Tag'; }
 await figma.setCurrentPageAsync(page);
 for (const n of [...page.children]) n.remove();
 
-const HEIGHT = { sm: 28, md: 32 };
+const HEIGHT = { sm: 24, md: 32 };
 const LABEL = { neutral: 'Design', brand: 'Status: open' };
 const variants = [];
 for (const removable of [false, true]) for (const state of ['default', 'disabled']) for (const size of ['sm', 'md']) for (const variant of ['neutral', 'brand']) {

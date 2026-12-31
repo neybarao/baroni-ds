@@ -2,7 +2,7 @@
 // Builds the "Slider" page: State (Default, Disabled, Error) x Value (0, 25, 50, 75, 100) = 15 variants bound to
 // slider/* and input/*, with Label (text) and Show value (boolean) properties. 320px wide; resize the width only.
 const VALUES = [0, 25, 50, 75, 100];
-const W = 320, THUMB = 20, TRACK = 4, H = 32;
+const W = 320, THUMB = 24, TRACK = 4, H = 32;
 const cols = await figma.variables.getLocalVariableCollectionsAsync();
 const colName = Object.fromEntries(cols.map((c) => [c.id, c.name]));
 const all = await figma.variables.getLocalVariablesAsync();

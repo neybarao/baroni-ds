@@ -5,7 +5,7 @@
 // from day instances). Label and Value properties on the field, Day on the day. Re-running rebuilds the page.
 // Requires the Icon page (glyphs calendar, chevron-left, chevron-right, error) and synced variables.
 const STATES = ['Default', 'Focus', 'Filled', 'Disabled', 'Error'];
-const SIZES = { sm: { h: 32, icon: 16, b: 24 }, md: { h: 40, icon: 20, b: 24 }, lg: { h: 48, icon: 24, b: 32 } };
+const SIZES = { sm: { h: 32, icon: 16, b: 24 }, md: { h: 40, icon: 16, b: 24 }, lg: { h: 48, icon: 24, b: 32 } };
 const WIDTH = 280;
 const cols = await figma.variables.getLocalVariableCollectionsAsync();
 const colName = Object.fromEntries(cols.map((c) => [c.id, c.name]));
@@ -214,7 +214,7 @@ const nav = (g, name) => {
   n.setBoundVariable('width', V('calendar/nav-size'));
   n.setBoundVariable('height', V('calendar/nav-size'));
   radius(n, 'calendar/radius');
-  n.appendChild(icon(g, 20, V('calendar/nav/icon/default'), 'Icon'));
+  n.appendChild(icon(g, 16, V('calendar/nav/icon/default'), 'Icon'));
   return n;
 };
 header.appendChild(nav('chevron-left', 'Previous month'));

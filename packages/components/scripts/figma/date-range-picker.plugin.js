@@ -106,7 +106,7 @@ for (const state of STATES) {
   t.setBoundVariable('width', V('date-picker/toggle/size/md'));
   t.setBoundVariable('height', V('date-picker/toggle/size/md'));
   radius(t, 'date-picker/toggle/radius');
-  t.appendChild(icon('calendar', 20, V(dis ? 'input/color/text-disabled' : 'input/color/icon'), 'Icon'));
+  t.appendChild(icon('calendar', 16, V(dis ? 'input/color/text-disabled' : 'input/color/icon'), 'Icon'));
   box.appendChild(t);
   if (state === 'Error') c.appendChild(text('Error', 'The end date must be on or after the start date.', 'Regular', 'input/color/error', 'input/help-font-size', 'input/help-line-height'));
   page.appendChild(c);
@@ -187,7 +187,7 @@ const nav = (g, name) => {
   n.counterAxisSizingMode = 'FIXED';
   n.setBoundVariable('width', V('calendar/nav-size'));
   n.setBoundVariable('height', V('calendar/nav-size'));
-  n.appendChild(icon(g, 20, V('calendar/nav/icon/default'), 'Icon'));
+  n.appendChild(icon(g, 16, V('calendar/nav/icon/default'), 'Icon'));
   return n;
 };
 header.appendChild(nav('chevron-left', 'Previous month'));

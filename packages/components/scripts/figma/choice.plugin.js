@@ -10,8 +10,8 @@ const AXES = {
   Switch: { State: ['Off', 'On'], Interaction: ['Default', 'Hover', 'Focus', 'Disabled', 'Error'] },
   Radio: { State: ['Unselected', 'Selected'], Interaction: ['Default', 'Hover', 'Focus', 'Disabled', 'Error'] },
 }[KIND];
-const SIZES = { sm: 16, md: 20, lg: 24 };
-const TRACK = { sm: 32, md: 40, lg: 48 };
+const SIZES = KIND === 'Switch' ? { sm: 16, md: 24, lg: 24 } : { sm: 16, md: 16, lg: 24 };
+const TRACK = { sm: 32, md: 48, lg: 48 };
 
 const cols = await figma.variables.getLocalVariableCollectionsAsync();
 const colName = Object.fromEntries(cols.map((c) => [c.id, c.name]));
@@ -87,7 +87,7 @@ function control(state, inter, size) {
   box.primaryAxisSizingMode = 'FIXED';
   box.counterAxisSizingMode = 'FIXED';
   box.resize(KIND === 'Switch' ? TRACK[size] : px, px);
-  box.setBoundVariable('height', V(`choice/size/${size}`));
+  box.setBoundVariable('height', V(KIND === 'Switch' ? `choice/switch-size/${size}` : `choice/size/${size}`));
   box.setBoundVariable('width', V(KIND === 'Switch' ? `choice/switch-track-width/${size}` : `choice/size/${size}`));
   box.strokeAlign = 'INSIDE';
   box.setBoundVariable('strokeWeight', V('choice/border-width'));
@@ -111,7 +111,8 @@ function control(state, inter, size) {
     if (KIND === 'Radio' && on) {
       const dot = figma.createEllipse();
       dot.name = 'Dot';
-      dot.resize(px / 2, px / 2);
+      dot.resize(8, 8);
+      for (const d of ['width', 'height']) dot.setBoundVariable(d, V('choice/radio-dot-size'));
       dot.fills = [paint(markColor)];
       box.appendChild(dot);
     }
@@ -163,7 +164,7 @@ function option(state, inter, size) {
       err.fills = [];
       const ic = glyph('error').createInstance();
       ic.name = 'Error icon';
-      ic.rescale(20 / 24);
+      ic.rescale(16 / 24);
       for (const n of ic.findAll((n) => n.type === 'VECTOR')) { if (n.strokes.length) n.strokes = [paint(V('input/color/error'))]; if (n.fills.length) n.fills = [paint(V('input/color/error'))]; }
       err.appendChild(ic);
       err.appendChild(text('Error text', 'Error message', V('input/help-font-size'), V('input/help-line-height'), V('input/color/error')));

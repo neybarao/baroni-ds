@@ -67,7 +67,7 @@ for (const [kind, state] of combos) {
   const color = state === 'Current' ? 'pagination/text/current' : state === 'Disabled' ? 'pagination/text/disabled' : 'pagination/text/default';
   const label = text(kind === 'Page' ? '4' : kind, color);
   const icon = kind === 'Page' ? null : glyph(kind === 'Previous' ? 'chevron-left' : 'chevron-right').createInstance();
-  if (icon) { icon.rescale(20 / 24); tint(icon, V(color)); }
+  if (icon) { icon.rescale(16 / 24); tint(icon, V(color)); }
   if (kind === 'Previous') c.appendChild(icon);
   c.appendChild(label);
   if (kind === 'Next') c.appendChild(icon);

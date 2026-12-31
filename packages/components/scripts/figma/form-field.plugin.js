@@ -5,7 +5,7 @@
 const KIND = typeof FIELD_KIND === 'string' ? FIELD_KIND : 'Text field'; // 'Text field' | 'Textarea' | 'Select' | 'Time field'
 const TAG = { 'Text field': 'baroni-text-field', Textarea: 'baroni-textarea', Select: 'baroni-select', 'Time field': 'baroni-time-field' }[KIND];
 const STATES = ['Default', 'Focus', 'Filled', 'Disabled', 'Error'];
-const SIZES = { sm: { icon: 16, lh: 20 }, md: { icon: 20, lh: 20 }, lg: { icon: 24, lh: 24 } };
+const SIZES = { sm: { icon: 16, lh: 24 }, md: { icon: 16, lh: 24 }, lg: { icon: 24, lh: 24 } };
 const WIDTH = 280;
 const SAMPLE = KIND === 'Time field' ? { value: '09:30 AM', placeholder: '--:-- --' } : { value: 'Value', placeholder: 'Placeholder' };
 
@@ -132,7 +132,7 @@ for (const [size, { icon: iconPx, lh }] of Object.entries(SIZES)) {
       const err = figma.createAutoLayout('HORIZONTAL', { name: 'Error' });
       err.setBoundVariable('itemSpacing', V('input/gap'));
       err.fills = [];
-      err.appendChild(icon('error', 20, V('input/color/error'), 'Error icon'));
+      err.appendChild(icon('error', 16, V('input/color/error'), 'Error icon'));
       err.appendChild(text('Error text', 'Error message', { size: V('input/help-font-size'), lh: V('input/help-line-height'), color: V('input/color/error') }));
       c.appendChild(err);
     }

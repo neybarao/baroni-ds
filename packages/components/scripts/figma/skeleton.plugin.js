@@ -21,7 +21,7 @@ for (const n of [...page.children]) n.remove();
 const bar = (w) => {
   const r = figma.createRectangle();
   r.name = 'Line';
-  r.resize(w, 14);
+  r.resize(w, 16);
   r.fills = [paint(V('skeleton/background/default'))];
   radius(r, 'skeleton/radius/text');
   return r;
@@ -33,14 +33,14 @@ for (const [shape, lines] of [['Text', 1], ['Text', 3], ['Rect', 0], ['Circle', 
   c.fills = [];
   if (shape === 'Text') {
     c.layoutMode = 'VERTICAL';
-    c.itemSpacing = 7;
-    c.resize(240, 14);
+    c.itemSpacing = 8;
+    c.resize(240, 16);
     c.primaryAxisSizingMode = 'AUTO';
     c.counterAxisSizingMode = 'FIXED';
     for (let i = 0; i < lines; i++) {
       const b = bar(240);
       c.appendChild(b);
-      if (i === lines - 1 && lines > 1) b.resize(144, 14);
+      if (i === lines - 1 && lines > 1) b.resize(144, 16);
       else b.layoutSizingHorizontal = 'FILL';
     }
   } else {

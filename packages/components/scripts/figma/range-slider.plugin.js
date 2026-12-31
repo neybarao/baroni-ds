@@ -3,7 +3,7 @@
 // (Default, Disabled, Error) x Range (25-75, 0-100, 50-50) = 9 variants bound to slider/* and input/*, with Label (text)
 // and Show value (boolean) properties. 320px wide. Re-running replaces only the Range slider set.
 const RANGES = [[25, 75], [0, 100], [50, 50]];
-const W = 320, THUMB = 20, TRACK = 4, H = 32;
+const W = 320, THUMB = 24, TRACK = 4, H = 32;
 const cols = await figma.variables.getLocalVariableCollectionsAsync();
 const colName = Object.fromEntries(cols.map((c) => [c.id, c.name]));
 const all = await figma.variables.getLocalVariablesAsync();

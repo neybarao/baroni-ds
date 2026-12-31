@@ -37,7 +37,7 @@ const box = (chars) => {
 };
 const card = (title, note, content) => {
   const c = figma.createAutoLayout('VERTICAL', { name: `Example: ${title}` });
-  c.itemSpacing = 12;
+  c.itemSpacing = 16;
   c.paddingLeft = c.paddingRight = c.paddingTop = c.paddingBottom = 24;
   c.cornerRadius = 16;
   c.fills = [paint(V('color/background/surface', 'Theme'))];

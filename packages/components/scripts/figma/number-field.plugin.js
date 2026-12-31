@@ -3,7 +3,7 @@
 // field bound to input/* and the decrease and increase buttons bound to number-field/stepper/*. Label and Value
 // properties. Re-running rebuilds the page. Requires the Icon page (glyphs remove, add) and synced variables.
 const STATES = ['Default', 'Focus', 'Filled', 'Disabled', 'Error'];
-const SIZES = { sm: { h: 32, icon: 16, b: 24 }, md: { h: 40, icon: 20, b: 24 }, lg: { h: 48, icon: 24, b: 32 } };
+const SIZES = { sm: { h: 32, icon: 16, b: 24 }, md: { h: 40, icon: 16, b: 24 }, lg: { h: 48, icon: 24, b: 32 } };
 const WIDTH = 280;
 const cols = await figma.variables.getLocalVariableCollectionsAsync();
 const colName = Object.fromEntries(cols.map((c) => [c.id, c.name]));

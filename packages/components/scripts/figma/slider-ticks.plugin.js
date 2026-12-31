@@ -9,12 +9,12 @@ await figma.loadFontAsync({ family: 'Geist', style: 'Medium' });
 const page = await figma.getNodeByIdAsync('74:13');
 await figma.setCurrentPageAsync(page);
 for (const n of page.children.filter((n) => ['Slider ticks', 'Example: ticks'].includes(n.name))) n.remove();
-const W = 320, THUMB = 20, VALUES = [0, 25, 50, 75, 100];
+const W = 320, THUMB = 24, VALUES = [0, 25, 50, 75, 100];
 const variants = [];
 for (const [labels, dis] of [[false, false], [true, false], [false, true], [true, true]]) {
   const c = figma.createComponent();
   c.name = `Labels=${labels ? 'On' : 'Off'}, State=${dis ? 'Disabled' : 'Default'}`;
-  c.resize(W, labels ? 28 : 8);
+  c.resize(W, labels ? 32 : 8);
   c.fills = [];
   c.clipsContent = false;
   for (const v of VALUES) {

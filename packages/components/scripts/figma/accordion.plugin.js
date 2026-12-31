@@ -63,7 +63,7 @@ for (const state of ['Default', 'Hover', 'Disabled']) {
     label.layoutGrow = 1;
     const icon = chevron.createInstance();
     icon.name = 'Chevron';
-    icon.rescale(20 / 24);
+    icon.rescale(16 / 24);
     tint(icon, V(state === 'Disabled' ? 'accordion/trigger/text/disabled' : 'accordion/trigger/icon/default'));
     if (open) icon.rotation = 180;
     trigger.appendChild(icon);

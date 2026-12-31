@@ -22,7 +22,7 @@ const iconPage = figma.root.children.find((p) => p.name === 'Icon');
 await iconPage.loadAsync();
 const glyphs = iconPage.children.find((n) => n.name === 'Glyphs');
 const glyph = (name) => glyphs.children.find((n) => n.name === `Glyph/line/${name}`) || glyphs.children.find((n) => n.name === 'Glyph/line/document');
-const icon = (name, v) => { const i = glyph(name).createInstance(); i.name = 'Icon'; i.rescale(20 / 24); tint(i, v); return i; };
+const icon = (name, v) => { const i = glyph(name).createInstance(); i.name = 'Icon'; i.rescale(16 / 24); tint(i, v); return i; };
 
 let page = figma.root.children.find((p) => p.name === 'Command menu');
 if (!page) { page = figma.createPage(); page.name = 'Command menu'; }

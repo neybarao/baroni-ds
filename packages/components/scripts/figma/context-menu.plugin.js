@@ -34,7 +34,7 @@ const region = figma.createFrame();
 region.name = 'Region (trigger slot)';
 region.resize(480, 280);
 region.x = 40; region.y = 40;
-region.cornerRadius = 12;
+region.cornerRadius = 16;
 region.fills = [paint(V('color/background/surface', 'Theme'))];
 region.strokes = [paint(V('color/border/default', 'Theme'))];
 region.dashPattern = [6, 4];

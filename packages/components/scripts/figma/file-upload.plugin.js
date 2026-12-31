@@ -67,7 +67,7 @@ for (const state of ['Default', 'Error']) {
   c.strokes = [paint(V(err ? 'file-upload/item/border/invalid' : 'file-upload/item/border/default'))];
   c.strokeAlign = 'INSIDE';
   c.setBoundVariable('strokeWeight', V('file-upload/item/border-width'));
-  c.appendChild(icon(err ? 'error' : 'document', 20, V(err ? 'file-upload/item/icon/error' : 'file-upload/item/icon/default'), 'Icon'));
+  c.appendChild(icon(err ? 'error' : 'document', 16, V(err ? 'file-upload/item/icon/error' : 'file-upload/item/icon/default'), 'Icon'));
   const info = figma.createAutoLayout('VERTICAL', { name: 'Info' });
   info.fills = [];
   c.appendChild(info);
@@ -85,7 +85,7 @@ for (const state of ['Default', 'Error']) {
   rm.setBoundVariable('width', V('file-upload/item/remove-size'));
   rm.setBoundVariable('height', V('file-upload/item/remove-size'));
   radius(rm, 'file-upload/item/radius');
-  rm.appendChild(icon('close', 20, V('file-upload/item/icon/default'), 'Close'));
+  rm.appendChild(icon('close', 16, V('file-upload/item/icon/default'), 'Close'));
   c.appendChild(rm);
   page.appendChild(c);
   items.push(c);
@@ -169,7 +169,7 @@ for (const [state, z] of Object.entries(ZONE)) {
     const e = figma.createAutoLayout('HORIZONTAL', { name: 'Error' });
     e.fills = [];
     e.setBoundVariable('itemSpacing', V('input/gap'));
-    e.appendChild(icon('error', 20, V('input/color/error'), 'Error icon'));
+    e.appendChild(icon('error', 16, V('input/color/error'), 'Error icon'));
     e.appendChild(text('Error text', 'Upload at least one file.', 'Regular', 'input/color/error', 'input/help-font-size', 'input/help-line-height'));
     c.appendChild(e);
   } else c.appendChild(text('Help text', 'Images or PDF, up to 5 MB each.', 'Regular', dis ? 'input/color/text-disabled' : 'input/color/help', 'input/help-font-size', 'input/help-line-height'));

@@ -74,7 +74,6 @@ const comps = VARIANTS.map((v) => {
 
   const icon = glyph(ICON[v]).createInstance();
   icon.name = 'Icon';
-  icon.rescale(20 / 24);
   tint(icon, V(`toast/icon/${v}`));
   c.appendChild(icon);
 

@@ -103,7 +103,7 @@ const iconButton = (name) => {
   b.cornerRadius = 8;
   b.fills = [paint(V('button/ghost/background/default'))];
   const i = glyph(name).createInstance();
-  i.rescale(20 / 24);
+  i.rescale(16 / 24);
   tint(i, V('button/ghost/text/default'));
   b.appendChild(i);
   return b;

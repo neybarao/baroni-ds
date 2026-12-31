@@ -27,7 +27,7 @@ await figma.setCurrentPageAsync(page);
 for (const n of [...page.children]) n.remove();
 
 const PX = { xs: 24, sm: 32, md: 40, lg: 48, xl: 64 };
-const ICON_PX = { xs: 16, sm: 20, md: 24, lg: 32, xl: 40 };
+const ICON_PX = { xs: 16, sm: 16, md: 24, lg: 32, xl: 40 };
 // Placeholder photo (same drawing as the docs sample). Replace it with an image fill.
 const PHOTO = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#2f6f73"/><circle cx="32" cy="26" r="12" fill="#f2d7b6"/><path d="M10 64c2-14 11-22 22-22s20 8 22 22z" fill="#f2d7b6"/></svg>';
 
@@ -111,7 +111,7 @@ for (const size of ['sm', 'md', 'lg']) {
     g.counterAxisAlignItems = 'CENTER';
     g.primaryAxisSizingMode = 'AUTO';
     g.counterAxisSizingMode = 'AUTO';
-    g.itemSpacing = -PX[size] / 4;
+    g.itemSpacing = { xs: -4, sm: -4, md: -8, lg: -8, xl: -8 }[size];
     g.fills = [];
     g.clipsContent = false;
     const people = overflow ? ['image', 'BL', 'CD', '+3'] : ['image', 'BL', 'CD', 'DR'];

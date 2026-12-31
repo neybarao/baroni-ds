@@ -71,7 +71,6 @@ const variants = VARIANTS.map((variant) => {
 
   const icon = glyph(ICON[variant]).createInstance();
   icon.name = 'Icon';
-  icon.rescale(20 / 24);
   tint(icon, V(`alert/${variant}/icon/default`));
   c.appendChild(icon);
 

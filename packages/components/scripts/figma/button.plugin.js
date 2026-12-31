@@ -5,7 +5,7 @@
 // (see docs/tokens.md). Requires the Icon page (icon-glyphs.plugin.js) and the synced variables.
 const VARIANTS = ['primary', 'secondary', 'tertiary', 'ghost', 'link'];
 const STATES = ['Default', 'Hover', 'Pressed', 'Focus', 'Disabled', 'Loading'];
-const SIZES = { sm: { icon: 16, height: 32 }, md: { icon: 20, height: 40 }, lg: { icon: 24, height: 48 } };
+const SIZES = { sm: { icon: 16, height: 32 }, md: { icon: 16, height: 40 }, lg: { icon: 24, height: 48 } };
 const KEY = { Default: 'default', Hover: 'hover', Pressed: 'active', Focus: 'default', Disabled: 'default', Loading: 'default' };
 
 const cols = await figma.variables.getLocalVariableCollectionsAsync();

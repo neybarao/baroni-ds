@@ -52,7 +52,7 @@ const label = (chars, textVar, medium) => {
 const icon = (name, v) => {
   const i = glyph(name).createInstance();
   i.name = 'Icon';
-  i.rescale(20 / 24);
+  i.rescale(16 / 24);
   tint(i, v);
   return i;
 };
@@ -85,7 +85,7 @@ for (const state of STATES) {
   c.appendChild(t);
   t.layoutGrow = 1;
   const badge = figma.createAutoLayout({ name: 'Badge' });
-  badge.paddingLeft = badge.paddingRight = 6;
+  badge.paddingLeft = badge.paddingRight = 8;
   badge.cornerRadius = 999;
   badge.fills = [paint(V('badge/neutral/background/subtle'))];
   const bt = figma.createText();
@@ -161,19 +161,19 @@ for (const kind of KINDS) {
     t.layoutGrow = 1;
     const ch = figma.createFrame();
     ch.name = 'Chevron';
-    ch.resize(20, 20);
+    ch.resize(16, 16);
     ch.fills = [];
     ch.setBoundVariable('width', V('side-nav/icon-size'));
     ch.setBoundVariable('height', V('side-nav/icon-size'));
     const v = figma.createVector();
-    v.vectorPaths = [{ windingRule: 'NONE', data: kind === 'Expanded' ? 'M 5 12.5 L 10 7.5 L 15 12.5' : 'M 5 7.5 L 10 12.5 L 15 7.5' }];
+    v.vectorPaths = [{ windingRule: 'NONE', data: kind === 'Expanded' ? 'M 4 10 L 8 6 L 12 10' : 'M 4 6 L 8 10 L 12 6' }];
     v.strokes = [paint(V('side-nav/icon/default'))];
     v.strokeWeight = 1.8;
     v.strokeCap = 'ROUND';
     v.strokeJoin = 'ROUND';
     v.fills = [];
     ch.appendChild(v);
-    v.x = 5; v.y = 7.5;
+    v.x = 4; v.y = 6;
     c.appendChild(ch);
   }
   page.appendChild(c);
@@ -202,7 +202,7 @@ ex.setBoundVariable('paddingBottom', V('side-nav/padding'));
 ex.setBoundVariable('itemSpacing', V('side-nav/item-gap'));
 ex.fills = [paint(V('color/background/surface', 'Theme'))];
 ex.strokes = [paint(V('color/border/subtle', 'Theme'))];
-ex.cornerRadius = 12;
+ex.cornerRadius = 16;
 const add = (inst, props) => {
   const set_ = {};
   for (const [k, v] of Object.entries(props)) set_[key(inst, k)] = v;
@@ -222,7 +222,7 @@ proj.name = 'Group: Projects';
 for (const name of ['Baroni', 'Website']) {
   const wrap = figma.createAutoLayout('VERTICAL', { name: 'Indented link' });
   wrap.fills = [];
-  wrap.paddingLeft = 28; // side-nav/icon-size + side-nav/gap, so links line up with the group label text
+  wrap.paddingLeft = 24; // side-nav/icon-size + side-nav/gap, so links line up with the group label text
   ex.appendChild(wrap);
   wrap.layoutSizingHorizontal = 'FILL';
   const inst = item('Default').createInstance();

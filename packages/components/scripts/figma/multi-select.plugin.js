@@ -102,7 +102,7 @@ for (const state of STATES) {
   if (!input.characters) input.visible = false;
   const chev = chevron.createInstance();
   chev.name = 'Chevron';
-  chev.rescale(20 / 24);
+  chev.rescale(16 / 24);
   for (const n of chev.findAll((n) => n.type === 'VECTOR')) { if (n.strokes.length) n.strokes = [paint(V(dis ? 'input/color/text-disabled' : 'input/color/icon'))]; if (n.fills.length) n.fills = [paint(V(dis ? 'input/color/text-disabled' : 'input/color/icon'))]; }
   box.appendChild(chev);
   if (state === 'Error') c.appendChild(text('Error', 'Choose at least one reviewer.', 'Regular', 'input/color/error', 'input/help-font-size', 'input/help-line-height'));

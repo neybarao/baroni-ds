@@ -3,7 +3,7 @@
 // bound to input/*), the Combobox option set (State Default/Active/Selected/Disabled, bound to menu/* and combobox/*),
 // and an open example: a focused field over a list panel made of option instances. Re-running rebuilds the page.
 const STATES = ['Default', 'Focus', 'Filled', 'Disabled', 'Error'];
-const SIZES = { sm: { h: 32, icon: 16 }, md: { h: 40, icon: 20 }, lg: { h: 48, icon: 24 } };
+const SIZES = { sm: { h: 32, icon: 16 }, md: { h: 40, icon: 16 }, lg: { h: 48, icon: 24 } };
 const WIDTH = 280;
 const cols = await figma.variables.getLocalVariableCollectionsAsync();
 const colName = Object.fromEntries(cols.map((c) => [c.id, c.name]));

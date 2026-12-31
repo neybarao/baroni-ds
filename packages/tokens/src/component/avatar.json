@@ -43,12 +43,12 @@
     },
     "overlap": {
       "$type": "dimension",
-      "$description": "How much each avatar of a group covers the previous one, per avatar size.",
+      "$description": "How much each avatar of a group covers the previous one, per avatar size. Small enough to keep two initials readable.",
       "xs": { "$value": "{space.2xs}" },
-      "sm": { "$value": "{space.xs}" },
+      "sm": { "$value": "{space.2xs}" },
       "md": { "$value": "{space.xs}" },
-      "lg": { "$value": "{space.md}" },
-      "xl": { "$value": "{space.md}" }
+      "lg": { "$value": "{space.xs}" },
+      "xl": { "$value": "{space.xs}" }
     },
     "ring": {
       "color": { "$type": "color", "$value": "{color.background.canvas}", "$description": "Ring that separates overlapping avatars in a group. Set --baroni-avatar-ring-color to the surface the group sits on." },
